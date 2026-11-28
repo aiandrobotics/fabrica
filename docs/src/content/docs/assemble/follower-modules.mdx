@@ -1,0 +1,38 @@
+---
+title: Follower Modules (Left & Right)
+description: Assemble the Left and Right passive follower modules and couple them synchronously to the motorized modules.
+sidebar:
+  order: 3
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+Each **Follower Module** sits directly below its matching Motorized Module and is driven synchronously through a **double-male `drive_coupler`** pin — no second servo needed.
+
+<Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame, follower_flap, end_pivot_pin, drive_coupler, and frame_joiners." />
+
+## 1. Seat the follower flap
+
+1. Lay **`follower_frame`** flat on your workbench (with the **2× TPU landing bumpers** pressed into the `5 × 14 × 1.5 mm` landing rail slots if you 3D printed them).
+2. Place **`follower_flap`** flat (`0°`) onto the frame rails so its **Ø12.8 mm axle** drops into the frame's Ø13.7 mm bearing knuckles.
+
+## 2. Lock the outer end pivot pin
+
+1. Push **`end_pivot_pin`** through the **bottom bearing knuckle** into the follower flap's bottom `6.50 mm` diamond socket until the snap barb **clicks** into place.
+2. Test rotation by hand: the follower flap should swing smoothly from **0° to 180°** with zero binding.
+
+<Img src="photos/assemble/follower-pivot-pin.jpg" caption="Clicking the end_pivot_pin into the follower flap bottom knuckle (placeholder photo)." />
+
+## 3. Insert the drive coupler pin (links to Motorized Module)
+
+1. Slide one end of **`drive_coupler`** (`66 mm` double-male diamond peg) **12 mm** into the **top diamond socket** of the follower flap.
+2. Bring the **Left Motorized Module** above the **Left Follower Module** (leaving the `10 mm` inter-module gap) and guide the **other end** of `drive_coupler` into the **bottom diamond socket** of the motorized flap.
+3. Drop a **`frame_joiner`** into the dovetail pocket bridging the motorized frame and follower frame (`Joiner_Row_Left`).
+
+<Aside type="caution" title="Keep both flaps flat (0°) when coupling">
+Make sure **both** the motorized flap and follower flap are lying **100% flat at 0°** when you slide the `drive_coupler` in. If one flap is tilted, the two flaps will be permanently out of phase!
+</Aside>
+
+## 4. Repeat for the Right (mirrored) wing
+
+Repeat Steps 1–3 with the **mirrored** `follower_frame`, `follower_flap`, `end_pivot_pin`, and `drive_coupler` to complete the Right Wing.

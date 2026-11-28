@@ -1,0 +1,51 @@
+---
+title: BLE Protocol & Hex Reference
+description: Complete GATT service UUIDs (FAB0–FAB3), Control Point opcodes, and 31-byte telemetry packet layout.
+sidebar:
+  order: 3
+---
+
+
+## GATT Services
+
+- **Device Information Service (`0x180A`)**: Model `Fabrica-DevKit-v1` (`0x2A24`), Firmware `v1.13.0` (`0x2A26`), Manufacturer `AIR Robotics` (`0x2A29`).
+- **Primary Service (`FAB0`)**: `0000FAB0-0000-1000-8000-00805F9B34FB`
+
+| Characteristic | UUID | Properties | Payload | Purpose |
+|---|---|---|---|---|
+| **Control Point (`FAB1`)** | `0000FAB1-...` | Write, Write No Resp | 1–55 B | Run presets, preview, stop/E-Stop, jog, identify, factory reset |
+| **Telemetry (`FAB2`)** | `0000FAB2-...` | Read, Notify | 31 B | Live angles (Ch 0–15), progress %, LED state, heap, RSSI, errors |
+| **Button Table (`FAB3`)** | `0000FAB3-...` | Read, Write, Notify | 212 B | Read/write all 4 preset routines (4 × 53 B with CRC32) |
+
+## Control Point (`FAB1`) hex cheat sheet
+
+| Action | Format | Example Hex | Notes |
+|---|---|---|---|
+| **Run Preset 1–4** | `[0x00][id]` | `0001` … `0004` | Execute stored button routine |
+| **Preview Raw Routine** | `[0x01][steps][...]` | `0102010000010100` | Stateless 2-step preview (Ch 0, then Ch 1) |
+| **Stop / Clear E-Stop** | `[0x02]` | `02` | Clean stop, exit calibration, or clear E-Stop |
+| **Emergency Stop** | `[0x03]` | `03` | `<50 ms` abort, home all to 0°, latch E-Stop |
+| **Save Preset (Compact)** | `[0x0A][id][steps][...]` | `0A0102010000010100` | Burn routine to Preset 1–4 (auto-CRC32) |
+| **Sync Presets (`FAB3`)** | `[0x0B]` | `0B` | Trigger 212-byte `FAB3` notification |
+| **Restore Default Presets** | `[0x0C]` | `0C` | Reset Presets 1–4 to factory defaults |
+| **Jog Servo Angle** | `[0x0D][ch][deg]` | `0D005A` | Move Ch 0 to `90°` (`0x5A`); `0D0000` = 0°, `0D00B4` = 180° |
+| **Identify Robot** | `[0x0E]` | `0E` | Fast double-blink Status LED for 3.0 s |
+| **Request Telemetry** | `[0x10]` | `10` | Immediate single-shot `FAB2` packet |
+| **Pause / Resume Telemetry** | `[0x11][0/1]` | `1100` / `1101` | Pause or resume periodic `FAB2` stream |
+| **Full Factory Reset** | `[0x1F]` | `1F` | Wipe presets + BLE bonds, home servos, restart pairing |
+
+## 31-Byte Telemetry Packet (`FAB2`, Little-Endian)
+
+| Offset | Size | Field | Interpretation |
+|---|---|---|---|
+| `0` | 1 B | `system_state` | `0` Idle, `1` Running, `2` E-Stop, `3` Reserved, `4` Calibrating |
+| `1` | 1 B | `led_state` | `0` Idle, `1` Running, `2` Saved, `3` Input Err, `4` E-Stop, `5` Pairing, `6` Connected, `7` Identify |
+| `2` | 1 B | `active_button_id` | `1–4` or `0` (raw/idle) |
+| `3–5` | 3 B | `step_idx`, `total_steps`, `progress_pct` | 0-based step index, total steps (`0–16`), sweep % (`0–100`) |
+| `6–7` | 2 B | `elapsed_step_time_ms` | `uint16` LE |
+| `8–23` | 16 B | `channel_angles[16]` | `uint8` (`0°–180°`) for Channels 0–15 |
+| `24` | 1 B | `last_cmd_status` | `0` OK, `1` Busy, `2` Invalid Step, `3` Bounds, `4` Full, `5` CRC, `6` Arg |
+| `25–26` | 2 B | `free_heap_kb` | `uint16` LE (~190–220 KB) |
+| `27` | 1 B | `ble_rssi_dbm` | `int8` (`-128` when disconnected) |
+| `28` | 1 B | `error_code` | Bitmask: `BIT0` I²C Fault, `BIT1` NVS Fault, `BIT2` E-Stop |
+| `29–30` | 2 B | `sequence_counter` | `uint16` LE |

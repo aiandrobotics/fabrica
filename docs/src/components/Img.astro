@@ -1,0 +1,45 @@
+---
+/**
+ * <Img src="photos/assembly/01-parts.jpg" caption="…" />
+ * `src` is relative to src/assets/. Replace a placeholder by dropping a real
+ * image with the SAME file name into that folder — no page edits needed.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string;
+  caption?: string;
+  alt?: string;
+}
+const { src, caption, alt } = Astro.props;
+
+const all = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{png,jpg,jpeg,webp}',
+  { eager: true },
+);
+const hit = all[`/src/assets/${src}`];
+if (!hit) {
+  throw new Error(`<Img> missing asset: src/assets/${src}`);
+}
+---
+
+<figure class="fab-figure">
+  <Image src={hit.default} alt={alt ?? caption ?? src} widths={[480, 800, 1200]} sizes="(min-width: 50rem) 800px, 100vw" loading="lazy" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .fab-figure { margin: 1.5rem 0; }
+  .fab-figure :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  }
+  figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
+    color: var(--sl-color-gray-3);
+    text-align: center;
+  }
+</style>

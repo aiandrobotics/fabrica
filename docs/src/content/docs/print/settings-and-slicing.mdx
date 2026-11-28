@@ -1,0 +1,68 @@
+---
+title: 3D Print Settings & Slicing
+description: Verified slicer settings, orientation rules, tolerances and tips for 3D printing Fabrica parts.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
+
+These settings come from the reference slicer project (Bambu Lab P2S, 256 mm bed). Any well-tuned FDM printer works.
+
+## Settings
+
+| Setting | Value |
+|---|---|
+| Printer / nozzle | 0.4 mm nozzle, 256 × 256 × 256 mm build volume |
+| Profile | 0.20 mm Standard |
+| Material | **PLA** (Bambu PLA Basic used); PLA+ or PETG also fine |
+| Layer height | 0.20 mm (first layer 0.20 mm) |
+| Walls | 2 perimeters |
+| Top / bottom layers | 5 / 3 |
+| Infill | 15 %, grid |
+| Supports | **Off** — parts are designed support-free |
+| Brim | Auto brim (5 mm) — **keep it on for flaps and tall parts** |
+| Elephant-foot compensation | 0.15 mm |
+| Seam | Aligned |
+| Bed | Textured PEI (any clean bed) |
+| Ironing | Off |
+
+<Aside type="caution" title="Do not change hole or contour compensation">
+Dimensions are tuned for **0 mm XY compensation**. Calibrate your printer so a 20 mm cube measures 20.0 ± 0.1 mm before 3D printing. Axles are Ø12.8 mm in Ø13.7 mm bores, sockets are 6.50 mm, joiners have 0.20 mm clearance per side.
+</Aside>
+
+## Orientation rules
+
+| Feature | Rule | Why |
+|---|---|---|
+| **Frames** (motorized, follower) | Flat on the bed, as modeled | Strong rails, flat base |
+| **Base module** | **Deck face down**, open cavity up | Smooth top surface, no bridging |
+| **Flaps** | **On edge**, axle (Ø12.8 mm) vertical | Round, strong axle with no overhang |
+| **Drive coupler, end pivot pin, servo adapter** | Long axis **vertical** | Square drive and snap barb 3D print crisp, no supports |
+| **Frame joiners** | Standing on end, 33.6 mm axis vertical | Dovetail flares need no supports |
+| **Interface case** | Floor down, open top up | Standard |
+| **Interface panel** | Button face (with grip texture) down | Best top-surface finish |
+| **Servo cover** | Largest flat face down | Check the preview for overhangs |
+
+The supplied 3MF already applies these orientations to the grid parts.
+
+## Tips for tall flaps
+
+- Flaps stand ~220 mm tall with a 2.4 mm blade. 3D print them with the brim, a closed chamber / no draughts, and no cooling-fan blasts on the first layers.
+- If a 3D print wobbles, slow the outer walls to 60–100 mm/s. Layer lines run across the blade; the finished flap is stiff.
+- Check the axle is round and free of stringing before moving on — see [Post-processing](../post-processing/).
+
+## Smaller printers (180 mm bed)
+
+Set `SCALE = 180/256` in `cad-designs/params.py` and regenerate the files ([CAD & parameters](../../reference/cad-and-parameters/)). **Scaling the parts also changes the servo, screw and electronics fit** — this guide targets the default 256 mm build. Ask in discussions before attempting it.
+
+## Quick quality check per part
+
+1. No warping — frames lie flat on a table.
+2. Hinge knuckle bores are round and clean.
+3. Square sockets are crisp diamonds (see post-processing gauge test).
+4. No missing walls around holes after slicing — preview every layer of the first flap.
+
+<Img src="photos/print/plate-flap-on-bed.jpg" caption="A flap 3D printing on edge with brim (placeholder photo)." />
+<Video src="print/flap-print-timelapse.mp4" caption="Timelapse of a flap 3D printing on edge." />

@@ -1,29 +1,62 @@
 ---
-title: Fabrica Overview
-description: Smart open-source cloth folding robot built with 3D-printed parts, ESP32-S3 firmware, and BLE mobile control.
+title: Build Fabrica
+description: Build the open-source Fabrica cloth folding robot end to end — parts, 3D printing, electronics, firmware, assembly, app and first fold.
 sidebar:
   order: 1
 ---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
-**Fabrica** is Air Robotics' open-source, automated garment folding robot designed to be built for **$80–$150** using standard desktop 3D-printed parts, off-the-shelf electronics, and dual-core ESP32-S3 firmware.
+**Fabrica** is an open-source cloth folding robot. A grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. Tap a button (or use the phone app) and it folds a garment per programmed buttons.
 
-Using a modular grid of hinged 3D-printed panels and parallel MG996R servo actuation, Fabrica folds t-shirts, long-sleeve shirts, trousers, and towels in **8 to 12 seconds** per item via physical console buttons or Bluetooth Low Energy (BLE) mobile control.
+<Img src="cad/3d-overview.png" caption="Fabrica 3 × 4 modular grid (6 motorized panels, 4 follower panels, 2 base panels, and Interface & Control)." />
 
-## Key Capabilities
+This documentation is written for the **3 × 4 grid with 6 motorized panels** shown above. Because every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**, you can configure the panels in **any grid format or custom motorized layout** to fit your garments (and configure your exact layout in the mobile app's **Arrangement** tab).
 
-- **Accessible BOM ($80–$150)**: Standard 3D-printable parts, ESP32-S3-DevKitC-1, PCA9685 16-channel PWM driver, and MG996R metal-gear servos.
-- **Fast 8–12 Second Cycle**: Parallel opposite-panel sweeps with 50 Hz soft-landing trajectories reduce cycle time by ~40% compared to sequential folders.
-- **Standalone & Wireless Modes**: One-touch physical buttons (Presets 1–4) for daily laundry, plus BLE control via the Air Robotics companion app for custom routines, live jog calibration, and 10 Hz telemetry.
-- **Hardware E-Stop (under 50 ms)**: Tapping any physical button or sending a BLE stop halts motion within 50 ms and safely homes all panels.
-- **Fail-Safe Persistence**: NVS flash storage with IEEE 802.3 CRC32 verification protects saved folding sequences.
+This guide takes you from an empty desk to a working robot. **You don't need every step** — if you bought pre-3D-printed parts, a pre-flashed electronics kit, or a complete kit, skip the steps already done for you:
 
-## Documentation Guides
+| Build path | What you have | Steps to follow |
+|---|---|---|
+| **Complete DIY** | Sourcing & 3D printing everything yourself | **1 → 2 → 3 → 4 → 5 → 6 → 7** |
+| **3D Parts Kit** | Pre-3D-printed parts; sourcing electronics yourself | **1 → 3 → 4 → 5 → 6 → 7** |
+| **Electronics Kit** | Pre-wired/flashed electronics; 3D printing parts yourself | **1 → 2 → 5 → 6 → 7** |
+| **Complete Kit (Builder)** | All parts 3D printed, electronics wired & flashed | **1 → 5 → 6 → 7** |
 
-- [Getting Started & Daily Operation](./getting-started/) — Presets, button gestures, and quick start workflow.
-- [Hardware, Wiring & BOM](./hardware-bom/) — Bill of materials, ESP32-S3/PCA9685 wiring diagram, power isolation rules, and GPIO pinout.
-- [3D Printing & Assembly](./assembly/) — Parametric FreeCAD modules, slicer profiles, and mechanical interlocks.
-- [Firmware & Mobile App](./software/) — ESP-IDF v6.0.2 FreeRTOS architecture, flashing, 880/880 host tests, and BLE pairing.
+## Build steps
 
-## Open Source & Community
+<div class="fab-grid-3col">
+<CardGrid>
+  <LinkCard title="1 · Plan" description="Understand the robot, gather tools, and order parts." href="./plan/overview/" />
+  <LinkCard title="2 · 3D Print" description="3D print the parts with verified settings and fit checks." href="./print/parts-and-downloads/" />
+  <LinkCard title="3 · Build Electronics" description="Power board, ESP32-S3 + PCA9685 wiring, buttons and LED." href="./electronics/overview/" />
+  <LinkCard title="4 · Firmware" description="Flash ESP-IDF firmware and bench-zero your servos before assembly." href="./firmware/setup/" />
+  <LinkCard title="5 · Assemble" description="Build wings, lock the 3 × 2 grid, dock the interface case." href="./assemble/prepare/" />
+  <LinkCard title="6 · Mobile App" description="Install the AIR Robotics app, pair over BLE, build routines." href="./app/install/" />
+  <LinkCard title="7 · Calibrate & Fold" description="Verify 0°/165° angles and run your first garment fold." href="./use/calibration/" />
+</CardGrid>
+</div>
 
-Fabrica is released under the **MIT License**. Source code, parametric CAD scripts, and documentation are maintained openly at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica).
+## Quick links
+
+<div class="fab-grid-3col">
+<CardGrid>
+  <LinkCard title="Bill of Materials" description="Exact part specs, quantities, and store links." href="./plan/bom/" />
+  <LinkCard title="STL & STEP Downloads" description="Direct downloads for all 12 CAD parts and 3MF plates." href="./print/parts-and-downloads/" />
+  <LinkCard title="Pinout & Limits" description="ESP32-S3 GPIOs, PCA9685 channels, and PWM timings." href="./reference/pinout/" />
+  <LinkCard title="BLE Protocol" description="FAB0–FAB3 GATT UUIDs, opcodes, and 31-byte telemetry." href="./app/ble-protocol/" />
+  <LinkCard title="Troubleshooting" description="Fast fixes for power, mechanical, flash, and BLE issues." href="./reference/troubleshooting/" />
+</CardGrid>
+</div>
+
+## At a glance
+
+| | |
+|---|---|
+| **Cost** | about \$100–\$130 (two servos) |
+| **3D print time** | roughly 60–100 h on a 256 mm printer (slice to confirm) |
+| **Assembly time** | 1 weekend (4–6 h) after 3D printing |
+| **Skill** | basic soldering, 3D printing, hand tools |
+| **Footprint** | 680 × 450 mm folding surface + 140 mm control case |
+| **Controller** | ESP32-S3-DevKitC-1, PCA9685, ESP-IDF firmware |
+| **Control** | 4 physical buttons + Bluetooth LE app |
+| **License** | MIT — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |

@@ -1,0 +1,68 @@
+---
+/**
+ * <Video src="assembly/02-servo-install.mp4" caption="…" />
+ * `src` is relative to src/assets/videos/. Until the file exists a clean
+ * placeholder card is shown; drop the .mp4 in with the same name to enable it.
+ */
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+
+const all = import.meta.glob<string>('/src/assets/videos/**/*.{mp4,webm}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const url = all[`/src/assets/videos/${src}`];
+---
+
+<figure class="fab-video">
+  {
+    url ? (
+      <video controls preload="metadata" playsinline src={url} />
+    ) : (
+      <div class="ph">
+        <span class="badge">Video coming soon</span>
+        <code>src/assets/videos/{src}</code>
+      </div>
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .fab-video { margin: 1.5rem 0; }
+  video {
+    width: 100%;
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  }
+  .ph {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.85rem;
+    background: var(--fab-surface, rgba(128, 128, 128, 0.06));
+    border: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.15));
+    color: var(--sl-color-gray-2);
+  }
+  .badge {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+  figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
+    color: var(--sl-color-gray-3);
+    text-align: center;
+  }
+</style>

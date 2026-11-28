@@ -1,0 +1,34 @@
+---
+title: Calibration & First Fold
+description: Verify flap resting angles, test 165° sweeps, and fold your first garment cleanly.
+sidebar:
+  order: 1
+---
+import Video from '@components/Video.astro';
+
+## 1. Check resting angle (0°)
+
+Power on the robot with no garment on the grid:
+- Both **Left** and **Right** flaps (Motorized + Follower) should lie **completely flat** on the frame rails (`0°`).
+- If one side sits slightly raised or presses hard into the frame at rest:
+  1. Unplug 5 V power.
+  2. Remove the `motorized_servo_cover` and `end_pivot_pin`, lift the flap off the adapter peg, and unscrew the center horn screw.
+  3. Rotate the `motorized_servo_adapter` by 1 spline tooth on the servo shaft, re-seat, and test again.
+  4. Alternatively, use the app's **Calibrator** tab (`CMD_JOG_MOTOR_ANGLE`, `0x0D`) to verify where `0°` and `165°` sit mechanically. *(Note: calibration mode has a 10 s stationary thermal cutoff and 15 s inactivity auto-home.)*
+
+## 2. Verify sweep & soft landing
+
+Tap **Button 1 (`B1`)** with no garment:
+- **Forward sweep**: `0° → 165°` in `900 ms`
+- **Return & brake**: `165° → 30°` in `600 ms`
+- **Soft landing**: `30° → 0°` in `500 ms` (`-1.2°` per `20 ms` frame)
+- Flaps should sweep cleanly past each other over the centre base without colliding with the base surface or each other.
+
+## 3. Your first garment fold
+
+1. Lay a standard **adult T-shirt** face-down and smoothed flat across the **3 × 2 grid**, centered on the two `base_module` panels. Tuck sleeves naturally onto the side flaps.
+2. Tap **Button 1 (`B1`)**.
+3. Left wing folds inward and returns; Right wing folds inward and returns.
+4. Remove the neatly folded shirt!
+
+<Video src="use/first-tshirt-fold.mp4" caption="First T-shirt fold on Fabrica." />

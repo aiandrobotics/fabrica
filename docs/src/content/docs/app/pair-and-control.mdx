@@ -1,0 +1,42 @@
+---
+title: Pair & Control
+description: Pair your phone over BLE, operate the robot wirelessly, and program custom folding routines onto physical Buttons 1–4.
+sidebar:
+  order: 2
+---
+import Img from '@components/Img.astro';
+
+## 1. Pair your phone
+
+1. **First-time pairing (0 bonded phones)**: Out of the box (or after a full reset), Fabrica automatically enters **indefinite BLE pairing mode** — the Status LED does a **fast double-blink**.
+2. **Adding another phone later**: Hold **any physical button (`B1–B4`) for 3 seconds** to open a **120-second pairing window**.
+3. Open the **AIR Robotics** app → tap **Add New Robot** → select **`Fabrica-XXXX`** when it appears → accept the OS Bluetooth pairing/bonding prompt.
+4. The Status LED glows **Solid ON for 1.0 second** (`LED_STATE_BLE_CONNECTED`) to confirm the bond. Future connections reconnect automatically!
+
+<Img src="photos/app/app-control-screen.png" caption="AIR Robotics app Control screen with live status, presets, and Emergency Stop (placeholder photo)." />
+
+## 2. Operate from the mobile app
+
+- **Control tab**:
+  - Tap **Button 1 – Button 4** to run any of the 4 stored presets on the robot.
+  - Watch the **System Status** banner for live step progress (`Step X/Y`) and the 1:1 Status LED mirror.
+  - Tap **EMERGENCY STOP** at any time to abort motion in under `50 ms` and return all flaps flat to `0°` (tap **Clear & Unlatch E-Stop** to resume).
+- **Calibrator tab**: Live-jog individual flaps (`0°–180°`) to check mechanical alignment, or tap **Home All** to return flat.
+- **Diagnostics tab**: View live 10 Hz channel angles, free heap, RSSI, fault flags, unpair, or run a Factory Reset.
+
+## 3. Program custom routines onto Buttons 1–4
+
+You can overwrite any physical button (`B1–B4`) with your own folding sequence — once saved, it stays in the robot's flash memory even without your phone:
+
+1. Open the **Sequencer** tab.
+2. Tap **Add Step** (up to **16 steps** total).
+3. Select a step and tap **1 or 2 motorized panels** on the 2D grid to assign which flap(s) fold in that step (tapping 2 panels in one step folds them simultaneously).
+4. Tap **Preview on Robot** (`0x01`) to test the sequence live on the hardware *without* overwriting any saved button yet.
+5. When happy with the fold, tap **Save to Button** (`0x0A`) and choose **Button 1, 2, 3, or 4**.
+   - The app calculates the CRC32 checksum and writes the routine to NVS flash.
+   - The robot's **Status LED glows Solid ON for 2.0 seconds** (`LED_STATE_SAVE_SUCCESS`) to confirm it is saved.
+6. You can now trigger your custom routine anytime by tapping that physical button on the robot — no phone needed.
+
+*(To restore the 4 factory presets later, use **Erase Saved Presets** / `0x0C` in the app, or hold **`B1 + B3 + B4` for 10 seconds** on the robot. Prefer a BLE scanner app like nRF Connect? See [BLE Protocol](../ble-protocol/).)*
+
+<Img src="photos/app/app-sequencer-screen.png" caption="Visual Sequencer and 2D flap visualizer in the AIR Robotics app (placeholder photo)." />

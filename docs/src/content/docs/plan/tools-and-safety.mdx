@@ -1,0 +1,40 @@
+---
+title: Tools & Safety
+description: Tools you need and the safety rules to follow while building and operating Fabrica.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+## Tools
+
+| Tool | Used for |
+|---|---|
+| FDM 3D printer, **256 × 256 mm** bed or larger, 0.4 mm nozzle | All 3D-printed parts (smaller beds: see [CAD & parameters](../../reference/cad-and-parameters/)) |
+| Soldering iron, solder, flux | Power board, LED, buttons |
+| Wire strippers / cutters, flush cutters | Wiring, trimming 3D print artefacts |
+| Multimeter (continuity + DC volts) | Verifying power rails before connecting boards |
+| Hex keys 2.0 / 2.5 mm, small Phillips screwdriver | M3 screws, servo horn screws |
+| Hobby knife, 220–400 grit sandpaper, small files | Cleaning mating surfaces |
+| Rubber mallet or soft block | Seating joiners (gentle taps only) |
+| Calipers (recommended) | Checking Ø12.8 axles and 6.5 mm squares |
+| Laptop (Linux / macOS / Windows) + USB-C **data** cable | Firmware flashing |
+| A phone with Bluetooth LE (iOS 14+/Android 8+) | App |
+
+<Img src="photos/plan/tools-laid-out.jpg" caption="Tools laid out before starting." />
+
+## Safety
+
+<Aside type="caution" title="Moving parts">
+A flap sweeps 165° in under a second with metal-gear servo torque. **Keep hands, hair and sleeves clear** while it runs. Tapping any button during motion is an emergency stop (under 50 ms).
+</Aside>
+
+- **Never power the servos from the ESP32.** Servo power comes from the external 5 V supply only. See [Power board](../../electronics/power-board/).
+- **Check polarity** with a multimeter before connecting the supply to the electronics. A reversed barrel jack can destroy boards.
+- **Unplug power** before changing any wiring.
+- **Soldering**: ventilate, use a stand, never leave the iron on.
+- **3D printing**: print in a ventilated space, do not touch the hot end or bed, never leave long prints unattended without smoke detection.
+- **Pinch points**: keep fabric edges and fingers away from the hinge line and dovetail seams while folding.
+- **Not a toy**: keep away from small children and pets while powered.
+- **Garments**: remove belts, buckles and metal zippers that can jam a flap.

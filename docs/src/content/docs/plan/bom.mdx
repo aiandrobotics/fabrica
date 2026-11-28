@@ -1,0 +1,84 @@
+---
+title: Bill of Materials & Where to Buy
+description: Every part for the Fabrica reference build with exact specs, quantities, estimated prices and store links.
+sidebar:
+  order: 3
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+Quantities are for the **2-servo reference build**. The "+4-flap" column is what to add if you plan to [expand](../../reference/expansion/). Buy **one spare** of anything marked ★ (cheap, easy to lose or break).
+
+<Aside type="tip" title="Using a kit?">
+If you purchased a **Complete Kit**, skip straight to [5 · Assemble](../../assemble/prepare/). If you purchased a **3D Parts Kit** or **Electronics Kit**, you only need the remaining sections below.
+</Aside>
+
+<Aside type="note" title="About the links">
+Store links are **live searches with the exact spec in the query**, so they never go dead when a listing is removed. Pick any seller that matches the "Must match" column. Prices are rough USD estimates.
+</Aside>
+
+## A · Electronics
+
+| # | Part | Must match | Qty | +4-flap | Est. \$ | Buy |
+|---|---|---|---|---|---|---|
+| E1 | **ESP32-S3-DevKitC-1** | Espressif board, any flash/PSRAM variant (N8, N8R2, N16R8). Two USB-C ports. | 1 | – | 8–12 | [Espressif](https://www.espressif.com/en/products/devkits/esp32-s3-devkitc-1) · [DigiKey](https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1) · [Mouser](https://www.mouser.com/c/?q=ESP32-S3-DevKitC-1) · [Amazon](https://www.amazon.com/s?k=ESP32-S3-DevKitC-1) |
+| E2 | **PCA9685 16-ch PWM/servo driver** | I²C, 12-bit, 6-pin logic header + 2-pin V+ screw terminal | 1 | – | 5–8 | [Adafruit 815](https://www.adafruit.com/product/815) · [Amazon](https://www.amazon.com/s?k=PCA9685+16+channel+servo+driver+I2C) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=PCA9685+16+channel+servo+driver) |
+| E3 | **MG996R metal-gear servo** ★ | 180°, metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + screws | 2 | +2 | 7–10 ea | [Amazon](https://www.amazon.com/s?k=MG996R+metal+gear+servo+180+degree) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+metal+gear) · [Adafruit](https://www.adafruit.com/?q=MG996R) |
+| E4 | **5 V DC power supply** | **5 V, ≥ 5 A** (10 A for headroom), barrel plug **5.5 × 2.1 mm, centre-positive**, regulated | 1 | – | 12–20 | [Amazon](https://www.amazon.com/s?k=5V+5A+DC+power+supply+5.5x2.1mm+center+positive) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5V+5A+wall+adapter+5.5x2.1) |
+| E5 | **Panel-mount DC barrel jack** | 5.5 × 2.1 mm, threaded body about 11 mm (fits Ø11.5 mm hole), solder lugs | 1 | – | 1–2 | [Amazon](https://www.amazon.com/s?k=panel+mount+DC+barrel+jack+5.5x2.1mm+11mm+thread) · [DigiKey](https://www.digikey.com/en/products/result?keywords=panel+mount+barrel+jack+5.5+2.1) |
+| E6 | **16 mm momentary push button** | Ø16 mm panel hole, normally-open, 2 terminals or flying leads | 4 | – | 1–3 ea | [Amazon](https://www.amazon.com/s?k=16mm+momentary+push+button+normally+open) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=16mm+momentary+push+button) |
+| E7 | **5 mm LED** + **220 Ω** resistor | Any colour, diffused/clear; resistor 1/4 W | 1 + 1 | – | 0.5 | [Amazon](https://www.amazon.com/s?k=5mm+LED+220+ohm+resistor+kit) |
+| E8 | **Schottky diode 1N5819** | 1 A, 40 V, DO-41 | 1 | – | 0.3 | [DigiKey](https://www.digikey.com/en/products/result?keywords=1N5819) · [Mouser](https://www.mouser.com/c/?q=1N5819) |
+| E9 | **Electrolytic capacitor 2200 µF** | ≥ 10 V (16 V ideal), low-ESR, radial | 1 | – | 1 | [DigiKey](https://www.digikey.com/en/products/result?keywords=2200uF+16V+low+ESR+radial) |
+| E10 | **Electrolytic capacitor 1000 µF** | ≥ 10 V, radial | 1 | – | 0.7 | [DigiKey](https://www.digikey.com/en/products/result?keywords=1000uF+16V+radial) |
+| E11 | **Ceramic capacitor 100 nF** | 50 V, 2.54 mm pitch | 1 | – | 0.1 | [DigiKey](https://www.digikey.com/en/products/result?keywords=100nF+50V+ceramic+radial) |
+| E12 | **Perfboard** (power board) | ≥ 32 × 45 mm, 2.54 mm pitch (a 50 × 70 mm board cut down is fine) | 1 | – | 2 | [Amazon](https://www.amazon.com/s?k=2.54mm+pitch+perfboard+double+sided+prototype) |
+| E13 | **Screw terminal block** | 2-pin, 5.08 mm pitch, 10 A | 1 | – | 0.5 | [Amazon](https://www.amazon.com/s?k=5.08mm+2+pin+PCB+screw+terminal+block) |
+| E14 | **Servo extension cable** | 3-pin female–male, **300 mm**, 22–24 AWG | 2 | +2 | 1 ea | [Amazon](https://www.amazon.com/s?k=servo+extension+cable+300mm+3+pin+female+male) |
+| E15 | **Dupont jumper wires** | female–female, 20 cm, assorted | 1 pack | – | 3 | [Amazon](https://www.amazon.com/s?k=dupont+jumper+wires+female+to+female+20cm) |
+| E16 | **Hook-up wire** | 16 AWG red + black (power), 24 AWG assorted colours (signals), silicone | 1 m / 3 m | – | 6 | [Amazon](https://www.amazon.com/s?k=silicone+wire+16AWG+red+black) |
+| E17 | **Heat-shrink tubing** | assorted 2–6 mm | 1 kit | – | 3 | [Amazon](https://www.amazon.com/s?k=heat+shrink+tubing+assorted+kit) |
+| E18 | **USB-C data cable** | Data-capable (not charge-only) | 1 | – | 4 | [Amazon](https://www.amazon.com/s?k=usb-c+data+cable) |
+
+## B · Fasteners & hardware
+
+| # | Part | Must match | Qty | +4-flap | Est. \$ | Buy |
+|---|---|---|---|---|---|---|
+| H1 | **M3 × 16 mm socket-head screw** | ISO 4762, stainless/steel — servo mounting | 4 per servo → **8** | +8 | 3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
+| H2 | **M3 hex nut** | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed pocket) | **8** | +8 | 2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
+| H3 | **M2 × 8 mm pan-head screw** (or the horn screws supplied with the servo) | 4 per servo — bolts adapter to servo horn | **8** | +8 | 2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
+| H4 | **M3 × 8 mm self-tapping / thread-forming screw** | Pan or button head — ESP32-S3 cradle is held by a snap cradle; use for power board | **4** | – | 2 | [Amazon](https://www.amazon.com/s?k=M3+8mm+self+tapping+screws) |
+| H5 | **M2.5 × 6 mm screw** | PCA9685 mounting (4 holes, 55.88 × 19.05 mm pattern) | **4** | – | 2 | [Amazon](https://www.amazon.com/s?k=M2.5+6mm+screw) |
+| H6 | **Nylon cable ties** | 100 mm | 20 | – | 2 | [Amazon](https://www.amazon.com/s?k=100mm+nylon+cable+ties) |
+| H7 | **Adhesive rubber feet** (optional) | Ø20 mm, 2 mm tall (base module has Ø20.1 mm recesses) | 8 | – | 3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
+| H8 | **Flat-head M3 screws or nails** (optional) | Fix the board to a table through the Ø3.5 mm corner countersinks | 4–8 | – | 2 | [Amazon](https://www.amazon.com/s?k=M3+countersunk+screws) |
+| H9 | **TPU filament** (optional) | ~ 20 g, for silent-flip landing bumpers (5 × 14 × 1.5 mm) | 1 small spool | – | 8 | [Amazon](https://www.amazon.com/s?k=TPU+filament+1.75mm+95A) |
+
+## C · 3D-printing filament
+
+| Part | Must match | Qty | Est. \$ | Buy |
+|---|---|---|---|---|
+| **PLA or PLA+/PETG, 1.75 mm** | One colour for frames, a contrasting colour for flaps looks best. Reference slicing used **Bambu PLA Basic**. | **2 × 1 kg** (about 1.3–1.8 kg used) | 30–40 | [Amazon](https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg) |
+
+<Aside type="tip" title="Don't 3D print, still build">
+No printer? Upload the [STL files](../../print/parts-and-downloads/) to an online print service or a local makerspace. Request **PLA, 0.2 mm layers, 15 % infill, 2 walls**.
+</Aside>
+
+## Cost summary
+
+| Group | Estimate |
+|---|---|
+| Electronics (E1–E18) | \$55–\$85 |
+| Fasteners (H1–H8) | \$12–\$18 |
+| Filament | \$30–\$40 |
+| **Total (2 servos)** | **about \$100–\$140** |
+
+## Before you order — checklist
+
+- [ ] ESP32-S3-DevKitC-1 (not a plain ESP32 or S2)
+- [ ] 2 × MG996R **metal gear** (not MG995 or plastic-gear clones)
+- [ ] 5 V supply with 5.5 × 2.1 mm **centre-positive** plug
+- [ ] M3 × 16, M3 nuts, M2 × 8, M2.5 × 6 screws
+- [ ] Filament (2 spools)
+
+<Img src="photos/plan/parts-kit.jpg" caption="All parts laid out before the build (placeholder photo)." />

@@ -1,0 +1,188 @@
+/* Modern, low-divider layout: wide middle content, extreme-right TOC, collapsible sidebar */
+
+:root {
+  --fab-toc-width: 14rem;
+  --fab-surface: rgba(255, 255, 255, 0.035);
+  --fab-surface-hover: rgba(255, 255, 255, 0.07);
+  --fab-subtle-border: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] {
+  --fab-surface: rgba(0, 0, 0, 0.025);
+  --fab-surface-hover: rgba(0, 0, 0, 0.05);
+  --fab-subtle-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Remove excessive Starlight structural divider lines */
+header.header {
+  border-bottom: none !important;
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.content-panel {
+  border-top: none !important;
+}
+
+.sidebar-pane {
+  border-inline-end: none !important;
+}
+
+.right-sidebar {
+  border-inline-start: none !important;
+}
+
+/* Modern sidebar & TOC links */
+.sidebar-content a,
+.right-sidebar-panel a {
+  border-radius: 0.45rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sidebar-content a:hover,
+.right-sidebar-panel a:hover {
+  background-color: var(--fab-surface-hover);
+}
+
+.sidebar-content summary {
+  border-radius: 0.45rem;
+  font-weight: 600;
+}
+
+/* Modern cards & Prev/Next navigation */
+.sl-link-card,
+.card,
+.pagination-links a {
+  border-radius: 0.85rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+  background: var(--fab-surface) !important;
+  box-shadow: none !important;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease !important;
+}
+
+.sl-link-card:hover,
+.pagination-links a:hover {
+  transform: translateY(-2px);
+  border-color: var(--sl-color-accent) !important;
+  background: var(--fab-surface-hover) !important;
+}
+
+/* Modern callouts / asides */
+.starlight-aside {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+  border-inline-start-width: 3px !important;
+}
+
+/* Modern tables without heavy gridlines */
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.75rem;
+  border: 1px solid var(--fab-subtle-border);
+  background: var(--fab-surface);
+  overflow-x: auto;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border: none !important;
+  border-bottom: 1px solid var(--fab-subtle-border) !important;
+  padding: 0.65rem 0.9rem;
+}
+
+.sl-markdown-content tr:last-child td {
+  border-bottom: none !important;
+}
+
+.sl-markdown-content th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-gray-2);
+  background: var(--fab-surface);
+}
+
+.sl-markdown-content tbody tr:hover td {
+  background: var(--fab-surface-hover);
+}
+
+/* Modern code blocks & inline code */
+.sl-markdown-content pre,
+.expressive-code .frame {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.35rem;
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--fab-subtle-border);
+}
+
+/* Cleaner headings */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-sidebar-width: 16.5rem;
+    --sl-content-width: 64rem;
+  }
+
+  html[data-sidebar-collapsed="true"] {
+    --sl-sidebar-width: 0px;
+  }
+
+  html[data-sidebar-collapsed="true"] .sidebar-pane {
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden;
+  }
+
+  .sidebar-pane {
+    transition: width 180ms ease;
+  }
+
+  .main-frame {
+    transition: padding-inline-start 180ms ease;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--fab-toc-width) !important;
+    flex: 0 0 var(--fab-toc-width);
+  }
+
+  .right-sidebar {
+    width: var(--fab-toc-width) !important;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--fab-toc-width) - 2 * var(--sl-sidebar-pad-x)) !important;
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: auto !important;
+    flex: 1 1 0%;
+    min-width: 0;
+    --sl-content-margin-inline: auto;
+  }
+
+  html[data-sidebar-collapsed="true"] {
+    --sl-content-width: 74rem;
+  }
+}
+
+/* 3-column × 4-row card grid on the Build Fabrica landing page */
+@media (min-width: 50rem) {
+  .fab-grid-3col .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+}

@@ -1,0 +1,41 @@
+---
+title: Clean-up & Fit Check
+description: Remove brims, clean mating features and run simple go/no-go fit tests on every 3D-printed part before assembly.
+sidebar:
+  order: 3
+---
+import Img from '@components/Img.astro';
+
+Fifteen minutes here prevents hours of re-assembly. Do these checks **before** you start [assembling](../../assemble/prepare/).
+
+## Clean-up
+
+1. **Remove brims** and first-layer ooze with a hobby knife. Cut away from the part.
+2. **Knock off elephant foot** on bottom edges with a light pass of 220-grit paper.
+3. **Clear the hinge bores** and axle surfaces: scrape any burrs; wipe with a cloth. Do **not** sand axles round — reprint if oval.
+4. **Clear the square sockets** (6.50 mm diamonds, 14 mm deep) with a small file or the tip of a hex key.
+5. **Test-fit dovetails** (joiners and base sockets) — they must drop in by hand.
+
+<Img src="photos/print/cleanup-brim-removal.jpg" caption="Removing the brim with a hobby knife (placeholder photo)." />
+
+## Go / no-go fit tests
+
+| Test | Pass | If it fails |
+|---|---|---|
+| **Axle in bore**: slide a flap axle through a frame knuckle | Spins freely, no wobble | Ream the bore with a Ø13.5 mm drill by hand, or reprint |
+| **Peg in socket**: push a drive coupler end into a flap socket | Slides in by hand with light resistance, no rocking | Clean socket; lightly file the peg corners; reprint if tight |
+| **Joiner in socket**: drop a joiner into a base module socket | Drops in with light hand pressure, sits flush with the deck | Sand the dovetail flanks very lightly; do not force |
+| **Pin snap**: push an end pivot pin into a follower flap | Click when the barb passes the knuckle; head sits flush | Trim the barb ramp slightly; try PETG |
+| **Servo fit**: place an MG996R in the motorized frame bay | Sits flat, tab holes line up with the 4 holes | Open holes with a Ø3.4 mm drill |
+| **Nut pockets**: drop an M3 nut in each pocket | Seats fully, doesn't spin | Clean pocket; press with a hex key |
+| **Case fit**: place the ESP32-S3, PCA9685 and power board in the interface case | Boards sit on standoffs without touching walls | Trim burrs |
+
+## Flatness check
+
+Place each frame and base module on a flat surface (glass, tile). Press a corner: no rocking. Warped parts will not mate with joiners — reprint with more bed adhesion or a hotter bed.
+
+## Label the parts
+
+Use masking tape or a marker: **L** and **R** on every mirrored part, **M** for motorized and **F** for follower. Mixing left and right parts is the most common assembly mistake.
+
+<Img src="photos/print/parts-labeled.jpg" caption="All 3D-printed parts labelled L/R (placeholder photo)." />

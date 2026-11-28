@@ -1,0 +1,51 @@
+---
+title: Firmware Setup
+description: Install ESP-IDF and clone the Fabrica repository on Linux, macOS, or Windows.
+sidebar:
+  order: 1
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip" title="Pre-flashed ESP32-S3?">
+If your ESP32-S3 came pre-flashed and your servos are already zeroed, skip ahead to [5 · Assemble](../../assemble/prepare/).
+</Aside>
+
+Fabrica's firmware is written in C on **ESP-IDF** using dual-core FreeRTOS. You compile and flash it from your computer using a USB-C **data** cable.
+
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/aiandrobotics/fabrica.git
+cd fabrica
+```
+
+## 2. Install ESP-IDF
+
+Follow Espressif's official installer for your OS to install **ESP-IDF**:
+
+- **Linux / macOS**: [ESP-IDF Get Started (Linux/macOS)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/linux-macos-setup.html)
+- **Windows**: [ESP-IDF Windows Installer](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/windows-setup.html)
+
+In every new terminal session, activate the ESP-IDF environment before running `idf.py`:
+
+```bash
+# Linux / macOS (adjust path if you installed elsewhere)
+. $HOME/esp/esp-idf/export.sh
+```
+
+Verify the toolchain works:
+
+```bash
+idf.py --version
+```
+
+## 3. Optional: run the host unit test suite
+
+You don't need an ESP32 plugged in to verify the firmware logic — the 11 host test suites run 880 checks natively on `gcc` or `clang`:
+
+```bash
+cd firmware
+make test
+```
+
+Expect `880 / 880 checks passed (100% Success)` in under 2 seconds.

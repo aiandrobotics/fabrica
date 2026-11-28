@@ -1,0 +1,54 @@
+---
+title: Daily Operation & Gestures
+description: How to fold garments using the physical keys or mobile app, button presets, gestures, and Status LED meanings.
+sidebar:
+  order: 2
+---
+
+## Two ways to operate Fabrica
+
+### Option A · Using the physical keys (no phone needed)
+1. Lay your garment flat and centered on the **3 × 2 grid**.
+2. Short-tap (**< 500 ms**) **Button 1, 2, 3, or 4** on the front control panel to run its programmed folding routine.
+3. The Status LED stays **Solid ON** while folding and returns to a **Soft Heartbeat** when finished.
+4. Need to stop immediately? Tap **any button** during motion for an under-50 ms **Emergency Stop**, then tap any button once more to clear it.
+
+### Option B · Using the mobile app
+1. Open the **AIR Robotics** app on your paired phone (auto-reconnects when in range).
+2. On the **Control** tab, tap **Button 1–4** to run a stored preset, or use the **Sequencer** tab to **Preview** or **Save** a new custom routine to any physical button.
+3. See [Pair & Control](../../app/pair-and-control/) for the full walkthrough on pairing and programming Buttons 1–4.
+
+## Factory default presets
+
+| Button | Garment | Steps | Sequence |
+|---|---|---|---|
+| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) |
+| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+
+*(On the 2-flap reference build, Channels 2 and 3 have no servos attached, so those steps pass silently. Use the mobile app's **Sequencer** tab to program custom 2-flap routines onto Buttons 1–4.)*
+
+## Physical button gestures
+
+| Gesture | Timing | Action |
+|---|---|---|
+| **Short tap `B1–B4`** (when idle) | `< 500 ms` | Run assigned folding preset |
+| **Tap ANY button** (in motion) | `< 50 ms` | **Emergency Stop** — abort motion, home all flaps to 0°, latch E-Stop |
+| **Tap ANY button** (in E-Stop) | `< 500 ms` | Clear E-Stop latch and return to Idle |
+| **Hold ANY button** | `3 seconds` | Open **120-second BLE pairing window** |
+| **Hold `B1 + B4` together** | `5 seconds` | Clear all stored BLE phone bonds |
+| **Hold `B1 + B3 + B4` together** | `10 seconds` | **Full Factory Reset** (restores presets, wipes BLE bonds, enters indefinite pairing) |
+
+## Status LED patterns
+
+| Pattern | Meaning |
+|---|---|
+| **Soft Heartbeat** (0.5 Hz, 10% duty) | Idle — ready for garment |
+| **Solid ON** | Folding routine actively running |
+| **Solid ON (1.0 s pulse)** | Phone connected & bonded |
+| **Solid ON (2.0 s pulse)** | Custom preset saved to NVS flash |
+| **Fast Double-Blink** | BLE Pairing Mode active |
+| **Fast Double-Blink (3.0 s)** | Visual Robot Locator (`0x0E`) |
+| **3 Fast Flashes** | Input error (empty preset or invalid command) |
+| **5 Rapid Flashes** | Emergency Stop latched |

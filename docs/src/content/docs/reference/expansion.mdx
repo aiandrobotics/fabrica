@@ -1,0 +1,14 @@
+---
+title: Custom Grid & Module Configurations
+description: Configure Fabrica panels in any grid format or custom motorized module layout up to 16 servo channels.
+sidebar:
+  order: 2
+---
+
+Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, firmware, and mobile app are designed so you are **not locked into a single grid**. You can configure panels in **any format** — compact 3 × 2, standard 3 × 4 (6 motorized panels), 4 × 4, or custom non-square shapes — with as many motorized and follower modules as you need (up to **16 motorized channels**).
+
+## How to customize your layout
+
+1. **3D Printing**: Download the individual module STLs/STEPs (`motorized_*`, `follower_*`, `base_module`, `frame_joiner`, `drive_coupler`, `end_pivot_pin`) from [Parts & Downloads](../../print/parts-and-downloads/) and 3D print the exact count for your custom grid.
+2. **Electronics & Power**: Plug each motorized module's servo into PCA9685 **Channels `0–15`**. For 4 or more servos running simultaneously, size your 5 V DC power supply to **10 A–20 A**.
+3. **Firmware & Mobile App**: No firmware edits are required — all 16 channels are active out of the box. Open the **AIR Robotics** app's **Arrangement** tab to set your custom rows/columns, place your Motorized, Follower, and Base panels, and program routines onto Buttons 1–4.

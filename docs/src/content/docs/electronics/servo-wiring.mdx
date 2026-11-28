@@ -1,0 +1,33 @@
+---
+title: Servo Wiring & Channels
+description: Servo channel assignments, extension cables, and routing rules for MG996R servos.
+sidebar:
+  order: 5
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+## Channel mapping
+
+The firmware and mobile app map PCA9685 PWM channels as follows:
+
+| PCA9685 Channel | Flap | Reference Build | Wire Colour Check |
+|---|---|---|---|
+| **Channel 0** | **Left Flap** | Connected | Brown/Black = `GND`, Red = `V+`, Orange/Yellow = `PWM` |
+| **Channel 1** | **Right Flap** | Connected | Brown/Black = `GND`, Red = `V+`, Orange/Yellow = `PWM` |
+| **Channel 2** | Bottom Flap | *4-flap expansion* | — |
+| **Channel 3** | Top Flap | *4-flap expansion* | — |
+
+<Aside type="caution" title="Check servo connector orientation">
+On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`PWM`), **Red (`+`)** to the middle pin (`V+`), and **Brown/Black (`−`)** to the bottom pin (`GND`). Plugging a servo in backwards won't damage it immediately, but it won't move.
+</Aside>
+
+## Preparing the extension cables
+
+1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead.
+2. Wrap a small piece of **heat-shrink or electrical tape** over the mid-cable plug-and-socket joint so vibration during folding cannot pull them apart.
+3. Label the PCA9685 end of each cable **`CH 0 (LEFT)`** and **`CH 1 (RIGHT)`** with masking tape.
+
+<Img src="photos/electronics/servo-cables-labeled.jpg" caption="300 mm servo extensions taped at the joint and labeled CH 0 / CH 1 (placeholder photo)." />
+
+With all wiring prepared, move to **[4 · Firmware](../../firmware/setup/)** to flash the ESP32-S3 and zero your servos *before* installing them in the 3D-printed frames!

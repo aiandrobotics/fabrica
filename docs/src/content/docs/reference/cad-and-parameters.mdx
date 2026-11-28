@@ -1,0 +1,33 @@
+---
+title: CAD & Parametric Scripts
+description: How to customize dimensions in params.py and regenerate all STEP/STL files headlessly with FreeCAD.
+sidebar:
+  order: 3
+---
+
+
+All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by a single file: `cad-designs/params.py`.
+
+## Key parameters (`cad-designs/params.py`)
+
+| Parameter | Default | Purpose |
+|---|---|---|
+| `SCALE` | `1.0` | Global scale (`180.0 / 256.0` for 180 mm beds) |
+| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 mm` | True square module size |
+| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` |
+| `PADDLE_THICKNESS` | `2.4 mm` | Folding flap blade thickness |
+| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (in Ø13.7 mm bore) |
+| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket |
+| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance |
+| `MODULE_GAP` | `10.0 mm` | Inter-module gap bridged by joiners |
+
+## Regenerating STEP & STL files
+
+Requires **FreeCAD ≥ 1.0**:
+
+```bash
+cd cad-designs
+python3 export_all.py      # Regenerates all STEP and STL files in cad-designs/exports/
+./run.sh motorized_frame.py # Run a single part script headlessly
+./run.sh assembly           # Build full 27-object assembly
+```

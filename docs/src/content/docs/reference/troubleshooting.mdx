@@ -1,0 +1,32 @@
+---
+title: Troubleshooting
+description: Common mechanical, electrical, firmware, and Bluetooth issues and how to fix them fast.
+sidebar:
+  order: 4
+---
+
+
+## Power & electronics
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| ESP32 reboots mid-fold | Servos drawing power from ESP32 `5V` or `3V3`, or weak power supply | Isolate servo `V+` on PDB Branch A; use a regulated **5 V ≥ 5 A** supply; check `2200 µF` + `1000 µF` caps |
+| Servos don't move at all | `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped | Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC` |
+| Status LED stays off | LED reversed or missing `GND` | Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND` |
+| 5 rapid LED flashes | E-Stop latched | Tap any button or send BLE `0x02` |
+
+## Mechanical & 3D printing
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Flap hits frame at rest (0°) | Servo was not zeroed before fitting adapter | Unplug power, remove adapter/horn, bench-zero at 0°, re-seat flat |
+| Follower flap lags or binds | Drive coupler twisted or axle bore tight | Ensure both flaps are flat at 0° when coupling; ream bore with Ø13.5 mm drill |
+| Joiners won't drop in | Elephant foot or over-extrusion | Sand dovetail flanks lightly; check printer XY calibration (0 mm compensation) |
+
+## Firmware & Bluetooth
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `idf.py flash` fails to connect | Charge-only USB-C cable, wrong port, or `dialout` permission | Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` |
+| Robot not visible in app | Already bonded to another phone (pairing window closed) | Hold any button **3 seconds** for 120 s pairing mode, or **B1+B4 for 5 s** to clear bonds |
+| App connects then drops | Stale OS Bluetooth cache after bond reset | Forget `Fabrica-XXXX` in phone Bluetooth settings, then re-pair in the app |

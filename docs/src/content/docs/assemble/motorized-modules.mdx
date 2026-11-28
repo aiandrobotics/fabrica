@@ -1,0 +1,46 @@
+---
+title: Motorized Modules (Left & Right)
+description: Assemble the Left and Right (mirrored) motorized modules with zeroed MG996R servos, adapters, flaps, and covers.
+sidebar:
+  order: 2
+---
+import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
+
+Build the **Left Motorized Module** first, then repeat identically with the **mirrored Right** parts.
+
+<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: frame, flap, servo adapter, MG996R servo, servo cover, end pivot pin, and joiners." />
+
+## 1. Bolt the servo adapter to the round horn
+
+1. Take one **round MG996R servo horn** and one **`motorized_servo_adapter`**.
+2. Align the 4 holes on the Ø14.0 mm circle and bolt the horn into the adapter's recessed pocket using **4 × M2 × 8 mm screws** (do not overtighten into plastic).
+3. Press this horn+adapter assembly onto the **zeroed MG996R spline** so the **45° diamond square peg** points cleanly along the hinge axis, and secure with the servo's **center spline screw**.
+   - *Tip*: Keep the flap flat (0°). If the diamond peg is slightly rotated, pull the horn off, rotate 1–2 spline teeth, and re-seat until the flap lies **100% flat** on the frame rails at 0°.
+
+## 2. Mount the MG996R servo into the frame
+
+1. Drop **4 × M3 hex nuts** into the 4 front captive hex pockets (`5.8 mm` across flats) on the `motorized_frame` servo bay.
+2. Slide the **zeroed MG996R servo** (with adapter attached) into the rear slide-in bay (`Y = 240 mm`) so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
+3. Route the servo cable out through the rear/side wire channel.
+4. Insert **4 × M3 × 16 mm socket-head screws** from the rear through the servo ears into the captive M3 nuts and snug them down evenly.
+
+<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in motorized_frame with 4× M3×16 screws and captive hex nuts (placeholder photo)." />
+
+## 3. Install the motorized flap & end pivot pin
+
+1. Lay the **`motorized_flap`** flat (`0°`) onto the frame rails so its **Ø12.8 mm axle** rests inside the frame's bearing cradles and its **top 6.50 mm diamond socket** slides onto the **servo adapter peg**.
+   - *Check*: The flap should sit flush on the frame rails (`Z = 15.0 mm`) with no binding.
+2. Insert the **`end_pivot_pin`** into the **bottom knuckle** of the frame/flap until its cantilever snap barb **clicks** behind the knuckle face (`Y = 15 mm`). The pin's outer cap head sits flush on the outside.
+3. Gently lift the flap by hand? **No — do not back-drive the MG996R gears!** Leave the servo at 0°; you will test motion electrically in [Final wiring](../final-wiring-and-poweron/).
+
+## 4. Snap on the servo cover
+
+1. Tuck the servo wire cleanly through the strain-relief notch.
+2. Slide **`motorized_servo_cover`** over the servo bay until both lateral retention tongues click into place.
+
+## 5. Repeat for the Right (mirrored) motorized module
+
+Repeat Steps 1–4 using the **mirrored** `motorized_frame`, `motorized_flap`, `motorized_servo_cover`, `end_pivot_pin`, and **`CH 1 — ZEROED`** servo.
+
+<Video src="assemble/motorized-module-build.mp4" caption="Step-by-step motorized module assembly." />

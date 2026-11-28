@@ -1,0 +1,36 @@
+---
+title: Assembly Overview & Prep
+description: Mechanical assembly sequence, hardware checklist, and left/right wing orientation before building.
+sidebar:
+  order: 1
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+With your [3D-printed parts cleaned](../../print/post-processing/) and your [servos zeroed at 0°](../../firmware/bench-test/), you are ready to assemble the robot.
+
+<Img src="cad/assembly-iso.png" caption="Target assembly: Left Wing (Motorized + Follower), Centre Base (2× Base), Right Wing (Mirrored Motorized + Follower)." />
+
+## Hardware checklist on the table
+
+- **24 3D-printed parts** (checked & labeled L / R)
+- **2 × zeroed MG996R servos** (`CH 0` Left, `CH 1` Right) with round horns & center horn screws
+- **8 × M3 × 16 mm socket-head screws** + **8 × M3 hex nuts** (servo mounting)
+- **8 × M2 × 8 mm screws** (or servo horn screws, 4 per adapter)
+- **4 × M3 × 8 mm self-tapping screws** (power board) + **4 × M2.5 × 6 mm screws** (PCA9685)
+- **Wired electronics** (PDB, ESP32-S3, PCA9685, 4 buttons, status LED, 2 × 300 mm servo extensions)
+- Optional: 8 × Ø20 mm adhesive rubber feet, TPU landing bumpers, cable ties
+
+## Assembly sequence
+
+1. **[Motorized modules (Left & Right)](../motorized-modules/)** — mount servos, bolt servo adapters, seat flaps, insert end pivot pins, snap covers.
+2. **[Follower modules (Left & Right)](../follower-modules/)** — seat follower flaps, lock end pivot pins, couple to motorized modules.
+3. **[Base & full grid](../base-and-grid/)** — drop in the 7 dovetail joiners to lock the 3 × 2 grid together.
+4. **[Interface enclosure](../interface-enclosure/)** — mount the 3 boards inside `interface_case`, snap on `interface_panel`, dock to the grid.
+5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route servo cables through the wire raceway and verify motion.
+
+<Aside type="tip" title="Left vs. Right rule">
+Looking from the **front** of the robot (bottom of the grid):
+- **Left wing** = hinge axis on the **outer left edge**, flaps fold **inward to the right**.
+- **Right wing** = mirrored parts, hinge axis on the **outer right edge**, flaps fold **inward to the left**.
+</Aside>

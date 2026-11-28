@@ -1,0 +1,38 @@
+---
+title: Pinout & System Limits
+description: Complete ESP32-S3 GPIO allocation, PCA9685 PWM channel timing, and firmware operational limits.
+sidebar:
+  order: 1
+---
+
+
+## ESP32-S3-DevKitC-1 GPIO map
+
+| Signal | GPIO | Header | Direction / Pull | Active | Connected to |
+|---|---|---|---|---|---|
+| `BTN1_GPIO` | `GPIO 4` | Left `J1` Pin 4 | Input, Internal Pull-Up | Low (`0`) | Button 1 (`B1`) |
+| `BTN2_GPIO` | `GPIO 5` | Left `J1` Pin 5 | Input, Internal Pull-Up | Low (`0`) | Button 2 (`B2`) |
+| `BTN3_GPIO` | `GPIO 6` | Left `J1` Pin 6 | Input, Internal Pull-Up | Low (`0`) | Button 3 (`B3`) |
+| `BTN4_GPIO` | `GPIO 7` | Left `J1` Pin 7 | Input, Internal Pull-Up | Low (`0`) | Button 4 (`B4`) |
+| `STATUS_LED_GPIO` | `GPIO 15` | Left `J1` Pin 8 | Output, Push-Pull | High (`1`) | Status LED via `220 Ω` |
+| `I2C_SCL_GPIO` | `GPIO 1` | Right `J3` Pin 4 | Open-Drain + Pull-Up | — | PCA9685 `SCL` (`0x40`) |
+| `I2C_SDA_GPIO` | `GPIO 2` | Right `J3` Pin 5 | Open-Drain + Pull-Up | — | PCA9685 `SDA` (`0x40`) |
+
+## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
+
+| Angle | Pulse width | 12-bit counts | Meaning |
+|---|---|---|---|
+| `0.0°` | `500 µs` | `102` | Flat home rest |
+| `30.0°` | `833 µs` | `171` | Mid-air brake / soft-landing start |
+| `165.0°` | `2333 µs` | `478` | Standard fold target |
+| `180.0°` | `2500 µs` | `512` | Max mechanical range |
+
+## Operational limits (`firmware/main/config.h`)
+
+- **Max servo channels**: `16` (`Ch 0–15` on PCA9685)
+- **Max steps per routine**: `16`
+- **Max simultaneous motors per step**: `2`
+- **Physical presets**: `4` (NVS flash with IEEE 802.3 CRC32)
+- **Max bonded BLE phones**: `4`
+- **Button debounce**: `50 ms` | **E-Stop latency**: `< 50 ms`
+- **Telemetry rate**: `10 Hz` active / `1 Hz` idle

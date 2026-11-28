@@ -1,0 +1,36 @@
+---
+/** Download pill button. `file` is a path under the GitHub repo root. */
+interface Props { file: string; label?: string; }
+const { file, label } = Astro.props;
+const base = 'https://github.com/aiandrobotics/fabrica/raw/main/';
+const name = file.split('/').pop();
+---
+<a class="fab-dl" href={`${base}${file}`} download={name} rel="noopener">
+  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10" />
+  </svg>
+  <span>{label ?? name}</span>
+</a>
+<style>
+  .fab-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    margin: 0.15rem 0.2rem 0.15rem 0;
+    border-radius: 9999px;
+    border: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.2));
+    background: var(--fab-surface, rgba(128, 128, 128, 0.06));
+    color: var(--sl-color-text);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+  .fab-dl:hover {
+    background: var(--sl-color-accent-low);
+    border-color: var(--sl-color-accent);
+    transform: translateY(-1px);
+  }
+</style>

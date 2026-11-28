@@ -1,0 +1,56 @@
+---
+title: Build & Flash Firmware
+description: Compile and flash the Fabrica firmware to the ESP32-S3-DevKitC-1 over USB-C.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+## 1. Plug in the ESP32-S3
+
+The **ESP32-S3-DevKitC-1** has two USB-C ports:
+- **USB** (native USB-JTAG/Serial)
+- **UART** (USB-to-UART bridge)
+
+Use the **UART** port for the most reliable `idf.py flash monitor` experience (either port works if your OS has the driver). Make sure your USB-C cable carries **data**, not power only.
+
+<Aside type="caution" title="Unplug 5V external supply while flashing via USB">
+During flashing, disconnect the external 5 V barrel supply so the ESP32-S3 is powered cleanly from USB-C only. Never power servos from USB.
+</Aside>
+
+## 2. Find your serial port
+
+- **Linux**: usually `/dev/ttyUSB0` or `/dev/ttyACM0` (`ls /dev/ttyUSB* /dev/ttyACM*`)
+- **macOS**: usually `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` (`ls /dev/cu.*`)
+- **Windows**: check Device Manager → Ports (`COM3`, `COM4`, etc.)
+
+<Aside type="tip" title="Linux permission denied on /dev/ttyUSB0?">
+Add your user to the `dialout` group once and log out/in:
+```bash
+sudo usermod -a -G dialout $USER
+```
+</Aside>
+
+## 3. Build, flash & monitor
+
+From `fabrica/firmware/`:
+
+```bash
+cd firmware
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/ttyUSB0 flash monitor
+```
+
+*(Replace `/dev/ttyUSB0` with your port.)*
+
+When flashing finishes, the serial monitor will show boot logs:
+- NVS flash initialized and 4 factory presets seeded
+- PCA9685 I²C initialized on `GPIO 2` (SDA) / `GPIO 1` (SCL)
+- NimBLE GATT server advertising as **`Fabrica-XXXX`**
+- Status LED blinking in **fast double-blink** (`LED_STATE_BLE_PAIRING`, since 0 phones are bonded yet)
+
+Press **`Ctrl + ]`** to exit the serial monitor.
+
+<Img src="photos/firmware/idf-monitor-boot.png" caption="Successful ESP32-S3 boot log in idf.py monitor (placeholder photo)." />

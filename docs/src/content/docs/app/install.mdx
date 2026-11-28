@@ -1,0 +1,34 @@
+---
+title: Mobile App Setup
+description: Build and install the AIR Robotics companion Flutter app on iOS or Android (or test with nRF Connect / LightBlue).
+sidebar:
+  order: 1
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Fabrica runs standalone with its 4 physical buttons, and also connects over **Bluetooth Low Energy (BLE)** to the **AIR Robotics** mobile app for custom routines, live 2D flap visualization, servo calibration, and 10 Hz telemetry.
+
+> **App Repository**: [github.com/aiandrobotics/air-robotics-app](https://github.com/aiandrobotics/air-robotics-app)
+
+## Prerequisites
+
+- **Flutter SDK** v3.19.0 or higher ([flutter.dev](https://docs.flutter.dev/get-started/install)) + Dart 3.x
+- **Android**: Android Studio with SDK API 34+ (min SDK 26 / Android 8.0+)
+- **iOS**: Xcode 15.0+ (iOS 14.0+ deployment target)
+- **Physical phone** (iOS/Android emulators cannot connect to BLE hardware peripherals)
+
+## Build & install on your phone
+
+```bash
+git clone https://github.com/aiandrobotics/air-robotics-app.git
+cd air-robotics-app
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run
+```
+
+Connect your phone via USB (with USB Debugging enabled on Android, or Developer Mode / signing configured in Xcode for iOS) before running `flutter run`.
+
+<Aside type="tip" title="No Flutter toolchain? Use nRF Connect or LightBlue">
+You can test every BLE feature (running presets, jogging servos, programming buttons, and viewing telemetry) using free App Store tools like **nRF Connect for Mobile** or **LightBlue** with the hex payloads in [BLE Protocol](../ble-protocol/).
+</Aside>

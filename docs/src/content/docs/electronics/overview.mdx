@@ -1,0 +1,36 @@
+---
+title: Electronics Overview
+description: How the Fabrica electronics work, the power isolation architecture, and the order to wire everything.
+sidebar:
+  order: 1
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+<Aside type="tip" title="Using a pre-wired & pre-flashed electronics kit?">
+If your kit includes a pre-wired controller/power board and pre-flashed ESP32-S3, you can skip **3 · Build Electronics** and **4 · Firmware** and go straight to [5 · Assemble](../../assemble/prepare/).
+</Aside>
+
+Fabrica uses three small boards inside the interface case:
+1. **Power Distribution Board (PDB)** — you build this on a 32 × 45 mm piece of perfboard. It splits the incoming 5 V DC supply into a high-current servo rail and a diode-isolated, filtered logic rail.
+2. **ESP32-S3-DevKitC-1** — the dual-core microcontroller running the firmware, Bluetooth LE server, buttons, and status LED.
+3. **PCA9685 16-Channel PWM Driver** — receives I²C commands from the ESP32-S3 and generates precise 50 Hz servo pulses.
+
+<Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: 5 V power split, ESP32-S3, PCA9685, 4 buttons, status LED, and MG996R servos." />
+
+## Why power isolation matters
+
+<Aside type="caution" title="Never power servos from the ESP32">
+An MG996R servo can draw **over 2.5 A** at stall or when reversing direction. Powering servos from the ESP32-S3 `5V` or `3V3` pin will brown out the microcontroller, reset the chip mid-fold, or burn out the onboard regulator. Always feed the PCA9685 `V+` terminal directly from the external 5 V (≥ 5 A) supply.
+</Aside>
+
+The **1N5819 Schottky diode** + **1000 µF + 100 nF** capacitors on the power board let current flow into the ESP32-S3 `5V/VIN` pin while blocking voltage dips on the servo rail from pulling the ESP32 down. Both rails share a **star ground (common GND)**.
+
+## Wiring build order
+
+1. **[Power board](../power-board/)** — solder the perfboard, capacitors, diode, and barrel jack, then test voltages with a multimeter *before* plugging in any boards.
+2. **[Controller wiring](../controller-wiring/)** — connect the ESP32-S3 and PCA9685 logic lines (`3V3`, `GND`, `OE`, `SCL`, `SDA`) and power rails.
+3. **[Buttons & status LED](../buttons-and-led/)** — wire the 4 tactile buttons (`GPIO 4–7`) and status LED with 220 Ω resistor (`GPIO 15`).
+4. **[Servo wiring](../servo-wiring/)** — prepare the 300 mm servo extension cables and note the channel mapping (`Ch 0` Left, `Ch 1` Right).
+
+<Img src="circuits/perfboard_assembly.jpg" caption="Zero-crossover perfboard layout: buttons & LED on the left, ESP32-S3 in the centre, PCA9685 on the right, 5 V servo rail along the bottom." />

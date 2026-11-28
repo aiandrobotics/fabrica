@@ -1,0 +1,32 @@
+---
+title: Base & Full 3 × 2 Grid
+description: Join the Left Wing, 2× Center Base Modules, and Right Wing into a rigid 680 × 450 mm folding table.
+sidebar:
+  order: 4
+---
+import Img from '@components/Img.astro';
+
+Now you lock the **Left Wing**, **2 × Base Modules**, and **Right Wing** together using the **7 × `frame_joiner`** dovetail bridges.
+
+<Img src="cad/base-module.png" caption="Base module (220 × 220 × 15 mm) with reinforced dovetail bosses, wire conduits, and corner countersunk holes." />
+
+## 1. Prepare the 2 × Base Modules
+
+1. If using **rubber feet** (recommended on smooth tables), stick **4 × Ø20 mm rubber feet** into the underside recesses of each `base_module`.
+2. Lay the two `base_module` panels vertically in the centre (`Center_Top_Base` and `Center_Bottom_Base`) with a `10 mm` gap between them.
+3. Drop **1 × `frame_joiner`** into the centre seam (`Joiner_Row_Center`) so the two base modules lock flush.
+
+## 2. Join the Left and Right Wings
+
+Drop the remaining **4 × `frame_joiner`** bridges (`Joiner_Left_Top`, `Joiner_Left_Bottom`, `Joiner_Right_Top`, `Joiner_Right_Bottom`) into the dovetail pockets between the centre base modules and the two wings:
+
+```
+[ Left Motorized ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Motorized ]
+        │  (joiner + coupler)            │ (joiner)                       │  (joiner + coupler)
+[ Left Follower  ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Follower  ]
+```
+
+- All 7 joiners drop in from the **top** and stop flush with the deck (`Z = 15 mm`).
+- If a joiner is snug, tap gently with a **rubber mallet** over a scrap piece of wood — never hammer bare PLA.
+
+<Img src="photos/assemble/grid-joined-top.jpg" caption="Completed 680 × 450 mm 3 × 2 grid locked with all 7 frame joiners (placeholder photo)." />
