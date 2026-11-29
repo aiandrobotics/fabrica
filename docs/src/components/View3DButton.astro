@@ -1,0 +1,257 @@
+---
+/** Interactive "View in 3D" pill button that opens the shared 3D STL modal viewer. */
+interface Props {
+  model: string;
+  title?: string;
+  label?: string;
+}
+const { model, title, label = 'View in 3D' } = Astro.props;
+const displayTitle = title ?? model.split('/').pop() ?? '3D Model';
+---
+
+<button
+  type="button"
+  class="fab-3d-btn"
+  data-fab-stl-url={model}
+  data-fab-stl-title={displayTitle}
+>
+  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+    <path d="m2 17 10 5 10-5" />
+    <path d="m2 12 10 5 10-5" />
+  </svg>
+  <span>{label}</span>
+</button>
+
+<script>
+  import { mountStlViewer, type StlViewerHandle } from '../scripts/stl-viewer';
+
+  let activeHandle: StlViewerHandle | null = null;
+
+  function ensureModal(): HTMLDialogElement {
+    let dialog = document.getElementById('fab-stl-modal') as HTMLDialogElement | null;
+    if (dialog) return dialog;
+
+    dialog = document.createElement('dialog');
+    dialog.id = 'fab-stl-modal';
+    dialog.className = 'fab-stl-dialog';
+    dialog.innerHTML = `
+      <div class="fab-stl-modal-card">
+        <div class="fab-stl-modal-header">
+          <div class="fab-stl-modal-title-wrap">
+            <span class="fab-stl-badge">3D STL</span>
+            <h2 id="fab-stl-modal-title"></h2>
+          </div>
+          <div class="fab-stl-modal-actions">
+            <button type="button" id="fab-stl-reset" class="fab-stl-action-btn">Reset View</button>
+            <button type="button" id="fab-stl-close" class="fab-stl-action-btn" aria-label="Close 3D viewer">Close</button>
+          </div>
+        </div>
+        <div class="fab-stl-stage-wrap">
+          <div id="fab-stl-stage" class="fab-stl-stage"></div>
+          <div id="fab-stl-status" class="fab-stl-status">Loading 3D model…</div>
+          <div class="fab-stl-hint">Drag to rotate · Scroll to zoom · Right-click to pan</div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+
+    const closeBtn = dialog.querySelector('#fab-stl-close');
+    const resetBtn = dialog.querySelector('#fab-stl-reset');
+
+    const cleanup = () => {
+      activeHandle?.destroy();
+      activeHandle = null;
+    };
+
+    closeBtn?.addEventListener('click', () => dialog?.close());
+    resetBtn?.addEventListener('click', () => activeHandle?.reset());
+    dialog.addEventListener('close', cleanup);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog?.close();
+    });
+
+    return dialog;
+  }
+
+  function bind3DButtons() {
+    document.querySelectorAll<HTMLButtonElement>('[data-fab-stl-url]').forEach((btn) => {
+      if (btn.dataset.fabBound === '1') return;
+      btn.dataset.fabBound = '1';
+      btn.addEventListener('click', () => {
+        const url = btn.dataset.fabStlUrl;
+        const title = btn.dataset.fabStlTitle ?? '3D Model';
+        if (!url) return;
+
+        const dialog = ensureModal();
+        const titleEl = dialog.querySelector('#fab-stl-modal-title');
+        const stage = dialog.querySelector('#fab-stl-stage') as HTMLElement | null;
+        const status = dialog.querySelector('#fab-stl-status') as HTMLElement | null;
+        if (!stage || !status) return;
+
+        if (titleEl) titleEl.textContent = title;
+        status.textContent = 'Loading 3D model…';
+        status.style.display = 'flex';
+
+        activeHandle?.destroy();
+        activeHandle = null;
+
+        dialog.showModal();
+        activeHandle = mountStlViewer(
+          stage,
+          url,
+          () => {
+            status.style.display = 'none';
+          },
+          () => {
+            status.textContent = 'Failed to load 3D model.';
+          },
+        );
+      });
+    });
+  }
+
+  bind3DButtons();
+  document.addEventListener('astro:after-swap', bind3DButtons);
+</script>
+
+<style>
+  .fab-3d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    margin: 0.15rem 0.2rem 0.15rem 0;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+    color: var(--sl-color-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .fab-3d-btn:hover {
+    background: var(--sl-color-accent-low);
+    border-color: var(--sl-color-accent);
+    transform: translateY(-1px);
+  }
+
+  :global(.fab-stl-dialog) {
+    border: none;
+    padding: 0;
+    margin: auto;
+    width: min(92vw, 68rem);
+    max-width: 92vw;
+    background: transparent;
+    color: var(--sl-color-text);
+  }
+
+  :global(.fab-stl-dialog::backdrop) {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  :global(.fab-stl-modal-card) {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0.9rem;
+    border: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.25));
+    background: var(--sl-color-bg-nav, #111318);
+    overflow: hidden;
+  }
+
+  :global(.fab-stl-modal-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.2));
+  }
+
+  :global(.fab-stl-modal-title-wrap) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  :global(.fab-stl-modal-title-wrap h2) {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.fab-stl-badge) {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.35rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    flex-shrink: 0;
+  }
+
+  :global(.fab-stl-modal-actions) {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  :global(.fab-stl-action-btn) {
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.3));
+    background: var(--fab-surface, rgba(255, 255, 255, 0.05));
+    color: var(--sl-color-text);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  :global(.fab-stl-action-btn:hover) {
+    border-color: var(--sl-color-accent);
+  }
+
+  :global(.fab-stl-stage-wrap) {
+    position: relative;
+    height: min(70vh, 36rem);
+    width: 100%;
+    background: radial-gradient(circle at center, rgba(139, 157, 195, 0.12), rgba(0, 0, 0, 0.2));
+  }
+
+  :global(.fab-stl-stage) {
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.fab-stl-status) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    color: var(--sl-color-gray-3);
+    pointer-events: none;
+  }
+
+  :global(.fab-stl-hint) {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.45rem;
+    background: rgba(0, 0, 0, 0.65);
+    color: #e4e4e7;
+    font-size: 0.74rem;
+    pointer-events: none;
+  }
+</style>

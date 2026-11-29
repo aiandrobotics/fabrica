@@ -9,6 +9,10 @@ import Img from '@components/Img.astro';
 
 With your [3D-printed parts cleaned](../../print/post-processing/) and your [servos zeroed at 0°](../../firmware/bench-test/), you are ready to assemble the robot.
 
+<Aside type="danger" title="Zero servos before mechanical assembly">
+Flash the firmware and command every servo to **`0°`** *before* bolting on its horn, adapter, or flap. Mounting a horn at an arbitrary angle can slam the flap into its mechanical stop and strip the gears. See [Bench Test & Zeroing](../../firmware/bench-test/) if you haven't done this yet.
+</Aside>
+
 <Img src="cad/assembly-iso.png" caption="Target assembly: Left Wing (Motorized + Follower), Centre Base (2× Base), Right Wing (Mirrored Motorized + Follower)." />
 
 ## Hardware checklist on the table

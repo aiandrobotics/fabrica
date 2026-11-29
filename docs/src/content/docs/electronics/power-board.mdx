@@ -18,7 +18,7 @@ The Power Distribution Board (PDB) fits in the **left bay** of the interface cas
 - 1 × **2-pin 5.08 mm screw terminal block** (for incoming 5 V supply or barrel jack leads)
 - 1 × **2200 µF ≥ 10 V** low-ESR electrolytic capacitor (`C1` — servo rail bulk cap)
 - 1 × **1N5819** Schottky diode (`D2` — logic rail isolator)
-- 1 × **1000 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
+- 1 × **2200 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
 - 1 × **100 nF** ceramic capacitor (`C4` — high-frequency decoupling)
 - 16 AWG red & black silicone wire (servo rail), 22–24 AWG wire (logic rail)
 
@@ -32,7 +32,7 @@ The Power Distribution Board (PDB) fits in the **left bay** of the interface cas
    - Run a **16 AWG red wire** (`+5V Servo`) and **16 AWG black wire** (`GND`) from `C1` out to the PCA9685 `V+` / `GND` screw terminal.
 4. **Build Branch B (Isolated Logic Rail)**:
    - Solder **1N5819 (`D2`)** with its **anode (no band)** to `+5V IN` and its **cathode (silver/white band)** toward the logic rail.
-   - After the cathode, solder **1000 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
+   - After the cathode, solder **2200 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
    - Run a **22–24 AWG red wire** (`~4.75V Clean Logic`) and **black wire** (`GND`) to the ESP32-S3 `5V/VIN` and `GND` pins.
 
 <Aside type="caution" title="Check capacitor & diode polarity">

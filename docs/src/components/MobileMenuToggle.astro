@@ -1,0 +1,88 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<div class="fab-mobile-menu-bar md:sl-hidden print:hidden">
+  <button
+    type="button"
+    popovertarget="starlight__sidebar"
+    class="fab-mobile-menu-btn"
+    aria-label={Astro.locals.t('menuButton.accessibleLabel')}
+  >
+    <Icon name="bars" class="open-menu" size="1.05rem" />
+    <Icon name="close" class="close-menu" size="1.05rem" />
+    <span>Menu</span>
+  </button>
+</div>
+
+<style>
+  @layer starlight.core {
+    .fab-mobile-menu-bar {
+      position: fixed;
+      z-index: var(--sl-z-index-toc);
+      top: calc(var(--sl-nav-height) - 1px);
+      inset-inline: 0;
+      height: var(--fab-mobile-bar-height, 3rem);
+      display: flex;
+      align-items: center;
+      padding: 0.5rem var(--sl-nav-pad-x, 1rem);
+      border-top: 1px solid var(--fab-subtle-border, var(--sl-color-gray-5));
+      border-bottom: 1px solid var(--fab-subtle-border, var(--sl-color-hairline-shade));
+      background-color: var(--sl-color-bg-nav);
+      backdrop-filter: saturate(180%) blur(12px);
+    }
+
+    .fab-mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--sl-color-white);
+      background-color: var(--sl-color-black);
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .fab-mobile-menu-btn:hover {
+      border-color: var(--sl-color-accent);
+    }
+
+    .fab-mobile-menu-bar:has(~ :popover-open) .fab-mobile-menu-btn {
+      border-color: var(--sl-color-accent);
+      background-color: var(--sl-color-accent-low);
+    }
+
+    .fab-mobile-menu-bar:has(~ :popover-open) .open-menu {
+      display: none;
+    }
+
+    .fab-mobile-menu-bar:not(:has(~ :popover-open)) .close-menu {
+      display: none;
+    }
+
+    :global([data-theme='light']) .fab-mobile-menu-btn {
+      color: var(--sl-color-black);
+      background-color: var(--sl-color-white);
+    }
+  }
+</style>
+
+<style is:global>
+  @layer starlight.core {
+    body:has(#starlight__sidebar:popover-open) {
+      overflow: hidden;
+    }
+
+    @media (min-width: 50rem) {
+      body:has(#starlight__sidebar:popover-open) {
+        overflow: auto;
+      }
+    }
+  }
+</style>

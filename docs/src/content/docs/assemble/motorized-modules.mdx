@@ -4,10 +4,15 @@ description: Assemble the Left and Right (mirrored) motorized modules with zeroe
 sidebar:
   order: 2
 ---
+import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import Video from '@components/Video.astro';
 
 Build the **Left Motorized Module** first, then repeat identically with the **mirrored Right** parts.
+
+<Aside type="danger" title="Stop — are your servos zeroed at 0°?">
+Flash the firmware and command every servo to **`0°`** *before* bolting on its horn and flap, otherwise the flap can hit its stop and strip gears. If you haven't zeroed them yet, run [Bench Test & Zeroing](../../firmware/bench-test/) first.
+</Aside>
 
 <Img src="cad/motorized-exploded.png" caption="Motorized module exploded: frame, flap, servo adapter, MG996R servo, servo cover, end pivot pin, and joiners." />
 

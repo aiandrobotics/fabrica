@@ -1,0 +1,50 @@
+---
+title: Firmware Architecture & Motion Control
+description: Dual-core FreeRTOS task layout, PCA9685 I²C servo interpolation, BLE GATT server, and NVS routine storage in Fabrica's ESP-IDF firmware.
+sidebar:
+  order: 4
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Fabrica's firmware is written in **C** on **ESP-IDF (FreeRTOS)** for the **ESP32-S3**. Splitting real-time servo motion and Bluetooth communication across the two CPU cores keeps folds smooth even while the mobile app is connected.
+
+## Dual-core FreeRTOS layout
+
+| Core | Responsibilities | Why it runs here |
+|---|---|---|
+| **Core 0 (Protocol)** | NimBLE GATT server, advertising, incoming routine/arrangement writes, status notifications | Isolates BLE radio interrupts from deterministic servo timing |
+| **Core 1 (Motion & UI)** | `pca9685` I²C driver, smooth angle interpolation loop, 4-button debouncing, status LED | Guarantees jitter-free 50 Hz servo updates and instant physical button response |
+
+## Smooth motion planning
+
+Driving an MG996R directly from `0°` to `165°` in one jump causes violent snapping and high inrush current spikes. Instead, the motion engine:
+
+1. **Interpolates angles in small steps** (configurable step size and step delay) between the start angle (`0°` flat) and target fold angle (`165°`).
+2. **Sequences channels one stage at a time** (or in synchronized groups defined by the routine) so peak current stays within the 5 V power supply budget.
+3. **Returns to `0°` home** cleanly after each fold step before starting the next flap, preventing colliding panels.
+4. **Supports per-channel calibration offsets** (`min_pulse_us`, `max_pulse_us`, and trim) stored in flash so slight mechanical horn offsets are corrected in software.
+
+## Persistent storage (NVS)
+
+All user-configured data is stored in the ESP32-S3's **Non-Volatile Storage (NVS)** partition so your setup survives power cycles:
+
+- **Panel arrangement** — grid dimensions and which PCA9685 channel (`0–15`) maps to each motorized flap.
+- **4 Button routines** — the exact sequence of flap steps, angles, and hold/pause delays bound to Buttons 1–4.
+- **Calibration trims** — per-channel `0°` and `165°` pulse-width endpoints tuned during calibration.
+
+## Key configuration & local development
+
+If you want to customize pins, default servo pulse widths, or debug over serial:
+
+- **Pin assignments:** See [Pinout & Wiring Reference](../../reference/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs.
+- **Build & monitor locally:**
+
+```bash
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/ttyACM0 flash monitor
+```
+
+<Aside type="note" title="Extending routines without reflashing">
+You rarely need to edit C code to change folding behavior — use the mobile app's **Arrangement** and **Sequencer** tabs over BLE to remap channels and update button routines live.
+</Aside>

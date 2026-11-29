@@ -24,7 +24,7 @@ Fabrica uses three small boards inside the interface case:
 An MG996R servo can draw **over 2.5 A** at stall or when reversing direction. Powering servos from the ESP32-S3 `5V` or `3V3` pin will brown out the microcontroller, reset the chip mid-fold, or burn out the onboard regulator. Always feed the PCA9685 `V+` terminal directly from the external 5 V (≥ 5 A) supply.
 </Aside>
 
-The **1N5819 Schottky diode** + **1000 µF + 100 nF** capacitors on the power board let current flow into the ESP32-S3 `5V/VIN` pin while blocking voltage dips on the servo rail from pulling the ESP32 down. Both rails share a **star ground (common GND)**.
+The **1N5819 Schottky diode** + **2200 µF + 100 nF** capacitors on the power board let current flow into the ESP32-S3 `5V/VIN` pin while blocking voltage dips on the servo rail from pulling the ESP32 down. Both rails share a **star ground (common GND)**.
 
 ## Wiring build order
 

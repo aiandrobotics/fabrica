@@ -1,0 +1,100 @@
+---
+interface Props {
+  steps: number[];
+  base?: string;
+}
+const { steps, base = '.' } = Astro.props;
+
+const meta: Record<number, { label: string; path: string }> = {
+  1: { label: 'Plan', path: 'plan/overview/' },
+  2: { label: '3D Print', path: 'print/parts-and-downloads/' },
+  3: { label: 'Electronics', path: 'electronics/overview/' },
+  4: { label: 'Firmware', path: 'firmware/setup/' },
+  5: { label: 'Assemble', path: 'assemble/prepare/' },
+  6: { label: 'App', path: 'app/install/' },
+  7: { label: 'Fold', path: 'use/calibration/' },
+};
+---
+
+<div class="fab-step-flow">
+  {
+    steps.map((n, i) => {
+      const item = meta[n];
+      if (!item) return null;
+      return (
+        <>
+          {i > 0 && (
+            <svg
+              class="fab-step-arrow"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          )}
+          <a class="fab-step-pill" href={`${base}/${item.path}`}>
+            <span class="fab-step-num">{n}</span>
+            <span class="fab-step-label">{item.label}</span>
+          </a>
+        </>
+      );
+    })
+  }
+</div>
+
+<style>
+  .fab-step-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .fab-step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.22rem 0.6rem 0.22rem 0.26rem;
+    border-radius: 9999px;
+    border: 1px solid var(--fab-subtle-border, rgba(128, 128, 128, 0.2));
+    background: var(--fab-surface, rgba(128, 128, 128, 0.06));
+    color: var(--sl-color-text);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+  }
+
+  .fab-step-pill:hover {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+    transform: translateY(-1px);
+  }
+
+  .fab-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 9999px;
+    background: #60a5fa;
+    color: #0f172a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .fab-step-arrow {
+    color: var(--sl-color-gray-2);
+    flex: 0 0 auto;
+  }
+</style>

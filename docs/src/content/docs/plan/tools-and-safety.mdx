@@ -1,40 +1,35 @@
 ---
-title: Tools & Safety
-description: Tools you need and the safety rules to follow while building and operating Fabrica.
+title: Tools Required
+description: Workshop tools, electronics equipment, and devices needed for 3D printing, wiring, flashing, assembly, and calibration.
 sidebar:
-  order: 2
+  order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-## Tools
+<Aside type="tip" title="You only need tools for your steps">
+If you buy pre-printed parts from the [AIR Robotics Store](/store/) or use a 3D printing service, you do **not** need a 3D printer. If you start with a pre-wired **Electronics Kit**, you do **not** need a soldering iron or multimeter.
+</Aside>
 
-| Tool | Used for |
-|---|---|
-| FDM 3D printer, **256 × 256 mm** bed or larger, 0.4 mm nozzle | All 3D-printed parts (smaller beds: see [CAD & parameters](../../reference/cad-and-parameters/)) |
-| Soldering iron, solder, flux | Power board, LED, buttons |
-| Wire strippers / cutters, flush cutters | Wiring, trimming 3D print artefacts |
-| Multimeter (continuity + DC volts) | Verifying power rails before connecting boards |
-| Hex keys 2.0 / 2.5 mm, small Phillips screwdriver | M3 screws, servo horn screws |
-| Hobby knife, 220–400 grit sandpaper, small files | Cleaning mating surfaces |
-| Rubber mallet or soft block | Seating joiners (gentle taps only) |
-| Calipers (recommended) | Checking Ø12.8 axles and 6.5 mm squares |
-| Laptop (Linux / macOS / Windows) + USB-C **data** cable | Firmware flashing |
-| A phone with Bluetooth LE (iOS 14+/Android 8+) | App |
+## Tools & equipment checklist
+
+| Tool | Stage | Used for |
+|---|---|---|
+| **3D Printer (`180 × 180 mm` min)** *(optional)* | 3D Printing | `180 mm`, `220 mm`, or `256 mm` bed with `0.4 mm` nozzle for modular frames, flaps, joiners, and enclosure (see [Parts & Free 3D Downloads](../../print/parts-and-downloads/)) |
+| **Hobby knife, flush cutters, 220–400 grit sandpaper, small files** | Post-processing | Trimming brims, deburring dovetail slots, and cleaning axle bores |
+| **Soldering Iron** | Electronics | Soldering the power distribution board, buttons, LED, and headers |
+| **Solder** | Electronics | Lead-free or 60/40 rosin-core electronics solder |
+| **Flux** | Electronics | Clean, reliable solder joints on perfboard and component leads |
+| **Wire Strippers & Cutters** (+ masking tape & heat source) | Electronics | Stripping `16 AWG` / `24 AWG` leads, shrinking tubing, and labeling `CH 0` / `CH 1` cables |
+| **Multimeter** (continuity + DC volts) | Electronics | Checking `5 V` rail polarity and verifying no shorts before powering boards |
+| **Precision Screwdriver** (+ `2.0 mm` / `2.5 mm` hex keys) | Assembly | Tightening `M3 × 16 mm` servo screws, `M2 × 8 mm` horn screws, and `M2.5` PCA9685 screws |
+| **Safety glasses** | All workshop stages | Eye protection when trimming 3D prints or soldering |
+| **Computer (Linux / macOS / Windows) + USB-C data cable** | Firmware | Flashing ESP-IDF firmware and bench-zeroing servos to `0°` |
+| **Phone with Bluetooth LE** (`iOS 14+` or `Android 8+`) | App & Calibration | Pairing over BLE, mapping grid arrangement, calibrating `0°`/`165°`, and setting routines |
 
 <Img src="photos/plan/tools-laid-out.jpg" caption="Tools laid out before starting." />
 
-## Safety
+## Before you start
 
-<Aside type="caution" title="Moving parts">
-A flap sweeps 165° in under a second with metal-gear servo torque. **Keep hands, hair and sleeves clear** while it runs. Tapping any button during motion is an emergency stop (under 50 ms).
-</Aside>
-
-- **Never power the servos from the ESP32.** Servo power comes from the external 5 V supply only. See [Power board](../../electronics/power-board/).
-- **Check polarity** with a multimeter before connecting the supply to the electronics. A reversed barrel jack can destroy boards.
-- **Unplug power** before changing any wiring.
-- **Soldering**: ventilate, use a stand, never leave the iron on.
-- **3D printing**: print in a ventilated space, do not touch the hot end or bed, never leave long prints unattended without smoke detection.
-- **Pinch points**: keep fabric edges and fingers away from the hinge line and dovetail seams while folding.
-- **Not a toy**: keep away from small children and pets while powered.
-- **Garments**: remove belts, buckles and metal zippers that can jam a flap.
+- Read [Safety Guidelines & Legal Notice](../safety/) before soldering, wiring, or powering servos.
+- Remember the golden rule: **flash firmware and bench-zero every servo to `0°` before mechanical assembly** so flaps cannot hit mechanical stops and strip gears.

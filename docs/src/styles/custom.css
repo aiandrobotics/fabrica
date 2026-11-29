@@ -106,6 +106,11 @@ header.header {
   background: var(--fab-surface-hover);
 }
 
+.sl-markdown-content th:first-child,
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
 /* Modern code blocks & inline code */
 .sl-markdown-content pre,
 .expressive-code .frame {
@@ -129,7 +134,8 @@ header.header {
 @media (min-width: 50rem) {
   :root {
     --sl-sidebar-width: 16.5rem;
-    --sl-content-width: 64rem;
+    --sl-content-width: min(92rem, 100%);
+    --sl-content-pad-x: clamp(1.25rem, 2.5vw, 2.5rem);
   }
 
   html[data-sidebar-collapsed="true"] {
@@ -151,6 +157,14 @@ header.header {
   .main-frame {
     transition: padding-inline-start 180ms ease;
   }
+
+  [data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: 0 auto;
+  }
+
+  html[data-sidebar-collapsed="true"] .main-pane {
+    --sl-content-margin-inline: auto;
+  }
 }
 
 @media (min-width: 72rem) {
@@ -167,15 +181,10 @@ header.header {
     width: calc(var(--fab-toc-width) - 2 * var(--sl-sidebar-pad-x)) !important;
   }
 
-  [data-has-sidebar][data-has-toc] .main-pane {
+  [data-has-sidebar] .main-pane {
     width: auto !important;
     flex: 1 1 0%;
     min-width: 0;
-    --sl-content-margin-inline: auto;
-  }
-
-  html[data-sidebar-collapsed="true"] {
-    --sl-content-width: 74rem;
   }
 }
 
@@ -184,5 +193,29 @@ header.header {
   .fab-grid-3col .card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 1rem !important;
+  }
+}
+
+/* Mobile: move docs Menu button into the sub-header bar (former "On this page" slot)
+   so the top-right header remains free for the main site menu icon. */
+@media (max-width: 49.999rem) {
+  [data-has-sidebar] {
+    --fab-mobile-bar-height: 3rem;
+  }
+
+  [data-has-sidebar] .header {
+    padding-inline-end: var(--sl-nav-pad-x) !important;
+  }
+
+  [data-has-sidebar] .main-frame {
+    padding-top: calc(var(--sl-nav-height) + var(--fab-mobile-bar-height)) !important;
+  }
+
+  [data-has-sidebar] .sidebar-pane {
+    inset-block: calc(var(--sl-nav-height) + var(--fab-mobile-bar-height)) 0 !important;
+  }
+
+  html[data-has-sidebar] {
+    scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--fab-mobile-bar-height));
   }
 }

@@ -1,0 +1,38 @@
+---
+title: Customization & Modding
+description: How to expand Fabrica up to 16 servo channels, edit parametric CAD parts, add TPU landing bumpers, and customize routines.
+sidebar:
+  order: 5
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Fabrica is designed to be modified — from panel count and printer bed size to custom grip surfaces and firmware tweaks.
+
+## Scaling up (up to 16 servos)
+
+The PCA9685 PWM driver supports **16 independent servo channels (`0–15`)**, and every frame uses the same dovetail joiner profile:
+
+1. **Print or source extra modules** — add motorized modules for independent bottom/top folds, or follower modules to extend length.
+2. **Plug into open PCA9685 headers** — connect new MG996R servos to unused channels (`2–15`).
+3. **Upgrade the 5 V supply if needed** — `5 V, 5 A` handles 2–4 servos sequentially; for 6+ servos or simultaneous motion, step up to a **5 V, 10 A** supply.
+4. **Update your layout in the app** — open the **Arrangement** tab and map each new panel to its PCA9685 channel.
+
+See [Custom Grid & Module Configurations](../expansion/) for tested layout examples.
+
+## Parametric CAD modifications
+
+All CAD files are written in parametric Python/CAD and exported as editable `.step` files:
+
+- **Smaller printers (180 mm bed):** Adjust `PANEL_SIZE` in `cad-designs/` (see [CAD & Parametric Dimensions](../cad-and-parameters/)) or use the 180 mm variants.
+- **Thicker / stiffer flaps:** Increase flap thickness or infill for heavy garments like hoodies or jeans.
+- **Custom button faceplates:** Edit `interface_panel.step` to add labels, embossed icons, or an OLED cutout.
+
+## Practical hardware mods
+
+- **Silent TPU landing bumpers:** Print small `5 × 14 × 1.5 mm` pads in 95A TPU and glue them into the frame pockets so flaps land quietly.
+- **Non-slip garment grip:** Add thin strips of silicone tape or drawer liner to the flap faces if slick athletic fabrics slide during folds.
+- **Table mounting:** Use the `Ø3.5 mm` corner countersinks on the base frames to screw or clamp the board permanently to a laundry table.
+
+<Aside type="tip" title="Share your mods">
+Built a wall-mounted vertical folder, custom 4 × 4 table, or new garment routine? See [Contribute & License](../contribute-and-license/) to share your build with the community.
+</Aside>

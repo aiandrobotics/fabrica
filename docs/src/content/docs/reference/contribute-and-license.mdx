@@ -1,0 +1,30 @@
+---
+title: Contribute & License
+description: How to contribute CAD improvements, firmware fixes, mobile app features, or documentation updates, plus open-source licensing.
+sidebar:
+  order: 6
+---
+
+Fabrica is an open-source robotics project maintained by **Air Robotics**. Contributions from builders, makers, and engineers are welcome!
+
+## Ways to contribute
+
+- **CAD & 3D print improvements:** Tolerance refinements, support-free geometry tweaks, 180 mm bed layouts, or mounting accessories in `cad-designs/`.
+- **Firmware enhancements:** Motion profile improvements, new BLE GATT features, or diagnostics in `firmware/`.
+- **Documentation & build photos:** Clearer instructions, slicer profiles for additional printers, or troubleshooting fixes in `docs/`.
+- **Bug reports & build logs:** Open an issue on [Fabrica on GitHub](https://github.com/aiandrobotics/fabrica/issues) with your hardware setup, firmware version, and logs/photos.
+
+## Pull request workflow
+
+1. **Fork** the repository at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica).
+2. **Create a branch** for your change (`git checkout -b fix/my-improvement`).
+3. **Verify your changes:**
+   - For docs: `pnpm --dir docs check && pnpm --dir docs build`
+   - For firmware: `idf.py build`
+4. **Open a Pull Request** describing what you changed, why, and how you tested it on hardware (if applicable).
+
+## Open-source license
+
+- Fabrica's source code, firmware, CAD designs, and documentation are released under the project's open-source license in the [GitHub repository](https://github.com/aiandrobotics/fabrica).
+- You are free to build, modify, and share Fabrica for personal, educational, and community use in accordance with the repository license terms.
+- For commercial partnerships, bulk classroom kits, or custom OEM deployments, reach out via [Store, Kits & Support](../store-and-support/).

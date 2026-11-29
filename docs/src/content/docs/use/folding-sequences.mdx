@@ -1,0 +1,42 @@
+---
+title: Folding Sequences & Garment Guide
+description: Standard folding routines for T-shirts, long sleeves, pants, and towels, plus how to record and tune custom sequences.
+sidebar:
+  order: 3
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
+
+## Recommended garment sequences
+
+### 1 · Short-sleeve T-shirt (3 × 2 or 3 × 4)
+1. **Center & smooth:** Lay the T-shirt face-down, collar toward the front/top, with sleeves spread onto the left and right flaps.
+2. **Left fold (`0° → 165° → 0°`):** Folds the left sleeve and side edge inward over the center spine.
+3. **Right fold (`0° → 165° → 0°`):** Folds the right sleeve and side edge inward to match.
+4. **Bottom fold *(3 × 4 or manual)*:** Folds the hem up to finish a neat retail-style rectangle.
+
+### 2 · Long-sleeve shirt or polo
+- Lay sleeves straight out across the outer flaps (or angled slightly downward so cuffs stay inside the panel width).
+- Run **Left → Right** with a slightly longer **hold delay (`+150 ms`)** at `165°` so heavier cotton cuffs crease cleanly before the flap returns.
+
+### 3 · Pants & shorts
+- Fold pants in half lengthwise by hand first if needed, lay along the center + one side flap, and trigger a **single-side + bottom fold** routine assigned to Button 3.
+
+### 4 · Towels & linens
+- Center the towel across the board and run a **Left → Right** half-fold (great for bath towels or pillowcases).
+
+## Creating & saving custom sequences
+
+You can program each of the **4 physical buttons** independently from the AIR Robotics mobile app:
+
+1. Open the **Sequencer** tab while connected over BLE.
+2. Add **steps** in order — pick which motorized panel(s) move, the target angle (usually `165°`), speed, and pause duration before returning to `0°`.
+3. Tap **Test** to preview the motion on the physical robot with a garment on the board.
+4. Assign the finished routine to **Button 1, 2, 3, or 4** and save — it is written to flash (NVS) for instant offline use without your phone.
+
+<Aside type="tip" title="Fabric tips for crisp folds">
+- **Avoid overhanging corners:** Keep sleeves and hems inside the outer edge of the flaps so they don't catch on the frame.
+- **Heavy hoodies / denim:** Reduce motion speed slightly and increase the pause at `165°` so the servo isn't fighting springy fabric too quickly.
+- **Grip:** If slick athletic shirts slide, add thin strips of non-slip drawer liner or silicone tape along the flap surface.
+</Aside>

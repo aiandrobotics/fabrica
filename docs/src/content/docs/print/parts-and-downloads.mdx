@@ -1,12 +1,13 @@
 ---
-title: Parts & Downloads
+title: Parts & Free 3D Downloads (STL / STEP / 3MF)
 description: Every 3D-printable part with quantity, orientation and direct STL/STEP downloads, plus the ready-made slicer project.
 sidebar:
-  order: 1
+  order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import Dl from '@components/Dl.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 3D print the quantities below. Every file is a **direct download** from the repository. STL is for slicing; STEP is for editing in any CAD program.
 
@@ -16,20 +17,20 @@ Download the Bambu Studio / OrcaSlicer project <Dl file="cad-designs/3d-print/fa
 
 ## 3D print list (2-flap reference build)
 
-| Part | Qty | Size (mm) | 3D print orientation | Download |
+| Part | Qty | Size (mm) | 3D print orientation | Preview & Download |
 |---|---|---|---|---|
-| **Motorized frame** | 2 (1 mirrored) | 244 × 220 × 27.2 | Flat, as modeled | <Dl file="cad-designs/exports/motorized_frame.stl" label="STL 5.1 MB" /> <Dl file="cad-designs/exports/motorized_frame.step" label="STEP 0.2 MB" /> |
-| **Motorized flap** | 2 (1 mirrored) | 226 × 219 × 12.8 | On edge, axle vertical | <Dl file="cad-designs/exports/motorized_flap.stl" label="STL 13.2 MB" /> <Dl file="cad-designs/exports/motorized_flap.step" label="STEP 0.6 MB" /> |
-| **Servo drive adapter** | 2 | Ø20 × 25.8 | Axis vertical, flange down | <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL 1.5 MB" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP <0.1 MB" /> |
-| **Servo cover** | 2 (1 mirrored) | see STEP | Flat, largest face down | <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL 1.1 MB" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP <0.1 MB" /> |
-| **Follower frame** | 2 (1 mirrored) | 229 × 220 × 24.4 | Flat, as modeled | <Dl file="cad-designs/exports/follower_frame.stl" label="STL 4.8 MB" /> <Dl file="cad-designs/exports/follower_frame.step" label="STEP 0.1 MB" /> |
-| **Follower flap** | 2 (1 mirrored) | 226 × 219 × 12.8 | On edge, axle vertical | <Dl file="cad-designs/exports/follower_flap.stl" label="STL 15.1 MB" /> <Dl file="cad-designs/exports/follower_flap.step" label="STEP 0.6 MB" /> |
-| **Base module** | 2 | 220 × 220 × 15 | Deck face down | <Dl file="cad-designs/exports/base_module.stl" label="STL 19.1 MB" /> <Dl file="cad-designs/exports/base_module.step" label="STEP 0.7 MB" /> |
-| **Frame joiner** | 7 | 18 × 33.6 × 12 | Standing, 33.6 mm axis up | <Dl file="cad-designs/exports/frame_joiner.stl" label="STL 0.3 MB" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP <0.1 MB" /> |
-| **Drive coupler pin** | 2 | 12.6 × 66 × 12.6 | Standing, long axis up | <Dl file="cad-designs/exports/drive_coupler.stl" label="STL 1.2 MB" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP <0.1 MB" /> |
-| **End pivot pin** | 2 (1 mirrored) | 17.1 × 32.5 × 16 | Standing, long axis up | <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL 0.8 MB" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP <0.1 MB" /> |
-| **Interface case** | 1 | 140 × 141.8 × 45 | Floor down, open top up | <Dl file="cad-designs/exports/interface_case.stl" label="STL 7.0 MB" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP 0.3 MB" /> |
-| **Interface panel** | 1 | 140 × 120 × 3 | Button face down | <Dl file="cad-designs/exports/interface_panel.stl" label="STL 3.6 MB" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP 0.2 MB" /> |
+| **Motorized frame** | 2 (1 mirrored) | 244 × 220 × 27.2 | Flat, as modeled | <View3DButton model="/models/motorized_frame.stl" title="Motorized Frame" /> <Dl file="cad-designs/exports/motorized_frame.stl" label="STL 5.1 MB" /> <Dl file="cad-designs/exports/motorized_frame.step" label="STEP 0.2 MB" /> |
+| **Motorized flap** | 2 (1 mirrored) | 226 × 219 × 12.8 | On edge, axle vertical | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" label="STL 13.2 MB" /> <Dl file="cad-designs/exports/motorized_flap.step" label="STEP 0.6 MB" /> |
+| **Servo drive adapter** | 2 | Ø20 × 25.8 | Axis vertical, flange down | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL 1.5 MB" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP <0.1 MB" /> |
+| **Servo cover** | 2 (1 mirrored) | see STEP | Flat, largest face down | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL 1.1 MB" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP <0.1 MB" /> |
+| **Follower frame** | 2 (1 mirrored) | 229 × 220 × 24.4 | Flat, as modeled | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" label="STL 4.8 MB" /> <Dl file="cad-designs/exports/follower_frame.step" label="STEP 0.1 MB" /> |
+| **Follower flap** | 2 (1 mirrored) | 226 × 219 × 12.8 | On edge, axle vertical | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" label="STL 15.1 MB" /> <Dl file="cad-designs/exports/follower_flap.step" label="STEP 0.6 MB" /> |
+| **Base module** | 2 | 220 × 220 × 15 | Deck face down | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" label="STL 19.1 MB" /> <Dl file="cad-designs/exports/base_module.step" label="STEP 0.7 MB" /> |
+| **Frame joiner** | 7 | 18 × 33.6 × 12 | Standing, 33.6 mm axis up | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" label="STL 0.3 MB" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP <0.1 MB" /> |
+| **Drive coupler pin** | 2 | 12.6 × 66 × 12.6 | Standing, long axis up | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" label="STL 1.2 MB" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP <0.1 MB" /> |
+| **End pivot pin** | 2 (1 mirrored) | 17.1 × 32.5 × 16 | Standing, long axis up | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL 0.8 MB" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP <0.1 MB" /> |
+| **Interface case** | 1 | 140 × 141.8 × 45 | Floor down, open top up | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" label="STL 7.0 MB" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP 0.3 MB" /> |
+| **Interface panel** | 1 | 140 × 120 × 3 | Button face down | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" label="STL 3.6 MB" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP 0.2 MB" /> |
 
 **Total: 24 3D-printed parts across 12 designs.**
 
@@ -84,6 +85,6 @@ It does **not** include the servo adapter, servo cover, interface case or interf
 
 <Aside type="note">Full-assembly STL meshes (340 MB) exceed GitHub limits and are not published. Regenerate them locally with `python3 export_all.py` ([CAD & parameters](../../reference/cad-and-parameters/)).</Aside>
 
-## Material used
+## Filament needed
 
-Solid CAD volumes (cm³): motorized frame 182, motorized flap 94, follower frame 156, follower flap 109, base module 191, interface case 111, interface panel 36, joiner 4.2, coupler 5.9, pin 3.1, adapter 2.8, cover 10.8. At 15 % infill and 2 walls expect **about 1.3–1.8 kg** of filament in total for the reference build.
+At **15% infill and 2 walls**, the full 24-part reference build uses **about 1.3–1.8 kg of filament** — plan for **two 1 kg spools of PLA**.

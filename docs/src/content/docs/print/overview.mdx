@@ -1,0 +1,50 @@
+---
+title: 3D Printing Overview
+description: What you will 3D print, how the 4 modular units fit together, PLA vs. PETG material choice, and a clear 3-step print workflow.
+sidebar:
+  order: 1
+---
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+In this section, you will 3D-print and prepare all **24 structural parts** for your Fabrica cloth folding robot (**about 1.3–1.8 kg of filament**, or two 1 kg spools). No supports are needed — every part is designed to print cleanly on a standard FDM printer.
+
+Fabrica is built from **four modular units** that lock together with sliding dovetails. Because the controller supports **up to 16 motorized channels**, you can start with the standard 2-flap build and print extra modules later to fold larger garments.
+
+<Img src="cad/3d-overview.png" caption="Example layout: motorized modules (red), follower modules (orange), base modules (green), and the front interface module." />
+
+## What you will print (the 4 modules)
+
+<CardGrid>
+  <Card title="1. Motorized Module" icon="setting">
+    Active servo-driven folding unit: `motorized_frame`, `motorized_flap`, `motorized_servo_adapter`, `motorized_servo_cover`, and `end_pivot_pin`.
+  </Card>
+  <Card title="2. Follower Module" icon="puzzle">
+    Passive hinged panel coupled to a motorized flap with a `drive_coupler` pin — doubles folding length without extra servos.
+  </Card>
+  <Card title="3. Base Module & Joiners" icon="approve-check">
+    Stationary center panels (`base_module`) where the garment rests, locked together with drop-in `frame_joiner` dovetails.
+  </Card>
+  <Card title="4. Interface Module" icon="laptop">
+    Front control box (`interface_case` + `interface_panel`) housing the ESP32-S3, PCA9685, power board, 4 buttons, and status LED.
+  </Card>
+</CardGrid>
+
+## Material selection: PLA vs. PETG
+
+| Feature | PLA *(Recommended)* | PETG *(Alternative)* |
+|---|---|---|
+| **Printability** | Easy to print, minimal warping | Moderate; needs higher bed/nozzle temps (`230–250 °C`) |
+| **Fit & accuracy** | Very crisp dovetails & `Ø12.8 mm` axles | Slightly more stringing around small sockets |
+| **Strength & heat** | Plenty strong for room-temperature folding | Higher impact resistance and heat tolerance |
+| **Typical cost** | ~\$15–\$25 / kg | ~\$20–\$30 / kg |
+
+## How to print everything in 3 steps
+
+1. **[Parts & Free 3D Downloads](../parts-and-downloads/)** — Download the ready-to-slice `.3mf` project (or individual `.stl` files) and check the exact part quantities and **Mirror → X** list.
+2. **[3D Print Settings & Slicing](../settings-and-slicing/)** — Use `0.20 mm` layers, `2 walls`, `15%` infill, **no supports**, and a **5 mm brim** for tall flaps.
+3. **[Clean-up & Fit Check](../post-processing/)** — Trim brims, test that pins, joiners, and servos fit smoothly, and label every mirrored part **L** or **R** before assembly.
+
+<Aside type="tip" title="No 3D printer?">
+You can buy pre-printed **3D Parts Kits** from the [AIR Robotics Store](/store/), or upload the [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.2 mm layers, 15% infill, 2 walls**).
+</Aside>

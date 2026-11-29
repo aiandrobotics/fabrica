@@ -12,10 +12,12 @@
   "dependencies": {
     "@air-robotics/docs-theme": "github:aiandrobotics/air-robotics-website#main&path:packages/theme",
     "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
     "typescript": "^5.8.2"
   }
 }

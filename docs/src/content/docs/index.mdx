@@ -3,60 +3,57 @@ title: Build Fabrica
 description: Build the open-source Fabrica cloth folding robot end to end — parts, 3D printing, electronics, firmware, assembly, app and first fold.
 sidebar:
   order: 1
+prev: false
+next:
+  link: /plan/overview/
+  label: What You Are Building
 ---
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import StepFlow from '@components/StepFlow.astro';
 
-**Fabrica** is an open-source cloth folding robot. A grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. Tap a button (or use the phone app) and it folds a garment per programmed buttons.
+**Fabrica** is an open-source cloth folding robot. A modular grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. **Configure your own grid** — snap together any panel layout (up to 16 motorized channels), set up your arrangement in the phone app, and program each of the **4 physical buttons** with its own folding routine (or trigger them from the app).
 
 <Img src="cad/3d-overview.png" caption="Fabrica 3 × 4 modular grid (6 motorized panels, 4 follower panels, 2 base panels, and Interface & Control)." />
 
-This documentation is written for the **3 × 4 grid with 6 motorized panels** shown above. Because every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**, you can configure the panels in **any grid format or custom motorized layout** to fit your garments (and configure your exact layout in the mobile app's **Arrangement** tab).
-
-This guide takes you from an empty desk to a working robot. **You don't need every step** — if you bought pre-3D-printed parts, a pre-flashed electronics kit, or a complete kit, skip the steps already done for you:
-
-| Build path | What you have | Steps to follow |
-|---|---|---|
-| **Complete DIY** | Sourcing & 3D printing everything yourself | **1 → 2 → 3 → 4 → 5 → 6 → 7** |
-| **3D Parts Kit** | Pre-3D-printed parts; sourcing electronics yourself | **1 → 3 → 4 → 5 → 6 → 7** |
-| **Electronics Kit** | Pre-wired/flashed electronics; 3D printing parts yourself | **1 → 2 → 5 → 6 → 7** |
-| **Complete Kit (Builder)** | All parts 3D printed, electronics wired & flashed | **1 → 5 → 6 → 7** |
+This guide walks through the **3 × 4 grid with 6 motorized panels** shown above, but you are not locked into one layout. Every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**, so you can build **any grid size or custom motorized layout** to fit your garments — see [Custom Grid & Module Configurations](./reference/expansion/) and set your exact layout in the mobile app's **Arrangement** tab.
 
 ## Build steps
+
+*You may not need every step — see [Choose your path](#choose-your-path) below if you are using a kit.*
 
 <div class="fab-grid-3col">
 <CardGrid>
   <LinkCard title="1 · Plan" description="Understand the robot, gather tools, and order parts." href="./plan/overview/" />
   <LinkCard title="2 · 3D Print" description="3D print the parts with verified settings and fit checks." href="./print/parts-and-downloads/" />
   <LinkCard title="3 · Build Electronics" description="Power board, ESP32-S3 + PCA9685 wiring, buttons and LED." href="./electronics/overview/" />
-  <LinkCard title="4 · Firmware" description="Flash ESP-IDF firmware and bench-zero your servos before assembly." href="./firmware/setup/" />
-  <LinkCard title="5 · Assemble" description="Build wings, lock the 3 × 2 grid, dock the interface case." href="./assemble/prepare/" />
-  <LinkCard title="6 · Mobile App" description="Install the AIR Robotics app, pair over BLE, build routines." href="./app/install/" />
+  <LinkCard title="4 · Firmware" description="Dual-core FreeRTOS C firmware — flash the ESP32-S3 and bench-zero your servos." href="./firmware/setup/" />
+  <LinkCard title="5 · Assemble" description="Build wings, lock your custom grid, dock the interface case." href="./assemble/prepare/" />
+  <LinkCard title="6 · Mobile App" description="Install the AIR Robotics app, pair your Fabrica over BLE, and program routines." href="./app/install/" />
   <LinkCard title="7 · Calibrate & Fold" description="Verify 0°/165° angles and run your first garment fold." href="./use/calibration/" />
 </CardGrid>
 </div>
 
-## Quick links
+## Choose your path
 
-<div class="fab-grid-3col">
-<CardGrid>
-  <LinkCard title="Bill of Materials" description="Exact part specs, quantities, and store links." href="./plan/bom/" />
-  <LinkCard title="STL & STEP Downloads" description="Direct downloads for all 12 CAD parts and 3MF plates." href="./print/parts-and-downloads/" />
-  <LinkCard title="Pinout & Limits" description="ESP32-S3 GPIOs, PCA9685 channels, and PWM timings." href="./reference/pinout/" />
-  <LinkCard title="BLE Protocol" description="FAB0–FAB3 GATT UUIDs, opcodes, and 31-byte telemetry." href="./app/ble-protocol/" />
-  <LinkCard title="Troubleshooting" description="Fast fixes for power, mechanical, flash, and BLE issues." href="./reference/troubleshooting/" />
-</CardGrid>
-</div>
+**You don't need every step** — if you bought pre-3D-printed parts, a pre-flashed electronics kit, or a complete kit (see [Store, Kits & Support](./reference/store-and-support/)), follow only the steps for your path:
+
+| Build path | What you have | Steps to follow |
+|---|---|---|
+| **Complete DIY** | Sourcing & 3D printing everything yourself | <StepFlow steps={[1,2,3,4,5,6,7]} /> |
+| **3D Parts Kit** | Pre-3D-printed parts; sourcing electronics yourself | <StepFlow steps={[1,3,4,5,6,7]} /> |
+| **Electronics Kit** | Pre-wired/flashed electronics; 3D printing parts yourself | <StepFlow steps={[1,2,5,6,7]} /> |
+| **Complete Kit (Builder)** | All parts 3D printed, electronics wired & flashed | <StepFlow steps={[1,5,6,7]} /> |
 
 ## At a glance
 
 | | |
 |---|---|
-| **Cost** | about \$100–\$130 (two servos) |
-| **3D print time** | roughly 60–100 h on a 256 mm printer (slice to confirm) |
-| **Assembly time** | 1 weekend (4–6 h) after 3D printing |
-| **Skill** | basic soldering, 3D printing, hand tools |
-| **Footprint** | 680 × 450 mm folding surface + 140 mm control case |
-| **Controller** | ESP32-S3-DevKitC-1, PCA9685, ESP-IDF firmware |
-| **Control** | 4 physical buttons + Bluetooth LE app |
+| **Skills Learned** | Soldering & power electronics, I²C & servo wiring, 3D printing & mechanical assembly, embedded C / FreeRTOS (ESP-IDF), Bluetooth LE (GATT), and Flutter mobile app setup |
+| **Cost** | \$80–\$150+ depending on your grid & kit choice |
+| **3D Printed Parts** | Pre-3D-printed kit, print service, or DIY (`256 mm` / `180 mm` bed) |
+| **Build Time** | 4–6 h electronics & assembly (plus ~2–4 days if 3D printing yourself) |
+| **Power** | `5 V DC` regulated external supply (`5 A–20 A` depending on servo count) |
+| **Controller** | ESP32-S3-DevKitC-1, PCA9685 (up to 16 servos), ESP-IDF firmware |
+| **Control** | 4 programmable physical buttons + Bluetooth LE mobile app |
 | **License** | MIT — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |

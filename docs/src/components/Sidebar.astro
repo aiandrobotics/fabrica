@@ -1,0 +1,19 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default />
+
+<script is:inline>
+  function syncCurrentSidebarSection() {
+    try {
+      sessionStorage.removeItem('sl-sidebar-state');
+    } catch {}
+    document.querySelectorAll('#starlight__sidebar details').forEach((details) => {
+      details.open = Boolean(details.querySelector('[aria-current="page"]'));
+    });
+  }
+
+  syncCurrentSidebarSection();
+  document.addEventListener('astro:after-swap', syncCurrentSidebarSection);
+</script>

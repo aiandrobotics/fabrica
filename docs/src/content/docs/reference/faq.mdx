@@ -1,0 +1,47 @@
+---
+title: Frequently Asked Questions (FAQ)
+description: Answers to common questions about building, 3D printing, wiring, powering, and using Fabrica.
+sidebar:
+  order: 7
+---
+
+## General
+
+**Do I need to own a 3D printer to build Fabrica?**
+No. You can 3D-print the parts yourself, order them from a local or online 3D printing service using our free `.stl` / `.step` files, or buy pre-printed parts and kits from the [AIR Robotics Store](/store/).
+
+**How long does a full build take?**
+Printing all 24 parts for the 3 × 2 starter build takes roughly **2–3 days** of printer time (mostly unattended). Soldering, flashing firmware, mechanical assembly, and calibration take about **4–6 hours** of hands-on work.
+
+**What garments can Fabrica fold?**
+The 3 × 2 starter build folds T-shirts, polo shirts, tank tops, and light sweaters cleanly. Expanding to a **3 × 4** or custom grid handles larger shirts, hoodies, pants, and towels.
+
+## Technical & Hardware
+
+**Why ESP32-S3 + PCA9685 instead of driving servos directly?**
+The PCA9685 generates rock-steady 50 Hz hardware PWM for up to **16 servos** over just two I²C wires (`SDA`/`SCL`), while the dual-core ESP32-S3 handles BLE communication and smooth motion interpolation without timing jitter.
+
+**Can I use SG90 or smaller micro-servos instead of MG996R?**
+No — micro-servos lack the torque and metal gears needed to lift 220 mm flaps and fabric reliably. Stick with **MG996R** (or equivalent standard-size `~10 kg·cm` metal-gear 180° servos).
+
+**Why is a 5 V, ≥ 5 A power supply required?**
+MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold.
+
+## Usage & App
+
+**Does Fabrica work without my phone after setup?**
+Yes. Once you save routines in the AIR Robotics app, they are stored in the ESP32-S3's flash memory (NVS) and run offline at the press of any of the **4 physical buttons**.
+
+**Can I change the grid size later?**
+Yes. Every module snaps together with dovetail joiners. Print additional motorized or follower modules, plug new servos into open PCA9685 channels, and update your layout in the app's **Arrangement** tab.
+
+## Common Issues
+
+**A servo twitches or resets the board when a flap moves.**
+Check your 5 V power supply rating (`≥ 3 A`) and verify the `2200 µF` capacitors on the power distribution board are soldered with correct polarity.
+
+**A flap hits the frame or stops short of 165°.**
+The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn, run bench-zero in firmware/calibration, and re-seat the horn with the flap resting flat.
+
+**The mobile app can't find Fabrica over Bluetooth.**
+Make sure Bluetooth and Location/Nearby Devices permissions are enabled on your phone, power-cycle the robot, and confirm no other phone is currently connected to it over BLE.

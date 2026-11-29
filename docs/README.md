@@ -25,6 +25,13 @@ pnpm -v
 
 You can run commands from inside `docs/` or directly from the repository root using `pnpm --dir docs`.
 
+From root
+```bash
+pnpm --dir docs install & pnpm --dir docs dev
+```
+
+
+
 ### 1. Install Dependencies
 
 ```bash

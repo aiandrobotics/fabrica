@@ -29,10 +29,18 @@ if (!hit) {
 </figure>
 
 <style>
-  .fab-figure { margin: 1.5rem 0; }
+  .fab-figure {
+    margin: 1.5rem 0;
+    max-width: min(100%, 50rem);
+  }
   .fab-figure :global(img) {
-    width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
     height: auto;
+    max-height: clamp(16rem, 58vh, 34rem);
+    margin-inline: auto;
+    object-fit: contain;
     border-radius: 0.85rem;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
   }

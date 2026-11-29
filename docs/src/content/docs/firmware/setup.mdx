@@ -10,7 +10,15 @@ import { Aside } from '@astrojs/starlight/components';
 If your ESP32-S3 came pre-flashed and your servos are already zeroed, skip ahead to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
-Fabrica's firmware is written in C on **ESP-IDF** using dual-core FreeRTOS. You compile and flash it from your computer using a USB-C **data** cable.
+Fabrica runs custom **C / FreeRTOS** firmware (built on **ESP-IDF**) located in `firmware/main/`. It splits real-time servo actuation and wireless/UI handling across both ESP32-S3 cores:
+
+| Core | Module (`firmware/main/`) | What it does |
+|---|---|---|
+| **Core 0** | `motion.c`, `pca9685.c`, `state_machine.c` | 50 Hz PWM servo trajectories (`0° → 165° → 30° → 0°` soft-landing), parallel dual-motor sweeps, `<50 ms` E-Stop abort, PCA9685 I²C driver |
+| **Core 1** | `buttons.c`, `led.c`, `storage.c` | 50 ms debounced 4-button gestures, non-blocking status LED patterns, NVS flash presets with IEEE 802.3 CRC32 verification |
+| **Core 1 (BLE)** | `ble_transport.c`, `remote_cmd.c`, `telemetry.c` | Apache NimBLE `FAB0–FAB3` GATT server, opcode dispatcher, 10 Hz active / 1 Hz idle telemetry streaming |
+
+You compile and flash this firmware from your computer using a USB-C **data** cable.
 
 ## 1. Clone the repository
 

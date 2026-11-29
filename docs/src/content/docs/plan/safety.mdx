@@ -1,0 +1,72 @@
+---
+title: Safety Guidelines & Legal Notice
+description: Legal notice, liability release, electrical/fire safety, mechanical pinch hazards, 3D-printing safety, and emergency procedures for Fabrica.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="danger" title="Safety first">
+Read all safety guidelines and the legal notice below before starting your build. Improper assembly, wiring, or operation can result in electrical damage, burns, fire, or mechanical injury.
+</Aside>
+
+## Legal notice and liability release
+
+**READ THIS BEFORE PROCEEDING. BY USING THESE PLANS, YOU ACCEPT ALL RISK.**
+
+Fabrica is an **experimental DIY robotics project** — it is not a certified consumer appliance. By building, modifying, or operating this device, you acknowledge and agree to the following terms:
+
+- **Total Assumption of Risk:** You assume 100% responsibility for any consequences arising from the assembly or use of this project, including fire, property damage, personal injury, or electrical shock.
+- **"AS-IS" Status:** This documentation, CAD geometry, firmware, and software are provided **"AS-IS"** without warranties of any kind. The creators do not guarantee that instructions are error-free or safe for your specific implementation.
+- **Indemnification:** You agree to indemnify and hold harmless the authors, contributors, and associated entities from any claims, damages, or legal fees resulting from your use of these materials.
+- **No Professional Advice:** This guide is for educational and maker purposes and does not replace professional electrical or mechanical engineering advice. If you are uncomfortable working with soldering irons, power supplies, or moving mechanisms, stop now.
+- **Not for Kids / 18+ Recommended:** Fabrica is **not a toy and is not intended for children**. It is intended for builders **18 years and older** (minors must only assemble, wire, or operate it under **direct adult supervision**). It contains high-torque metal-gear servos, pinch points, small fasteners, and powered electronics — keep it out of reach of young children and pets.
+
+## Fire & electrical safety
+
+### Fire prevention
+- **Never leave the robot unattended** while powered on. Unplug the 5 V supply when not in use.
+- **Stalled servos:** If a flap is blocked by a jammed garment or misaligned horn, an MG996R servo can draw `1.5–2.5 A` continuously, generating enough heat to melt 3D-printed PLA/PETG or start a fire. Trigger the Emergency Stop immediately if a flap stalls.
+- **Work surface:** Operate only on a stable, dry, non-conductive, heat-resistant surface — never on carpet, bedding, paper, or bare metal tables.
+- **Allow cooling:** Servos and the power board warm up during extended sessions; let them cool between long batches.
+
+### Power supply & wiring safety
+- **Disconnect power** before making or changing any wiring connections.
+- **Never power servos from the ESP32-S3:** Servo power must come strictly from the external **5 V, ≥ 5 A** supply via the [Power Board](../../electronics/power-board/).
+- **Check polarity with a multimeter** before plugging in the barrel jack (center-positive `5.5 × 2.1 mm`). Reversed polarity can permanently destroy the ESP32-S3 and PCA9685.
+- **Use a certified supply:** Choose a UL/CE-listed regulated 5 V supply with overcurrent and short-circuit protection.
+- **Common ground & wire gauge:** Keep a shared ground across the power board, PCA9685, and ESP32-S3. Use **16–18 AWG** wire for the 5 V servo power bus and **22–24 AWG** for signal lines.
+- **Insulate & strain-relieve:** Cover exposed solder joints with heat-shrink tubing and route servo cables clear of moving hinges.
+
+### Soldering safety
+- Solder only in a well-ventilated workspace and avoid inhaling flux fumes.
+- Always rest a hot iron in a weighted stand and unplug it immediately after finishing.
+- Wear safety glasses when trimming component leads or desoldering, and **wash hands thoroughly** after handling solder.
+
+## Mechanical & pinch-point safety
+
+<Aside type="caution" title="Moving parts & emergency stop">
+Each flap sweeps `0° → 165°` in under a second with ~10 kg·cm metal-gear servo torque. **Keep hands, fingers, hair, jewelry, and loose sleeves clear** while powered. Tapping **any button** during motion triggers an immediate Emergency Stop (`< 50 ms`).
+</Aside>
+
+- **Zero servos before assembly:** Always flash firmware and bench-zero servos to `0°` *before* bolting on servo horns and flaps.
+- **Do not force flaps by hand:** Never back-drive a connected servo or force a flap past its `0°–165°` range.
+- **Watch hinge & dovetail pinch points:** Never reach into the hinge line or frame seams while a routine is active, and verify all fasteners are snug before powering on.
+- **Clear garments first:** Remove belts, heavy metal buckles, or large zippers that can snag or jam a flap mid-fold.
+
+## Operation & environment safety
+
+- **Dry, stable placement:** Place the board on a flat, non-conductive surface away from table edges, water, wet laundry, or steam irons.
+- **Test new routines safely:** Test custom sequences with an everyday T-shirt first and watch the first few cycles closely.
+- **Proper shutdown:** Wait for all flaps to return to their `0°` home position before unplugging the 5 V supply.
+
+## 3D printing & tool safety
+
+- Print in a ventilated room and never touch the heated nozzle (`200–250 °C`) or build plate (`55–80 °C`) during or right after a print.
+- Keep a smoke detector nearby for multi-hour prints.
+- Wear eye protection and **cut away from yourself** when removing brims, supports, or cleaning holes with hobby knives and flush cutters.
+
+## Emergency procedures
+
+- **Smoke, sparks, or burning smell:** Unplug the 5 V power supply from the wall/barrel jack immediately. Do not touch hot servos or boards until cooled.
+- **Jammed flap or finger pinch:** Tap any front button to latch Emergency Stop, then unplug the 5 V supply before clearing the jam.
