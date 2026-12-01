@@ -1,0 +1,37 @@
+---
+title: Interface Module
+description: Unique parts, 3D previews, print orientation, and sub-assembly instructions for the Interface Enclosure.
+sidebar:
+  order: 7
+---
+import { Aside } from '@astrojs/starlight/components';
+import Dl from '@components/Dl.astro';
+import ModelViewer from '@components/ModelViewer.astro';
+import View3DButton from '@components/View3DButton.astro';
+
+The **Interface Module** houses the **ESP32-S3**, **PCA9685**, **power distribution board**, **4 × 16 mm push buttons**, and **5 mm status LED**, and docks onto any open outer dovetail pocket on a `base_module`. You only need **1 Interface Module** regardless of your grid size.
+
+## 1 · Unique parts, 3D previews & downloads
+
+| Part | Qty | Orientation | Preview & Download |
+|---|---|---|---|
+| **Interface case** (`interface_case`) | 1 | Floor down, open top up | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" label="STL" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP" /> |
+| **Interface panel** (`interface_panel`) | 1 | Button face down | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" label="STL" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP" /> |
+
+<ModelViewer src="/models/interface_case.stl" title="Interface Case" height="320px" />
+
+## 2 · Printing & clean-up notes
+
+1. **Print the enclosure:** Print `interface_case` with the floor flat on the build plate and open top facing up (`0.20 mm` layer height, `2` walls, `15%` infill).
+2. **Print the faceplate:** Print `interface_panel` **button face down** for a clean textured finish on the top control surface.
+3. **Check cutouts:** Test-fit one `16 mm` push button into the panel holes and confirm the USB-C programming cutout on `interface_case` is clear.
+
+## 3 · Module sub-assembly
+
+1. **Mount panel controls:** Install the **4 × 16 mm push buttons** and the **5 mm status LED** (wired with its `220 Ω` resistor) into `interface_panel`.
+2. **Mount internal boards:** Seat the **power distribution board** on the left bay M3 standoffs (`4 × M3 × 8 mm` screws), press the **ESP32-S3** into the front-right cradle (USB-C facing the front cutout), and bolt the **PCA9685** onto the rear-right standoffs (`4 × M2.5 × 6 mm` screws) with its 16 servo headers facing the rear wire slots.
+3. **Complete internal wiring:** Connect the I²C, power, button, and LED wires (see [3 · Build Electronics](../../electronics/overview/)).
+
+<Aside type="tip" title="Leave the lid open until final assembly">
+Wait to snap `interface_panel` shut until you have docked the case to your grid and plugged all servo cables into the PCA9685 in **[5 · Assemble → Final Wiring & Power-On](../../assemble/final-wiring-and-poweron/)**.
+</Aside>

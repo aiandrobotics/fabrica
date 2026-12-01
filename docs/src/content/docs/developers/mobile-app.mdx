@@ -1,0 +1,52 @@
+---
+title: Mobile App (air-robotics-app)
+description: Where the mobile app source code lives, how to set it up locally, and how it syncs with the firmware BLE protocol.
+sidebar:
+  order: 4
+---
+import { Aside } from '@astrojs/starlight/components';
+
+The companion mobile application source code is maintained in a dedicated repository: **[aiandrobotics/air-robotics-app](https://github.com/aiandrobotics/air-robotics-app)**.
+
+In this `fabrica` repository, `mobile-app/README.md` serves as the **BLE integration and wire-protocol specification** shared between the firmware and the app.
+
+## Setup & running locally
+
+Clone the companion app repository and follow its platform setup:
+
+```bash
+git clone https://github.com/aiandrobotics/air-robotics-app.git
+cd air-robotics-app
+```
+
+Follow the `README.md` in `air-robotics-app` for Flutter/Dart SDK setup, installing dependencies (`flutter pub get`), and running on a physical iOS or Android device (a physical device is required for Bluetooth Low Energy testing):
+
+```bash
+flutter pub get
+flutter run
+```
+
+Before opening a PR in `air-robotics-app`, run static analysis and tests:
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Firmware ↔ App protocol contract
+
+Any change to BLE characteristics or opcodes must stay in sync across:
+
+1. `firmware/main/ble_transport.c`, `remote_cmd.c`, `telemetry.c`, and `command.h`
+2. `mobile-app/README.md` and `docs/src/content/docs/app/ble-protocol.mdx`
+3. The BLE client layer in `air-robotics-app`
+
+### Quick protocol summary (`FAB0`)
+
+- **`FAB1` (Control Point)**: Write opcodes `0x00`–`0x1F` (run preset, raw sequence preview, stop, E-Stop, save button, jog servo, identify, telemetry toggle, factory reset).
+- **`FAB2` (Telemetry)**: 31-byte packed notifications (`10 Hz` active / `1 Hz` idle) with angles `CH 0`–`CH 15`, step progress, and LED state.
+- **`FAB3` (Button Table)**: 212-byte (`4 × 53 B`) read/write/notify configuration for physical Buttons 1–4.
+
+<Aside type="tip" title="Testing firmware BLE changes without the app">
+You can inspect and write `FAB0`–`FAB3` characteristics directly using **nRF Connect** (iOS/Android) during firmware development.
+</Aside>

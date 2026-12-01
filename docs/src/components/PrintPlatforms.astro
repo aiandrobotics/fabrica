@@ -1,0 +1,92 @@
+---
+interface Platform {
+  name: string;
+  subtitle: string;
+  href: string;
+  image: string;
+  cta: string;
+}
+
+const platforms: Platform[] = [
+  {
+    name: 'Bambu Lab MakerWorld',
+    subtitle: 'Print directly in Bambu Studio & Bambu Handy.',
+    href: 'https://makerworld.com/',
+    image: '/platforms/bambu-makerworld.svg',
+    cta: 'Open on MakerWorld →',
+  },
+  {
+    name: 'Creality Cloud',
+    subtitle: 'Cloud slicing and ready-to-print profiles for Creality printers.',
+    href: 'https://www.crealitycloud.com/',
+    image: '/platforms/creality-cloud.svg',
+    cta: 'Open on Creality Cloud →',
+  },
+  {
+    name: 'Prusa Printables',
+    subtitle: 'Verified STL files and print guides for PrusaSlicer and Prusa printers.',
+    href: 'https://www.printables.com/',
+    image: '/platforms/prusa-printables.svg',
+    cta: 'Open on Printables →',
+  },
+];
+---
+
+<div class="print-platforms-grid not-content">
+  {
+    platforms.map((p) => (
+      <a class="print-platform-card" href={p.href} target="_blank" rel="noopener noreferrer">
+        <img class="print-platform-logo" src={p.image} alt={p.name} width="220" height="56" loading="lazy" />
+        <p class="print-platform-desc">{p.subtitle}</p>
+        <span class="print-platform-cta">{p.cta}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .print-platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .print-platform-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.65rem;
+    background: var(--sl-color-bg-nav);
+    text-decoration: none;
+    color: var(--sl-color-text);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .print-platform-card:hover {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-2px);
+  }
+
+  .print-platform-logo {
+    width: 190px;
+    height: auto;
+    display: block;
+  }
+
+  .print-platform-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--sl-color-gray-2);
+    flex: 1;
+  }
+
+  .print-platform-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+</style>

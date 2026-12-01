@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none" role="img" aria-label="Prusa Printables">
+  <rect x="2" y="6" width="44" height="44" rx="10" fill="#FA6831" fill-opacity="0.14" stroke="#FA6831" stroke-width="2"/>
+  <polygon points="24,14 35,20.5 35,33.5 24,40 13,33.5 13,20.5" stroke="#FA6831" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M21 22h4.5a3.5 3.5 0 0 1 0 7H21v5" stroke="#FA6831" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#64748b">Prusa</text>
+  <text x="58" y="43" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#FA6831">Printables</text>
+</svg>

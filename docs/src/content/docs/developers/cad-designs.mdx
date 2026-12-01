@@ -1,0 +1,47 @@
+---
+title: CAD Designs (cad-designs/)
+description: Set up FreeCAD and Python to modify parametric parts, regenerate STL/STEP exports, and inspect assemblies.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+
+All mechanical parts in `cad-designs/` are defined as **parametric Python scripts for FreeCAD** driven by a single shared configuration file: `cad-designs/params.py`.
+
+## Prerequisites
+
+- **FreeCAD** (`freecadcmd` / `FreeCADCmd` CLI and `freecad` GUI)
+- **Python 3** (used by `export_all.py`)
+
+If FreeCAD is installed in a non-standard location, export `FREECAD_CMD` and `FREECAD_GUI` before running scripts.
+
+## Key files
+
+- `cad-designs/params.py` — Master parametric dimensions, tolerances, servo pocket geometry, and scale factors.
+- Part generators: `motorized_frame.py`, `motorized_flap.py`, `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `follower_frame.py`, `follower_flap.py`, `base_module.py`, `frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`, `interface_case.py`, `interface_panel.py`.
+- Assembly scripts: `motorized_assembly.py`, `follower_assembly.py`, `interface_assembly.py`, `assembly.py`.
+- `cad-designs/export_all.py` — Batch exporter for STL/STEP outputs into `cad-designs/exports/`.
+
+## How to run
+
+Run commands from inside `cad-designs/` using `run.sh`:
+
+```bash
+cd cad-designs
+
+# Run a single part script headlessly
+./run.sh motorized_frame.py
+
+# Regenerate all STL/STEP part exports
+./run.sh export_all
+
+# Build the full assembly
+./run.sh assembly
+
+# Open an exported STEP model in the FreeCAD GUI
+./run.sh open assembly
+```
+
+<Aside type="tip" title="Modifying params.py">
+Whenever you change a shared tolerance or dimension in `params.py`, run `./run.sh export_all` and `./run.sh assembly`, then inspect the mating clearances in the FreeCAD GUI before committing.
+</Aside>

@@ -52,8 +52,26 @@ import Default from '@astrojs/starlight/components/Header.astro';
     sync();
   }
 
+  function enforceExternalLinksNewTab() {
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+      try {
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    });
+  }
+
   initSidebarToggle();
-  document.addEventListener('astro:after-swap', initSidebarToggle);
+  enforceExternalLinksNewTab();
+  document.addEventListener('astro:after-swap', () => {
+    initSidebarToggle();
+    enforceExternalLinksNewTab();
+  });
 </script>
 
 <style>

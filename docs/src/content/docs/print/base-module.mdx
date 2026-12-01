@@ -1,0 +1,33 @@
+---
+title: Base Module & Joiners
+description: Unique parts, 3D previews, print orientation, and preparation for Base Modules and Frame Joiners.
+sidebar:
+  order: 6
+---
+import Dl from '@components/Dl.astro';
+import ModelViewer from '@components/ModelViewer.astro';
+import View3DButton from '@components/View3DButton.astro';
+
+**Base Modules** form the stationary center surface where the garment rests, while drop-in dovetail **Frame Joiners** lock all adjacent frames (base, motorized, and follower) into a single rigid board.
+
+## 1 · Unique parts, 3D previews & downloads
+
+| Part | Where used | Orientation | Preview & Download |
+|---|---|---|---|
+| **Base module** (`base_module`) | 1 per center grid cell | Deck face down | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" label="STL" /> <Dl file="cad-designs/exports/base_module.step" label="STEP" /> |
+| **Frame joiner** (`frame_joiner`) | 1 per shared edge between adjacent modules | Standing, long axis up | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" label="STL" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP" /> |
+
+<ModelViewer src="/models/base_module.stl" title="Base Module" height="320px" />
+
+## 2 · Printing & fit-check notes
+
+1. **Print a test joiner first:** Before printing a batch of `frame_joiner` bridges, print **1 × `frame_joiner`** standing vertically and test-fit it into a frame's dovetail pocket. It should drop in with firm hand pressure.
+2. **Keep `0 mm` XY compensation:** Use the standard `0.20 mm` profile with `0 mm` XY contour compensation (see [Print Settings & Slicing](../settings-and-slicing/)).
+3. **Print the base modules:** Print `base_module` **deck face down** on a clean PEI sheet for a flat, snag-free garment surface (`15%` infill, `2` walls).
+
+## 3 · Module preparation
+
+1. **Clean dovetail pockets:** Scrape off any brim or corner blobs inside the dovetail sockets with a hobby knife or needle file.
+2. **Add optional rubber feet:** Press adhesive rubber feet into the underside recesses of each `base_module` (or use the corner countersinks if anchoring to a workbench).
+
+You will drop the `frame_joiner` bridges in to lock your layout together in **[5 · Assemble → Base & Full Grid](../../assemble/base-and-grid/)**.

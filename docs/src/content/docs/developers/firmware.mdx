@@ -1,0 +1,57 @@
+---
+title: Firmware (firmware/)
+description: Set up ESP-IDF, understand the firmware modules, build/flash to ESP32-S3, and run the host C test suite.
+sidebar:
+  order: 3
+---
+import { Aside } from '@astrojs/starlight/components';
+
+The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3` controller, including the NimBLE GATT server, PCA9685 I²C driver, motion profiler, NVS storage, physical button/LED handlers, and host-side unit tests.
+
+## Prerequisites
+
+- **ESP-IDF** (configured in your shell via `export.sh`) targeting `esp32s3`
+- **GCC** (`gcc`) for running the host-side C unit and integration test suite
+- USB-C data cable connected to the ESP32-S3
+
+## Source layout (`firmware/main/`)
+
+- `main.c` & `config.h` — App entry point, pin definitions, and system constants.
+- `state_machine.c/.h` — Core robot states (idle, running preset/raw sequence, pairing, E-Stop).
+- `motion.c/.h` — Multi-channel interpolation, step timing, and `< 50 ms` Emergency Stop homing.
+- `pca9685.c/.h` — I²C PWM driver for channels `CH 0`–`CH 15`.
+- `buttons.c/.h` & `led.c/.h` — Debounced 4-button input (short press + 3 s hold-to-pair) and status LED patterns.
+- `storage.c/.h` — NVS persistence for button routines with IEEE 802.3 CRC32 verification.
+- `ble_transport.c/.h`, `remote_cmd.c/.h`, `telemetry.c/.h`, `command.h` — NimBLE GATT server (`FAB0`–`FAB3`), command parser, and `10 Hz` / `1 Hz` telemetry notifications.
+
+## Build, flash, and monitor
+
+```bash
+cd firmware
+
+# First-time target setup (if not already configured)
+idf.py set-target esp32s3
+
+# Build firmware
+make build        # or: idf.py build
+
+# Flash & open serial monitor
+make flash        # or: idf.py flash
+make monitor      # or: idf.py monitor
+
+# Clean build artifacts
+make clean        # or: idf.py fullclean
+```
+
+## Run host-side unit tests
+
+`firmware/Makefile` includes a `test` target that compiles and runs 11 host-side C tests in `firmware/test/` with `-Wall -Wextra -Werror`:
+
+```bash
+cd firmware
+make test
+```
+
+<Aside type="caution" title="Firmware PR requirements">
+All code must compile cleanly with zero warnings under `make test` (`-Wall -Wextra -Werror`) and `idf.py build`. Do not commit `firmware/build/` or local `sdkconfig` overrides unrelated to your change.
+</Aside>

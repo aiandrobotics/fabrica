@@ -25,17 +25,6 @@ export default defineConfig({
           { label: '6 · Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
           { label: '7 · Calibrate & Fold', collapsed: true, items: [{ autogenerate: { directory: 'use' } }] },
           {
-            label: 'Reference',
-            collapsed: true,
-            items: [
-              { slug: 'reference/cad-and-parameters' },
-              { slug: 'reference/expansion' },
-              { slug: 'reference/customization' },
-              { slug: 'reference/pinout' },
-              { slug: 'reference/contribute-and-license' },
-            ],
-          },
-          {
             label: 'Help & Support',
             collapsed: true,
             items: [
@@ -50,6 +39,18 @@ export default defineConfig({
               },
             ],
           },
+          {
+            label: 'Reference',
+            collapsed: true,
+            items: [
+              { slug: 'reference/cad-and-parameters' },
+              { slug: 'reference/expansion' },
+              { slug: 'reference/customization' },
+              { slug: 'reference/pinout' },
+              { slug: 'reference/contribute-and-license' },
+            ],
+          },
+          { label: 'Core Developers', collapsed: true, items: [{ autogenerate: { directory: 'developers' } }] },
         ],
       }),
       components: {

@@ -1,0 +1,61 @@
+---
+title: Developer Overview
+description: Architecture, repository layout, and setup entry points for core developers modifying CAD, firmware, mobile app, or docs.
+sidebar:
+  order: 1
+---
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside type="note" title="For core developers & contributors">
+This section is for developers modifying Fabrica's source code, CAD scripts, firmware, or companion app. If you are building and using the robot with the standard releases, you can stop after **7 · Calibrate & Fold**.
+</Aside>
+
+## Repository structure
+
+```text
+fabrica/
+├── cad-designs/   # Parametric FreeCAD Python scripts, assemblies, and STL/STEP exports
+├── firmware/      # ESP32-S3 ESP-IDF C firmware, NimBLE GATT server, and host unit tests
+├── mobile-app/    # BLE wire-protocol & integration spec (app source is in air-robotics-app)
+└── docs/          # This Starlight documentation site (Astro + TypeScript)
+```
+
+## Developer guides
+
+<CardGrid>
+  <LinkCard
+    title="CAD Designs (cad-designs/)"
+    description="FreeCAD Python setup, params.py, headless part generation, and assembly exports."
+    href="../cad-designs/"
+  />
+  <LinkCard
+    title="Firmware (firmware/)"
+    description="ESP-IDF setup, module architecture, building, flashing, and host C unit tests."
+    href="../firmware/"
+  />
+  <LinkCard
+    title="Mobile App (air-robotics-app)"
+    description="External app repository setup, BLE GATT protocol sync, and hardware testing."
+    href="../mobile-app/"
+  />
+  <LinkCard
+    title="Contributing & PR Workflow"
+    description="Branching from dev, fix/feature PRs targeting dev, and repo coding standards."
+    href="../contributing/"
+  />
+</CardGrid>
+
+## Documentation local dev
+
+To preview or edit documentation locally:
+
+```bash
+pnpm --dir docs install
+pnpm --dir docs dev
+```
+
+Before opening a PR that touches `docs/`, always run:
+
+```bash
+pnpm --dir docs check && pnpm --dir docs build
+```

@@ -1,28 +1,29 @@
 ---
 title: Interface Enclosure
-description: Mount the Power Board, ESP32-S3, and PCA9685 inside interface_case, snap on the faceplate, and dock to the grid.
+description: Verify the Power Board, ESP32-S3, and PCA9685 inside interface_case and dock the enclosure to the grid.
 sidebar:
   order: 5
 ---
 import Img from '@components/Img.astro';
 
-The **Interface Enclosure** houses all three electronics boards, the 4 push buttons, and the status LED, and docks directly into a `base_module` dovetail pocket via its integrated rear dovetail key.
+The **Interface Enclosure** houses all three electronics boards, the 4 push buttons, and the status LED, and docks directly into any open `base_module` dovetail pocket via its integrated rear dovetail key.
 
 <Img src="cad/interface-exploded.png" caption="Interface enclosure exploded: interface_case, PDB (left bay), ESP32-S3 (front-right), PCA9685 (rear-right), 4 buttons, status LED, and interface_panel." />
 
-## 1. Install the barrel jack & 3 boards
+## 1. Verify the 3 mounted boards
 
-1. **DC Barrel Jack**: Pass the panel-mount 5.5 × 2.1 mm jack through the **Ø11.5 mm hole on the left wall** (`X = 0`) of `interface_case` and tighten the nut.
-2. **Power Distribution Board (Left Bay)**: Seat onto the 4× M3 standoffs (`24 × 37 mm` pitch) and secure with **4 × M3 × 8 mm** screws.
-3. **ESP32-S3-DevKitC-1 (Front-Right Bay)**: Align the USB-C port with the **front-wall programming cutout** and press the board down into the **universal retention cradle** (add M3 screws if your board holes align with the `23 × 46 mm` posts).
-4. **PCA9685 (Rear-Right Bay)**: Seat onto the 4× M2.5 standoffs (`55.88 × 19.05 mm` pitch) with its **16 servo headers facing the rear wire slots** and secure with **4 × M2.5 × 6 mm** screws.
+If you haven't mounted the boards yet during [Interface Module](../../print/interface-module/) prep:
 
-<Img src="photos/assemble/case-boards-mounted.jpg" caption="All 3 boards mounted inside interface_case with barrel jack installed (placeholder photo)." />
+1. **Power Distribution Board (Left Bay)**: Seat onto the 4× M3 standoffs (`24 × 37 mm` pitch) and secure with **4 × M3 × 8 mm** screws.
+2. **ESP32-S3-DevKitC-1 (Front-Right Bay)**: Align the USB-C port with the **front-wall programming cutout** and press the board down into the **universal retention cradle** (add M3 screws if your board holes align with the `23 × 46 mm` posts).
+3. **PCA9685 (Rear-Right Bay)**: Seat onto the 4× M2.5 standoffs (`55.88 × 19.05 mm` pitch) with its **16 servo headers facing the rear wire slots** and secure with **4 × M2.5 × 6 mm** screws.
+
+<Img src="photos/assemble/case-boards-mounted.jpg" caption="All 3 boards mounted inside interface_case (placeholder photo)." />
 
 ## 2. Dock the case to the grid
 
-Slide the **integrated rear male dovetail key** (behind the Power Board bay on `interface_case`) down into any open outer dovetail socket on `Center_Bottom_Base` (or `Center_Top_Base`, depending on where you want the control pad).
+Slide the **integrated rear male dovetail key** (behind the Power Board bay on `interface_case`) down into any open outer dovetail socket on a `base_module` (typically the front-most base module).
 
-## 3. Snap on the faceplate (after final wiring)
+## 3. Leave the faceplate open for final wiring
 
-Wait until you finish [Final wiring & power-on](../final-wiring-and-poweron/) before snapping `interface_panel` shut — you'll want the lid open while plugging in the servo cables!
+Wait until you finish [Final wiring & power-on](../final-wiring-and-poweron/) before snapping `interface_panel` shut — you'll want the lid open while routing and plugging in the servo cables!

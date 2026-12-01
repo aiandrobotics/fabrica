@@ -1,6 +1,6 @@
 ---
 title: Final Wiring & Power-On
-description: Route the Left and Right servo cables through the wire raceways, connect to PCA9685, snap the lid shut, and run a full dry test.
+description: Route servo cables from all Motorized Modules through the wire raceways, connect to PCA9685, snap the lid shut, and run a full dry test.
 sidebar:
   order: 6
 ---
@@ -8,16 +8,14 @@ import Img from '@components/Img.astro';
 
 ## 1. Route the servo cables
 
-1. Route the **`CH 0 (LEFT)`** servo extension cable underneath the grid through the **captive wire conduits** in `base_module` and the **`6.8 × 8.6 mm` wire raceways** inside the `frame_joiner` bridges.
-2. Route **`CH 1 (RIGHT)`** similarly across to the interface case.
-3. Feed both servo cables into `interface_case` through the **rear wire raceway / 16 vertical motor wire slots** (`4 × 16 mm` slots directly behind the PCA9685).
-4. Secure slack underneath the grid with **100 mm nylon cable ties** so no wire can catch a moving flap or pinch in a hinge.
+1. Route each Motorized Module's servo extension cable underneath the grid through the **captive wire conduits** in `base_module` and the **wire raceways** inside the `frame_joiner` bridges.
+2. Feed all servo cables into `interface_case` through the **rear wire raceway / 16 vertical motor wire slots** directly behind the PCA9685.
+3. Secure slack underneath the grid with **100 mm nylon cable ties** so no wire can catch a moving flap or pinch in a hinge.
 
 ## 2. Connect to PCA9685
 
 With the **5 V power supply UNPLUGGED**:
-- Plug **`CH 0 (LEFT)`** into **PCA9685 Channel 0** (Orange/Yellow = `PWM`, Red = `V+`, Brown/Black = `GND`).
-- Plug **`CH 1 (RIGHT)`** into **PCA9685 Channel 1**.
+- Plug each servo cable into its assigned **PCA9685 channel (`CH 0`–`CH 15`)** (Orange/Yellow = `PWM`, Red = `V+`, Brown/Black = `GND`), starting with **`CH 0` (Left)** and **`CH 1` (Right)**.
 
 ## 3. Close the interface enclosure
 
@@ -28,11 +26,10 @@ With the **5 V power supply UNPLUGGED**:
 
 ## 4. First powered mechanical test (no garment)
 
-1. Clear the table around the 680 × 450 mm grid.
-2. Plug in the **5 V (≥ 5 A) DC supply**. Both flaps should stay flat at **0°**.
+1. Clear the table around the assembled grid.
+2. Plug in the **5 V (≥ 5 A) DC supply**. All flaps should stay flat at **0°**.
 3. **Tap Button 1 (`B1`)**:
-   - Left wing (Motorized + Follower together!) sweeps smoothly **0° → 165° → 30° → 0°**.
-   - Right wing sweeps smoothly **0° → 165° → 30° → 0°**.
+   - Each wing sweeps smoothly **0° → 165° → 30° → 0°** (Motorized + coupled Follower together).
    - Listen for smooth gear sound and soft landing (no slamming into the base).
 4. **Test Emergency Stop**: Tap `B1`, then tap any button mid-sweep — flaps must abort and return flat in under 50 ms.
 

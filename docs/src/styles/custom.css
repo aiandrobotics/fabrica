@@ -73,14 +73,18 @@ header.header {
   border-inline-start-width: 3px !important;
 }
 
-/* Modern tables without heavy gridlines */
+/* Modern tables without heavy gridlines (horizontally scrollable on small screens) */
 .sl-markdown-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: separate;
   border-spacing: 0;
   border-radius: 0.75rem;
   border: 1px solid var(--fab-subtle-border);
   background: var(--fab-surface);
-  overflow-x: auto;
 }
 
 .sl-markdown-content th,
@@ -106,9 +110,16 @@ header.header {
   background: var(--fab-surface-hover);
 }
 
-.sl-markdown-content th:first-child,
-.sl-markdown-content td:first-child code {
+.sl-markdown-content th,
+.sl-markdown-content td:first-child,
+.sl-markdown-content td code {
   white-space: nowrap;
+}
+
+@media (max-width: 49.999rem) {
+  .sl-markdown-content td {
+    min-width: 8rem;
+  }
 }
 
 /* Modern code blocks & inline code */
@@ -218,4 +229,39 @@ header.header {
   html[data-has-sidebar] {
     scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--fab-mobile-bar-height));
   }
+}
+
+/* Prominent, high-contrast Starlight Tabs */
+starlight-tabs .tablist-wrapper {
+  overflow: visible;
+}
+
+starlight-tabs [role="tablist"] {
+  gap: 0.65rem;
+  border-bottom: none !important;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+starlight-tabs [role="tab"] {
+  padding: 0.65rem 1.35rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border-radius: 0.65rem !important;
+  border: 2px solid var(--sl-color-gray-5) !important;
+  background: var(--fab-surface) !important;
+  color: var(--sl-color-text) !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+starlight-tabs [role="tab"]:not([aria-selected="true"]):hover {
+  border-color: var(--sl-color-accent) !important;
+  background: var(--sl-color-accent-low) !important;
+}
+
+starlight-tabs [role="tab"][aria-selected="true"] {
+  background: var(--sl-color-accent) !important;
+  border-color: var(--sl-color-accent) !important;
+  color: var(--sl-color-text-invert) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
 }
