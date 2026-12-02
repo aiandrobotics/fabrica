@@ -9,6 +9,10 @@ import Img from '@components/Img.astro';
 
 Fabrica is a **modular, open-source cloth folding robot** built from **3D-printed parts** (print your own, use a print service, or start from a kit) and off-the-shelf electronics. Lay a garment flat across the panels, press one of **4 physical buttons** (or tap a routine in the **mobile app**), and hinged flaps swing `0° → 165°` and back in sequence to fold it neatly in seconds.
 
+## The standard build: 3×2 starter
+
+This guide builds the **standard 3×2 starter grid**: **2 motorized modules + 2 follower modules + 2 base modules**, locked together with **7 frame joiners** and driven by **2 MG996R servos** (left flap on PCA9685 channel 0, right flap on channel 1). The **3×4 grid (6 motorized modules, 6 servos)** is the documented expansion, not the standard build — every part count, preset, and power figure in this guide is for the 3×2 unless it explicitly says "3×4 expansion". The full grid is 680 × 450 mm (three 220 mm panels across with 10 mm gaps, two rows deep); the interface module docks on the front.
+
 <Img src="cad/assembly-exploded.png" caption="Exploded view of a Fabrica board: modular frames, hinged flaps, dovetail joiners, servos, and the front interface enclosure." />
 
 ## How a fold works
@@ -46,13 +50,13 @@ Drop-in dovetail **frame joiners** lock the modules together into a rigid board,
 
 Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the PCA9685 supports **up to 16 motorized servo channels**, so you can build any grid that fits your clothes and configure everything in the mobile app without touching firmware:
 
-1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (for example, `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into any PCA9685 channel (`0–15`).
+1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (the standard build is `3 × 2`; the `3 × 4` expansion and wider custom tables are also possible) and plug each servo into any PCA9685 channel (`0–15`).
 2. **Map your layout in the Arrangement tab:** Open the AIR Robotics app, set your grid rows and columns, mark which panels are motorized, follower, or base, and bind each motorized panel to its PCA9685 channel.
 3. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which panels fold in each step, their target angles (`0°–165°`), speed, and pause duration, then test live over BLE.
 4. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in ESP32-S3 flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="If you are 3D-printing parts yourself">
-Standard parts fit **220 × 220 mm** (and 256 × 256 mm) print beds, with **180 mm** variants supported for compact printers like the Prusa MINI or Bambu Lab A1 mini. See [Parts & Free 3D Downloads](../../print/parts-and-downloads/) for files and [Custom Grid & Module Configurations](../../reference/expansion/) for layout ideas.
+Standard parts fit **220 × 220 mm** (and 256 × 256 mm) print beds. There are **no pre-built 180 mm files** — owners of compact printers like the Prusa MINI or Bambu Lab A1 mini can regenerate scaled files as an advanced option by setting `SCALE = 180/256` in `cad-designs/params.py` (see [3D Print Settings & Slicing](../../print/settings-and-slicing/)). See [Parts & Free 3D Downloads](../../print/parts-and-downloads/) for files and [Custom Grid & Module Configurations](../../reference/expansion/) for layout ideas.
 </Aside>
 
 ## Build order (and two rules that save rework)

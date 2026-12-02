@@ -1,24 +1,24 @@
 ---
 title: Contributing & PR Workflow
-description: How to branch from dev, open a Pull Request to dev for fixes or features, and the coding standards required for contributions.
+description: How to branch from main, open a Pull Request to main for fixes or features, and the coding standards required for contributions.
 sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-All code, CAD, firmware, and documentation contributions to **Fabrica** go through Pull Requests targeting the **`dev`** branch.
+All code, CAD, firmware, and documentation contributions to **Fabrica** go through Pull Requests targeting the **`main`** branch. (There is no `dev` branch — `main` is the only branch on the remote.)
 
-<Aside type="caution" title="Target the dev branch — not main">
-Always branch from **`dev`** and open your Pull Request **into `dev`** for both bug fixes and new features. Direct PRs to `main` are reserved for release promotions.
+<Aside type="caution" title="Target the main branch">
+Always branch from **`main`** and open your Pull Request **into `main`** for both bug fixes and new features.
 </Aside>
 
-## Creating a PR to `dev` (fix or feature)
+## Creating a PR to `main` (fix or feature)
 
 1. **Fork & clone** [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) (or clone `origin` if you have repo access).
-2. **Sync `dev` and create a typed branch:**
+2. **Sync `main` and create a typed branch:**
    ```bash
-   git checkout dev
-   git pull origin dev
+   git checkout main
+   git pull origin main
 
    # For a bug fix:
    git checkout -b fix/short-description
@@ -36,7 +36,7 @@ Always branch from **`dev`** and open your Pull Request **into `dev`** for both 
    git push -u origin fix/short-description
    ```
 5. **Open a Pull Request on GitHub** with:
-   - **Base branch:** `dev`
+   - **Base branch:** `main`
    - **Compare branch:** your `fix/...` or `feature/...` branch
    - A clear description of **what** changed, **why**, and **how you tested it** (unit tests, build output, or hardware test notes).
 

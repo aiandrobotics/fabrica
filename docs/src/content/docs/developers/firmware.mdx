@@ -10,9 +10,11 @@ The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3`
 
 ## Prerequisites
 
-- **ESP-IDF** (configured in your shell via `export.sh`) targeting `esp32s3`
+- **ESP-IDF v6.0.2** (configured in your shell via `export.sh`) targeting `esp32s3`
 - **GCC** (`gcc`) for running the host-side C unit and integration test suite
 - USB-C data cable connected to the ESP32-S3
+
+> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Pinout & System Limits](../../reference/pinout/). The pin definitions live in `firmware/main/config.h`; check that file if wiring and firmware ever disagree.
 
 ## Source layout (`firmware/main/`)
 
@@ -42,6 +44,8 @@ make monitor      # or: idf.py monitor
 # Clean build artifacts
 make clean        # or: idf.py fullclean
 ```
+
+Flash over the **UART port** — it is the reliable choice. Under the current pinout (`SCL = GPIO 1`) the native USB port also works, since no I²C line uses the native USB pins (`GPIO 19/20`); on older firmware that used `SCL = GPIO 20`, the native USB port was disabled and only the UART port worked. Disconnect external 5 V power before flashing over USB.
 
 ## Run host-side unit tests
 

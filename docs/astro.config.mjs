@@ -30,7 +30,7 @@ export default defineConfig({
             items: [
               { slug: 'reference/store-and-support' },
               { slug: 'reference/faq' },
-              { label: 'Get Help — 1-Hour Video Call ($55)', link: '/contact/' },
+              { label: 'Email to book a 1-Hour Video Call ($55)', link: '/contact/' },
               { slug: 'reference/troubleshooting' },
               {
                 label: 'Fabrica on GitHub',

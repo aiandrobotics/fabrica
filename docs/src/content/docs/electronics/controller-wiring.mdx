@@ -5,9 +5,12 @@ sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
-The ESP32-S3-DevKitC-1 and PCA9685 sit side-by-side in the **right bay** of the interface case. All I²C logic connections sit at the top edge, while the high-current 5 V servo rail stays at the bottom edge.
+The ESP32-S3-DevKitC-1 and PCA9685 sit side-by-side on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power section along the bottom edge. All I²C logic connections sit at the top edge, while the high-current 5 V servo rail stays at the bottom edge.
+
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22` — **GPIO 22 does not exist on the ESP32-S3**. If your board or firmware predates November 2026, update the firmware to the current version; do not wire SCL to GPIO 22. The current pins are `SCL = GPIO 1` and `SDA = GPIO 2` — confirm them in `firmware/main/config.h` (see [Firmware Setup](../../firmware/setup/)).
+</Aside>
 
 ## Pin-to-pin wiring table
 
@@ -17,9 +20,9 @@ The ESP32-S3-DevKitC-1 and PCA9685 sit side-by-side in the **right bay** of the 
 | `GND` (Pin 1) | Right (`J3`) | `GND` + `OE` | Common logic ground & Output Enable (active low) |
 | `GPIO 1` (Pin 4) | Right (`J3`) | `SCL` | I²C Clock |
 | `GPIO 2` (Pin 5) | Right (`J3`) | `SDA` | I²C Data |
-| `5V` (Pin 21) | Left (`J1`) | — | Clean ~4.75 V logic power from PDB Branch B |
-| `GND` (Pin 22) | Left (`J1`) | — | Star GND from PDB |
-| — | — | `V+` / `GND` screw terminal | High-current 5 V servo power from PDB Branch A (16 AWG) |
+| `5V` (Pin 21) | Left (`J1`) | — | Clean ~4.75 V logic power from the power section, Branch B |
+| `GND` (Pin 22) | Left (`J1`) | — | Star GND from the power section |
+| — | — | `V+` / `GND` screw terminal | High-current 5 V servo power from the power section (18 AWG), with a 470 µF capacitor soldered directly at the terminal |
 
 <Aside type="tip" title="Bridge OE to GND on the PCA9685">
 The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` directly to the adjacent `GND` pin on the PCA9685 header enables the PWM outputs automatically without needing an extra GPIO wire.
@@ -27,16 +30,18 @@ The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` directly to th
 
 ## Step-by-step wiring
 
-1. **Leave `V+` disconnected for now** if you are bench-testing logic first, or wire `V+` / `GND` from PDB Branch A using **16 AWG** wire into the PCA9685 green screw terminal.
+1. **Leave `V+` disconnected for now** if you are bench-testing logic first, or wire `V+` / `GND` from the power section, Branch A, using **18 AWG** wire into the PCA9685 green screw terminal (with the 470 µF capacitor soldered directly at the terminal).
 2. **Bridge `OE` → `GND`** on the PCA9685 6-pin logic header.
 3. **Connect the 4 short logic wires** between the ESP32-S3 and PCA9685 (female–female Dupont or soldered 24 AWG):
    - `ESP32 3V3` → `PCA9685 VCC`
    - `ESP32 GND` → `PCA9685 GND`
    - `ESP32 GPIO 1` → `PCA9685 SCL`
    - `ESP32 GPIO 2` → `PCA9685 SDA`
-4. **Connect PDB Branch B** (`~4.75V` and `GND`) to `ESP32 5V` and `GND`.
+4. **Connect the power section, Branch B** (`~4.75V` and `GND`) to `ESP32 5V` and `GND`.
 
-<Img src="photos/electronics/esp-pca-wired.jpg" caption="ESP32-S3 wired to PCA9685 with 4 top logic wires and bottom 5 V servo rail (placeholder photo)." />
+<Aside type="caution" title="Never connect USB and external 5 V at the same time">
+Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
+</Aside>
 
 ## Note on I²C pull-ups & address
 

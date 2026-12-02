@@ -9,30 +9,38 @@ import Img from '@components/Img.astro';
 
 Each **Follower Module** sits directly below its matching Motorized Module and is driven synchronously through a **double-male `drive_coupler`** pin — no second servo needed.
 
+The left and right follower frames are the **identical printed part** (`follower_frame`) — there is no mirrored version. The right wing is the same assembly rotated 180° on the board (see the Left vs. Right rule in [Assembly Overview](../prepare/)).
+
 <Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame, follower_flap, end_pivot_pin, drive_coupler, and frame_joiners." />
 
 ## 1. Seat the follower flap
 
-1. Lay **`follower_frame`** flat on your workbench (with the **2× TPU landing bumpers** pressed into the landing rail slots if you 3D printed them).
+1. Lay **`follower_frame`** flat on your workbench.
 2. Place **`follower_flap`** flat (`0°`) onto the frame rails so its **axle** drops into the frame's bearing knuckles.
 
 ## 2. Lock the outer end pivot pin
 
 1. Push **`end_pivot_pin`** through the **bottom bearing knuckle** into the follower flap's bottom diamond socket until the snap barb **clicks** into place.
-2. Test rotation by hand: the follower flap should swing smoothly from **0° to 180°** with zero binding.
-
-<Img src="photos/assemble/follower-pivot-pin.jpg" caption="Clicking the end_pivot_pin into the follower flap bottom knuckle (placeholder photo)." />
+2. Test rotation by hand: the follower flap should swing smoothly from **0° to 180°** with zero binding. (That 180° is the hinge's mechanical range — the powered fold only travels to 165°, because the motorized flap driving it stops at 165°.)
 
 ## 3. Insert the drive coupler pin (links to Motorized Module)
 
-1. Slide one end of **`drive_coupler`** halfway into the **top diamond socket** of the follower flap.
-2. Bring the **Left Motorized Module** above the **Left Follower Module** and guide the **other end** of `drive_coupler` into the **bottom diamond socket** of the motorized flap.
+The `drive_coupler` has a **12 mm diamond peg on each end** (12 mm engagement depth per side). Push each peg **fully home** — not halfway:
+
+1. Push one 12 mm peg fully into the **top diamond socket** of the follower flap, until the coupler's journal shoulder seats against the frame knuckle.
+2. Bring the **Left Motorized Module** above the **Left Follower Module** and guide the **other 12 mm peg** fully into the **bottom diamond socket** of the motorized flap. The coupler's journal bridges the 10 mm gap between the two modules.
 3. Drop a **`frame_joiner`** into the dovetail pocket bridging the motorized frame and follower frame (`Joiner_Row_Left`).
 
 <Aside type="caution" title="Keep both flaps flat (0°) when coupling">
-Make sure **both** the motorized flap and follower flap are lying **100% flat at 0°** when you slide the `drive_coupler` in. If one flap is tilted, the two flaps will be permanently out of phase!
+Make sure **both** the motorized flap and follower flap are lying **100% flat at 0°** when you slide the `drive_coupler` in — the motorized flap must be at its zeroed 0° (see the [zeroing procedure](../../firmware/bench-test/)). If one flap is tilted, the two flaps will be permanently out of phase!
 </Aside>
 
-## 4. Repeat for the Right wing
+## 4. Verify the coupling — both flaps at the same 0°
 
-Repeat Steps 1–3 with another set of `follower_frame`, `follower_flap`, `end_pivot_pin`, and `drive_coupler` to complete the Right Wing.
+After joining, check by eye against the base and frame rails: **both flaps must sit at exactly the same 0°** — flat, level with each other, neither tilted. Do this check visually only — do not push either flap by hand, because moving the follower would back-drive the motorized servo's gears through the coupler.
+- If one flap sits tilted while the other is flat, the coupler was seated while a flap was tilted: pull the `drive_coupler` out, lay both flaps flat at 0° again, and re-seat both pegs fully. (Do not try to fix this by rotating the coupler — its diamond peg is square-symmetric, so rotating it changes nothing. If the *motorized* flap itself sits tilted at rest even with the coupler out, its horn is one spline tooth off — fix that on the [Motorized Module](../motorized-modules/) page, step 1.)
+- If the flaps bind or jam partway, stop — re-check that both pegs are fully home (12 mm each side) and that neither flap was tilted during coupling.
+
+## 5. Repeat for the Right wing
+
+Repeat Steps 1–4 with another set of `follower_frame`, `follower_flap`, `end_pivot_pin`, and `drive_coupler` to complete the Right Wing.

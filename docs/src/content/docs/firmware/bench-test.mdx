@@ -5,7 +5,6 @@ sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Video from '@components/Video.astro';
 
 <Aside type="caution" title="Do NOT skip this step">
 You **must** command both MG996R servos to **0° (home)** on your workbench *before* bolting on the servo adapters and flaps. If a servo is at 90° or 180° when you fit the flap flat, it will try to drive the flap *through* the frame on power-up and strip gears or snap plastic.
@@ -17,14 +16,27 @@ You **must** command both MG996R servos to **0° (home)** on your workbench *bef
 2. Confirm the **Power Board** passed the [multimeter check](../../electronics/power-board/).
 3. Plug **MG996R #1 (Left)** into **PCA9685 Channel 0** and **MG996R #2 (Right)** into **PCA9685 Channel 1** — with **no horns or adapters attached**.
 4. Place both servos on the table with tape flags on their splines so you can see them rotate.
-5. Plug in the **5 V (≥ 5 A) DC power supply**.
+5. Plug in the **5 V (≥ 5 A) DC power supply**. **Never connect USB and external 5 V at the same time** — USB stays unplugged for the whole bench test.
 
 ## 2. Verify boot & idle
 
 - On boot, the firmware immediately commands all 16 channels to **0° (`500 µs`)**. Both servos will twitch briefly to their 0° home position and hold.
 - The **Status LED** should be doing a **fast double-blink** (zero-bond auto-pairing mode) or a **soft 0.5 Hz heartbeat** (if already paired).
 
-## 3. Test buttons & motion
+## 3. Zero the servos (canonical procedure)
+
+This is the **zeroing procedure** every assembly step in this guide assumes. A servo is "zeroed" when its output spline is sitting exactly at the firmware's 0° home position, so the horn you press on points the flap flat.
+
+1. With **no horn or adapter** on the spline, power the board from the 5 V supply as in step 1 above. On boot, the firmware commands all 16 channels to 0° (`500 µs` pulse — see `pca9685_home_all()` in `firmware/main/pca9685.c`) and the servos twitch to 0° and hold there.
+2. Wait for the twitch to finish and the servos to sit still. **Do not turn the splines by hand** — back-driving an MG996R by hand can strip its gears, and it moves the spline off 0°.
+3. Stick a tape flag on each spline so you can see its orientation, then **unplug the 5 V supply while the servos are at 0°**. The servos stay where they are (the gearbox holds them).
+4. Press the horn/adapter assembly straight onto the spline **now**, while it is at 0°. Do not rotate the spline to line the horn up — if the horn doesn't sit square, lift it off and try the next spline tooth.
+
+<Aside type="note" title="One spline tooth = 14.4°">
+An MG996R output spline has **25 teeth**, so moving the horn by one tooth changes the flap angle by **360° ÷ 25 = 14.4°**. A one-tooth error is large — the flap will sit visibly off-flat at 0° or hit its stop early at 165°. If a horn is one tooth off, lift it and re-seat it on the next tooth; do not try to correct it in software (the firmware stores no per-channel offset — see [Calibration](#5-calibrate-with-the-app) below).
+</Aside>
+
+## 4. Test buttons & motion
 
 1. **Tap Button 1 (`B1`)**:
    - The Status LED turns **Solid ON**.
@@ -34,8 +46,34 @@ You **must** command both MG996R servos to **0° (home)** on your workbench *bef
    - When done, the Status LED returns to its idle pattern.
 2. **Test Emergency Stop**: Tap `B1` again, then immediately tap **any button** while Channel 0 is moving. The servo must snap back to **0°** within **50 ms** and the Status LED will flash **5 rapid bursts** (`LED_STATE_ESTOP`). Tap any button once more to clear E-Stop.
 
-## 4. Label the zeroed servos
+### What the motion actually does
+
+Each fold step takes 2000 ms and runs in three phases (`firmware/main/motion.c`, `motion_execute_step()`):
+
+1. **Forward sweep, 0° → 165° in 900 ms** — the firmware sends a single command for 165° and waits 900 ms. It does **not** interpolate or ramp the angle; the servo slews to 165° at its own speed. The forward sweep is fast and the servo stops abruptly at 165°.
+2. **Return & brake, 165° → 30° in 600 ms** — one command for 30°, then a 600 ms wait so the panel's momentum dies down before the final approach.
+3. **Landing ramp, 30° → 0° in 500 ms** — the firmware steps the angle down in 25 frames of 20 ms, −1.2° per frame (a constant 60°/s). This is a **linear** ramp: the speed is constant and then stops abruptly at 0° — it is **not eased** (the speed does not taper off near the end), so this is not a true soft landing. It is gentler than a single jump from 30°, but the panel can still hit hard — especially the follower panel — if a hinge binds or the flap is heavy. Easing (ramping the speed down near 0°) is a planned firmware improvement, not current behaviour.
+
+The v1 test video (November 2026) showed the follower panel slamming hard at 180° and 0° on every cycle. The motion profile was retuned after that video (22–26 November 2026): the target is now 165°, not 180°, and the 30° → 0° ramp above was added. If your bench test still slams, check the hinge for binding first — a free hinge plus the current ramp should land firmly but without a hard crack.
+
+## 5. Calibrate with the app
+
+Calibration is done from the mobile app's **Calibrator tab** over BLE — it is a live check-and-adjust loop, not a stored setting. The firmware has **no per-channel calibration offsets** (`min_pulse_us`, `max_pulse_us`, trim): nothing you do in the Calibrator is saved to the board. What calibration actually does is let you verify each servo's real angles and fix errors mechanically (re-seat the horn on a different spline tooth — see the 14.4° note above).
+
+1. Connect the app to the robot over BLE and open the **Calibrator** tab.
+2. Select a channel (start with **CH 0**). The app sends a live jog command (`CMD_JOG_MOTOR_ANGLE`) and the firmware moves that servo to the angle you set — any angle from **0° to 180°** — and holds it.
+3. Jog to **0°**: the flap must sit flat against the frame. If it doesn't, the horn is on the wrong tooth — power down, lift the horn, re-seat it one tooth over, and jog to 0° again.
+4. Jog to **165°**: the flap must reach full fold without hitting the frame or the neighbouring panel. If it collides, check the hinge and the horn seating — do not try to fix it by jogging to a smaller angle, because presets always fold to 165°.
+5. Repeat for **CH 1** (and CH 2 / CH 3 on the 3×4 expansion).
+6. While you jog, the robot streams telemetry at **10 Hz** (angle, state, and progress), so you can read the live angle in the app while you watch the flap.
+
+**Success looks like this:** every populated channel sits flat at 0° and reaches 165° without collision, and a Button 1 press folds cleanly with no hard slam at the end of the landing ramp.
+
+**Two timeouts will surprise you if you don't know about them** (`firmware/main/config.h`, `state_machine.c`):
+
+- **10 s thermal cutoff** (`CALIBRATION_THERMAL_TIMEOUT_MS = 10000`): if a servo sits stationary in calibration for 10 s, the firmware puts the PCA9685 oscillator to sleep so the servo coils don't heat up. The servo goes limp. Jogging again wakes it back up.
+- **15 s inactivity auto-home** (`CALIBRATION_INACTIVITY_TIMEOUT_MS = 15000`): if you don't touch anything for 15 s while calibrating, the firmware homes all servos to 0° and exits calibration mode on its own. This is normal — just re-enter the Calibrator tab and keep going. Keep jogging at least once every 10 s to avoid both timeouts.
+
+## 6. Label the zeroed servos
 
 Unplug the 5 V supply **while the servos are at 0°**. Do not turn the servo splines by hand. Label them **`CH 0 — ZEROED`** and **`CH 1 — ZEROED`**.
-
-<Video src="firmware/bench-test-servos.mp4" caption="Bench test: both MG996R servos homing to 0° and sweeping on Button 1." />

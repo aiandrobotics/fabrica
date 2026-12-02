@@ -24,8 +24,8 @@ The PCA9685 generates rock-steady 50 Hz hardware PWM for up to **16 servos** ove
 **Can I use SG90 or smaller micro-servos instead of MG996R?**
 No — micro-servos lack the torque and metal gears needed to lift 220 mm flaps and fabric reliably. Stick with **MG996R** (or equivalent standard-size `~10 kg·cm` metal-gear 180° servos).
 
-**Why is a 5 V, ≥ 5 A power supply required?**
-MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold.
+**Why is a 5 V, 5 A power supply required?**
+MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold. Use one regulated **5 V, 5 A** supply for the standard 2-servo build (`3 A` is marginal; `10 A` for 6+ servos). Firmware runs at most 2 motors per step, so you never need more than 10 A with stock firmware.
 
 ## Usage & App
 
@@ -38,10 +38,34 @@ Yes. Every module snaps together with dovetail joiners. Print additional motoriz
 ## Common Issues
 
 **A servo twitches or resets the board when a flap moves.**
-Check your 5 V power supply rating (`≥ 3 A`) and verify the `2200 µF` capacitors on the power distribution board are soldered with correct polarity.
+Check your 5 V power supply rating (regulated **5 V, 5 A**) and verify the `1000 µF` capacitors on the power distribution board are soldered with correct polarity.
 
 **A flap hits the frame or stops short of 165°.**
 The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn, run bench-zero in firmware/calibration, and re-seat the horn with the flap resting flat.
 
 **The mobile app can't find Fabrica over Bluetooth.**
 Make sure Bluetooth and Location/Nearby Devices permissions are enabled on your phone, power-cycle the robot, and confirm no other phone is currently connected to it over BLE.
+
+**The PCA9685 power LED is dark / the servos have no power.**
+The PCA9685 servo rail (`V+`) is powered separately from the ESP32 logic rail. Check the 5 V supply is on and connected to the power board, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal — then check the `1000 µF` capacitor at the PCA9685 `V+` terminal is soldered with correct polarity. See [Troubleshooting](../troubleshooting/).
+
+**A servo doesn't move at all.**
+Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` Left, `Ch 1` Right). A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
+
+**The ESP32 reboots mid-fold.**
+This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor (see the power board page), and the supply must be a regulated **5 V, 5 A** unit. Never power the servos from the ESP32's `5V` or `3V3` pins.
+
+**A flap slams hard at 0° or 165°.**
+A hard slam at the ends of travel usually means hinge binding or the servo horn seated one tooth off (one MG996R spline tooth is 14.4°). Power off, check the flap swings freely by hand through its range, then re-zero the servo and re-seat the horn. Note the firmware's soft landing only ramps the last 30°→0° of the return (500 ms); it cannot fix a mechanically binding hinge.
+
+**I put the servo horn on backwards.**
+The flap will fold the wrong way (or hit the frame at rest). Power off, remove the horn, bench-zero the servo to 0° with the flap resting flat, and re-seat the horn the correct way round — see the bench-test page for the zeroing procedure.
+
+**`Fabrica-XXXX` never appears when pairing.**
+`XXXX` is the last 4 hex digits of the device address — look for a name starting with `Fabrica-` in the app's scan list. First make sure the robot is in pairing mode: hold any button **3 seconds** for a 120-second pairing window (fast double-blink on the status LED). If the window has closed, hold any button 3 seconds again; if the robot is bonded to another phone, hold **B1+B4 for 5 s** to clear bonds, then re-pair.
+
+**Where are the 180 mm bed files?**
+There are no pre-exported 180 mm files. Regenerate them yourself: set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` (see [CAD & Parametric Dimensions](../cad-and-parameters/)) and run `./run.sh export_all` from `cad-designs/`.
+
+**Should I worry about counterfeit MG996R servos?**
+Yes — counterfeits are common. Buy from a reputable seller (see the supplier links in the [Bill of Materials](../../plan/bill-of-materials/)) and check the servo has metal gears and a full 180° range before installing it.

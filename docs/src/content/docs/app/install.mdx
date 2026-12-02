@@ -8,7 +8,22 @@ import { Aside } from '@astrojs/starlight/components';
 
 Fabrica runs standalone with its 4 physical buttons, and also connects over **Bluetooth Low Energy (BLE)** to the **AIR Robotics** mobile app for custom routines, live 2D flap visualization, servo calibration, and 10 Hz telemetry.
 
-> **App Repository**: [github.com/aiandrobotics/air-robotics-app](https://github.com/aiandrobotics/air-robotics-app)
+<Aside type="caution" title="Build from source only — there is no store listing yet">
+There is **no App Store or Google Play listing for the AIR app yet** — the store links currently return a "not found" page. Until the app is published, the only way to install it is to build it from source with the Flutter toolchain below. That takes a real phone and about an hour the first time; if that is more setup than you want right now, Fabrica works fully from its 4 physical buttons, and you can test every BLE feature with the free **nRF Connect** or **LightBlue** apps instead (see below).
+</Aside>
+
+## What the app is
+
+The app is called **AIR Robotics** — it is the generic multi-robot app for everything AIR builds, not a Fabrica-only app. Fabrica is device #1 inside it: you add it as a robot, and later robots will appear the same way. That is why the app is not called "Fabrica" and why its screens talk about robots and devices in general.
+
+## Free vs Pro
+
+- **Free:** connect to Fabrica over BLE, run the 4 stored presets from your phone, watch live flap angles and telemetry, use the Emergency Stop, program custom routines with the sequence builder, save garment profiles, and calibrate servos in the Calibrator tab.
+- **AIR Pro — $19.99 one-time:** firmware updates over BLE and cloud sync of your routines and profiles.
+
+You do not need Pro to fold laundry — the physical buttons run the factory presets with no phone at all.
+
+> **App Repository**: [github.com/aiandrobotics/air-robotics-app](https://github.com/aiandrobotics/air-robotics-app) (public)
 
 ## Prerequisites
 
@@ -28,6 +43,14 @@ flutter run
 ```
 
 Connect your phone via USB (with USB Debugging enabled on Android, or Developer Mode / signing configured in Xcode for iOS) before running `flutter run`.
+
+## Troubleshooting
+
+- **Your phone doesn't appear when you run `flutter run`:** check the USB cable is a data cable (some cables are charge-only), unlock the phone, and on Android make sure USB Debugging is on — Settings → Developer options → USB Debugging. (If Developer options is hidden, tap the Build number in Settings → About phone seven times to reveal it.) Then run `flutter devices` — your phone should be listed before you try `flutter run` again.
+- **Android asks about the USB connection:** choose file transfer / MTP mode, and accept the "Allow USB debugging?" prompt on the phone, ticking "Always allow from this computer" so it doesn't ask every time.
+- **iOS / Xcode signing problems:** open the `ios/Runner.xcworkspace` in Xcode, go to the Runner target → Signing & Capabilities, tick "Automatically manage signing", and pick your own Apple ID as the Team. A free Apple ID works for installing on your own phone; you don't need a paid developer account.
+- **`build_runner` fails:** make sure you are on Flutter 3.19.0+ (`flutter --version`), then re-run `dart run build_runner build --delete-conflicting-outputs` from the repo root — the `--delete-conflicting-outputs` flag clears stale generated files, which is the usual cause. If it still fails, delete the generated files and run `flutter pub get` again before retrying.
+- **The app builds but can't see Fabrica:** the phone must be a physical device (emulators can't do BLE), Bluetooth must be on, and the robot must be in its 120-second pairing window — see [Pair & Control](../pair-and-control/).
 
 <Aside type="tip" title="No Flutter toolchain? Use nRF Connect or LightBlue">
 You can test every BLE feature (running presets, jogging servos, programming buttons, and viewing telemetry) using free App Store tools like **nRF Connect for Mobile** or **LightBlue** with the hex payloads in [BLE Protocol](../ble-protocol/).

@@ -4,6 +4,11 @@ description: How to fold garments using the physical keys or mobile app, button 
 sidebar:
   order: 2
 ---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="On the standard 3 × 2 build, half of every preset does nothing — and that is normal">
+The factory presets were written for a 4-flap robot, but the standard build only has **2 flaps** (Left on Ch 0, Right on Ch 1). Every preset step that names the **Bottom flap (Ch 2)** or the **Top flap (Ch 3)** has no servo attached, so it **passes silently** — the robot pauses briefly with nothing moving, then carries on. **Button 1**, for example, is 4 steps but only the first two (Left, Right) move anything on your build. Do not press buttons again or power-cycle the robot during those pauses; it is not stalled. If you want presets that only use your two flaps, program custom 2-flap routines in the app's Sequencer — see [Pair & Control](../../app/pair-and-control/).
+</Aside>
 
 ## Two ways to operate Fabrica
 
@@ -20,25 +25,25 @@ sidebar:
 
 ## Factory default presets
 
+The table below is the firmware truth — it matches the factory routines stored in the robot's flash. Steps marked *(silent on the standard build)* name Ch 2 or Ch 3, which have no servos attached on the 3 × 2 build.
+
 | Button | Garment | Steps | Sequence |
 |---|---|---|---|
-| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
-| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) |
-| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
-| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
-
-*(On the 2-flap reference build, Channels 2 and 3 have no servos attached, so those steps pass silently. Use the mobile app's **Sequencer** tab to program custom 2-flap routines onto Buttons 1–4.)*
+| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`, *silent on the standard build*) → Top (`Ch 3`, *silent on the standard build*) |
+| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`, *silent*) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent*) |
+| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`, *silent*) → Top (`Ch 3`, *silent*) |
+| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent*) → Top (`Ch 3`, *silent*) |
 
 ## Physical button gestures
 
 | Gesture | Timing | Action |
 |---|---|---|
 | **Short tap `B1–B4`** (when idle) | `< 500 ms` | Run assigned folding preset |
-| **Tap ANY button** (in motion) | `< 50 ms` | **Emergency Stop** — abort motion, home all flaps to 0°, latch E-Stop |
+| **Tap ANY button** (while a fold is running) | Any tap (tap itself must be `< 500 ms`) | **Emergency Stop** — abort motion, home all flaps to 0°, latch E-Stop. The abort itself takes `< 50 ms` from the moment the tap registers. |
 | **Tap ANY button** (in E-Stop) | `< 500 ms` | Clear E-Stop latch and return to Idle |
 | **Hold ANY button** | `3 seconds` | Open **120-second BLE pairing window** |
 | **Hold `B1 + B4` together** | `5 seconds` | Clear all stored BLE phone bonds |
-| **Hold `B1 + B3 + B4` together** | `10 seconds` | **Full Factory Reset** (restores presets, wipes BLE bonds, enters indefinite pairing) |
+| **Hold `B1 + B3 + B4` together** | `10 seconds` | **Full Factory Reset** (restores presets, wipes BLE bonds — pairing then reopens indefinitely until the first phone bonds) |
 
 ## Status LED patterns
 
@@ -52,3 +57,10 @@ sidebar:
 | **Fast Double-Blink (3.0 s)** | Visual Robot Locator (`0x0E`) |
 | **3 Fast Flashes** | Input error (empty preset or invalid command) |
 | **5 Rapid Flashes** | Emergency Stop latched |
+
+## If something goes wrong
+
+- **A flap doesn't move when you tap a button:** first check whether the step you are on is a silent one — any preset step naming Ch 2 (Bottom) or Ch 3 (Top) does nothing on the standard build (see the preset table above). If a Left/Right step doesn't move, check the servo plug is seated on the right PCA9685 channel (Ch 0 Left, Ch 1 Right) and the 5 V supply is plugged in — see [Troubleshooting](../../reference/troubleshooting/).
+- **Status LED flashes 3 times:** input error — the button's preset is empty or the command was invalid. Check the preset is saved (or restore factory presets) — see [Troubleshooting](../../reference/troubleshooting/).
+- **Status LED flashes 5 times:** Emergency Stop is latched. Tap any button once to clear it and return to Idle — see [Troubleshooting](../../reference/troubleshooting/).
+- **The robot pauses mid-routine with nothing moving:** almost always a silent Ch 2/Ch 3 step. Wait — the routine continues on its own. Do not tap buttons or power-cycle during the pause.

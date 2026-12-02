@@ -6,6 +6,8 @@ sidebar:
 ---
 
 
+> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout below matches `firmware/main/config.h` at HEAD (zero-crossover pinout, Nov 2026): `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15`.
+
 ## ESP32-S3-DevKitC-1 GPIO map
 
 | Signal | GPIO | Header | Direction / Pull | Active | Connected to |
@@ -18,12 +20,23 @@ sidebar:
 | `I2C_SCL_GPIO` | `GPIO 1` | Right `J3` Pin 4 | Open-Drain + Pull-Up | — | PCA9685 `SCL` (`0x40`) |
 | `I2C_SDA_GPIO` | `GPIO 2` | Right `J3` Pin 5 | Open-Drain + Pull-Up | — | PCA9685 `SDA` (`0x40`) |
 
+## Servo channel map (PCA9685)
+
+| Channel | Flap | Standard 3 × 2 build | 3 × 4 expansion |
+|---|---|---|---|
+| `Ch 0` | Left | Populated | Populated |
+| `Ch 1` | Right | Populated | Populated |
+| `Ch 2` | Bottom | Unpopulated — Bottom/Top steps in the factory presets pass silently | Populated (bottom flap) |
+| `Ch 3` | Top | Unpopulated — Bottom/Top steps in the factory presets pass silently | Populated (top flap) |
+| `Ch 4–5` | Extra motorized panels | Unused | Populated by the expansion's additional motorized panels |
+| `Ch 6–15` | — | Unused | Free for custom grids (up to 16 channels total) |
+
 ## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
 
 | Angle | Pulse width | 12-bit counts | Meaning |
 |---|---|---|---|
 | `0.0°` | `500 µs` | `102` | Flat home rest |
-| `30.0°` | `833 µs` | `171` | Mid-air brake / soft-landing start |
+| `30.0°` | `833 µs` | `171` | Mid-air brake / soft-landing start — on the return, the flap ramps 30°→0° over 500 ms instead of dropping straight to home |
 | `165.0°` | `2333 µs` | `478` | Standard fold target |
 | `180.0°` | `2500 µs` | `512` | Max mechanical range |
 

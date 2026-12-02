@@ -1,6 +1,6 @@
 ---
 title: Contribute & License
-description: How to contribute CAD improvements, firmware fixes, mobile app features, or documentation updates, plus open-source licensing.
+description: Fabrica's open-source MIT licence, plus where the contribution workflow lives.
 sidebar:
   order: 6
 ---
@@ -14,17 +14,12 @@ Fabrica is an open-source robotics project maintained by **Air Robotics**. Contr
 - **Documentation & build photos:** Clearer instructions, slicer profiles for additional printers, or troubleshooting fixes in `docs/`.
 - **Bug reports & build logs:** Open an issue on [Fabrica on GitHub](https://github.com/aiandrobotics/fabrica/issues) with your hardware setup, firmware version, and logs/photos.
 
-## Pull request workflow
-
-1. **Fork** the repository at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica).
-2. **Create a branch** for your change (`git checkout -b fix/my-improvement`).
-3. **Verify your changes:**
-   - For docs: `pnpm --dir docs check && pnpm --dir docs build`
-   - For firmware: `idf.py build`
-4. **Open a Pull Request** describing what you changed, why, and how you tested it on hardware (if applicable).
+The full pull-request workflow (branching, checks, target branch) lives on the developer page: **[Contributing & PR Workflow](../../developers/contributing/)**.
 
 ## Open-source license
 
-- Fabrica's source code, firmware, CAD designs, and documentation are released under the project's open-source license in the [GitHub repository](https://github.com/aiandrobotics/fabrica).
-- You are free to build, modify, and share Fabrica for personal, educational, and community use in accordance with the repository license terms.
-- For commercial partnerships, bulk classroom kits, or custom OEM deployments, reach out via [Store, Kits & Support](../store-and-support/).
+Fabrica's source code, firmware, CAD designs, and documentation are released under the **MIT License** — see the [GitHub repository](https://github.com/aiandrobotics/fabrica) (licence badge and terms in the README). Note: no `LICENCE`/`LICENSE` file is currently present in the repo root; one should be added there so the licence text ships with the code.
+
+You are free to build, modify, and share Fabrica for personal, educational, and community use in accordance with the MIT licence terms.
+
+For commercial use, see the commercial licence tiers on [Store, Kits & Support](../store-and-support/) or reach out via [contact@air-robotics.ai](mailto:contact@air-robotics.ai).

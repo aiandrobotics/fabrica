@@ -13,8 +13,8 @@ Fabrica is designed to be modified — from panel count and printer bed size to 
 The PCA9685 PWM driver supports **16 independent servo channels (`0–15`)**, and every frame uses the same dovetail joiner profile:
 
 1. **Print or source extra modules** — add motorized modules for independent bottom/top folds, or follower modules to extend length.
-2. **Plug into open PCA9685 headers** — connect new MG996R servos to unused channels (`2–15`).
-3. **Upgrade the 5 V supply if needed** — `5 V, 5 A` handles 2–4 servos sequentially; for 6+ servos or simultaneous motion, step up to a **5 V, 10 A** supply.
+2. **Plug into open PCA9685 headers** — connect new MG996R servos to the free channels for your build: on the standard 3 × 2 build, channels `2–15` are free (`Ch 2` = Bottom, `Ch 3` = Top, `Ch 4–5` = the 3 × 4 expansion's extra motorized panels); on the 3 × 4 build, channels `6–15` are free. See the channel map on [Custom Grid & Module Configurations](../expansion/).
+3. **Upgrade the 5 V supply if needed** — see the power-sizing table on [Custom Grid & Module Configurations](../expansion/) (`5 V, 5 A` for the standard 2-servo build; `5 V, 10 A` for 6+ servos).
 4. **Update your layout in the app** — open the **Arrangement** tab and map each new panel to its PCA9685 channel.
 
 See [Custom Grid & Module Configurations](../expansion/) for tested layout examples.
@@ -23,7 +23,7 @@ See [Custom Grid & Module Configurations](../expansion/) for tested layout examp
 
 All CAD files are written in parametric Python/CAD and exported as editable `.step` files:
 
-- **Smaller printers (180 mm bed):** Adjust `PANEL_SIZE` in `cad-designs/` (see [CAD & Parametric Dimensions](../cad-and-parameters/)) or use the 180 mm variants.
+- **Smaller printers (180 mm bed):** Set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` (see [CAD & Parametric Dimensions](../cad-and-parameters/)) and regenerate with `./run.sh export_all`. There are no pre-exported 180 mm files — panel size is set with `SCALE` together with `PANEL_WIDTH` / `PANEL_HEIGHT` (there is no `PANEL_SIZE` parameter).
 - **Thicker / stiffer flaps:** Increase flap thickness or infill for heavy garments like hoodies or jeans.
 - **Custom button faceplates:** Edit `interface_panel.step` to add labels, embossed icons, or an OLED cutout.
 

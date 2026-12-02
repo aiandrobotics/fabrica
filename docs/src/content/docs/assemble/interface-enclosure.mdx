@@ -1,28 +1,34 @@
 ---
 title: Interface Enclosure
-description: Verify the Power Board, ESP32-S3, and PCA9685 inside interface_case and dock the enclosure to the grid.
+description: Verify the single 90 × 70 mm perf board inside interface_case and dock the enclosure to the grid.
 sidebar:
   order: 5
 ---
+import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-The **Interface Enclosure** houses all three electronics boards, the 4 push buttons, and the status LED, and docks directly into any open `base_module` dovetail pocket via its integrated rear dovetail key.
+The **Interface Enclosure** houses the electronics, the 4 push buttons, and the status LED, and docks directly onto the front-most `base_module` dovetail pocket via its integrated rear dovetail key.
 
-<Img src="cad/interface-exploded.png" caption="Interface enclosure exploded: interface_case, PDB (left bay), ESP32-S3 (front-right), PCA9685 (rear-right), 4 buttons, status LED, and interface_panel." />
+<Img src="cad/interface-exploded.png" caption="Interface enclosure exploded: interface_case, single 90 × 70 mm perf board (power circuit + ESP32-S3 + PCA9685), 4 buttons, status LED, and interface_panel." />
 
-## 1. Verify the 3 mounted boards
+## 1. Verify the electronics board
 
-If you haven't mounted the boards yet during [Interface Module](../../print/interface-module/) prep:
+The electronics live on a **single 90 × 70 mm perf board** — the power circuit, the `ESP32-S3-DevKitC-1` (left side of the board), and the `PCA9685` (right side of the board) are all soldered to the one board. The 4 buttons and the status LED sit on the enclosure itself and wire back to the board through **one 6-pin JST-XH header** (pins left → right: `GND`, `B1`, `B2`, `B3`, `B4`, `LED`).
 
-1. **Power Distribution Board (Left Bay)**: Seat onto the 4× M3 standoffs (`24 × 37 mm` pitch) and secure with **4 × M3 × 8 mm** screws.
-2. **ESP32-S3-DevKitC-1 (Front-Right Bay)**: Align the USB-C port with the **front-wall programming cutout** and press the board down into the **universal retention cradle** (add M3 screws if your board holes align with the `23 × 46 mm` posts).
-3. **PCA9685 (Rear-Right Bay)**: Seat onto the 4× M2.5 standoffs (`55.88 × 19.05 mm` pitch) with its **16 servo headers facing the rear wire slots** and secure with **4 × M2.5 × 6 mm** screws.
+If you haven't mounted the board yet during [Interface Module](../../print/interface-module/) prep, seat it in `interface_case` and check:
+1. The **ESP32-S3 USB-C port** lines up with the **front-wall programming cutout** — you need that opening to plug in for flashing.
+2. The **PCA9685's 16 servo headers face the rear wire slots**, where the servo cables come in.
+3. The board sits flat in the case's retention cradle. The cradle plus the closed `interface_panel` lid hold the board in place — the M3 screws through the `23 × 46 mm` posts are **optional**. If your DevKit's mounting holes do not line up with those posts, skip the screws; do not drill new holes in the board or force it.
 
-<Img src="photos/assemble/case-boards-mounted.jpg" caption="All 3 boards mounted inside interface_case (placeholder photo)." />
+The wiring itself — buttons and LED, I²C to the PCA9685, servo headers, and the 5 V power input — is covered in the electronics section: [Controller & PCA9685 Wiring](../../electronics/controller-wiring/), [Buttons & Status LED](../../electronics/buttons-and-led/), and [Power Distribution Board](../../electronics/power-board/). Mount the board here, wire it there, and come back for final wiring below.
+
+<Aside type="caution" title="Wiring comes later — leave the lid open">
+Do not snap `interface_panel` shut yet. The servo cables plug into the PCA9685 in [Final wiring & power-on](../final-wiring-and-poweron/), and you need the lid open to route and plug them in.
+</Aside>
 
 ## 2. Dock the case to the grid
 
-Slide the **integrated rear male dovetail key** (behind the Power Board bay on `interface_case`) down into any open outer dovetail socket on a `base_module` (typically the front-most base module).
+Slide the **integrated rear male dovetail key** (on the rear wall of `interface_case`) down into the dovetail socket on the **front-most base module** — the standard position, at the front centre of the grid, so the buttons and LED face you while you fold.
 
 ## 3. Leave the faceplate open for final wiring
 

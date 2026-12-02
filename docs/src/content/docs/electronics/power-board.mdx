@@ -7,45 +7,52 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-The Power Distribution Board (PDB) fits in the **left bay** of the interface case on 4× M3 standoffs (24.0 × 37.0 mm hole pitch, board footprint ≤ 32 × 45 mm).
+The power circuit is **not a separate board**. It is one section of the **single 90 × 70 mm perfboard** that also holds the ESP32-S3 (left) and the PCA9685 (right). The power section sits along the bottom edge of that board: incoming 5 V enters through the XT30/JST-VH connector, runs through the protection chain, then splits into the servo rail and the diode-isolated logic rail.
 
-<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: Branch A (high-current 5 V servo rail) and Branch B (diode-isolated ~4.75 V logic rail)." />
+<Aside type="caution" title="Never connect USB and external 5 V at the same time">
+Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
+</Aside>
+
+<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: Branch A (high-current 5 V servo rail) and Branch B (diode-isolated ~4.75 V logic rail). Diagram note: this schematic predates the protection chain — it does not show the PTC fuse, IRF4905 reverse-polarity MOSFET, or P6KE6.8A TVS diode, and it does not show the 470 µF capacitor at the PCA9685 V+ terminal. The parts list and steps below are authoritative." />
 
 ## Parts needed
 
-- 1 × Perfboard trimmed to **32 × 45 mm** (drill 4 × Ø3.2 mm corner mounting holes at 24 × 37 mm pitch if needed)
-- 1 × Panel-mount **5.5 × 2.1 mm DC barrel jack** (soldered with ~80 mm 16 AWG red/black leads)
-- 1 × **2-pin 5.08 mm screw terminal block** (for incoming 5 V supply or barrel jack leads)
-- 1 × **2200 µF ≥ 10 V** low-ESR electrolytic capacitor (`C1` — servo rail bulk cap)
+- 1 × Perfboard **90 × 70 mm** (shared with the ESP32-S3 and PCA9685 — see [Controller wiring](../controller-wiring/))
+- 1 × **XT30 or JST-VH panel-mount connector, 7 A rated** (power input — do not use a JST-XH connector here, it is only rated 3 A, and do not use a barrel jack: it can vibrate loose and can be plugged in centre-negative)
+- 1 × **PTC fuse 5 A (MF-R500)** (over-current protection, first in the chain)
+- 1 × **P-ch MOSFET IRF4905** (reverse-polarity protection — wire it **drain to input, source to load, gate to GND**)
+- 1 × **TVS diode P6KE6.8A** (transient / over-voltage clamp, across the input after the MOSFET)
+- 1 × **1000 µF ≥ 10 V** low-ESR electrolytic capacitor (`C1` — servo rail bulk cap)
 - 1 × **1N5819** Schottky diode (`D2` — logic rail isolator)
-- 1 × **2200 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
+- 1 × **1000 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
+- 1 × **470 µF ≥ 10 V** electrolytic capacitor (at the PCA9685 `V+` screw terminal)
 - 1 × **100 nF** ceramic capacitor (`C4` — high-frequency decoupling)
-- 16 AWG red & black silicone wire (servo rail), 22–24 AWG wire (logic rail)
+- 18 AWG red & black silicone wire (servo rail), 22–24 AWG wire (logic rail)
 
 ## Step-by-step build
 
-1. **Trim & drill the perfboard** to 32 × 45 mm so it drops onto the left-bay standoffs inside `interface_case`.
-2. **Solder the input terminal block** (or barrel jack leads) at the bottom-left edge. Mark `+` and `−` clearly.
-3. **Build Branch A (Servo Rail, 16 AWG)**:
-   - Bridge `+5V IN` directly to the **2200 µF cap (`C1`) `+` leg** (the longer leg; the stripe on the body marks `−`).
-   - Connect `C1 −` to the **Star GND** bus.
-   - Run a **16 AWG red wire** (`+5V Servo`) and **16 AWG black wire** (`GND`) from `C1` out to the PCA9685 `V+` / `GND` screw terminal.
-4. **Build Branch B (Isolated Logic Rail)**:
-   - Solder **1N5819 (`D2`)** with its **anode (no band)** to `+5V IN` and its **cathode (silver/white band)** toward the logic rail.
-   - After the cathode, solder **2200 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
+1. **Lay out the bottom edge of the 90 × 70 mm perfboard** for the power section, keeping it clear of the ESP32-S3 (left) and PCA9685 (right) footprints above it.
+2. **Solder the input connector** (XT30 or JST-VH) at the bottom edge. Mark `+` and `−` clearly.
+3. **Build the protection chain in order** — input `+` → **PTC fuse MF-R500** → **IRF4905** (drain to input, source to load, gate to GND) → **TVS P6KE6.8A** (across `+` and `−`, after the MOSFET) → **1000 µF bulk cap (`C1`) `+`**.
+4. **Build Branch A (Servo Rail, 18 AWG)**:
+   - Bridge the protected `+5V` to the **1000 µF cap (`C1`) `+` leg** (the longer leg; the stripe on the body marks `−`).
+   - Connect `C1 −` to the **Star GND** bus (a single common ground point at the input `−`).
+   - Run an **18 AWG red wire** (`+5V Servo`) and **18 AWG black wire** (`GND`) from `C1` out to the PCA9685 `V+` / `GND` screw terminal.
+   - Solder the **470 µF capacitor directly at the PCA9685 `V+` / `GND` screw terminal** (`+` to `V+`, `−` to `GND`).
+5. **Build Branch B (Isolated Logic Rail)**:
+   - Solder **1N5819 (`D2`)** with its **anode (no band)** to the protected `+5V` (after `C1`) and its **cathode (silver/white band)** toward the logic rail.
+   - After the cathode, solder **1000 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
    - Run a **22–24 AWG red wire** (`~4.75V Clean Logic`) and **black wire** (`GND`) to the ESP32-S3 `5V/VIN` and `GND` pins.
 
 <Aside type="caution" title="Check capacitor & diode polarity">
-Electrolytic capacitors (`C1`, `C3`) will vent or pop if wired backwards. Always match the **white/grey stripe** on the capacitor body to **GND**, and the **band on the 1N5819** away from the 5 V input.
+Electrolytic capacitors (`C1`, `C3`, and the 470 µF cap at the PCA9685 terminal) will vent or pop if wired backwards. Always match the **white/grey stripe** on the capacitor body to **GND**, and the **band on the 1N5819** away from the 5 V input.
 </Aside>
 
 ## Multimeter check (before connecting ESP32 or PCA9685)
 
-Plug the **5 V DC power supply** into the barrel jack (do **not** connect the ESP32-S3 or PCA9685 yet):
+Plug the **5 V, 5 A DC power supply** into the input connector (do **not** connect the ESP32-S3 or PCA9685 yet):
 
 1. Set your multimeter to **DC Volts**.
 2. Measure across **Branch A** (`+5V Servo` to `GND`): expect **4.90 V – 5.20 V**.
 3. Measure across **Branch B** (`Logic Rail` to `GND`): expect **4.50 V – 4.85 V** (about 0.25–0.4 V lower due to the 1N5819 forward drop).
 4. Set to **Continuity** (with power unplugged): confirm **no short** between `+5V` and `GND`.
-
-<Img src="photos/electronics/pdb-soldered.jpg" caption="Completed 32 × 45 mm power distribution perfboard (placeholder photo)." />

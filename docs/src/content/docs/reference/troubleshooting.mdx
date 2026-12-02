@@ -7,11 +7,14 @@ sidebar:
 
 Use the categories below to isolate and fix issues quickly. For common general questions, see [Frequently Asked Questions (FAQ)](../faq/).
 
+> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2` (see [Pinout & System Limits](../pinout/)).
+
 ## 1 · Power & electronics
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| ESP32 reboots mid-fold | Servos drawing power from ESP32 `5V` or `3V3`, or weak power supply | Isolate servo `V+` on PDB Branch A; use a regulated **5 V ≥ 3 A** supply; check the `2200 µF` caps |
+| PCA9685 power LED dark / servos have no power | No power on the servo `V+` rail (supply off, blown fuse, loose terminal) | Check the 5 V supply is on, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal; check the `1000 µF` cap at the `V+` terminal |
+| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V, 5 A** supply; the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
 | Servos don't move at all | `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped | Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC` |
 | Status LED stays off | LED reversed or missing `GND` | Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND` |
 | 5 rapid LED flashes | E-Stop latched | Tap any button or send BLE `0x02` |
@@ -21,6 +24,7 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Robot not visible in app | Already bonded to another phone (pairing window closed) | Hold any button **3 seconds** for 120 s pairing mode, or **B1+B4 for 5 s** to clear bonds |
+| `Fabrica-XXXX` never appears when pairing | Not in pairing mode, or phone filtering the scan | Hold any button **3 s** for the 120 s pairing window (fast double-blink); look for a name starting with `Fabrica-` (`XXXX` = last 4 hex digits of the device address); enable Location/Nearby Devices permission |
 | App connects then drops | Stale OS Bluetooth cache after bond reset | Forget `Fabrica-XXXX` in phone Bluetooth settings, then re-pair in the app |
 | Commands lag or fail | Phone out of range or low-power BT interference | Stay within `3–5 m` during calibration; toggle phone Bluetooth off/on |
 
@@ -29,7 +33,9 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Flap hits frame at rest (0°) | Servo was not zeroed before fitting adapter | Unplug power, remove adapter/horn, bench-zero at 0°, re-seat flat |
-| Follower flap lags or binds | Drive coupler twisted or axle bore tight | Ensure both flaps are flat at 0° when coupling; ream bore with Ø13.5 mm drill |
+| Follower flap lags or binds | Drive coupler twisted or axle bore tight | Ensure both flaps are flat at 0° when coupling; ream bore with a Ø13.7 mm drill or a round file |
+| Flap slams hard at 0° or 165° | Hinge binding, or servo horn one tooth off (one MG996R spline tooth = 14.4°) | Power off, check the flap swings freely by hand, then bench-zero at 0° and re-seat the horn |
+| Servo horn on backwards / flap folds the wrong way | Horn seated 180° out after zeroing | Power off, remove the horn, bench-zero at 0° with the flap resting flat, and re-seat the horn the correct way round |
 | Joiners won't drop in | Elephant foot or over-extrusion | Sand dovetail flanks lightly; check printer XY calibration (`0 mm` compensation) |
 | Grinding noise on fold | Garment caught in hinge or horn colliding with stop | Clear fabric from hinge line and re-check `0°` / `165°` endpoints |
 
@@ -38,6 +44,7 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `idf.py flash` fails to connect | Charge-only USB-C cable, wrong port, or `dialout` permission | Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` |
+| No serial port appears when plugging in the ESP32 | Charge-only cable, driver missing, or wrong port | Try a known data USB-C cable on the **UART** port; install the CP210x USB-to-UART driver for your OS; check the port shows up (`ls /dev/ttyUSB*` on Linux, Device Manager → Ports on Windows) |
 | Saved button routine disappears | Power cut before NVS commit or wrong button slot | Re-save routine in the app's **Sequencer** tab and wait for confirmation |
 
 ## 5 · Performance & folding quality
@@ -53,4 +60,4 @@ Use the categories below to isolate and fix issues quickly. For common general q
 2. **I²C bus:** Confirm `idf.py monitor` logs PCA9685 initialization at address `0x40` with no NACK errors.
 3. **Buttons & LED:** Tap Buttons 1–4 and verify serial logs show each button event cleanly.
 4. **Servo endpoints:** Run `0°` and `165°` in Calibration before running a full garment sequence.
-5. **Need live help?** Book a **1-Hour Video Call (\$55)** on the [Contact page](/contact/) or open an issue on [GitHub](https://github.com/aiandrobotics/fabrica/issues).
+5. **Need live help?** [Email to book a 1-Hour Video Call ($55)](mailto:contact@air-robotics.ai) or open an issue on [GitHub](https://github.com/aiandrobotics/fabrica/issues).

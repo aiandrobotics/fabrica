@@ -9,6 +9,8 @@ import Img from '@components/Img.astro';
 
 Fabrica is built from **12 unique 3D-printable part designs** organized into **four modular units**. Every part prints on a standard FDM printer.
 
+The **standard build is the 3×2 starter**: 2 motorized + 2 follower + 2 base modules, 7 frame joiners, 2 servos, and 1 interface module. The 3×4 grid (6 motorized modules, 6 servos) is the documented expansion. See [What You Are Building](../../plan/what-you-are-building/) for the full description of each module — the short version is below.
+
 Because every module locks together with sliding dovetails and the controller supports **up to 16 motorized channels**, you can choose whatever grid layout fits the garments you want to fold — print as many Motorized, Follower, and Base modules as your layout needs, plus **1 Interface Module**.
 
 <Img src="cad/3d-overview.png" caption="Example layout: motorized modules (red), follower modules (orange), base modules (green), and the front interface module." />
@@ -20,22 +22,22 @@ Each module has its own dedicated page covering its unique parts, 3D previews, p
 <CardGrid>
   <LinkCard
     title="1. Motorized Module"
-    description="Active servo-driven folding unit: motorized_frame, motorized_flap, servo adapter, servo cover, and end pivot pin."
+    description="Servo-driven folding flap. Parts, print orientation & sub-assembly."
     href="../motorized-module/"
   />
   <LinkCard
     title="2. Follower Module"
-    description="Passive hinged panel coupled to a motorized flap via a drive_coupler pin to extend folding length."
+    description="Passive flap coupled to a motorized flap. Parts, print orientation & sub-assembly."
     href="../follower-module/"
   />
   <LinkCard
     title="3. Base Module & Joiners"
-    description="Stationary center landing panels (base_module) plus drop-in dovetail frame_joiner bridges."
+    description="Stationary center panels plus dovetail joiners. Parts, print orientation & prep."
     href="../base-module/"
   />
   <LinkCard
     title="4. Interface Module"
-    description="Single front control enclosure (interface_case + interface_panel) for the ESP32-S3, PCA9685, power board, buttons, and LED."
+    description="Front control enclosure. Parts, print orientation & sub-assembly."
     href="../interface-module/"
   />
 </CardGrid>

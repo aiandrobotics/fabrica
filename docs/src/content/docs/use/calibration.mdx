@@ -4,7 +4,11 @@ description: Verify flap resting angles, test 165° sweeps, and fold your first 
 sidebar:
   order: 1
 ---
-import Video from '@components/Video.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+## Before you press B1 — read this first
+
+Button 1 runs a **4-step** factory preset: **Left → Right → Bottom → Top**. On the standard 3 × 2 build, only the first two steps move anything — the **Bottom (Ch 2)** and **Top (Ch 3)** steps have no servos attached, so they pass silently and the robot pauses briefly with nothing moving. That is normal, not a stall. The same applies to every factory preset: any step that names Ch 2 or Ch 3 does nothing on the standard build. See [Daily Operation](../daily-operation/) for the full preset table.
 
 ## 1. Check resting angle (0°)
 
@@ -13,22 +17,32 @@ Power on the robot with no garment on the grid:
 - If one side sits slightly raised or presses hard into the frame at rest:
   1. Unplug 5 V power.
   2. Remove the `motorized_servo_cover` and `end_pivot_pin`, lift the flap off the adapter peg, and unscrew the center horn screw.
-  3. Rotate the `motorized_servo_adapter` by 1 spline tooth on the servo shaft, re-seat, and test again.
-  4. Alternatively, use the app's **Calibrator** tab (`CMD_JOG_MOTOR_ANGLE`, `0x0D`) to verify where `0°` and `165°` sit mechanically. *(Note: calibration mode has a 10 s stationary thermal cutoff and 15 s inactivity auto-home.)*
+  3. Rotate the `motorized_servo_adapter` by **1 spline tooth (14.4°)** on the servo shaft, re-seat, and test again. One tooth is a coarse adjustment — 14.4° is a big jump, so move one tooth at a time and re-check. Fine tweaks are done in the app's **Calibrator** tab (live-jog the flap to check exactly where `0°` and `165°` sit), not by forcing the horn between teeth.
+  4. Alternatively, use the app's **Calibrator** tab (`CMD_JOG_MOTOR_ANGLE`, `0x0D`) to verify where `0°` and `165°` sit mechanically.
 
-## 2. Verify sweep & soft landing
+### Calibration timeouts — the robot will move on its own
+
+Two safety timeouts apply while you are in calibration mode, and both surprise beginners:
+- **10-second thermal cutoff:** if a servo sits still under load for 10 seconds in calibration mode, the firmware puts the PCA9685 to sleep to stop the servo overheating. The flap goes slack — that is the cutoff working, not a fault. Move the jog slider again to wake it.
+- **15-second inactivity auto-home:** if you do nothing in calibration mode for 15 seconds, the robot homes all flaps to `0°` and exits calibration mode by itself. If the flaps suddenly return flat while you are looking at the app, this is why — just re-enter calibration and continue.
+
+## 2. Verify sweep & landing
 
 Tap **Button 1 (`B1`)** with no garment:
 - **Forward sweep**: `0° → 165°` in `900 ms`
 - **Return & brake**: `165° → 30°` in `600 ms`
-- **Soft landing**: `30° → 0°` in `500 ms` (`-1.2°` per `20 ms` frame)
+- **Soft-landing ramp**: `30° → 0°` in `500 ms` (`-1.2°` per `20 ms` frame)
+- Steps 3 and 4 of the preset (Bottom, Top) pass silently on the standard build — expect a brief pause with no motion between the Right fold and the end of the routine.
 - Flaps should sweep cleanly past each other over the centre base without colliding with the base surface or each other.
+- Expect a **firm landing**, not a cushioned one: the 30° → 0° ramp is linear over 500 ms, and the v1 build landed firmly. If a flap **slams hard** at 0° or 165°, check the hinge for binding and the horn seating (one spline tooth = 14.4°).
 
 ## 3. Your first garment fold
 
-1. Lay a standard **adult T-shirt** face-down and smoothed flat across the **3 × 2 grid**, centered on the two `base_module` panels. Tuck sleeves naturally onto the side flaps.
-2. Tap **Button 1 (`B1`)**.
-3. Left wing folds inward and returns; Right wing folds inward and returns.
-4. Remove the neatly folded shirt!
+On the standard 3 × 2 build, Fabrica folds the **sides** of the shirt — the left and right flaps fold the sleeves and side edges inward. There is no bottom flap on this build, so **you finish the hem fold by hand** after the robot does the sides (the bottom fold needs the 3 × 4 expansion).
 
-<Video src="use/first-tshirt-fold.mp4" caption="First T-shirt fold on Fabrica." />
+1. Lay a standard **adult T-shirt face-down** on the grid: collar toward the **top edge** of the grid, hem toward the **bottom edge**, and the shirt **centred left–right on the two `base_module` panels** so the centre of the shirt sits over the centre spine of the grid.
+2. **Spread both sleeves flat onto the side flaps** — left sleeve fully out on the left flap, right sleeve fully out on the right flap, with the cuffs inside the outer edge of the flaps. Do not bunch or tuck the sleeves; a folded-over sleeve gets folded into the shirt instead of lying flat.
+3. Smooth the body flat with your hands so there are no wrinkles or folds under the shirt, and keep the shirt's side edges inside the outer edges of the flaps.
+4. Tap **Button 1 (`B1`)**.
+5. Left wing folds inward and returns; Right wing folds inward and returns. (Steps 3 and 4 pass silently — the robot pauses, then the LED returns to its idle heartbeat.)
+6. Lift the shirt off, fold the hem up by hand to finish, and you have a neatly folded shirt.

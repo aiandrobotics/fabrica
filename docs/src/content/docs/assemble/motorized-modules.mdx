@@ -6,9 +6,8 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
-import Video from '@components/Video.astro';
 
-Build the **Left Motorized Module** first, then repeat identically for the **Right** module.
+Build the **Left Motorized Module** first — its servo plugs into **PCA9685 Channel 0 (Ch 0)** — then repeat identically for the **Right** module (**Ch 1**).
 
 <Aside type="danger" title="Stop — are your servos zeroed at 0°?">
 Flash the firmware and command every servo to **`0°`** *before* bolting on its horn and flap, otherwise the flap can hit its stop and strip gears. If you haven't zeroed them yet, run [Bench Test & Zeroing](../../firmware/bench-test/) first.
@@ -20,32 +19,37 @@ Flash the firmware and command every servo to **`0°`** *before* bolting on its 
 
 1. Take one **round MG996R servo horn** and one **`motorized_servo_adapter`**.
 2. Align the 4 holes on the horn circle and bolt the horn into the adapter's recessed pocket using **4 × M2 × 8 mm screws** (do not overtighten into plastic).
-3. Press this horn+adapter assembly onto the **zeroed MG996R spline** so the **45° diamond square peg** points cleanly along the hinge axis, and secure with the servo's **center spline screw**.
-   - *Tip*: Keep the flap flat (0°). If the diamond peg is slightly rotated, pull the horn off, rotate 1–2 spline teeth, and re-seat until the flap lies **100% flat** on the frame rails at 0°.
+3. Press this horn+adapter assembly onto the **zeroed MG996R spline** ([zeroing procedure](../../firmware/bench-test/)) so the **45° diamond square peg** sits square to the hinge: viewed end-on, the peg is a square turned 45°, so it looks like a diamond rather than a square. Secure with the servo's **center spline screw**.
+   - *Check*: Keep the flap flat (0°). If the flap sits crooked at 0° — one edge raised, the other pressed into the frame — the adapter is one spline tooth off. Pull the horn off, rotate it **one spline tooth (14.4°)** on the shaft, and re-seat until the flap lies **100% flat** on the frame rails at 0°. Move one tooth at a time; each tooth is a coarse 14.4° jump, so don't overshoot by rotating two teeth at once.
 
 ## 2. Mount the MG996R servo into the frame
 
 1. Drop **4 × M3 hex nuts** into the 4 front captive hex pockets on the `motorized_frame` servo bay.
-2. Slide the **zeroed MG996R servo** (with adapter attached) into the rear slide-in bay so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
+2. Slide the **zeroed MG996R servo** (with adapter attached, **Ch 0** for this Left module) into the rear slide-in bay so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
 3. Route the servo cable out through the rear/side wire channel.
 4. Insert **4 × M3 × 16 mm socket-head screws** from the rear through the servo ears into the captive M3 nuts and snug them down evenly.
-
-<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in motorized_frame with 4× M3×16 screws and captive hex nuts (placeholder photo)." />
 
 ## 3. Install the motorized flap & end pivot pin
 
 1. Lay the **`motorized_flap`** flat (`0°`) onto the frame rails so its **axle** rests inside the frame's bearing cradles and its **top diamond socket** slides onto the **servo adapter peg**.
    - *Check*: The flap should sit flush on the frame rails with no binding.
 2. Insert the **`end_pivot_pin`** into the **bottom knuckle** of the frame/flap until its cantilever snap barb **clicks** behind the knuckle face. The pin's outer cap head sits flush on the outside.
-3. Gently lift the flap by hand? **No — do not back-drive the MG996R gears!** Leave the servo at 0°; you will test motion electrically in [Final wiring](../final-wiring-and-poweron/).
+3. Gently lift the flap by hand? **No — do not back-drive the MG996R gears!** Leave the servo at 0°; you will test motion electrically in [Final wiring](../final-wiring-and-poweron/) (step 4), including the Emergency Stop test.
 
 ## 4. Snap on the servo cover
 
 1. Tuck the servo wire cleanly through the strain-relief notch.
 2. Slide **`motorized_servo_cover`** over the servo bay until both lateral retention tongues click into place.
 
-## 5. Repeat for the Right motorized module
+## 5. Post-assembly check (no power, no hand-turning)
 
-Repeat Steps 1–4 using another set of motorized parts and the **`CH 1 — ZEROED`** servo.
+Check each of these **without pushing the flap by hand** — back-driving the servo strips its gears, so there is no hand-rotation test for a motorized module:
+- Flap lies **flat at 0°** on the frame rails, with no edge raised or pressed into the frame.
+- The flap's top diamond socket is fully seated on the servo adapter peg.
+- The `end_pivot_pin` snap barb has **clicked** and its cap head sits flush.
+- The servo cover tongues have clicked and the servo cable runs cleanly out through the wire channel.
+- If the flap sits crooked at 0°, the horn is one spline tooth off — go back to Step 1, rotate one tooth (14.4°), and re-seat. If anything binds or the flap won't sit flat, do not power it on — re-check the adapter seating and pivot pin first.
 
-<Video src="assemble/motorized-module-build.mp4" caption="Step-by-step motorized module assembly." />
+## 6. Repeat for the Right motorized module
+
+Repeat Steps 1–5 using another set of motorized parts and the **`CH 1 — ZEROED`** servo (zeroed per the [zeroing procedure](../../firmware/bench-test/)).

@@ -1,6 +1,6 @@
 ---
 title: Firmware Architecture & Motion Control
-description: Dual-core FreeRTOS task layout, PCA9685 I²C servo interpolation, BLE GATT server, and NVS routine storage in Fabrica's ESP-IDF firmware.
+description: Dual-core FreeRTOS task layout, PCA9685 I²C servo control, BLE GATT server, and NVS routine storage in Fabrica's ESP-IDF firmware.
 sidebar:
   order: 4
 ---
@@ -12,38 +12,36 @@ Fabrica's firmware is written in **C** on **ESP-IDF (FreeRTOS)** for the **ESP32
 
 | Core | Responsibilities | Why it runs here |
 |---|---|---|
-| **Core 0 (Protocol)** | NimBLE GATT server, advertising, incoming routine/arrangement writes, status notifications | Isolates BLE radio interrupts from deterministic servo timing |
-| **Core 1 (Motion & UI)** | `pca9685` I²C driver, smooth angle interpolation loop, 4-button debouncing, status LED | Guarantees jitter-free 50 Hz servo updates and instant physical button response |
+| **Core 0 (Motion)** | `app_main` command loop, state machine, motion engine, `pca9685` I²C driver | Motion runs synchronously in the `app_main` loop, so fold steps execute deterministically with no task-switching in the middle of a step |
+| **Core 1 (UI & wireless)** | 4-button debouncing (`app_ui_task`), status LED (`app_led_task`), NimBLE GATT server, advertising, incoming routine writes, status notifications, telemetry (`app_telem_task`) | Keeps button response instant and BLE radio work off the motion core |
 
-## Smooth motion planning
+There is **no separate motion task** — `motion_execute_routine()` is called from the state machine, which runs in `app_main`'s command loop on Core 0. The three Core 1 tasks are created with `xTaskCreatePinnedToCore(..., 1)` in `buttons.c`, `led.c`, and `telemetry.c`, and the NimBLE host task is pinned to Core 1 by `CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y` in `firmware/sdkconfig.defaults`. This is the canonical core table — the same table appears in [Firmware Setup](../setup/).
 
-Driving an MG996R directly from `0°` to `165°` in one jump causes violent snapping and high inrush current spikes. Instead, the motion engine:
+## Motion planning
 
-1. **Interpolates angles in small steps** (configurable step size and step delay) between the start angle (`0°` flat) and target fold angle (`165°`).
-2. **Sequences channels one stage at a time** (or in synchronized groups defined by the routine) so peak current stays within the 5 V power supply budget.
-3. **Returns to `0°` home** cleanly after each fold step before starting the next flap, preventing colliding panels.
-4. **Supports per-channel calibration offsets** (`min_pulse_us`, `max_pulse_us`, and trim) stored in flash so slight mechanical horn offsets are corrected in software.
+Each fold step runs the same 2000 ms, three-phase profile (`firmware/main/motion.c`, `motion_execute_step()`):
+
+1. **Forward sweep: 0° → 165° in 900 ms.** The firmware sends a single angle command for 165° and waits 900 ms. It does **not** interpolate the angle in small steps — the servo slews to 165° at its own speed and stops abruptly there.
+2. **Return & brake: 165° → 30° in 600 ms.** One command for 30°, then a 600 ms wait so the panel's momentum dies down before the final approach.
+3. **Landing ramp: 30° → 0° in 500 ms.** The firmware steps the angle down in 25 frames of 20 ms, −1.2° per frame (a constant 60°/s). The ramp is **linear, not eased**: the speed is constant and stops abruptly at 0°. It is gentler than a single jump from 30°, but it is not a true soft landing — the panel can still hit hard, especially the follower panel, if a hinge binds. Easing (ramping the speed down near 0°) is a planned improvement, not current behaviour.
+4. **Sequencing:** steps run one at a time (or in synchronized groups defined by the routine, at most 2 motors per step) so peak current stays within the 5 V supply budget, and every step ends back at 0° home before the next flap starts, preventing colliding panels.
+5. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../bench-test/)): you verify each servo sits flat at 0° and reaches 165° without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = 14.4°).
 
 ## Persistent storage (NVS)
 
 All user-configured data is stored in the ESP32-S3's **Non-Volatile Storage (NVS)** partition so your setup survives power cycles:
 
-- **Panel arrangement** — grid dimensions and which PCA9685 channel (`0–15`) maps to each motorized flap.
-- **4 Button routines** — the exact sequence of flap steps, angles, and hold/pause delays bound to Buttons 1–4.
-- **Calibration trims** — per-channel `0°` and `165°` pulse-width endpoints tuned during calibration.
+- **4 Button routines** — the exact sequence of flap steps (channel, angle, and hold/pause delays) bound to Buttons 1–4. The factory presets are seeded into NVS on first boot: Preset 1 = 4 steps (Left → Right → Bottom → Top), Preset 2 = 5 steps (Left+Right together → Top → Left → Right → Bottom), Preset 3 = 3 steps (Left → Bottom → Top), Preset 4 = 4 steps (Left → Right → Bottom → Top). On the standard 3×2 build, steps that use Channels 2 and 3 pass silently because no servos are plugged in.
+- **Routine integrity** — every stored routine carries an IEEE 802.3 CRC32 checksum; a routine that fails its checksum falls back to the factory default.
+
+What is **not** stored: per-channel calibration offsets (the firmware has none — calibration is mechanical, see above), and panel arrangement (channel-to-flap mapping lives in the routines themselves).
 
 ## Key configuration & local development
 
 If you want to customize pins, default servo pulse widths, or debug over serial:
 
-- **Pin assignments:** See [Pinout & Wiring Reference](../../reference/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs.
-- **Build & monitor locally:**
-
-```bash
-idf.py set-target esp32s3
-idf.py build
-idf.py -p /dev/ttyACM0 flash monitor
-```
+- **Pin assignments:** See [Pinout & Wiring Reference](../../reference/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. Always cross-check against `firmware/main/config.h` — it is the source of truth (see [Firmware Setup](../setup/)).
+- **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">
 You rarely need to edit C code to change folding behavior — use the mobile app's **Arrangement** and **Sequencer** tabs over BLE to remap channels and update button routines live.

@@ -4,7 +4,7 @@ description: Route servo cables from all Motorized Modules through the wire race
 sidebar:
   order: 6
 ---
-import Img from '@components/Img.astro';
+import { Aside } from '@astrojs/starlight/components';
 
 ## 1. Route the servo cables
 
@@ -15,22 +15,43 @@ import Img from '@components/Img.astro';
 ## 2. Connect to PCA9685
 
 With the **5 V power supply UNPLUGGED**:
-- Plug each servo cable into its assigned **PCA9685 channel (`CH 0`–`CH 15`)** (Orange/Yellow = `PWM`, Red = `V+`, Brown/Black = `GND`), starting with **`CH 0` (Left)** and **`CH 1` (Right)**.
+- Plug each servo cable into its assigned **PCA9685 channel** (Orange/Yellow = `PWM`, Red = `V+`, Brown/Black = `GND`), starting with **`CH 0` (Left)** and **`CH 1` (Right)**.
+
+### Servo channel map
+
+| PCA9685 channel | Panel | Standard 3 × 2 build | 3 × 4 expansion |
+|---|---|---|---|
+| **Ch 0** | Left | Left motorized module | Left motorized module |
+| **Ch 1** | Right | Right motorized module | Right motorized module |
+| **Ch 2** | Bottom | Unpopulated — no servo attached | Bottom motorized module |
+| **Ch 3** | Top | Unpopulated — no servo attached | Top motorized module |
+| **Ch 4** | — | Unpopulated | Extra motorized panel (see note below) |
+| **Ch 5** | — | Unpopulated | Extra motorized panel (see note below) |
+| **Ch 6–15** | — | Unpopulated | Spare — custom layouts only |
+
+On the standard build only Ch 0 and Ch 1 have servos. Channels 2 and 3 are defined in firmware (Bottom / Top) but have nothing plugged in, so any preset step that calls them passes silently — see [Daily Operation](../../use/daily-operation/). Channels 4 and 5 have no panel assigned in the stock firmware: if you build the 3 × 4 expansion, plug its two additional motorized panels into Ch 4 and Ch 5 and assign them in the app's **Arrangement** tab (see [Custom Grid & Module Configurations](../../reference/expansion/)).
 
 ## 3. Close the interface enclosure
 
 1. Verify all button wires (`GPIO 4–7`), LED wire (`GPIO 15`), I²C wires (`GPIO 1/2`), and power rails are seated firmly.
 2. Align the 4 cantilever snap tabs on **`interface_panel`** with the front/rear wall windows on `interface_case` and press down until all 4 tabs **click** flush.
 
-<Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica robot with interface panel snapped shut and cables tucked (placeholder photo)." />
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22`. There is no GPIO 22 on the ESP32-S3 — if your board or firmware predates November 2026, update the firmware; do not wire SCL to GPIO 22. Current firmware uses `SCL = GPIO 1`, `SDA = GPIO 2` (see [Pinout Reference](../../reference/pinout/)).
+</Aside>
 
 ## 4. First powered mechanical test (no garment)
 
 1. Clear the table around the assembled grid.
-2. Plug in the **5 V (≥ 5 A) DC supply**. All flaps should stay flat at **0°**.
-3. **Tap Button 1 (`B1`)**:
-   - Each wing sweeps smoothly **0° → 165° → 30° → 0°** (Motorized + coupled Follower together).
-   - Listen for smooth gear sound and soft landing (no slamming into the base).
-4. **Test Emergency Stop**: Tap `B1`, then tap any button mid-sweep — flaps must abort and return flat in under 50 ms.
+2. Plug in the **5 V, 5 A DC supply** through the **XT30 or JST-VH** power-in connector. All flaps should stay flat at **0°**.
+
+<Aside type="danger" title="Never connect USB and external 5 V at the same time">
+Power the board from **one source only** — either the 5 V supply through XT30/JST-VH, or USB-C for flashing. Connecting both at once can back-feed power and damage the board. Unplug the 5 V supply before plugging in USB, and unplug USB before plugging the 5 V supply back in.
+</Aside>
+
+3. **Tap Button 1 (`B1`)** — remember what B1 does on this build: it runs **4 steps** (Left → Right → Bottom → Top), but on the standard 2-flap build only steps 1 and 2 move anything. Steps 3 and 4 (Bottom, Top) have no servos attached and pass silently, so the robot will pause briefly mid-routine with nothing moving. That is normal — it is not stalled.
+   - Each moving wing sweeps **0° → 165°** in 900 ms, returns **165° → 30°** in 600 ms, then ramps **30° → 0°** in 500 ms (Motorized + coupled Follower together).
+   - Listen for smooth gear sound. Expect a **firm landing** — the firmware ramps the last 30° over 500 ms, but it is a linear ramp, not a cushioned stop, and the v1 build landed firmly. If a flap **slams hard** at 0° or 165°, stop and check the hinge for binding and the horn seating — a horn one spline tooth off is 14.4° out (see [Calibration](../../use/calibration/)).
+4. **Test Emergency Stop**: Tap `B1` to start a fold, then — while a flap is still moving — tap **any button**. The flaps must abort and return flat to 0° in under 50 ms, and the Status LED flashes 5 times to show E-Stop is latched. Tap any button once more to clear it. (If you miss the window and the fold finishes before you tap, just tap `B1` again and try once more — the second tap only counts as an E-Stop while the robot is moving.)
 
 If a flap hits the base or doesn't reach ~165°, adjust it in **[7 · Calibrate & Fold](../../use/calibration/)**. Next, set up the **[6 · Mobile App](../../app/install/)**.

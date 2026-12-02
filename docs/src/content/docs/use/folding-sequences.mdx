@@ -8,35 +8,50 @@ import { Aside } from '@astrojs/starlight/components';
 
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
 
+<Aside type="caution" title="What the standard build can and cannot fold">
+On the standard 3 × 2 build, Fabrica folds the **sides** of a garment — the left and right flaps. **You finish the hem fold by hand**: there is no bottom flap on this build, so no preset produces a finished retail-style rectangle on its own. The bottom fold needs the 3 × 4 expansion (Bottom flap, Ch 2). Every sequence below notes which of its steps actually move on the standard build.
+</Aside>
+
+## What fits on the grid
+
+The standard grid is **680 mm wide × 450 mm tall**. A garment fits if, laid flat, it sits inside that rectangle with its sleeves on the side flaps and its body centred on the two base modules. If a garment is wider than 680 mm or taller than 450 mm laid flat, fold or roll the excess in by hand first — anything overhanging the outer edge of a flap will catch on the frame instead of folding. Each side flap is 220 mm wide, so a sleeve spread flat must fit inside 220 mm of flap width.
+
 ## Recommended garment sequences
 
-### 1 · Short-sleeve T-shirt (3 × 2 or 3 × 4)
-1. **Center & smooth:** Lay the T-shirt face-down, collar toward the front/top, with sleeves spread onto the left and right flaps.
+Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms out, 600 ms back to 30°, 500 ms ramp to 0°). Steps that name Ch 2 or Ch 3 are silent on the standard build.
+
+### 1 · Short-sleeve T-shirt (3 × 2 or 3 × 4) — Button 1, 4 steps
+
+1. **Center & smooth:** Lay the T-shirt face-down, collar toward the top edge of the grid, hem toward the bottom edge, with sleeves spread flat onto the left and right flaps.
 2. **Left fold (`0° → 165° → 0°`):** Folds the left sleeve and side edge inward over the center spine.
 3. **Right fold (`0° → 165° → 0°`):** Folds the right sleeve and side edge inward to match.
-4. **Bottom fold *(3 × 4 or manual)*:** Folds the hem up to finish a neat retail-style rectangle.
+4. **Bottom fold *(3 × 4 only — silent on the standard build)*:** Folds the hem up. On the standard build, do this step by hand after the robot finishes.
+5. **Top fold *(3 × 4 only — silent on the standard build)*:** Folds the collar down to finish a neat retail-style rectangle.
 
-### 2 · Long-sleeve shirt or polo
-- Lay sleeves straight out across the outer flaps (or angled slightly downward so cuffs stay inside the panel width).
-- Run **Left → Right** with a slightly longer **hold delay (`+150 ms`)** at `165°` so heavier cotton cuffs crease cleanly before the flap returns.
+### 2 · Long-sleeve shirt or polo — Button 2, 5 steps
+- Lay sleeves straight out across the outer flaps (or angled slightly downward so cuffs stay inside the 220 mm panel width).
+- The preset runs: **Left+Right together → Top *(silent)* → Left → Right → Bottom *(silent)***. On the standard build, 3 of the 5 steps move: the parallel sleeve fold, then the left body fold, then the right body fold.
+- For heavier cotton, smooth the cuffs flat and make sure they lie fully on the flaps before you start — a cuff hanging off the flap edge will not crease cleanly.
 
-### 3 · Pants & shorts
-- Fold pants in half lengthwise by hand first if needed, lay along the center + one side flap, and trigger a **single-side + bottom fold** routine assigned to Button 3.
+### 3 · Pants & shorts — Button 3, 3 steps
+- Fold pants in half lengthwise by hand first if needed, lay along the center + one side flap, and trigger the Button 3 routine: **Left → Bottom *(silent)* → Top *(silent)***. On the standard build only the Left step moves, so this preset is mostly a single-side fold — finish the hem by hand.
 
-### 4 · Towels & linens
-- Center the towel across the board and run a **Left → Right** half-fold (great for bath towels or pillowcases).
+### 4 · Towels & linens — Button 4, 4 steps
+- Center the towel across the board and run the Button 4 routine: **Left → Right → Bottom *(silent)* → Top *(silent)***. On the standard build you get a Left → Right half-fold (great for bath towels or pillowcases); fold the remaining half by hand if you want quarters.
 
 ## Creating & saving custom sequences
 
-You can program each of the **4 physical buttons** independently from the AIR Robotics mobile app:
+You can program each of the **4 physical buttons** independently from the AIR Robotics mobile app — full walkthrough in [Pair & Control](../../app/pair-and-control/):
 
 1. Open the **Sequencer** tab while connected over BLE.
-2. Add **steps** in order — pick which motorized panel(s) move, the target angle (usually `165°`), speed, and pause duration before returning to `0°`.
-3. Tap **Test** to preview the motion on the physical robot with a garment on the board.
-4. Assign the finished routine to **Button 1, 2, 3, or 4** and save — it is written to flash (NVS) for instant offline use without your phone.
+2. Tap **ADD MOTION STEP (n/16)**. In the **Add Motion Step** dialog, pick the flap from the **Primary Flap** dropdown; to move two flaps at once, tick **Simultaneous Dual Motion** and pick the second flap from the **Secondary Flap** dropdown. Tap **ADD**. Repeat for up to 16 steps.
+3. Tap **PREVIEW ON ROBOT** to test the sequence live on the physical robot with a garment on the board, without overwriting anything yet.
+4. Tap **SAVE TO BUTTON**, choose **Button 1, 2, 3, or 4** in the **Program Hardware Preset Button** dialog, and tap **COMMIT TO FLASH** — the routine is written to flash (NVS) for instant offline use without your phone.
+
+There are no per-step speed, angle, or pause settings in the current app — every step uses the firmware's fixed timing (900 ms out to 165°, 600 ms back to 30°, 500 ms ramp to 0°). So if a heavy garment doesn't crease fully, the fix is preparation, not a setting: smooth the fabric flat, keep sleeves and hems inside the flap edges, and run the routine a second time or finish the fold by hand.
 
 <Aside type="tip" title="Fabric tips for crisp folds">
 - **Avoid overhanging corners:** Keep sleeves and hems inside the outer edge of the flaps so they don't catch on the frame.
-- **Heavy hoodies / denim:** Reduce motion speed slightly and increase the pause at `165°` so the servo isn't fighting springy fabric too quickly.
+- **Heavy hoodies / denim:** Smooth the fabric well and make sure it lies flat before starting — the flap timing is fixed, so a second run of the same preset creases better than a rushed first one.
 - **Grip:** If slick athletic shirts slide, add thin strips of non-slip drawer liner or silicone tape along the flap surface.
 </Aside>

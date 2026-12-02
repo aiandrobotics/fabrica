@@ -11,12 +11,17 @@ import Img from '@components/Img.astro';
 If your kit includes a pre-wired controller/power board and pre-flashed ESP32-S3, you can skip **3 · Build Electronics** and **4 · Firmware** and go straight to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
-Fabrica uses three small boards inside the interface case:
-1. **Power Distribution Board (PDB)** — you build this on a 32 × 45 mm piece of perfboard. It splits the incoming 5 V DC supply into a high-current servo rail and a diode-isolated, filtered logic rail.
+Fabrica's electronics live on **one 90 × 70 mm perfboard** inside the interface case — the power circuit, the ESP32-S3, and the PCA9685 all share a single board (DevKit on the left, PCA9685 on the right). The buttons and status LED live on the enclosure lid and connect back to the board through one 6-pin JST-XH harness. The board has three functional blocks:
+
+1. **Power section** — built on the same 90 × 70 mm perfboard. It splits the incoming 5 V DC supply into a high-current servo rail and a diode-isolated, filtered logic rail, with a PTC fuse, reverse-polarity MOSFET, and TVS diode protecting the board (see [Power board](../power-board/)).
 2. **ESP32-S3-DevKitC-1** — the dual-core microcontroller running the firmware, Bluetooth LE server, buttons, and status LED.
 3. **PCA9685 16-Channel PWM Driver** — receives I²C commands from the ESP32-S3 and generates precise 50 Hz servo pulses.
 
-<Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: 5 V power split, ESP32-S3, PCA9685, 4 buttons, status LED, and MG996R servos." />
+<Aside type="caution" title="Never connect USB and external 5 V at the same time">
+The ESP32-S3 must be powered from **one source at a time** — USB-C *or* the external 5 V supply, never both. Unplug the external supply before flashing over USB, and unplug USB before powering the board from the 5 V supply.
+</Aside>
+
+<Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: 5 V power split, ESP32-S3, PCA9685, 4 buttons, status LED, and MG996R servos. Diagram note: the schematic shows 4 servos connected (Left/Right/Bottom/Top) — on the standard 3×2 build only Channels 0 (Left) and 1 (Right) are populated; Channels 2 and 3 are for the 3×4 expansion. It also predates the protection chain (PTC fuse, reverse-polarity MOSFET, TVS diode) — the text on the power-board page is authoritative for those parts." />
 
 ## Why power isolation matters
 
@@ -24,13 +29,15 @@ Fabrica uses three small boards inside the interface case:
 An MG996R servo can draw **over 2.5 A** at stall or when reversing direction. Powering servos from the ESP32-S3 `5V` or `3V3` pin will brown out the microcontroller, reset the chip mid-fold, or burn out the onboard regulator. Always feed the PCA9685 `V+` terminal directly from the external 5 V (≥ 5 A) supply.
 </Aside>
 
-The **1N5819 Schottky diode** + **2200 µF + 100 nF** capacitors on the power board let current flow into the ESP32-S3 `5V/VIN` pin while blocking voltage dips on the servo rail from pulling the ESP32 down. Both rails share a **star ground (common GND)**.
+The **1N5819 Schottky diode** + **1000 µF + 100 nF** capacitors on the power section let current flow into the ESP32-S3 `5V/VIN` pin while blocking voltage dips on the servo rail from pulling the ESP32 down. Both rails share a **star ground (common GND)** at the input `−` terminal. The full protection chain is: **PTC fuse 5 A (MF-R500) → P-ch MOSFET IRF4905 reverse-polarity protection (drain to input, source to load, gate to GND) → TVS diode P6KE6.8A → 1000 µF bulk capacitor**, then the star split — servo branch straight to the PCA9685 `V+` terminal (18 AWG, 470 µF capacitor at the terminal), ESP32 branch through the diode-isolated logic rail (1N5819 + 1000 µF hold-up, so the ESP32 sees ~4.75 V).
+
+Power comes in through an **XT30 or JST-VH connector (7 A rated)**. Do not use a JST-XH connector for power in — it is only rated 3 A — and do not use a barrel jack: it can vibrate loose and can be plugged in centre-negative. The supply is a single **5 V, 5 A** unit (3 A is marginal — servos stalling together can brown out the board).
 
 ## Wiring build order
 
-1. **[Power board](../power-board/)** — solder the perfboard, capacitors, diode, and barrel jack, then test voltages with a multimeter *before* plugging in any boards.
+1. **[Power board](../power-board/)** — build the power section on the single 90 × 70 mm perfboard (PTC fuse, MOSFET, TVS, capacitors, diode, and XT30/JST-VH input connector), then test voltages with a multimeter *before* plugging in any boards.
 2. **[Controller wiring](../controller-wiring/)** — connect the ESP32-S3 and PCA9685 logic lines (`3V3`, `GND`, `OE`, `SCL`, `SDA`) and power rails.
-3. **[Buttons & status LED](../buttons-and-led/)** — wire the 4 tactile buttons (`GPIO 4–7`) and status LED with 220 Ω resistor (`GPIO 15`).
-4. **[Servo wiring](../servo-wiring/)** — prepare the 300 mm servo extension cables and note the channel mapping (`Ch 0` Left, `Ch 1` Right).
+3. **[Buttons & status LED](../buttons-and-led/)** — wire the 4 tactile buttons (`GPIO 4–7`) and status LED with 220 Ω resistor (`GPIO 15`) on the enclosure lid, connected back to the board through the single 6-pin JST-XH harness.
+4. **[Servo wiring](../servo-wiring/)** — prepare the 300 mm servo extension cables and note the channel mapping (`Ch 0` Left, `Ch 1` Right; `Ch 2` Bottom and `Ch 3` Top are populated only on the 3×4 expansion).
 
-<Img src="circuits/perfboard_assembly.jpg" caption="Zero-crossover perfboard layout: buttons & LED on the left, ESP32-S3 in the centre, PCA9685 on the right, 5 V servo rail along the bottom." />
+<Img src="circuits/perfboard_assembly.jpg" caption="Zero-crossover perfboard layout: ESP32-S3 on the left, PCA9685 on the right, 5 V servo rail along the bottom. Diagram note: this layout predates the current build — it shows two connectors (5-pin buttons+GND, 2-pin LED) instead of the single 6-pin JST-XH case harness, it omits the protection chain (PTC fuse, IRF4905 MOSFET, TVS diode), and it shows the 220 Ω LED resistor on the board, but the resistor lives in the enclosure with the LED. Follow the text on the power-board, controller-wiring, and buttons pages, not the diagram, for those details." />

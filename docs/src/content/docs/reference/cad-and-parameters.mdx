@@ -4,9 +4,23 @@ description: How to customize dimensions in params.py and regenerate all STEP/ST
 sidebar:
   order: 3
 ---
+import { Aside } from '@astrojs/starlight/components';
 
+All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by a single file: `cad-designs/params.py`. This is the canonical CAD reference — the [developer CAD guide](../../developers/cad-designs/) points here.
 
-All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by a single file: `cad-designs/params.py`.
+## Prerequisites
+
+- **FreeCAD** (`freecadcmd` / `FreeCADCmd` CLI and `freecad` GUI)
+- **Python 3** (used by `export_all.py`)
+
+If FreeCAD is installed in a non-standard location, export `FREECAD_CMD` and `FREECAD_GUI` before running scripts.
+
+## Key files
+
+- `cad-designs/params.py` — Master parametric dimensions, tolerances, servo pocket geometry, and scale factors.
+- Part generators: `motorized_frame.py`, `motorized_flap.py`, `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `follower_frame.py`, `follower_flap.py`, `base_module.py`, `frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`, `interface_case.py`, `interface_panel.py`.
+- Assembly scripts: `motorized_assembly.py`, `follower_assembly.py`, `interface_assembly.py`, `assembly.py`.
+- `cad-designs/export_all.py` — Batch exporter for STL/STEP outputs into `cad-designs/exports/`.
 
 ## Key parameters (`cad-designs/params.py`)
 
@@ -20,14 +34,36 @@ All mechanical parts are generated from parametric FreeCAD Python scripts in `ca
 | `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket |
 | `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance |
 | `MODULE_GAP` | `10.0 mm` | Inter-module gap bridged by joiners |
+| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Parametric grid default (the standard build uses a 3 × 2 subset of this grid) |
+
+There is no `PANEL_SIZE` parameter — panel size is set with `SCALE` together with `PANEL_WIDTH` / `PANEL_HEIGHT`.
 
 ## Regenerating STEP & STL files
 
-Requires **FreeCAD ≥ 1.0**:
+Requires **FreeCAD ≥ 1.0**. Run commands from inside `cad-designs/` using `run.sh` (it wraps the Python scripts, including `export_all.py`):
 
 ```bash
 cd cad-designs
-python3 export_all.py      # Regenerates all STEP and STL files in cad-designs/exports/
-./run.sh motorized_frame.py # Run a single part script headlessly
-./run.sh assembly           # Build full 27-object assembly
+
+# Regenerate all STL/STEP part exports
+./run.sh export_all
+
+# Run a single part script headlessly
+./run.sh motorized_frame.py
+
+# Build the full assembly
+./run.sh assembly
+
+# Open an exported STEP model in the FreeCAD GUI
+./run.sh open assembly
 ```
+
+Direct alternative (same result as `./run.sh export_all`): `python3 export_all.py` from inside `cad-designs/`.
+
+<Aside type="tip" title="Modifying params.py">
+Whenever you change a shared tolerance or dimension in `params.py`, run `./run.sh export_all` and `./run.sh assembly`, then inspect the mating clearances in the FreeCAD GUI before committing.
+</Aside>
+
+### 180 mm beds
+
+There are no pre-exported 180 mm files. Set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` and run `./run.sh export_all` to regenerate all parts at 180 mm scale.

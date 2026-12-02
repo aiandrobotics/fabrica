@@ -5,7 +5,6 @@ sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
 ## 1. Plug in the ESP32-S3
 
@@ -16,13 +15,15 @@ The **ESP32-S3-DevKitC-1** has two USB-C ports:
 Use the **UART** port for the most reliable `idf.py flash monitor` experience (either port works if your OS has the driver). Make sure your USB-C cable carries **data**, not power only.
 
 <Aside type="caution" title="Unplug 5V external supply while flashing via USB">
-During flashing, disconnect the external 5 V barrel supply so the ESP32-S3 is powered cleanly from USB-C only. Never power servos from USB.
+During flashing, disconnect the external 5 V supply so the ESP32-S3 is powered cleanly from USB-C only. Never power servos from USB. **Never connect USB and external 5 V at the same time** — power the board from one source at a time.
 </Aside>
 
 ## 2. Find your serial port
 
-- **Linux**: usually `/dev/ttyUSB0` or `/dev/ttyACM0` (`ls /dev/ttyUSB* /dev/ttyACM*`)
-- **macOS**: usually `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` (`ls /dev/cu.*`)
+The DevKitC-1 can show up as either device name depending on which port you plugged into and your OS/driver — **`/dev/ttyUSB0` and `/dev/ttyACM0` are both normal on Linux**. The **UART** port (USB-to-UART bridge) usually appears as `/dev/ttyUSB0`; the **USB** port (native USB) usually appears as `/dev/ttyACM0`. To tell which is yours, run the listing below before and after plugging the board in — the new entry is your board:
+
+- **Linux**: `/dev/ttyUSB0` or `/dev/ttyACM0` (`ls /dev/ttyUSB* /dev/ttyACM*`)
+- **macOS**: usually `/dev/cu.usbserial-*` (UART port) or `/dev/cu.usbmodem*` (USB port) (`ls /dev/cu.*`)
 - **Windows**: check Device Manager → Ports (`COM3`, `COM4`, etc.)
 
 <Aside type="tip" title="Linux permission denied on /dev/ttyUSB0?">
@@ -43,14 +44,50 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-*(Replace `/dev/ttyUSB0` with your port.)*
+*(Replace `/dev/ttyUSB0` with your port — if your board shows up as `/dev/ttyACM0`, use that instead.)*
 
-When flashing finishes, the serial monitor will show boot logs:
-- NVS flash initialized and 4 factory presets seeded
-- PCA9685 I²C initialized on `GPIO 2` (SDA) / `GPIO 1` (SCL)
-- NimBLE GATT server advertising as **`Fabrica-XXXX`**
-- Status LED blinking in **fast double-blink** (`LED_STATE_BLE_PAIRING`, since 0 phones are bonded yet)
+When flashing finishes, the serial monitor will show boot logs. These are the lines to look for (wording from `firmware/main/main.c`):
+
+```text
+I (xxx) FABRICA_MAIN: Fabrica Cloth Folding Robot - ESP32-S3 Firmware
+I (xxx) FABRICA_MAIN: Build: <date> <time> | Profile: 0->165(900ms) -> 30(600ms) -> 0(500ms)
+I (xxx) FABRICA_MAIN: Chip Model       : ESP32-S3
+I (xxx) FABRICA_MAIN: CPU Cores        : 2 @ 240 MHz
+I (xxx) FABRICA_MAIN: GPIO Configuration: LED=15, B1=4, B2=5, B3=6, B4=7, SDA=2, SCL=1
+I (xxx) FABRICA_MAIN: PCA9685 Driver: Addr=0x40, PWM Freq=50 Hz, Channels=16
+I (xxx) FABRICA_MAIN: PCA9685 driver ready. All 16 channels initialized to home position (0 deg).
+I (xxx) FABRICA_MAIN: NVS Storage Manager initialized successfully. Loading presets...
+I (xxx) FABRICA_MAIN:   [Preset 1] Loaded: 4 steps, Checksum: 0x........
+I (xxx) FABRICA_MAIN:   [Preset 2] Loaded: 5 steps, Checksum: 0x........
+I (xxx) FABRICA_MAIN:   [Preset 3] Loaded: 3 steps, Checksum: 0x........
+I (xxx) FABRICA_MAIN:   [Preset 4] Loaded: 4 steps, Checksum: 0x........
+I (xxx) FABRICA_MAIN: Real-Time Motion Engine initialized on Core 0.
+I (xxx) FABRICA_MAIN: BLE GATT Server ready (Fabrica-XXXX). Free Heap: ... bytes
+I (xxx) FABRICA_MAIN: Adaptive Telemetry Subsystem ready on Core 1 (10 Hz in motion, 1 Hz idle).
+I (xxx) FABRICA_MAIN: Zero bonded devices in NVS (new/wiped device). Auto-starting indefinite BLE pairing mode.
+I (xxx) FABRICA_MAIN: System initialization complete. Awaiting button, BLE & motion commands...
+```
+
+What those lines mean:
+
+- **GPIO Configuration: LED=15, B1=4, B2=5, B3=6, B4=7, SDA=2, SCL=1** — the pins the firmware expects. If these don't match your wiring, rewire to match (see the `config.h` check in [Firmware Setup](../setup/)).
+- **PCA9685 driver ready. All 16 channels initialized to home position (0 deg).** — the I²C bus found the PCA9685 at address `0x40`. If you see `PCA9685 not detected at I2C address 0x40! Check wiring.` instead, check the SDA/SCL wires and the 3V3/GND connections.
+- **4 presets loaded** — the factory presets were seeded into NVS on first boot.
+- **BLE GATT Server ready (`Fabrica-XXXX`)** — the board is advertising over Bluetooth. `XXXX` is the last 4 hex digits of the device address; look for that name in the app.
+- The Status LED blinks in **fast double-blink** (`LED_STATE_BLE_PAIRING`, since 0 phones are bonded yet).
+
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22` — **GPIO 22 does not exist on the ESP32-S3**. If your board or firmware predates November 2026, update the firmware; do not wire SCL to GPIO 22. The current pins are `SCL = GPIO 1` and `SDA = GPIO 2`.
+</Aside>
 
 Press **`Ctrl + ]`** to exit the serial monitor.
 
-<Img src="photos/firmware/idf-monitor-boot.png" caption="Successful ESP32-S3 boot log in idf.py monitor (placeholder photo)." />
+## 4. Flash-failure troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| **No serial port appears** when you plug the board in | Charge-only USB-C cable, or missing driver | Use a known **data** cable (test it with another device). On Windows/macOS, install the **CP210x USB-to-UART driver** from Silicon Labs for the UART port. Try the other USB-C port on the board. |
+| **`Failed to connect to ESP32-S3` / `Timed out waiting for packet header`** | Board not in download mode, or the wrong port | Hold the **BOOT** button on the DevKit, then press and release **RESET**, then release BOOT — the board stays in download mode. Re-run `idf.py -p <your port> flash`. Double-check you picked the port that appears when the board is plugged in. |
+| **`Permission denied` opening the port (Linux)** | User not in the `dialout` group | `sudo usermod -a -G dialout $USER`, then log out and back in. |
+| **Flash succeeds but the monitor shows garbage / nothing** | Wrong baud rate, or you are watching the wrong port | `idf.py monitor` defaults to 115200 baud, which matches the firmware (`CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200`). Make sure you are monitoring the same port you flashed to. |
+| **`PCA9685 not detected at I2C address 0x40!`** | SDA/SCL or power wiring | Check `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, `GND → GND`, and that the PCA9685 is powered. See [Controller wiring](../../electronics/controller-wiring/). |

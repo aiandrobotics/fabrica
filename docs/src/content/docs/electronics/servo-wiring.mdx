@@ -5,30 +5,39 @@ sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
 ## Channel mapping
 
 The firmware and mobile app map PCA9685 PWM channels as follows:
 
-| PCA9685 Channel | Flap | Reference Build | Wire Colour Check |
+| PCA9685 Channel | Flap | Standard 3×2 build | 3×4 expansion |
 |---|---|---|---|
-| **Channel 0** | **Left Flap** | Connected | Brown/Black = `GND`, Red = `V+`, Orange/Yellow = `PWM` |
-| **Channel 1** | **Right Flap** | Connected | Brown/Black = `GND`, Red = `V+`, Orange/Yellow = `PWM` |
-| **Channel 2** | Bottom Flap | *4-flap expansion* | — |
-| **Channel 3** | Top Flap | *4-flap expansion* | — |
+| **Channel 0** | **Left Flap** | Connected | Connected |
+| **Channel 1** | **Right Flap** | Connected | Connected |
+| **Channel 2** | **Bottom Flap** | Empty — steps that use it pass silently | Connected |
+| **Channel 3** | **Top Flap** | Empty — steps that use it pass silently | Connected |
 
-<Aside type="caution" title="Check servo connector orientation">
-On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`PWM`), **Red (`+`)** to the middle pin (`V+`), and **Brown/Black (`−`)** to the bottom pin (`GND`). Plugging a servo in backwards won't damage it immediately, but it won't move.
+Buy **2 × MG996R servos for the standard 3×2 build** (Channels 0 and 1), or **6 × MG996R for the 3×4 expansion** (Channels 0–3 as mapped here, plus two more — see the expansion page for where the extra two plug in). Channels 2 and 3 are the standard firmware mapping for the Bottom and Top flaps, not a vague "4-flap expansion": the factory presets already reference them (Preset 1 runs Left → Right → Bottom → Top), so on the standard build the Bottom/Top steps simply do nothing because no servo is plugged in.
+
+## Servo header pin order
+
+Each PCA9685 servo header is a 3-pin row. Looking at the board with the servo headers along the top edge:
+
+| Header pin | Wire colour | Signal |
+|---|---|---|
+| Top pin (nearest the board edge) | Yellow/Orange | **Signal (`PWM`)** |
+| Middle pin | Red | **`V+` (5 V)** |
+| Bottom pin | Brown/Black | **`GND`** |
+
+<Aside type="caution" title="Check servo connector orientation — a reversed plug can damage the servo">
+On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`PWM`), **Red (`+`)** to the middle pin (`V+`), and **Brown/Black (`−`)** to the bottom pin (`GND`). Plugging a servo in reversed connects 5 V to the signal line and ground to the power line — it **can damage the servo or the PCA9685**. If a servo doesn't move, unplug power first and check the orientation before trying again; never force a plug in the wrong way round.
 </Aside>
 
 ## Preparing the extension cables
 
 1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead.
 2. Wrap a small piece of **heat-shrink or electrical tape** over the mid-cable plug-and-socket joint so vibration during folding cannot pull them apart.
-3. Label the PCA9685 end of each cable **`CH 0 (LEFT)`** and **`CH 1 (RIGHT)`** with masking tape.
-
-<Img src="photos/electronics/servo-cables-labeled.jpg" caption="300 mm servo extensions taped at the joint and labeled CH 0 / CH 1 (placeholder photo)." />
+3. Label the PCA9685 end of each cable **`CH 0 (LEFT)`** and **`CH 1 (RIGHT)`** with masking tape. (On the 3×4 expansion, label the extra cables `CH 2 (BOTTOM)` and `CH 3 (TOP)` as well.)
 
 <Aside type="danger" title="Next step: zero servos before assembly">
 Do **not** mount the servo horns or install the servos into the 3D-printed frames yet. First, head to **[4 · Firmware](../../firmware/setup/)** to flash the ESP32-S3 and bench-zero every servo to **`0°`**, otherwise the flap can hit its mechanical stop and strip gears.

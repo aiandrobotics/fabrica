@@ -9,30 +9,31 @@ import Dl from '@components/Dl.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending your folding length without needing an extra servo. Every Follower Module uses the same parts regardless of left or right placement.
+Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending your folding length without needing an extra servo. Every Follower Module uses the same parts regardless of left or right placement (the right-hand modules are the same printed parts installed mirrored, so the hinge axis faces inward).
+
+Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
 
 ## 1 · Unique parts, 3D previews & downloads
 
-| Part | Qty per module | Orientation | Preview & Download |
-|---|---|---|---|
-| **Follower frame** (`follower_frame`) | 1 | Flat, as modeled | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" label="STL" /> <Dl file="cad-designs/exports/follower_frame.step" label="STEP" /> |
-| **Follower flap** (`follower_flap`) | 1 | On edge, axle vertical | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" label="STL" /> <Dl file="cad-designs/exports/follower_flap.step" label="STEP" /> |
-| **Drive coupler pin** (`drive_coupler`) | 1 | Standing, long axis up | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" label="STL" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 | Standing, long axis up | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
+| Part | Qty per module | Preview & Download |
+|---|---|---|
+| **Follower frame** (`follower_frame`) | 1 | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" label="STL" /> <Dl file="cad-designs/exports/follower_frame.step" label="STEP" /> |
+| **Follower flap** (`follower_flap`) | 1 | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" label="STL" /> <Dl file="cad-designs/exports/follower_flap.step" label="STEP" /> |
+| **Drive coupler pin** (`drive_coupler`) | 1 | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" label="STL" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP" /> |
+| **End pivot pin** (`end_pivot_pin`) | 1 | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
 
 <ModelViewer src="/models/follower_frame.stl" title="Follower Frame" height="320px" />
 
 ## 2 · Printing & clean-up notes
 
-1. **Print orientation:** Print `follower_frame` flat, `follower_flap` on edge with its axle vertical (with `5 mm` brim), and both `drive_coupler` and `end_pivot_pin` standing upright.
+1. **Print orientation:** See the orientation rules on the [Print Settings & Slicing](../settings-and-slicing/) page — `follower_flap` prints on edge with a `5 mm` brim, `drive_coupler` and `end_pivot_pin` standing upright.
 2. **Test-fit axles & sockets:** Verify the flap's axle spins freely in the frame's bearing knuckles and that `drive_coupler` slides smoothly into the diamond sockets.
 
 ## 3 · Module sub-assembly
 
-1. **Install optional TPU bumpers:** If you printed TPU landing pads, press them into the landing rail pockets on `follower_frame`.
-2. **Seat the flap:** Lay `follower_flap` flat (`0°`) onto `follower_frame` so its axle rests inside the bearing knuckles.
-3. **Lock the outer end pivot pin:** Push `end_pivot_pin` through the bottom knuckle into the flap's bottom socket until the snap barb clicks. Verify by hand that the flap swings freely `0° → 180°`.
-4. **Stage the drive coupler:** Slide `drive_coupler` halfway into the follower flap's top socket so it is ready to couple with its Motorized Module during **[5 · Assemble](../../assemble/follower-modules/)**.
+1. **Seat the flap:** Lay `follower_flap` flat (`0°`) onto `follower_frame` so its axle rests inside the bearing knuckles.
+2. **Lock the outer end pivot pin:** Push `end_pivot_pin` through the bottom knuckle into the flap's bottom socket until the snap barb clicks. Verify by hand that the flap swings freely through its full mechanical hinge range (`0° → 180°`). Note: this is a mechanical free-movement check only — once coupled to a motorized flap, powered travel is limited to `0° → 165°`.
+3. **Stage the drive coupler:** Slide `drive_coupler` about **6 mm** — roughly half its 12 mm length — into the follower flap's top socket so it is ready to couple with its Motorized Module during **[5 · Assemble](../../assemble/follower-modules/)**.
 
 <Aside type="tip" title="Keep both flaps flat (0°) when coupling">
 When you connect a Follower Module to a Motorized Module in [5 · Assemble](../../assemble/follower-modules/), keep both flaps completely flat (`0°`) so they stay in phase.

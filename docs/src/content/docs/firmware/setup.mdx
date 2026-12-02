@@ -10,26 +10,30 @@ import { Aside } from '@astrojs/starlight/components';
 If your ESP32-S3 came pre-flashed and your servos are already zeroed, skip ahead to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
-Fabrica runs custom **C / FreeRTOS** firmware (built on **ESP-IDF**) located in `firmware/main/`. It splits real-time servo actuation and wireless/UI handling across both ESP32-S3 cores:
+Fabrica runs custom **C / FreeRTOS** firmware (built on **ESP-IDF**) located in `firmware/main/`. It splits real-time servo actuation and wireless/UI handling across both ESP32-S3 cores. There is no separate motion task: motion runs synchronously in `app_main`'s command loop on Core 0, while the button, LED, BLE, and telemetry tasks are pinned to Core 1:
 
 | Core | Module (`firmware/main/`) | What it does |
 |---|---|---|
-| **Core 0** | `motion.c`, `pca9685.c`, `state_machine.c` | 50 Hz PWM servo trajectories (`0° → 165° → 30° → 0°` soft-landing), parallel dual-motor sweeps, `<50 ms` E-Stop abort, PCA9685 I²C driver |
-| **Core 1** | `buttons.c`, `led.c`, `storage.c` | 50 ms debounced 4-button gestures, non-blocking status LED patterns, NVS flash presets with IEEE 802.3 CRC32 verification |
-| **Core 1 (BLE)** | `ble_transport.c`, `remote_cmd.c`, `telemetry.c` | Apache NimBLE `FAB0–FAB3` GATT server, opcode dispatcher, 10 Hz active / 1 Hz idle telemetry streaming |
+| **Core 0** | `app_main` command loop, `state_machine.c`, `motion.c`, `pca9685.c` | Command processing and state machine, 50 Hz PWM servo trajectories (`0° → 165° → 30° → 0°`, linear 30° → 0° landing ramp), parallel dual-motor sweeps, `<50 ms` E-Stop abort, PCA9685 I²C driver, NVS init and preset loading |
+| **Core 1** | `buttons.c`, `led.c` | 50 ms debounced 4-button gestures (`app_ui_task`, pinned to Core 1), non-blocking status LED patterns (`app_led_task`, pinned to Core 1) |
+| **Core 1 (BLE)** | `ble_transport.c`, `remote_cmd.c`, `telemetry.c` | Apache NimBLE `FAB0–FAB3` GATT server (NimBLE host task pinned to Core 1 via `CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y`), opcode dispatcher, 10 Hz active / 1 Hz idle telemetry streaming (`app_telem_task`, pinned to Core 1) |
+
+Evidence: `firmware/main/main.c` (`app_main` runs the command loop that calls `state_machine_process_command` → `motion_execute_routine`); `buttons.c:386`, `led.c:333`, and `telemetry.c:103` (`xTaskCreatePinnedToCore(..., 1)`); `firmware/sdkconfig.defaults` (`CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y`).
 
 You compile and flash this firmware from your computer using a USB-C **data** cable.
 
 ## 1. Clone the repository
+
+You need **git** installed first (`git --version` should print a version number; if not, install it from [git-scm.com](https://git-scm.com/downloads)).
 
 ```bash
 git clone https://github.com/aiandrobotics/fabrica.git
 cd fabrica
 ```
 
-## 2. Install ESP-IDF
+## 2. Install ESP-IDF v6.0.2
 
-Follow Espressif's official installer for your OS to install **ESP-IDF**:
+Follow Espressif's official installer for your OS to install **ESP-IDF v6.0.2** — do not use a different major version; the firmware is written against v6 APIs:
 
 - **Linux / macOS**: [ESP-IDF Get Started (Linux/macOS)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/linux-macos-setup.html)
 - **Windows**: [ESP-IDF Windows Installer](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/windows-setup.html)
@@ -41,13 +45,35 @@ In every new terminal session, activate the ESP-IDF environment before running `
 . $HOME/esp/esp-idf/export.sh
 ```
 
+```bat
+:: Windows (Command Prompt — adjust path if you installed elsewhere)
+%USERPROFILE%\esp\esp-idf\export.bat
+```
+
 Verify the toolchain works:
 
 ```bash
 idf.py --version
 ```
 
-## 3. Optional: run the host unit test suite
+Expect output starting with `ESP-IDF v6.0.2`. If it shows a different version, you installed the wrong ESP-IDF — reinstall v6.0.2 before going further.
+
+## 3. Check `config.h` against your wiring
+
+Before flashing, open `firmware/main/config.h` and confirm the pin numbers match what you actually wired. This is the step that catches a wiring/firmware mismatch before it costs you a debugging session:
+
+- `I2C_SCL_GPIO` = **1**, `I2C_SDA_GPIO` = **2**
+- `BTN1_GPIO`–`BTN4_GPIO` = **4, 5, 6, 7**
+- `STATUS_LED_GPIO` = **15**
+- `PCA9685_I2C_ADDR` = **0x40**, `PCA9685_I2C_FREQ_HZ` = **100000** (100 kHz), `PCA9685_PWM_FREQ_HZ` = **50**
+
+If any of these differ from your wiring, rewire to match `config.h` — do not edit `config.h` to match a wiring mistake.
+
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22` — **GPIO 22 does not exist on the ESP32-S3**. If your board or firmware predates November 2026, update the firmware; do not wire SCL to GPIO 22.
+</Aside>
+
+## 4. Optional: run the host unit test suite
 
 You don't need an ESP32 plugged in to verify the firmware logic — the 11 host test suites run 880 checks natively on `gcc` or `clang`:
 
