@@ -5,6 +5,7 @@ sidebar:
   order: 6
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 ## 1. Route the servo cables
 
@@ -35,6 +36,8 @@ On the standard build only Ch 0 and Ch 1 have servos. Channels 2 and 3 are defin
 
 1. Verify all button wires (`GPIO 4–7`), LED wire (`GPIO 15`), I²C wires (`GPIO 1/2`), and power rails are seated firmly.
 2. Align the 4 cantilever snap tabs on **`interface_panel`** with the front/rear wall windows on `interface_case` and press down until all 4 tabs **click** flush.
+
+<Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica robot with the interface case docked and the panel snapped shut (rendered from the CAD model — servo cables are routed underneath the grid)." />
 
 <Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
 An older firmware revision used `SCL = GPIO 22`. There is no GPIO 22 on the ESP32-S3 — if your board or firmware predates November 2026, update the firmware; do not wire SCL to GPIO 22. Current firmware uses `SCL = GPIO 1`, `SDA = GPIO 2` (see [Pinout Reference](../../reference/pinout/)).

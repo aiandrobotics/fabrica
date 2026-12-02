@@ -13,7 +13,7 @@ The power circuit is **not a separate board**. It is one section of the **single
 Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
 </Aside>
 
-<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: Branch A (high-current 5 V servo rail) and Branch B (diode-isolated ~4.75 V logic rail). Diagram note: this schematic predates the protection chain — it does not show the PTC fuse, IRF4905 reverse-polarity MOSFET, or P6KE6.8A TVS diode, and it does not show the 470 µF capacitor at the PCA9685 V+ terminal. The parts list and steps below are authoritative." />
+<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: XT30/JST-VH input → PTC fuse (MF-R500) → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → 1000 µF bulk, then the star split into Branch A (high-current 5 V servo rail, 470 µF at the PCA9685 V+ terminal) and Branch B (1N5819 diode-isolated ~4.75 V logic rail, 1000 µF + 100 nF hold-up). Star ground at the input negative." />
 
 ## Parts needed
 

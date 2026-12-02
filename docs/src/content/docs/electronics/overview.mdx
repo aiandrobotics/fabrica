@@ -21,7 +21,7 @@ Fabrica's electronics live on **one 90 × 70 mm perfboard** inside the interface
 The ESP32-S3 must be powered from **one source at a time** — USB-C *or* the external 5 V supply, never both. Unplug the external supply before flashing over USB, and unplug USB before powering the board from the 5 V supply.
 </Aside>
 
-<Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: 5 V power split, ESP32-S3, PCA9685, 4 buttons, status LED, and MG996R servos. Diagram note: the schematic shows 4 servos connected (Left/Right/Bottom/Top) — on the standard 3×2 build only Channels 0 (Left) and 1 (Right) are populated; Channels 2 and 3 are for the 3×4 expansion. It also predates the protection chain (PTC fuse, reverse-polarity MOSFET, TVS diode) — the text on the power-board page is authoritative for those parts." />
+<Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: 5 V power (XT30/JST-VH input, PTC fuse, reverse-polarity MOSFET, TVS diode, 1000 µF bulk) split into the 5 V servo rail and the ~4.75 V logic rail, ESP32-S3, PCA9685, 4 buttons, status LED, and MG996R servos. The schematic shows 4 servos (Left/Right/Bottom/Top) — on the standard 3×2 build only Channels 0 (Left) and 1 (Right) are populated; Channels 2 and 3 are for the 3×4 expansion." />
 
 ## Why power isolation matters
 
