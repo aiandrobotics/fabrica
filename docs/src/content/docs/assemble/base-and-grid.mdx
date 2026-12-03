@@ -1,49 +1,53 @@
 ---
 title: Base & Full Grid
-description: Lock your Base Modules, Left Wing, and Right Wing together into a rigid folding board using frame_joiner dovetails.
+description: Lock your Base Modules and assembled folding wings into one rigid table using drop-in frame_joiner dovetails.
 sidebar:
   order: 4
 ---
+import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Now lock your **Base Modules** and assembled **folding wings** together using drop-in **`frame_joiner`** dovetail bridges (1 joiner per shared edge between adjacent modules). The standard 3 × 4 grid has 12 modules and 17 shared edges, so it uses **17 joiners total** — count them as you go.
+Now lock your **Base Modules** and assembled **Motorized / Follower wings** into one rigid folding board using drop-in **`frame_joiner`** dovetail bridges (`1` joiner per shared edge between adjacent modules). Both `motorized_frame` and `follower_frame` provide 3 outer dovetail pockets (Front, Back, and Inner Rail), and `base_module` provides dovetails on all 4 sides.
 
-## Grid dimensions
+## Verify outer grid dimensions
 
-Each panel is **220 × 220 mm** and modules sit **10 mm** apart, so the standard **3 × 4 grid measures 680 mm wide × 910 mm tall** (3 × 220 + 2 × 10 = 680 mm; 4 × 220 + 3 × 10 = 910 mm). Check your assembled grid against those numbers — if it is wider or taller, a joiner is seated wrong or a module is rotated. The smaller 3 × 2 variant (3 columns × 2 rows) measures **680 mm wide × 450 mm tall** (2 × 220 + 10 = 450 mm) and uses 7 joiners.
+Each module is **`220 × 220 mm`** with a **`10 mm`** inter-module fabric/cable gap:
+- **Standard `3 × 4` grid:** **`680 × 910 mm`** (`12` modules, **`17` joiners** — `8` between columns + `9` between rows)
+- **Starter `3 × 2` grid:** **`680 × 450 mm`** (`6` modules, **`7` joiners** — `4` between columns + `3` between rows)
 
-<Img src="cad/base-module.png" caption="Base module with reinforced dovetail bosses, wire conduits, and corner countersunk holes." />
+<Img src="cad/base-module.png" caption="Base module with 4-sided dovetail pockets, under-deck wire conduits, rubber-foot recesses, and corner mounting countersinks." />
 
-## 1. Prepare the center Base Modules
+## 1. Assemble the center `base_module` spine
 
-The standard 3 × 4 grid uses **2 × `base_module`** panels in the middle of the center column (rows 2 and 3, between the Top motorized module Ch 3 and the Bottom motorized module Ch 2).
+1. *(Optional)* Press **4 × `Ø20 mm` adhesive rubber feet** into the underside recesses of each `base_module` (or leave open if screwing the grid to a table through the `Ø3.5 mm` corner countersinks).
+2. Lay your `base_module` panels end-to-end with the `10 mm` gap and drop **`frame_joiner`** bridges from the top until flush with the deck.
 
-1. Lay your 2 center `base_module` panels end-to-end with the **10 mm** alignment gap between adjacent modules.
-2. Drop **1 × `frame_joiner`** into the centre seam so the base modules lock flush.
+## 2. Join the folding wings to the center column
 
-## 2. Join the folding wings to the base
+Drop **`frame_joiner`** bridges from the top into every shared seam. If a joiner is snug, tap gently with a **rubber mallet over a scrap block of wood** — never hammer bare PLA.
 
-Drop **`frame_joiner`** bridges into every dovetail pocket between adjacent modules. The standard 3 × 4 layout uses **17 joiners total** — 8 between columns (2 per row) and 9 between rows (3 per column) — count them as you go:
+### Standard `3 × 4` layout (`17` joiners total)
 
-```
-[ Left Mot Ch0 ] ──(joiner)── [ Center Top Mot Ch3 ] ──(joiner)── [ Right Mot Ch1 ]
+```text
+[ Left Mot Ch0 ] ──(joiner)── [ Center Top Mot Ch3 ] ──(joiner)── [ Right Wing Ch1 ]
        │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
-[ Left Foll Ch0 ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Foll Ch1 ]
+[ Left Foll Ch0 ] ──(joiner)── [ Center Top Base ]   ──(joiner)── [ Right Wing Ch1 ]
        │ (joiner)                     │ (joiner)                        │ (joiner)
-[ Left Mot Ch4 ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Mot Ch5 ]
+[ Left Mot Ch4 ] ──(joiner)── [ Center Bot Base ]    ──(joiner)── [ Right Wing Ch5 ]
        │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
-[ Left Foll Ch4 ] ──(joiner)── [ Center Bot Mot Ch2 ] ──(joiner)── [ Right Foll Ch5 ]
+[ Left Foll Ch4 ] ──(joiner)── [ Center Bot Mot Ch2 ] ──(joiner)── [ Right Wing Ch5 ]
 ```
 
-- All joiners drop in from the **top** and stop flush with the deck.
-- If a joiner is snug, tap gently with a **rubber mallet** over a scrap piece of wood — never hammer bare PLA.
+*(Note on identical non-mirrored right-wing parts: rotating a Motorized+Follower pair 180° around Z puts the right-wing hinge on the outer right edge and places the right-wing servo bay at the bottom of its pair — both coupled panels still move identically together.)*
 
-Smaller 3 × 2 variant — 7 joiners total:
+### Starter `3 × 2` layout (`7` joiners total)
 
+```text
+[ Left Mot Ch0 ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Wing Ch1 ]
+       │ (joiner + coupler)           │ (joiner)                     │ (joiner + coupler)
+[ Left Foll Ch0 ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Wing Ch1 ]
 ```
-[ Left Motorized ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Motorized ]
-        │  (joiner + coupler)            │ (joiner)                       │  (joiner + coupler)
-[ Left Follower  ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Follower  ]
-```
 
-<Img src="photos/assemble/grid-joined-top.jpg" caption="3 × 4 grid locked with frame joiners, top view (rendered from the CAD model)." />
+<Img src="photos/assemble/grid-joined-top.jpg" caption="Assembled 3 × 4 grid locked with frame joiners (top view)." />
+
+Measure your finished perimeter (`680 × 910 mm` for `3 × 4` or `680 × 450 mm` for `3 × 2`) and confirm the whole grid sits flat on the table with zero wobble, then proceed to **[Interface Enclosure](../interface-enclosure/)**.

@@ -1,6 +1,6 @@
 ---
 title: Motorized Module
-description: Unique parts, 3D previews, print orientation, and sub-assembly instructions for a single Motorized Module.
+description: Unique parts, 3D previews, downloads, and print/fit-check notes for a single Motorized Module.
 sidebar:
   order: 4
 ---
@@ -9,9 +9,7 @@ import Dl from '@components/Dl.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Motorized Module** houses one **MG996R** servo and drives a hinged flap from `0° → 165°`. Print one set per motorized panel in your grid — every Motorized Module uses the same parts regardless of left or right placement, and plugs into its assigned PCA9685 channel (`CH 0`–`CH 15`).
-
-Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
+Each **Motorized Module** houses one **MG996R** servo and actively drives a hinged folding flap (`0° → 165°`). Print one set per motorized panel in your grid (note: you only need an `end_pivot_pin` on *standalone* motorized modules that are **not** coupled to a follower — coupled motorized modules use `drive_coupler` in their bottom socket instead).
 
 ## 1 · Unique parts, 3D previews & downloads
 
@@ -21,27 +19,16 @@ Print orientations for every part are on the [Print Settings & Slicing](../setti
 | **Motorized flap** (`motorized_flap`) | 1 | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_flap.step" label="STEP" /> |
 | **Servo drive adapter** (`motorized_servo_adapter`) | 1 | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP" /> |
 | **Servo cover** (`motorized_servo_cover`) | 1 | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
+| **End pivot pin** (`end_pivot_pin`) | 1 *(standalone modules only)* | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
 
 <ModelViewer src="/models/motorized_frame.stl" title="Motorized Frame" height="320px" />
 
-## 2 · Printing & clean-up notes
+## 2 · Printing & fit-check notes
 
-1. **Slice with standard profile:** Use `0.20 mm` layer height, `2` walls, `15%` infill, and enable auto supports for overhangs (see [Print Settings & Slicing](../settings-and-slicing/)).
-2. **Clean mating surfaces:** Remove any brim around the flap's axle and verify the diamond socket and M3 hex nut pockets are clear.
-3. **Check flap freedom before the servo goes in:** Before seating the servo, lay the flap in the frame's bearing cradles and swing it by hand through `0° → 165°` — it must move freely with no binding. Once the servo is coupled, never move the flap by hand (back-driving the MG996R can strip gears); check motion afterwards only via the [bench-test zeroing step](../../firmware/bench-test/).
+1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — `motorized_frame` flat on the bed (block supports out of the 3 dovetail pockets and M3 nut traps), `motorized_flap` standing vertically on edge with a `5 mm` brim, and `motorized_servo_adapter` / `end_pivot_pin` standing vertically.
+2. **Clean mating features:** Trim the brim cleanly off the flap's axle, clear the top & bottom diamond sockets, and check that `4 × M3` hex nuts seat fully inside the frame's captive pockets without spinning.
+3. **Dry-test flap freedom (no servo yet):** Lay `motorized_flap` into `motorized_frame`'s bearing cradles and swing it smoothly by hand through `0° → 180°` — it must rotate freely with zero binding. Test-fit `motorized_servo_adapter`'s diamond peg into the flap's top socket (snug slide fit by hand).
 
-## 3 · Module sub-assembly
-
-<Aside type="caution" title="Zero your MG996R servo first">
-Before bolting `motorized_servo_adapter` onto the servo horn, flash the firmware and command the servo to `0°` (see [Bench Test & Zeroing](../../firmware/bench-test/)). Never back-drive the servo by hand after assembly.
+<Aside type="tip" title="Wait to bolt in servos until Stage 5">
+Keep the printed parts loose until you finish **[3 · Build Electronics](../../electronics/overview/)** and bench-zero every bare servo spline to `0°` in **[4 · Firmware](../../firmware/bench-test/)**. Step-by-step mechanical assembly lives in **[5 · Assemble → Motorized Modules](../../assemble/motorized-modules/)**.
 </Aside>
-
-1. **Bolt adapter to horn:** Align the 4 holes on a round MG996R horn with `motorized_servo_adapter` and fasten with **4 × M2 × 8 mm** screws. Press onto the **zeroed** servo spline with the diamond peg aligned along the hinge axis, then tighten the center spline screw.
-2. **Mount servo in frame:** Drop **4 × M3 hex nuts** into the captive pockets on `motorized_frame`, slide the servo into the rear bay, route the cable out the side channel, and secure with **4 × M3 × 16 mm** socket-head screws.
-3. **Seat flap & lock pivot pin:** Lay `motorized_flap` flat (`0°`) into the bearing cradles, sliding its top `6.50 mm` diamond socket onto the servo adapter peg. Push `end_pivot_pin` into the bottom knuckle until its snap barb clicks.
-4. **Snap on servo cover:** Tuck the servo lead into the strain-relief notch and slide `motorized_servo_cover` over the bay until both tabs click.
-
-**Post-assembly check:** With the module assembled, confirm the flap sits flat at `0°` and the adapter peg is fully seated in the flap's diamond socket with no gap. Do **not** swing the flap by hand to test it — run the [bench test](../../firmware/bench-test/) to drive the servo to `0°` and `165°` and confirm free, unobstructed travel.
-
-Once your modules are built, head to **[5 · Assemble](../../assemble/prepare/)** to join them into your final grid and wire them to the controller.

@@ -1,42 +1,61 @@
 ---
-title: Custom Grid & Module Configurations
-description: Configure Fabrica panels in any grid format or custom motorized module layout up to 16 servo channels.
+title: Custom Grids, Expansion & Hardware Mods
+description: Scale Fabrica to any rows × columns layout up to 16 servo channels, add Ch 4–15 steps in firmware, and apply practical hardware mods.
 sidebar:
   order: 2
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, firmware, and mobile app are designed so you are **not locked into a single grid**. The standard build in this guide is the **3 × 4 grid (6 motorized + 4 follower + 2 base modules, 6 servos, 17 frame joiners, 680 × 910 mm)**. The smaller variant is the **3 × 2 starter grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm)**. From there you can build a compact grid, a 4 × 4, or custom non-square shapes — with as many motorized and follower modules as you need (up to **16 motorized channels**).
-
-**Any rows × columns.** The grid is parametric, not locked to 3 × 4: snap Base, Motorized and Follower modules together in any rows × columns arrangement with frame joiners (one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are parameters in `cad-designs/params.py` (`PANEL_WIDTH` / `PANEL_HEIGHT`, `MODULE_GAP`); servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels). Note: `GRID_ROWS` / `GRID_COLS` in `params.py` only set the documented grid dimensions — the provided assembly script builds the reference layout, so a custom arrangement means placing the modules yourself. The app does not configure the grid (no Arrangement tab; the Sequencer offers only the four named flaps, Ch 0–3).
+Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, and FreeRTOS firmware let you scale beyond a single fixed table size. Every `motorized_frame` and `follower_frame` has 3 outer dovetail pockets, and `base_module` has 4 — snap together the **3 × 2 starter grid (`680 × 450 mm`)**, the **3 × 4 standard grid (`680 × 910 mm`)**, or any custom rows × columns layout up to **16 motorized channels** (see [Choose Your Grid Size](../../plan/choose-your-grid/) for exact counts and cable lengths).
 
 ## Servo channel map
 
-| Channel | Flap | Standard 3 × 4 build | Smaller 3 × 2 variant |
+| Channel | Flap Role | Standard `3 × 4` | Starter `3 × 2` |
 |---|---|---|---|
 | `Ch 0` | Left (top) | Populated — top-left pair | Populated |
 | `Ch 1` | Right (top) | Populated — top-right pair | Populated |
-| `Ch 2` | Bottom | Populated — bottom-center flap | Unpopulated (preset Bottom/Top steps pass silently) |
-| `Ch 3` | Top | Populated — top-center flap | Unpopulated (preset Bottom/Top steps pass silently) |
-| `Ch 4` | Left (bottom) | Populated — bottom-left pair, but no factory preset step references it (see below) | Unused |
-| `Ch 5` | Right (bottom) | Populated — bottom-right pair, but no factory preset step references it (see below) | Unused |
-| `Ch 6–15` | — | Unused | Free for custom grids |
+| `Ch 2` | Bottom (hem) | Populated — bottom-center | Unpopulated *(steps pass silently)* |
+| `Ch 3` | Top (collar) | Populated — top-center | Unpopulated *(steps pass silently)* |
+| `Ch 4` | Left (bottom) | Populated — bottom-left pair *(see firmware snippet below)* | Free |
+| `Ch 5` | Right (bottom) | Populated — bottom-right pair *(see firmware snippet below)* | Free |
+| `Ch 6–15` | Custom / Extra | Free for larger grids | Free |
 
-Full pinout and PWM timing: [Pinout & System Limits](../pinout/).
+Full pinout and PWM pulse timing: [Pinout & System Limits](../pinout/).
 
-## How to customize your layout
+## Enabling `Ch 4–15` in firmware presets
 
-1. **3D Printing**: Download the individual module STLs/STEPs (`motorized_*`, `follower_*`, `base_module`, `frame_joiner`, `drive_coupler`, `end_pivot_pin`) from [Parts & Downloads](../../print/parts-and-downloads/) and 3D print the exact count for your custom grid.
-2. **Electronics & Power**: Plug each motorized module's servo into its PCA9685 channel from the map above, and size the supply from the power table below.
-3. **Firmware & Mobile App**: The motion engine accepts any channel 0–15, but that does not mean every channel moves out of the box. No factory preset step references Ch 4 or Ch 5, and `config.h` names only Ch 0–3. The firmware supports all 16 channels — making Ch 4/Ch 5 move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` (`storage_get_default_routine`) and reflashing; the motion engine already validates channels against `TOTAL_SERVO_CHANNELS` (16), so no motion-code change is needed. Which steps Ch 4/Ch 5 fire in is a firmware decision — these docs do not invent it. The app cannot do this today: it has no Arrangement tab (its screens are Control, Sequencer, Calibrate, and Diagnostics), and the Sequencer offers only the four named flaps (Ch 0–3). So the standard build's Ch 4/Ch 5 panels are installed and wired but do not move under any factory preset or app-built routine today. The same applies to any custom grid using channels beyond Ch 0–3.
+The motion engine already supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets and the mobile app's Sequencer picker currently list only `Ch 0–3`.
 
-## Power sizing
+To drive **`Ch 4` (bottom-left)** in sync with **`Ch 0` (top-left)** and **`Ch 5` (bottom-right)** in sync with **`Ch 1` (top-right)** on a `3 × 4` build, update Preset 1 inside `firmware/main/storage.c` (`storage_get_default_routine()`), reflash, and run **Restore Factory Presets**:
 
-One supply spec for every build — regulated **5 V DC**:
+```c
+/* Example: fold full Left column (Ch 0 + Ch 4) together, then full Right column (Ch 1 + Ch 5) */
+routine->steps[0].motor_count = 2;
+routine->steps[0].motor_ids[0] = 0;  /* Left-Top (Ch 0) */
+routine->steps[0].motor_ids[1] = 4;  /* Left-Bottom (Ch 4) */
 
-| Build | Supply |
+routine->steps[1].motor_count = 2;
+routine->steps[1].motor_ids[0] = 1;  /* Right-Top (Ch 1) */
+routine->steps[1].motor_ids[1] = 5;  /* Right-Bottom (Ch 5) */
+```
+
+## Power supply sizing
+
+Firmware actuates at most **2 motors simultaneously** (`MAX_MOTORS_PER_STEP = 2`). Always use one regulated **5 V DC** supply:
+
+| Grid / Servo Count | Regulated 5 V Supply |
 |---|---|
-| Standard 3 × 4 (6 servos) | **5 V, 10 A** |
-| Smaller 3 × 2 variant (2 servos) | **5 V, 5 A** (`3 A` marginal) |
-| Custom grids, 6+ servos | **5 V, 10 A** |
+| `2–3` servos (e.g. `3 × 2` starter) | **`5 V, 5 A`** (`3 A` is marginal) |
+| `4–16` servos (e.g. `3 × 4` standard or custom) | **`5 V, 10 A`** |
 
-Firmware runs at most **2 motors per step** (`MAX_MOTORS_PER_STEP 2` in `firmware/main/config.h`), so no stock-firmware build ever runs 4+ servos simultaneously — size the supply by servo count, not by simultaneous motion.
+## Practical hardware mods
+
+- **Silent TPU landing bumpers:** Print or cut `5 × 14 × 1.5 mm` pads from `95A` TPU and glue them into the recessed landing slots on each `motorized_frame` and `follower_frame` so flaps land quietly.
+- **Non-slip garment grip:** Add thin strips of silicone tape or non-slip drawer liner to flap faces if slick athletic fabrics slide during folds.
+- **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on `base_module` to bolt or clamp the grid flat to a laundry table.
+- **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or edit `PADDLE_THICKNESS` in `cad-designs/params.py`).
+- **Custom button faceplates:** Edit `interface_panel.step` to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.
+
+<Aside type="tip" title="Share your mods">
+Built a custom grid, wall-mounted folder, or new garment routine? See [Contributing & PR Workflow](../../developers/contributing/) to share your build with the community.
+</Aside>

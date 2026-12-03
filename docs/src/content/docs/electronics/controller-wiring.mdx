@@ -1,61 +1,53 @@
 ---
 title: Controller & PCA9685 Wiring
-description: Connect the ESP32-S3-DevKitC-1 to the PCA9685 16-channel PWM driver over I2C with zero-crossover routing.
+description: Connect the ESP32-S3-DevKitC-1 to the PCA9685 16-channel PWM driver over I²C with zero-crossover routing.
 sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
-The ESP32-S3-DevKitC-1 and PCA9685 sit side-by-side on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power section along the bottom edge. All I²C logic connections sit at the top edge, while the high-current 5 V servo rail stays at the bottom edge.
-
-<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
-An older firmware revision used `SCL = GPIO 22` — **GPIO 22 does not exist on the ESP32-S3**. If your board or firmware predates November 2026, update the firmware to the current version; do not wire SCL to GPIO 22. The current pins are `SCL = GPIO 1` and `SDA = GPIO 2` — confirm them in `firmware/main/config.h` (see [Firmware Setup](../../firmware/setup/)).
-</Aside>
+The `ESP32-S3-DevKitC-1` and `PCA9685` sit side-by-side in female headers on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power protection section along the bottom edge (see the physical layout diagram on [Power Distribution Board](../power-board/)).
 
 ## Pin-to-pin wiring table
 
 | ESP32-S3-DevKitC-1 Pin | Header | PCA9685 Pin | Purpose |
 |---|---|---|---|
-| `3V3` (Pin 1/2) | Left (`J1`) | `VCC` | 3.3 V logic supply for PCA9685 chip |
+| `3V3` (Pin 1 or 2) | Left (`J1`) | `VCC` | `3.3 V` logic supply for PCA9685 chip |
 | `GND` (Pin 1) | Right (`J3`) | `GND` + `OE` | Common logic ground & Output Enable (active low) |
-| `GPIO 1` (Pin 4) | Right (`J3`) | `SCL` | I²C Clock |
+| `GPIO 1` (Pin 4) | Right (`J3`) | `SCL` | I²C Clock (`100 kHz`) |
 | `GPIO 2` (Pin 5) | Right (`J3`) | `SDA` | I²C Data |
-| `5V` (Pin 21) | Left (`J1`) | — | Clean ~4.75 V logic power from the power section, Branch B |
+| `5V` (Pin 21) | Left (`J1`) | — | Clean `~4.75 V` logic power from Branch B |
 | `GND` (Pin 22) | Left (`J1`) | — | Star GND from the power section |
-| — | — | `V+` / `GND` screw terminal | High-current 5 V servo power from the power section (18 AWG), with a 470 µF capacitor soldered directly at the terminal |
+| — | — | `V+` / `GND` screw terminal | High-current `5 V` servo power from Branch A (**18 AWG**) + `470 µF` cap at terminal |
 
 <Aside type="tip" title="Bridge OE to GND on the PCA9685">
-The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` directly to the adjacent `GND` pin on the PCA9685 header enables the PWM outputs automatically without needing an extra GPIO wire.
+The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` directly to the adjacent `GND` pin on the PCA9685 6-pin header enables PWM outputs automatically without using an extra GPIO wire.
 </Aside>
 
-## Step-by-step wiring
+## Step-by-step wiring (power UNPLUGGED)
 
-1. **Leave `V+` disconnected for now** if you are bench-testing logic first, or wire `V+` / `GND` from the power section, Branch A, using **18 AWG** wire into the PCA9685 green screw terminal (with the 470 µF capacitor soldered directly at the terminal).
+1. **Confirm the Power Board passed both multimeter tests** (no short on continuity, `~5.0 V` on Branch A, `~4.75 V` on Branch B) and **unplug 5 V power**.
 2. **Bridge `OE` → `GND`** on the PCA9685 6-pin logic header.
-3. **Connect the 4 short logic wires** between the ESP32-S3 and PCA9685 (female–female Dupont or soldered 24 AWG):
-   - `ESP32 3V3` → `PCA9685 VCC`
-   - `ESP32 GND` → `PCA9685 GND`
-   - `ESP32 GPIO 1` → `PCA9685 SCL`
-   - `ESP32 GPIO 2` → `PCA9685 SDA`
-4. **Connect the power section, Branch B** (`~4.75V` and `GND`) to `ESP32 5V` and `GND`.
+3. **Wire the 4 logic connections** between the ESP32-S3 and PCA9685 sockets using short `24 AWG` soldered wires (zero crossovers between `J3` and the PCA9685):
+   - `ESP32 3V3 (J1 Pin 1)` → `PCA9685 VCC`
+   - `ESP32 GND (J3 Pin 1)` → `PCA9685 GND`
+   - `ESP32 GPIO 1 (J3 Pin 4)` → `PCA9685 SCL`
+   - `ESP32 GPIO 2 (J3 Pin 5)` → `PCA9685 SDA`
+4. **Verify PCA9685 address jumpers:** Leave all 6 solder jumpers (`A0–A5`) **open** — the firmware expects the default I²C address **`0x40`**. *(Standard PCA9685 breakouts already include `10 kΩ` pull-up resistors to `VCC` on `SDA`/`SCL`.)*
+5. **Confirm `V+` / `GND` screw terminal:** Check that your `18 AWG` Branch A wires and `470 µF` capacitor are secure in the green screw terminal, with no stray wire whiskers touching adjacent pads.
+6. **Seat the ESP32-S3-DevKitC-1 and PCA9685** gently into their female headers, double-checking that **every pin aligns cleanly** (no shifted row!) and the ESP32 USB-C ports face the front edge.
 
-<Aside type="caution" title="Never connect USB and external 5 V at the same time">
+<Aside type="caution" title="Never connect USB-C and external 5 V at the same time">
 Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
 </Aside>
 
-## Note on I²C pull-ups & address
+## Quick continuity verification (power OFF)
 
-- Standard PCA9685 breakout boards already include 10 kΩ pull-up resistors to `VCC` (`3.3 V`) on `SDA` and `SCL`, and the ESP32-S3 firmware also enables internal pull-ups.
-- Leave all 6 address solder jumpers (`A0–A5`) **open** — the firmware expects the default I²C address **`0x40`**.
+Before plugging in USB-C or 5 V, use your multimeter in **Continuity mode** to confirm:
+- `ESP32 J3 Pin 4 (GPIO 1)` beeps to `PCA9685 SCL` (and does **not** beep to `SDA` or `GND`).
+- `ESP32 J3 Pin 5 (GPIO 2)` beeps to `PCA9685 SDA`.
+- `ESP32 J1 Pin 1 (3V3)` beeps to `PCA9685 VCC`.
+- `PCA9685 OE` beeps to `PCA9685 GND` and `Star GND`.
+- `V+` ↔ `GND` and `3V3` ↔ `GND` are **not shorted**.
 
-<Img src="photos/electronics/esp-pca-wired.jpg" caption="ESP32-S3 and PCA9685 wired side-by-side on the perfboard." />
-
-## Pre-power multimeter smoke test (before plugging in 5 V)
-
-1. **Continuity check (power OFF):** Set your multimeter to continuity/ohms and confirm **`+5V` ↔ `GND` is NOT shorted** on both Branch A (PCA9685 `V+` ↔ `GND`) and Branch B (ESP32 `5V` ↔ `GND`).
-2. **Diode & capacitor polarity check:** Confirm the `1N5819` silver band points *toward* the ESP32 `5V` pin and every electrolytic capacitor's white/grey `−` stripe goes to `GND`.
-3. **Unloaded voltage check (ESP32-S3 & servos disconnected):** Plug in the 5 V supply briefly and measure:
-   - **Branch A (`V+` ↔ `GND`)**: **`~5.0 V`**
-   - **Branch B (`5V` ↔ `GND`)**: **`~4.7 V`** (diode drop across `1N5819`)
-4. **Unplug 5 V** before mounting or plugging in the ESP32-S3 and servos.
+*(Pin assignments match `firmware/main/config.h` — see [Pinout & System Limits](../../reference/pinout/) for the full GPIO reference.)*

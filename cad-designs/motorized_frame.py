@@ -256,12 +256,17 @@ def construct_motorized_frame():
     c_front = dt_cutter_complete.copy()
     c_front.translate(App.Vector(w / 2.0, 0, 0))
 
+    # Back Wall (Y=H) -> cuts into -Y (53mm clear of servo housing at X <= 48mm; enables 3x4 & multi-row grids)
+    c_back = dt_cutter_complete.copy()
+    c_back.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 180)
+    c_back.translate(App.Vector(w / 2.0, h, 0))
+
     # Right Wall (X=W) -> cuts into -X
     c_right = dt_cutter_complete.copy()
     c_right.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 90)
     c_right.translate(App.Vector(w, h / 2.0, 0))
 
-    for dt in [c_front, c_right]:
+    for dt in [c_front, c_back, c_right]:
         frame = frame.cut(dt).removeSplitter()
 
     # 6. Silent-Flip TPU Landing Bumper Slots (recessed into right landing rail at X = w - rail_w/2)

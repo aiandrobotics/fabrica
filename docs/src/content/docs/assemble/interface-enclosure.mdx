@@ -1,37 +1,35 @@
 ---
 title: Interface Enclosure
-description: Verify the single 90 × 70 mm perf board inside interface_case and dock the enclosure to the grid.
+description: Seat the unified 90 × 70 mm perfboard inside interface_case and position or dock the enclosure at the front center of your grid.
 sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-The **Interface Enclosure** houses the electronics, the 4 push buttons, and the status LED, and docks directly onto the dovetail pocket at the front centre of the grid via its integrated rear dovetail key.
+The **Interface Enclosure** (`interface_case` + `interface_panel`) houses the **single 90 × 70 mm unified electronics perfboard**, the **4 push buttons**, and the **5 mm status LED**.
 
-<Img src="cad/interface-exploded.png" caption="Interface enclosure exploded: interface_case, single 90 × 70 mm perf board (power circuit + ESP32-S3 + PCA9685), 4 buttons, status LED, and interface_panel." />
+<Img src="cad/interface-exploded.png" caption="Interface module exploded stack-up: 4 buttons & 5 mm LED, snap-lock interface_panel, unified 90 × 70 mm perfboard, and interface_case with corner drop-in cradle, dual USB-C cutout, and XT30/JST-VH power slot." />
 
-## 1. Verify the electronics board
+## 1. Seat the unified `90 × 70 mm` perfboard
 
-The electronics live on a **single 90 × 70 mm perf board** — the power circuit, the `ESP32-S3-DevKitC-1` (left side of the board), and the `PCA9685` (right side of the board) are all soldered to the one board. The 4 buttons and the status LED sit on the enclosure itself and wire back to the board through **one 6-pin JST-XH header** (pins left → right: `GND`, `B1`, `B2`, `B3`, `B4`, `LED`).
+1. Hold your tested **`90 × 70 mm` perfboard** with the **ESP32-S3 dual USB-C ports facing the front wall** (`30 × 10 mm` cutout) and the **PCA9685 servo banks facing the rear wall** (16 vertical motor wire slots).
+2. Drop the board flat into the **4 corner L-shaped retention cradles** inside `interface_case`. It rests on the `5 mm` corner standoffs with ample underside room for solder joints and `18 AWG` bus wires — **no drilling required**. *(Optional `M3 × 8 mm` screws can be used if your perfboard corner holes match the `84 × 64 mm` pilot bosses; otherwise the corner cradles + closed lid hold the board securely.)*
+3. Check port alignment:
+   - **Front wall (`30 × 10 mm` cutout):** Both `USB` and `UART` USB-C ports on the ESP32-S3 are cleanly accessible without forcing a cable.
+   - **Left wall (`14 × 8.5 mm` slot):** Your **XT30 or JST-VH** power-in connector exits cleanly without pinching wire insulation.
+   - **Rear channel (`27 mm` space):** Clear space behind the PCA9685 for servo extension plugs entering through the 16 vertical wire slots.
 
-If you haven't mounted the board yet during [Interface Module](../../print/interface-module/) prep, seat it in `interface_case` and check:
-1. The **ESP32-S3 USB-C port** lines up with the **front-wall programming cutout** — you need that opening to plug in for flashing.
-2. The **PCA9685's 16 servo headers face the rear wire slots**, where the servo cables come in.
-3. The board sits flat in the case's retention cradle. The cradle plus the closed `interface_panel` lid hold the board in place — the M3 screws through the `23 × 46 mm` posts are **optional**. If your DevKit's mounting holes do not line up with those posts, skip the screws; do not drill new holes in the board or force it.
+<Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view of the unified 90 × 70 mm perfboard seated inside interface_case (lid off) with port alignment checks." />
 
-<Img src="photos/assemble/case-boards-mounted.jpg" caption="All 3 boards mounted inside the interface case, lid off (rendered from the CAD model)." />
-
-The wiring itself — buttons and LED, I²C to the PCA9685, servo headers, and the 5 V power input — is covered in the electronics section: [Controller & PCA9685 Wiring](../../electronics/controller-wiring/), [Buttons & Status LED](../../electronics/buttons-and-led/), and [Power Distribution Board](../../electronics/power-board/). Mount the board here, wire it there, and come back for final wiring below.
-
-<Aside type="caution" title="Wiring comes later — leave the lid open">
-Do not snap `interface_panel` shut yet. The servo cables plug into the PCA9685 in [Final wiring & power-on](../final-wiring-and-poweron/), and you need the lid open to route and plug them in.
+<Aside type="caution" title="Leave interface_panel open until Final Wiring">
+Do **not** snap `interface_panel` shut yet — you need the lid open to plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**. Keep the 6-pin JST-XH lid harness plugged in (or ready nearby) with ~150–200 mm of slack.
 </Aside>
 
-## 2. Dock the case to the grid
+## 2. Position or dock `interface_case` at the front of the grid
 
-Slide the **integrated rear male dovetail key** (on the rear wall of `interface_case`) down into the dovetail socket on the **front-most center-column module** — the Bottom motorized module (**Ch 2**) — at the front centre of the grid, so the buttons and LED face you while you fold.
+How `interface_case` attaches depends on which module sits at your front-center edge:
+- **When a `base_module` sits at the front center** *(e.g. **`3 × 2` starter grid** or custom layouts with a front base panel)*: slide the **integrated rear male dovetail key** on `interface_case` straight down into the open front dovetail socket of that `base_module`.
+- **When Bottom Motorized (`Ch 2`) sits at the front center** *(e.g. **standard `3 × 4` grid**, where the front edge of `Ch 2` is its hinge axle rather than a dovetail socket)*: place `interface_case` freestanding right in front of the center column (leaving ~20 mm clearance so `Ch 2`'s flap swings cleanly without touching the enclosure), and feed the under-grid servo cables straight into the 16 rear wire slots. *(You can also add 4 adhesive rubber feet underneath `interface_case` so it stays planted on the table.)*
 
-## 3. Leave the faceplate open for final wiring
-
-Wait until you finish [Final wiring & power-on](../final-wiring-and-poweron/) before snapping `interface_panel` shut — you'll want the lid open while routing and plugging in the servo cables!
+Next, route and plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**.

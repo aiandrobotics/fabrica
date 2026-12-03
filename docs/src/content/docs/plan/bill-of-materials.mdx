@@ -1,84 +1,85 @@
 ---
 title: Bill of Materials & Where to Buy
-description: Every part for the Fabrica reference build with exact specs, quantities, estimated prices and store links.
+description: Every part for Fabrica with exact specs, quantities for 3×4 and 3×2 builds, cable lengths, estimated prices, and supplier links.
 sidebar:
-  order: 4
+  order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
-Quantities below are **totals for the standard 3×4 build** (6 motorized + 4 follower + 2 base modules, 6 servos). Items marked **‡** scale with your panel layout — the 3×2 starter-variant quantity is given in the same cell. Buy **one spare** of anything marked **★** (cheap, easy to lose or break).
+Quantities below are **totals for the standard 3 × 4 build** (`6` motorized + `4` follower + `2` base modules, `6` servos). Items marked **‡** scale with your grid — the **3 × 2 starter** quantity is listed in the same cell (see [Choose Your Grid Size](../choose-your-grid/) for custom layouts). Buy **one spare** of anything marked **★**.
 
 <Aside type="tip" title="Prefer a kit or pre-printed parts?">
-Visit the [AIR Robotics Store](/store/) for **Complete Kits**, **3D Parts Kits**, **Electronics Kits**, and individual parts (by part name or number). If you already have a kit, skip the completed stages — e.g. jump straight to [5 · Assemble](../../assemble/prepare/) with a Complete Kit.
+Check [Store, Kits & Support](../../reference/store-and-support/) for planned **Complete Kits**, **3D Parts Kits**, and **Electronics Kits** (currently Coming Soon — email to be notified). If you already have a kit, skip completed stages and jump straight to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
 ## A · Electronics
 
-| Part # | Part | Must match | Qty (3×4 standard) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
 |---|---|---|---|---|---|
-| `FAB-E01` | **ESP32-S3-DevKitC-1-N16R8** | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, two USB-C ports). | 1 | \$8–\$12 | [Espressif](https://www.espressif.com/en/products/devkits/esp32-s3-devkitc-1) · [DigiKey](https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1-N16R8) · [Mouser](https://www.mouser.com/c/?q=ESP32-S3-DevKitC-1-N16R8) · [Amazon](https://www.amazon.com/s?k=ESP32-S3-DevKitC-1-N16R8) |
-| `FAB-E02` | **PCA9685 16-ch PWM/servo driver** | I²C, 12-bit, 6-pin logic header + 2-pin V+ screw terminal | 1 | \$5–\$8 | [Adafruit 815](https://www.adafruit.com/product/815) · [Amazon](https://www.amazon.com/s?k=PCA9685+16+channel+servo+driver+I2C) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=PCA9685+16+channel+servo+driver) |
-| `FAB-E03` | **MG996R metal-gear servo** ★ | 180°, metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + screws | **6 ‡** *(1 per motorized module; 2 for the 3×2 starter variant)* | \$7–\$10 ea | [Amazon](https://www.amazon.com/s?k=MG996R+metal+gear+servo+180+degree) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+metal+gear) · [Adafruit](https://www.adafruit.com/?q=MG996R) |
-| `FAB-E04` | **5 V DC power supply** | **5 V, 10 A** (5 A for the 3×2 starter variant; 3 A marginal for that variant), regulated | 1 | \$12–\$20 | [Amazon](https://www.amazon.com/s?k=5V+10A+DC+power+supply) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5V+10A+wall+adapter) |
-| `FAB-E05` | **16 mm momentary push button** | Ø16 mm panel hole, normally-open, 2 terminals or flying leads | 4 | \$1–\$3 ea | [Amazon](https://www.amazon.com/s?k=16mm+momentary+push+button+normally+open) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=16mm+momentary+push+button) |
-| `FAB-E06` | **5 mm LED** | Any colour, diffused or clear | 1 | \$0.30 | [Amazon](https://www.amazon.com/s?k=5mm+LED+assortment) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5mm+LED) |
-| `FAB-E07` | **220 Ω resistor** | 1/4 W (through-hole, axial) | 1 | \$0.20 | [Amazon](https://www.amazon.com/s?k=220+ohm+resistor+1%2F4W) · [DigiKey](https://www.digikey.com/en/products/result?keywords=220+ohm+1%2F4W+resistor) |
-| `FAB-E08` | **Schottky diode 1N5819** | 1 A, 40 V, DO-41 | 1 | \$0.30 | [DigiKey](https://www.digikey.com/en/products/result?keywords=1N5819) · [Mouser](https://www.mouser.com/c/?q=1N5819) |
-| `FAB-E09` | **Electrolytic capacitor 2200 µF** | ≥ 10 V (16 V ideal), low-ESR, radial | 2 | \$1 ea | [DigiKey](https://www.digikey.com/en/products/result?keywords=2200uF+16V+low+ESR+radial) |
-| `FAB-E10` | **Ceramic capacitor 100 nF** | 50 V, 2.54 mm pitch | 1 | \$0.10 | [DigiKey](https://www.digikey.com/en/products/result?keywords=100nF+50V+ceramic+radial) |
-| `FAB-E11` | **Perfboard** (power board) | **90 × 70 mm**, 2.54 mm pitch | 1 | \$2 | [Amazon](https://www.amazon.com/s?k=2.54mm+pitch+perfboard+double+sided+prototype) |
-| `FAB-E18` | **PTC resettable fuse MF-R500** | 5 A hold current, radial — power-board reverse/overcurrent protection | 1 | check price at link | [DigiKey](https://www.digikey.com/en/products/result?keywords=MF-R500) · [Mouser](https://www.mouser.com/c/?q=MF-R500) |
-| `FAB-E19` | **P-channel MOSFET IRF4905** | Reverse-polarity protection on the power board | 1 | check price at link | [DigiKey](https://www.digikey.com/en/products/result?keywords=IRF4905) · [Mouser](https://www.mouser.com/c/?q=IRF4905) |
-| `FAB-E20` | **TVS diode P6KE6.8A** | 6.8 V unidirectional transient suppressor — power-board spike protection | 1 | check price at link | [DigiKey](https://www.digikey.com/en/products/result?keywords=P6KE6.8A) · [Mouser](https://www.mouser.com/c/?q=P6KE6.8A) |
-| `FAB-E21` | **Electrolytic capacitor 470 µF** | ≥ 10 V (16 V ideal), radial — fits at the PCA9685 V+ terminal | 1 | check price at link | [DigiKey](https://www.digikey.com/en/products/result?keywords=470uF+16V+radial) |
-| `FAB-E13` | **Servo extension cable** | 3-pin female–male, **300 mm**, 22–24 AWG | **6 ‡** *(1 per motorized module; 2 for the 3×2 starter variant)* | \$1 ea | [Amazon](https://www.amazon.com/s?k=servo+extension+cable+300mm+3+pin+female+male) |
-| `FAB-E14` | **Dupont jumper wires** | female–female, 20 cm, assorted | 1 pack | \$3 | [Amazon](https://www.amazon.com/s?k=dupont+jumper+wires+female+to+female+20cm) |
-| `FAB-E15` | **Hook-up wire** | 16 AWG red + black (power), 24 AWG assorted colours (signals), silicone | 1 m / 3 m | \$6 | [Amazon](https://www.amazon.com/s?k=silicone+wire+16AWG+red+black) |
-| `FAB-E16` | **Heat-shrink tubing** | assorted 2–6 mm | 1 kit | \$3 | [Amazon](https://www.amazon.com/s?k=heat+shrink+tubing+assorted+kit) |
+| `FAB-E01` | **ESP32-S3-DevKitC-1-N16R8** | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports) | 1 | \$8–\$12 | [Espressif](https://www.espressif.com/en/products/devkits/esp32-s3-devkitc-1) · [DigiKey](https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1-N16R8) · [Mouser](https://www.mouser.com/c/?q=ESP32-S3-DevKitC-1-N16R8) · [Amazon](https://www.amazon.com/s?k=ESP32-S3-DevKitC-1-N16R8) |
+| `FAB-E02` | **PCA9685 16-ch PWM/servo driver** | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+` screw terminal | 1 | \$5–\$8 | [Adafruit 815](https://www.adafruit.com/product/815) · [Amazon](https://www.amazon.com/s?k=PCA9685+16+channel+servo+driver+I2C) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=PCA9685+16+channel+servo+driver) |
+| `FAB-E03` | **MG996R metal-gear servo** ★ | **180°** (not 360° continuous), metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + spline screw | **6 ‡** *(2 for `3 × 2`)* | \$7–\$10 ea | [Amazon](https://www.amazon.com/s?k=MG996R+metal+gear+servo+180+degree) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+metal+gear) · [Adafruit](https://www.adafruit.com/?q=MG996R) |
+| `FAB-E04` | **5 V DC regulated power supply** | **5 V, 10 A** (`5 V, 5 A` for `3 × 2`), UL/CE-listed regulated supply | 1 | \$14–\$22 | [Amazon](https://www.amazon.com/s?k=5V+10A+DC+power+supply) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5V+10A+wall+adapter) |
+| `FAB-E05` | **16 mm momentary push button** | Ø16 mm panel hole, **non-illuminated 2-pin**, normally-open (NO) | 4 | \$1–\$3 ea | [Amazon](https://www.amazon.com/s?k=16mm+momentary+push+button+normally+open) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=16mm+momentary+push+button) |
+| `FAB-E06` | **5 mm LED** | Any colour, diffused or clear (standard 20 mA) | 1 | \$0.30 | [Amazon](https://www.amazon.com/s?k=5mm+LED+assortment) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5mm+LED) |
+| `FAB-E07` | **220 Ω resistor** | 1/4 W (through-hole, axial — wired in lid with LED) | 1 | \$0.20 | [Amazon](https://www.amazon.com/s?k=220+ohm+resistor+1%2F4W) · [DigiKey](https://www.digikey.com/en/products/result?keywords=220+ohm+1%2F4W+resistor) |
+| `FAB-E08` | **Schottky diode 1N5819** | 1 A, 40 V, DO-41 (logic rail isolator) | 1 | \$0.30 | [DigiKey](https://www.digikey.com/en/products/result?keywords=1N5819) · [Mouser](https://www.mouser.com/c/?q=1N5819) |
+| `FAB-E09` | **Electrolytic capacitor 2200 µF** | ≥ 10 V (`16 V` ideal), low-ESR, radial (`C1` servo bulk + `C3` logic hold-up) | 2 | \$1 ea | [DigiKey](https://www.digikey.com/en/products/result?keywords=2200uF+16V+low+ESR+radial) |
+| `FAB-E10` | **Ceramic capacitor 100 nF** | 50 V, 2.54 mm pitch (`C4` high-frequency decoupling) | 1 | \$0.10 | [DigiKey](https://www.digikey.com/en/products/result?keywords=100nF+50V+ceramic+radial) |
+| `FAB-E11` | **Double-sided perfboard** | **90 × 70 mm**, 2.54 mm pitch (unified board for power + ESP32-S3 + PCA9685) | 1 | \$2 | [Amazon](https://www.amazon.com/s?k=90x70mm+perfboard+double+sided+prototype) |
+| `FAB-E18` | **PTC resettable fuse MF-R500** | 5 A hold / 10 A trip, radial — over-current protection | 1 | ~\$0.80 | [DigiKey](https://www.digikey.com/en/products/result?keywords=MF-R500) · [Mouser](https://www.mouser.com/c/?q=MF-R500) |
+| `FAB-E19` | **P-channel MOSFET IRF4905** | TO-220, reverse-polarity protection | 1 | ~\$1.50 | [DigiKey](https://www.digikey.com/en/products/result?keywords=IRF4905) · [Mouser](https://www.mouser.com/c/?q=IRF4905) |
+| `FAB-E20` | **TVS diode P6KE6.8A** | 6.8 V unidirectional transient voltage suppressor | 1 | ~\$0.50 | [DigiKey](https://www.digikey.com/en/products/result?keywords=P6KE6.8A) · [Mouser](https://www.mouser.com/c/?q=P6KE6.8A) |
+| `FAB-E21` | **Electrolytic capacitor 470 µF** | ≥ 10 V (`16 V` ideal), radial — solders directly at PCA9685 `V+` terminal | 1 | ~\$0.50 | [DigiKey](https://www.digikey.com/en/products/result?keywords=470uF+16V+radial) |
+| `FAB-E22` | **XT30 or JST-VH power connector pair** | Male + female pair (XT30 rated 30 A; JST-VH rated 10 A) — **no barrel jack, no JST-XH for power** | 1 pair | \$2–\$4 | [Amazon](https://www.amazon.com/s?k=XT30+connector+male+female+pigtail) · [DigiKey](https://www.digikey.com/en/products/result?keywords=JST+VH+2+pin) |
+| `FAB-E23` | **6-pin JST-XH connector + pre-crimped pigtail** | 1 × 6-pin vertical PCB header + 1 × pre-crimped 6-pin female pigtail (~200 mm) for lid buttons & LED | 1 set | \$2–\$4 | [Amazon](https://www.amazon.com/s?k=JST+XH+6+pin+connector+pigtail) |
+| `FAB-E24` | **2.54 mm female pin header strips** | 2 × 22-pin (for ESP32-S3) + 1 × 6-pin (for PCA9685) — sockets boards cleanly on perfboard | 1 pack | \$3 | [Amazon](https://www.amazon.com/s?k=2.54mm+female+pin+header+strip+assortment) |
+| `FAB-E13` | **3-pin servo extension cables** ★ | 22 AWG female–male, **row-matched lengths**: `3 × 1000 mm` (top row Ch 0/1/3) + `2 × 600 mm` (mid row Ch 4/5) + `1 × 300 mm` (front Ch 2). *(For `3 × 2`: `2 × 600 mm`)* | **6 ‡** *(lengths by row!)* | \$8–\$12 set | [Amazon](https://www.amazon.com/s?k=servo+extension+cable+600mm+1000mm+22AWG) |
+| `FAB-E14` | **Dupont jumper wires** *(optional for bench test)* | Female–female, 20 cm, assorted | 1 pack | \$3 | [Amazon](https://www.amazon.com/s?k=dupont+jumper+wires+female+to+female+20cm) |
+| `FAB-E15` | **Silicone hook-up wire** | **18 AWG** red + black (servo power & Star GND buses — fits PCA9685 screw terminals cleanly; `16 AWG` also ok), **24 AWG** assorted (signals) | 1 m / 3 m | \$6 | [Amazon](https://www.amazon.com/s?k=silicone+wire+18AWG+red+black) |
+| `FAB-E16` | **Heat-shrink tubing** | Assorted 2–6 mm | 1 kit | \$3 | [Amazon](https://www.amazon.com/s?k=heat+shrink+tubing+assorted+kit) |
 | `FAB-E17` | **USB-C data cable** | Data-capable (not charge-only) | 1 | \$4 | [Amazon](https://www.amazon.com/s?k=usb-c+data+cable) |
 
 ## B · Fasteners & hardware
 
-| Part # | Part | Must match | Qty (3×4 standard) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
 |---|---|---|---|---|---|
-| `FAB-H01` | **M3 × 16 mm socket-head screw** | ISO 4762, stainless/steel — servo mounting | **24 ‡** *(4 per servo; 8 for the 3×2 starter variant)* | \$3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
-| `FAB-H02` | **M3 hex nut** | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed pocket) | **24 ‡** *(4 per servo; 8 for the 3×2 starter variant)* | \$2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
-| `FAB-H03` | **M2 × 8 mm pan-head screw** (or the horn screws supplied with the servo) | 4 per servo — bolts adapter to servo horn | **24 ‡** *(4 per servo; 8 for the 3×2 starter variant)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
-| `FAB-H04` | **M3 × 8 mm self-tapping / thread-forming screw** | Pan or button head — ESP32-S3 cradle is held by a snap cradle; use for power board | **4** | \$2 | [Amazon](https://www.amazon.com/s?k=M3+8mm+self+tapping+screws) |
-| `FAB-H05` | **M2.5 × 6 mm screw** | PCA9685 mounting (4 holes, 55.88 × 19.05 mm pattern) | **4** | \$2 | [Amazon](https://www.amazon.com/s?k=M2.5+6mm+screw) |
-| `FAB-H06` | **Nylon cable ties** | 100 mm | 20 | \$2 | [Amazon](https://www.amazon.com/s?k=100mm+nylon+cable+ties) |
-| `FAB-H07` | **Adhesive rubber feet** (optional) | Ø20 mm, 2 mm tall (base module has Ø20.1 mm recesses) | **8** *(4 per base module; the 3×2 starter variant also uses 2 base modules)* | \$3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
-| `FAB-H08` | **Flat-head M3 screws or nails** (optional) | Fix the board to a table through the Ø3.5 mm corner countersinks | 4–8 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+countersunk+screws) |
-| `FAB-H09` | **TPU filament** (optional) | ~ 20 g, 95A TPU — for DIY landing pads, 5 × 14 × 1.5 mm, cut from sheet and glued into the frame pockets (no STL file is provided) | 1 small spool | \$8 | [Amazon](https://www.amazon.com/s?k=TPU+filament+1.75mm+95A) |
+| `FAB-H01` | **M3 × 16 mm socket-head screw** ★ | ISO 4762, stainless/steel — servo mounting (`2.5 mm` hex) | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
+| `FAB-H02` | **M3 hex nut** ★ | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed captive pockets) | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
+| `FAB-H03` | **M2 × 8 mm pan-head screw** ★ | 4 per servo — bolts `motorized_servo_adapter` to MG996R round horn | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
+| `FAB-H04` | **M3 × 8 mm self-tapping screw** *(optional)* | Optional corner retention screws for the `90 × 70 mm` perfboard standoffs (`84 × 64 mm` pitch; cradle holds the board without screws) | 4 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+8mm+self+tapping+screws) |
+| `FAB-H06` | **Nylon cable ties** | 100 mm — secures under-grid servo cabling clear of hinges | 20 | \$2 | [Amazon](https://www.amazon.com/s?k=100mm+nylon+cable+ties) |
+| `FAB-H07` | **Adhesive rubber feet** *(optional)* | Ø20 mm, 2 mm tall (`base_module` has Ø20.1 mm recesses) | **8** *(4 per base module)* | \$3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
+| `FAB-H08` | **Flat-head M3 screws** *(optional)* | Fix `base_module` to a table via the Ø3.5 mm corner countersinks | 4–8 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+countersunk+screws) |
+| `FAB-H09` | **TPU filament** *(optional)* | ~20 g, 95A TPU — DIY silent landing pads (`5 × 14 × 1.5 mm`, cut & glued into frame pockets; no STL required) | 1 small spool | \$8 | [Amazon](https://www.amazon.com/s?k=TPU+filament+1.75mm+95A) |
 
 ## C · 3D-printing filament
 
-| Part # | Part | Must match | Qty (3×4 standard) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
 |---|---|---|---|---|---|
-| `FAB-F01` | **PLA or PLA+/PETG, 1.75 mm** | One colour for frames, a contrasting colour for flaps looks best. Reference slicing used **Bambu PLA Basic**. | **1–2 × 1 kg ‡** *(depends on panel count)* | \$20–\$40 | [Amazon](https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg) |
+| `FAB-F01` | **PLA or PLA+/PETG, 1.75 mm** | Contrasting colours for frames vs. flaps look best. Reference profile used **Bambu PLA Basic**. | **2 × 1 kg ‡** *(~1.5–1.8 kg for `3 × 4`; 1 × 1 kg for `3 × 2`)* | \$30–\$45 | [Amazon](https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg) |
 
-<Aside type="tip" title="Don't 3D print, still build">
-No printer? You can buy pre-printed **3D Parts Kits** or individual printed parts directly from the [AIR Robotics Store](/store/), or upload the free [STL files](../../print/parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.2 mm layers, 15 % infill, 2 walls**).
+<Aside type="tip" title="Don't own a 3D printer?">
+Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, 0.20 mm layers, 15% grid infill, 2 walls**), or check [Store, Kits & Support](../../reference/store-and-support/) for upcoming pre-printed **3D Parts Kits**.
 </Aside>
 
 ## Cost summary
 
-| Group | Estimate |
-|---|---|
-| Electronics (`FAB-E01`–`FAB-E21`) | \$50–\$80+ |
-| Fasteners (`FAB-H01`–`FAB-H09`) | \$10–\$18 |
-| Filament (`FAB-F01`) | \$20–\$40 |
-| **Standard 3×4 build** | **about \$80–\$140+** *(scales with **‡** parts)* |
+| Group | `3 × 4` Standard | `3 × 2` Starter |
+|---|---|---|
+| Electronics (`FAB-E01`–`FAB-E24`) | \$65–\$100 | \$40–\$65 |
+| Fasteners & hardware (`FAB-H01`–`FAB-H08`) | \$10–\$16 | \$8–\$12 |
+| Filament (`FAB-F01`) | \$30–\$45 | \$18–\$25 |
+| **Estimated DIY total** | **~\$105–\$160** | **~\$65–\$105** |
 
 ## Before you order — checklist
 
-- [ ] ESP32-S3-DevKitC-1-N16R8 (not a plain ESP32 or S2)
-- [ ] MG996R **metal gear** servos — **6 for the standard 3×4 build** (1 per motorized panel; 2 for the 3×2 starter variant), not MG995 or plastic-gear clones
-- [ ] 5 V, **10 A** regulated DC power supply (5 A for the 3×2 starter variant)
-- [ ] Power-board protection parts: PTC fuse MF-R500 (5 A), IRF4905 MOSFET, TVS P6KE6.8A, 470 µF capacitor
-- [ ] 90 × 70 mm perfboard
-- [ ] M3 × 16, M3 nuts, M2 × 8, M2.5 × 6 screws
-- [ ] Filament (quantity scaled to your panel layout)
-
-<Img src="photos/plan/parts-kit.jpg" caption="All parts laid out before the build." />
+- [ ] `ESP32-S3-DevKitC-1-N16R8` (not a plain ESP32 or S2)
+- [ ] `MG996R` **180° metal-gear** servos (`6` for `3 × 4`, `2` for `3 × 2`) — not 360° continuous or plastic-gear clones
+- [ ] Regulated `5 V, 10 A` DC supply (`5 V, 5 A` for `3 × 2`) + matching **XT30 or JST-VH connector pair**
+- [ ] Power protection parts: `MF-R500` PTC, `IRF4905` MOSFET, `P6KE6.8A` TVS, `1N5819` Schottky, **2 × `2200 µF` ≥ 10 V**, `470 µF` ≥ 10 V, `100 nF` ceramic
+- [ ] `90 × 70 mm` perfboard + `2.54 mm` female pin headers + **pre-crimped 6-pin JST-XH pigtail & PCB header**
+- [ ] 4 × `16 mm` **2-pin non-illuminated NO** push buttons + `5 mm` LED + `220 Ω` resistor
+- [ ] **Row-matched servo extension cables** (`1000 mm` for top row, `600 mm` for mid row, `300 mm` for front row) + `18 AWG` red/black wire
+- [ ] `M3 × 16 mm` screws, `M3` hex nuts, `M2 × 8 mm` horn screws
+- [ ] `1.75 mm` PLA filament (`2 kg` for `3 × 4`, `1 kg` for `3 × 2`)

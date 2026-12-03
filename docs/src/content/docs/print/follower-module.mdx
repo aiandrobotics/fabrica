@@ -1,6 +1,6 @@
 ---
 title: Follower Module
-description: Unique parts, 3D previews, print orientation, and sub-assembly instructions for a single Follower Module.
+description: Unique parts, 3D previews, downloads, and print/fit-check notes for a single Follower Module.
 sidebar:
   order: 5
 ---
@@ -9,9 +9,7 @@ import Dl from '@components/Dl.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending your folding length without needing an extra servo. Every Follower Module uses the same parts regardless of left or right placement (the right-hand modules are the same printed parts installed mirrored, so the hinge axis faces inward).
-
-Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
+Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending folding length without needing a second servo. Print one set per follower panel in your grid (all follower parts print identically — no left/right file variants).
 
 ## 1 · Unique parts, 3D previews & downloads
 
@@ -24,17 +22,12 @@ Print orientations for every part are on the [Print Settings & Slicing](../setti
 
 <ModelViewer src="/models/follower_frame.stl" title="Follower Frame" height="320px" />
 
-## 2 · Printing & clean-up notes
+## 2 · Printing & fit-check notes
 
-1. **Print orientation:** See the orientation rules on the [Print Settings & Slicing](../settings-and-slicing/) page — `follower_flap` prints on edge with a `5 mm` brim, `drive_coupler` and `end_pivot_pin` standing upright.
-2. **Test-fit axles & sockets:** Verify the flap's axle spins freely in the frame's bearing knuckles and that `drive_coupler` slides smoothly into the diamond sockets.
+1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — `follower_frame` flat on the bed, `follower_flap` standing vertically on edge with a `5 mm` brim, and `drive_coupler` / `end_pivot_pin` standing vertically.
+2. **Dry-test axle & sockets:** Verify the flap's axle spins freely in the frame's `Ø13.7 mm` bearing knuckles with zero binding, and confirm both 12 mm ends of `drive_coupler` slide smoothly by hand into the flap's diamond sockets with no rocking.
+3. **Wait to snap `end_pivot_pin`:** You can test-fit the pin's barrel, but wait to click the snap barb home until **[5 · Assemble → Follower Modules](../../assemble/follower-modules/)** so you don't have to pry it back out if any bore needs cleaning.
 
-## 3 · Module sub-assembly
-
-1. **Seat the flap:** Lay `follower_flap` flat (`0°`) onto `follower_frame` so its axle rests inside the bearing knuckles.
-2. **Lock the outer end pivot pin:** Push `end_pivot_pin` through the bottom knuckle into the flap's bottom socket until the snap barb clicks. Verify by hand that the flap swings freely through its full mechanical hinge range (`0° → 180°`). Note: this is a mechanical free-movement check only — once coupled to a motorized flap, powered travel is limited to `0° → 165°`.
-3. **Stage the drive coupler:** Slide `drive_coupler` about **6 mm** — roughly half its 12 mm length — into the follower flap's top socket so it is ready to couple with its Motorized Module during **[5 · Assemble](../../assemble/follower-modules/)**.
-
-<Aside type="tip" title="Keep both flaps flat (0°) when coupling">
-When you connect a Follower Module to a Motorized Module in [5 · Assemble](../../assemble/follower-modules/), keep both flaps completely flat (`0°`) so they stay in phase.
+<Aside type="tip" title="Next step">
+Once all modules are printed, run the full checklist on **[Clean-up & Fit Check](../post-processing/)**. Mechanical assembly and coupling happen in **[5 · Assemble → Follower Modules](../../assemble/follower-modules/)**.
 </Aside>

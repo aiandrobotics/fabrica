@@ -6,66 +6,66 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by a single file: `cad-designs/params.py`. This is the canonical CAD reference — the [developer CAD guide](../../developers/cad-designs/) points here.
+All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by one master configuration file: `cad-designs/params.py`. For FreeCAD developer conventions and contribution workflow, see **[Core Developers → CAD Designs](../../developers/cad-designs/)**.
 
 ## Prerequisites
 
-- **FreeCAD** (`freecadcmd` / `FreeCADCmd` CLI and `freecad` GUI)
+- **FreeCAD ≥ 1.0** (`freecad` / `freecadcmd` CLI and GUI)
 - **Python 3** (used by `export_all.py`)
 
-If FreeCAD is installed in a non-standard location, export `FREECAD_CMD` and `FREECAD_GUI` before running scripts.
+If FreeCAD is installed in a non-standard path, export `FREECAD_CMD` and `FREECAD_GUI` before running scripts.
 
-## Key files
+## Key files (`cad-designs/`)
 
-- `cad-designs/params.py` — Master parametric dimensions, tolerances, servo pocket geometry, and scale factors.
-- Part generators: `motorized_frame.py`, `motorized_flap.py`, `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `follower_frame.py`, `follower_flap.py`, `base_module.py`, `frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`, `interface_case.py`, `interface_panel.py`.
-- Assembly scripts: `motorized_assembly.py`, `follower_assembly.py`, `interface_assembly.py`, `assembly.py`.
-- `cad-designs/export_all.py` — Batch exporter for STL/STEP outputs into `cad-designs/exports/`.
+- `params.py` — Master parametric dimensions, tolerances, `90 × 70 mm` perfboard enclosure ports, and global `SCALE`.
+- Part generators (12 unique parts): `motorized_frame.py` (3-sided dovetail pockets), `motorized_flap.py`, `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `follower_frame.py`, `follower_flap.py`, `base_module.py`, `frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`, `interface_case.py` (unified `90 × 70 mm` perfboard cradle + dual USB-C + XT30/JST-VH slot), `interface_panel.py`.
+- Assembly scripts: `motorized_assembly.py`, `follower_assembly.py`, `interface_assembly.py`, and `assembly.py` (builds the 6-module `3 × 2` starter reference assembly).
+- `export_all.py` — Batch exporter generating all `.stl` and `.step` files into `cad-designs/exports/`.
 
 ## Key parameters (`cad-designs/params.py`)
 
 | Parameter | Default | Purpose |
 |---|---|---|
-| `SCALE` | `1.0` | Global scale (`180.0 / 256.0` for 180 mm beds) |
-| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 mm` | True square module size |
-| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` |
+| `SCALE` | `1.0` | Global scale factor (`180.0 / 256.0` for `180 mm` beds) |
+| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 * SCALE` | Square module footprint (`220 mm` at `SCALE = 1.0`, `~154.7 mm` at `180/256`) |
+| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` hinge centerline |
 | `PADDLE_THICKNESS` | `2.4 mm` | Folding flap blade thickness |
-| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (in Ø13.7 mm bore) |
-| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket |
-| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance |
-| `MODULE_GAP` | `10.0 mm` | Inter-module gap bridged by joiners |
-| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented grid dimensions only — see the note below |
+| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (rotates in `Ø13.7 mm` knuckle bore) |
+| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
+| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance (`0.40 mm` total) |
+| `MODULE_GAP` | `10.0 * SCALE` | Inter-module fabric relief & joiner bridge gap |
+| `PERFBOARD_WIDTH` / `HEIGHT` | `90.0` / `70.0 mm` | Unified single-perfboard drop-in cradle inside `interface_case` |
+| `POWER_PORT_WIDTH` / `HEIGHT` | `14.0` / `8.5 mm` | Left-wall XT30 / JST-VH rectangular power slot |
+| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented reference dimensions (`TOTAL_GRID_WIDTH` / `HEIGHT`) |
 
-There is no `PANEL_SIZE` parameter — panel size is set with `SCALE` together with `PANEL_WIDTH` / `PANEL_HEIGHT`.
-
-**Configuring any grid.** The grid is parametric: snap Base, Motorized and Follower modules together in any rows × columns arrangement (frame joiners lock one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are real parameters — change `PANEL_WIDTH` / `PANEL_HEIGHT` or `MODULE_GAP` above and re-run `./run.sh export_all` to regenerate the parts. `GRID_COLS` / `GRID_ROWS` only set the documented grid dimensions (`TOTAL_GRID_WIDTH` / `TOTAL_GRID_HEIGHT`); no script reads them to place modules, so a custom arrangement means placing the modules yourself — the provided `assembly.py` builds the reference 3 × 4 layout. Servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels); the motion engine accepts any channel 0–15. The app does not configure the grid.
+**Custom grid layouts:** Snap `Base`, `Motorized` (3-sided dovetails), and `Follower` (3-sided dovetails) modules together in any rows × columns arrangement using 1 `frame_joiner` per shared edge. Note that `assembly.py` builds the 6-module `3 × 2` visual reference assembly; for custom or `3 × 4` builds, print individual part STLs in the quantities listed on [Choose Your Grid Size](../../plan/choose-your-grid/).
 
 ## Regenerating STEP & STL files
 
-Requires **FreeCAD ≥ 1.0**. Run commands from inside `cad-designs/` using `run.sh` (it wraps the Python scripts, including `export_all.py`):
+Run from inside `cad-designs/` using `run.sh`:
 
 ```bash
 cd cad-designs
 
-# Regenerate all STL/STEP part exports
+# Regenerate all STL / STEP part exports
 ./run.sh export_all
 
-# Run a single part script headlessly
-./run.sh motorized_frame.py
+# Regenerate a single part headlessly
+./run.sh interface_case.py
 
-# Build the full assembly
+# Build the 3x2 reference assembly
 ./run.sh assembly
 
-# Open an exported STEP model in the FreeCAD GUI
-./run.sh open assembly
+# Open an exported STEP model in FreeCAD GUI
+./run.sh open interface_assembly
 ```
 
-Direct alternative (same result as `./run.sh export_all`): `python3 export_all.py` from inside `cad-designs/`.
+Direct alternative: `python3 export_all.py` from inside `cad-designs/`.
 
-<Aside type="tip" title="Modifying params.py">
-Whenever you change a shared tolerance or dimension in `params.py`, run `./run.sh export_all` and `./run.sh assembly`, then inspect the mating clearances in the FreeCAD GUI before committing.
+<Aside type="tip" title="Syncing interactive 3D previews in Docs">
+After regenerating STLs, copy any updated individual part `.stl` files from `cad-designs/exports/` into `docs/public/models/` so the in-browser 3D viewers stay in sync.
 </Aside>
 
-### 180 mm beds
+### Scaling for `180 mm` printers
 
-There are no pre-exported 180 mm files. Set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` and run `./run.sh export_all` to regenerate all parts at 180 mm scale.
+Set `SCALE = 180.0 / 256.0` at line 1 of `cad-designs/params.py` and run `./run.sh export_all`. Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case`) stay full size for off-the-shelf electronics.

@@ -1,36 +1,38 @@
 ---
 title: 3D Print Settings & Slicing
-description: Verified slicer settings, orientation rules, tolerances and tips for 3D printing Fabrica parts.
+description: Verified slicer settings, exact print orientations, support blockers, tolerances, and 6-plate layout for Fabrica parts.
 sidebar:
   order: 3
 ---
+import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-These settings come from the reference slicer project (Bambu Lab P2S, 256 mm bed). Any well-tuned FDM printer works.
+These settings come from the verified reference slicer project (Bambu Lab P2S, `256 mm` bed). Any well-tuned FDM printer (`220 × 220 mm` or larger) works with the same profile.
 
-## Settings
+## Verified slicer settings
 
 | Setting | Value |
 |---|---|
-| Printer / nozzle | 0.4 mm nozzle, 256 × 256 × 256 mm build volume |
-| Profile | 0.20 mm Standard |
+| Printer / nozzle | `0.4 mm` nozzle (`220 mm` or `256 mm` bed) |
+| Profile | `0.20 mm` Standard |
 | Material | **PLA** (Bambu PLA Basic used); PLA+ or PETG also fine |
 | Nozzle temperature (PLA) | **200–220 °C** |
 | Bed temperature (PLA) | **55–60 °C** |
-| Layer height | 0.20 mm (first layer 0.20 mm) |
-| Walls | 2 perimeters |
-| Top / bottom layers | 5 / 3 |
-| Infill | 15 %, grid |
-| Supports | **Auto** — enable for parts with overhangs (e.g. frames/covers); upright pins and joiners need none |
-| Brim | Auto brim (5 mm) — **keep it on for flaps and tall parts** |
-| Elephant-foot compensation | 0.15 mm |
+| Layer height | `0.20 mm` (first layer `0.20 mm`) |
+| Walls | `2` perimeters |
+| Top / bottom layers | `5` / `3` |
+| Infill | `15%`, grid |
+| Supports | **Auto (tree/normal)** on overhang bays (e.g. `motorized_frame` servo bay & wall cutouts); **add support blockers inside dovetail pockets and M3 nut traps** so supports never clog tight tolerances |
+| Brim | **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
+| Elephant-foot compensation | `0.15 mm` |
+| XY contour compensation | **`0.00 mm`** (keeps dovetails and sockets at exact designed clearance) |
 | Seam | Aligned |
-| Bed | Textured PEI (any clean bed) |
+| Bed | Textured PEI (clean with IPA before tall flap prints) |
 | Ironing | Off |
 
 ## 6-plate slicer layout
 
-Arrange all 12 unique parts cleanly across **6 build plates** on a `256 × 256 mm` printer, then duplicate plates as needed for your grid layout:
+Arrange all 12 unique parts cleanly across **6 build plates** on a `256 × 256 mm` bed, then repeat plates as needed for your layout (see [Choose Your Grid Size](../../plan/choose-your-grid/) for exact counts and filament/time estimates):
 
 <Img src="photos/print/slicer-6-plates.jpg" caption="6-plate slicer layout: 01 Motorized frame, 02 Motorized flap, 03 Follower frame, 04 Follower flap, 05 Base module, and 06 Interface." />
 
@@ -45,32 +47,32 @@ Arrange all 12 unique parts cleanly across **6 build plates** on a `256 × 256 m
 
 ## Orientation rules
 
-| Feature | Rule | Why |
+| Part | Orientation on Build Plate | Why |
 |---|---|---|
-| **Frames** (motorized, follower) | Flat on the bed, as modeled | Strong rails, flat base |
-| **Base module** | **Deck face down**, open cavity up | Smooth top surface, no bridging |
-| **Flaps** | **On edge**, axle vertical | Round, strong axle with no overhang |
-| **Drive coupler, end pivot pin, servo adapter** | Long axis **vertical** | Square drive and snap barb 3D print crisp, no supports |
-| **Frame joiners** | Standing on end, long axis vertical | Dovetail flares need no supports |
-| **Interface case** | Floor down, open top up | Standard |
-| **Interface panel** | Button face (with grip texture) down | Best top-surface finish |
-| **Servo cover** | Largest flat face down | Check the preview for overhangs |
+| **Frames** (`motorized_frame`, `follower_frame`) | Flat on the bed, bottom plane down | Strong perimeter rails, flat base plane |
+| **Base module** (`base_module`) | **Deck face down**, open cavity up | Smooth snag-free top garment deck, zero bridging |
+| **Flaps** (`motorized_flap`, `follower_flap`) | **Standing vertically on edge** — axle horizontal along the build plate, flat blade pointing straight up (`+Z`), with a **`5 mm` brim** | Matches Plates 02 & 04; keeps the 45° diamond socket self-supporting and prevents layer delamination along the hinge |
+| **Drive coupler, end pivot pin, servo adapter** | Long axis **vertical** | Crisp diamond pegs and snap barb geometry |
+| **Frame joiners** (`frame_joiner`) | Standing on end, long axis vertical | Clean dovetail flares along vertical layers |
+| **Interface case** (`interface_case`) | Floor down, open top up | Clean internal `90 × 70 mm` perfboard cradle & rear slots |
+| **Interface panel** (`interface_panel`) | **Button face (textured top) down** | Cleanest cosmetic finish on the control surface |
+| **Servo cover** (`motorized_servo_cover`) | Largest flat face down | Minimal overhang; inspect sliced preview |
+
+<Img src="photos/print/plate-flap-on-bed.jpg" caption="Flap standing vertically on edge on a 256 mm build plate (axle horizontal along the bed, blade pointing straight up — enable a 5 mm outer brim in your slicer)." />
 
 ## Tips for tall flaps
 
-- Flaps are tall and thin. 3D print them with the brim, a closed chamber / no draughts, and no cooling-fan blasts on the first layers.
-- If a 3D print wobbles, slow the outer walls to 60–100 mm/s. Layer lines run across the blade; the finished flap is stiff.
-- Check the axle is round and free of stringing before moving on — see [Post-processing](../post-processing/).
+- Flaps stand `220 mm` tall and only `2.4 mm` thick. Always keep the **`5 mm` brim** on, wash the build plate with warm soapy water, avoid drafts, and keep cooling fans off for the first 2 layers.
+- If your printer bed moves along Y (bed-slinger), align the flap's long axis **parallel to the Y-axis** so rapid bed acceleration does not wobble the tall blade, and slow outer walls to `60–100 mm/s`.
+- Inspect every layer of the first flap in the slicer preview to confirm zero missing thin walls around the lightening holes.
 
-## Smaller printers (180 mm bed)
+## Smaller printers (`180 mm` bed)
 
-There are **no pre-built 180 mm files**. To print on a 180 mm bed, set `SCALE = 180/256` in `cad-designs/params.py` and regenerate the files ([CAD & parameters](../../reference/cad-and-parameters/)). **Scaling the parts also changes the servo, screw and electronics fit** — this guide targets the default 256 mm build. Ask in discussions before attempting it.
+There are **no pre-exported 180 mm STL files**. To scale panels for a `180 mm` bed (e.g. Prusa MINI or Bambu Lab A1 mini), set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` and regenerate exports with `./run.sh export_all` ([CAD & Parameters](../../reference/cad-and-parameters/)). **Note:** Scaling down panel dimensions changes garment capacity; fixed hardware cutouts (MG996R bay, screws, and `interface_case`) remain standard size so off-the-shelf electronics still fit.
 
-## Quick quality check per part
+## Quick quality check per print
 
-1. No warping — frames lie flat on a table.
-2. Hinge knuckle bores are round and clean.
-3. Square sockets are crisp diamonds (see post-processing gauge test).
-4. No missing walls around holes after slicing — preview every layer of the first flap.
-
-<Img src="photos/print/plate-flap-on-bed.jpg" caption="A flap printed on edge on a 256 mm build plate (rendered from the CAD model — enable a 5 mm brim in your slicer)." />
+1. **Flatness:** Frames and base modules lie completely flat on a table with zero corner rock.
+2. **Hinge bores:** Knuckle bores (`Ø13.7 mm`) are round and free of stringing.
+3. **Diamond sockets:** Clean 45° diamond openings with no drooping roof strands.
+4. **Dovetails & nut traps:** Zero leftover support material inside pockets. Proceed to [Clean-up & Fit Check](../post-processing/).

@@ -1,60 +1,56 @@
 ---
 title: Final Wiring & Power-On
-description: Route servo cables from all Motorized Modules through the wire raceways, connect to PCA9685, snap the lid shut, and run a full dry test.
+description: Route row-matched servo cables under the grid into the PCA9685, snap the lid shut, and run your first powered mechanical dry test.
 sidebar:
   order: 6
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-## 1. Route the servo cables
+## 1. Route the servo cables cleanly underneath the grid
 
-1. Route each of the six Motorized Modules' servo extension cables underneath the grid through the **captive wire conduits** in `base_module` and the **wire raceways** inside the `frame_joiner` bridges.
-2. Feed all servo cables into `interface_case` through the **rear wire raceway / 16 vertical motor wire slots** directly behind the PCA9685.
-3. Secure slack underneath the grid with **100 mm nylon cable ties** so no wire can catch a moving flap or pinch in a hinge.
+1. Flip or prop up the assembled grid carefully so you can access the underside conduits (keep hands off flaps so you don't back-drive servos).
+2. Route each motorized module's labeled servo extension cable (**`1000 mm`** top row, **`600 mm`** mid row, **`300 mm`** front row) through the **wire pass-through channels** inside `frame_joiner` bridges and the **under-deck conduits** of the center `base_module` panels toward the front center.
+3. Feed every servo cable into `interface_case` through the **16 vertical motor wire slots** along the rear wall (one cable per slot keeps the bundle flat and tangle-free).
+4. Bundle slack underneath the stationary `base_module` panels using **`100 mm` nylon cable ties**. Double-check that **zero wires cross a moving hinge line or flap cutout**.
 
-## 2. Connect to PCA9685
+## 2. Connect servos to the PCA9685 (power UNPLUGGED)
 
-With the **5 V power supply UNPLUGGED**:
-- Plug each servo cable into its assigned **PCA9685 channel** (Orange/Yellow = `PWM`, Red = `V+`, Brown/Black = `GND`).
+With the **5 V power supply UNPLUGGED** and **USB-C UNPLUGGED**, plug each labeled cable into its matching PCA9685 channel — checking plug orientation on every single plug (**Yellow/Orange = PWM top**, **Red = V+ middle**, **Brown/Black = GND bottom**):
 
-### Servo channel map
-
-| PCA9685 channel | Flap role | Notes |
+| PCA9685 Channel | Flap Role | Notes |
 |---|---|---|
-| **Ch 0** | Left | Primary left folding flap (or top-left wing) |
-| **Ch 1** | Right | Primary right folding flap (or top-right wing) |
-| **Ch 2** | Bottom | Bottom / hem flap (if installed) |
-| **Ch 3** | Top | Top / collar flap (if installed) |
-| **Ch 4–15** | Custom / Extra | Additional motorized panels (e.g. bottom wings on larger grids) |
+| **Ch 0** | **Left** | Primary left folding wing (top-left on `3 × 4`) |
+| **Ch 1** | **Right** | Primary right folding wing (top-right on `3 × 4`) |
+| **Ch 2** | **Bottom** | Bottom / hem flap *(leave empty if not installed)* |
+| **Ch 3** | **Top** | Top / collar flap *(leave empty if not installed)* |
+| **Ch 4–15** | **Extra / Custom** | Additional motorized panels (e.g. `Ch 4–5` bottom wings on `3 × 4`) |
 
 <Aside type="caution" title="Factory presets & app Sequencer drive Ch 0–3">
-Factory presets and the app's **Sequencer** / **Calibrator** tabs control the four named channels (**Ch 0–3**). Any extra servos plugged into **Ch 4–15** home to `0°` on boot and stay flat during factory presets — if your layout has no servo on `Ch 2` or `Ch 3`, those preset steps simply pass silently. To drive `Ch 4–15` in presets, add steps referencing those channels in `firmware/main/storage.c` and reflash.
+Factory presets (`B1–B4`) and the app's **Sequencer** / **Calibrator** control the four named channels (**Ch 0–3**). Any extra servos on **Ch 4–15** home to `0°` on boot and stay flat under factory presets unless you add them to `firmware/main/storage.c` and reflash.
 </Aside>
 
 ## 3. Close the interface enclosure
 
-1. Verify all button wires (`GPIO 4–7`), LED wire (`GPIO 15`), I²C wires (`GPIO 1/2`), and power rails are seated firmly.
-2. Align the 4 cantilever snap tabs on **`interface_panel`** with the front/rear wall windows on `interface_case` and press down until all 4 tabs **click** flush.
+1. Verify the **6-pin JST-XH lid harness** is plugged firmly into the perfboard header (Pin 1 `GND` aligned) and tuck slack neatly clear of the 16 mm button bodies.
+2. Confirm all I²C wires (`GPIO 1/2`), `3V3`, `OE→GND`, and `18 AWG` power leads are seated firmly with no stray wire strands.
+3. Align the 4 cantilever snap legs on **`interface_panel`** with the front/rear wall snap windows on `interface_case` and press straight down until all 4 tabs **click** flush.
 
-<Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica robot with the interface case docked and the panel snapped shut (rendered from the CAD model — servo cables are routed underneath the grid)." />
-
-<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
-An older firmware revision used `SCL = GPIO 22`. There is no GPIO 22 on the ESP32-S3 — if your board or firmware predates November 2026, update the firmware; do not wire SCL to GPIO 22. Current firmware uses `SCL = GPIO 1`, `SDA = GPIO 2` (see [Pinout Reference](../../reference/pinout/)).
-</Aside>
+<Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica folding grid (route all servo cables underneath the frames into the front interface enclosure)." />
 
 ## 4. First powered mechanical test (no garment)
 
-1. Clear the table around the assembled grid.
-2. Plug in the **5 V, 10 A DC supply** through the **XT30 or JST-VH** power-in connector. All flaps should stay flat at **0°**. (The smaller 3 × 2 variant uses a 5 V, 5 A supply.)
+1. Clear the table around the assembled grid and keep fingers clear of all hinges.
+2. Plug your regulated **5 V DC supply** (`5 V, 10 A` for `3 × 4`; `5 V, 5 A` for `3 × 2`) into the **XT30 or JST-VH** power-in port. Every flap must stay **flat at `0°`**. *(If any flap jumps violently or hits the frame, unplug 5 V immediately — that servo was not zeroed before horn installation!)*
 
-<Aside type="danger" title="Never connect USB and external 5 V at the same time">
-Power the board from **one source only** — either the 5 V supply through XT30/JST-VH, or USB-C for flashing. Connecting both at once can back-feed power and damage the board. Unplug the 5 V supply before plugging in USB, and unplug USB before plugging the 5 V supply back in.
+<Aside type="danger" title="Never connect USB-C and external 5 V at the same time">
+Power the board from **one source only** — external 5 V via XT30/JST-VH for operation, or USB-C alone for flashing.
 </Aside>
 
-3. **Tap Button 1 (`B1`)** — it runs **4 steps** (Left → Right → Bottom → Top), and on the standard 3 × 4 build all four move: the top-left pair (Ch 0), the top-right pair (Ch 1), the bottom-center hem flap (Ch 2), then the top-center collar flap (Ch 3). The bottom-left (Ch 4) and bottom-right (Ch 5) pairs stay flat through the whole routine — that is expected, not a fault. (On the smaller 3 × 2 variant only steps 1 and 2 move; steps 3 and 4 have no servos attached and pass silently, so the robot pauses briefly mid-routine with nothing moving.)
-   - Each moving flap sweeps **0° → 165°** in 900 ms, returns **165° → 30°** in 600 ms, then ramps **30° → 0°** in 500 ms (motorized + coupled follower together; the center-column flaps move on their own).
-   - Listen for smooth gear sound. Expect a **firm landing** — the firmware ramps the last 30° over 500 ms, but it is a linear ramp, not a cushioned stop, and the v1 build landed firmly. If a flap **slams hard** at 0° or 165°, stop and check the hinge for binding and the horn seating — a horn one spline tooth off is 14.4° out (see [Calibration](../../use/calibration/)).
-4. **Test Emergency Stop**: Tap `B1` to start a fold, then — while a flap is still moving — tap **any button**. The flaps must abort and return flat to 0° in under 50 ms, and the Status LED flashes 5 times to show E-Stop is latched. Tap any button once more to clear it. (If you miss the window and the fold finishes before you tap, just tap `B1` again and try once more — the second tap only counts as an E-Stop while the robot is moving.)
+3. **Tap Button 1 (`B1`)** (short tap `< 500 ms`):
+   - Runs the 4-step factory preset: **Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`)**. *(Any unpopulated channel passes silently with a 2 s pause; `Ch 4–5` stay flat as expected.)*
+   - Each moving flap sweeps **`0° → 165°`** (`900 ms`), returns **`165° → 30°`** (`600 ms`), and ramps **`30° → 0°`** (`500 ms`).
+   - Listen for smooth, even gear sound and confirm flaps sweep cleanly without hitting adjacent panels. If a flap sits crooked at `0°` or slams hard, adjust its horn by 1 spline tooth (`14.4°`) in **[7 · Calibrate & Fold](../../use/calibration/)**.
+4. **Test Emergency Stop (`< 50 ms`):** Tap **`B1`** to start a fold, then immediately tap **any button (`B1–B4`)** while a flap is moving. All flaps must abort and return flat to `0°` within `50 ms`, and the Status LED flashes **5 rapid bursts**. Tap any button once more to clear E-Stop.
 
-If a flap hits the base or doesn't reach ~165°, adjust it in **[7 · Calibrate & Fold](../../use/calibration/)**. Next, set up the **[6 · Mobile App](../../app/install/)**.
+**Congratulations — your Fabrica robot is alive!** Proceed to **[6 · Mobile App](../../app/install/)** *(optional)* or jump straight to **[7 · Calibrate & Fold](../../use/calibration/)** to fine-tune angles and fold your first shirt.

@@ -1,6 +1,6 @@
 ---
 title: Interface Module
-description: Unique parts, 3D previews, print orientation, and sub-assembly instructions for the Interface Enclosure.
+description: Unique parts, 3D previews, downloads, and print/fit-check notes for the Interface Enclosure.
 sidebar:
   order: 7
 ---
@@ -9,9 +9,7 @@ import Dl from '@components/Dl.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-The **Interface Module** houses the **single 90 × 70 mm electronics board** (ESP32-S3 + PCA9685 + power section on one perf board), **4 × 16 mm push buttons**, and **5 mm status LED**, and docks onto any open outer dovetail pocket on a `base_module`. You only need **1 Interface Module** regardless of your grid size.
-
-Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
+The **Interface Module** houses the **single 90 × 70 mm unified electronics perfboard** (`ESP32-S3-DevKitC-1` + `PCA9685` + power protection section), **4 × 16 mm push buttons**, and **5 mm status LED**. You only need **1 Interface Module** regardless of your grid size.
 
 ## 1 · Unique parts, 3D previews & downloads
 
@@ -22,18 +20,15 @@ Print orientations for every part are on the [Print Settings & Slicing](../setti
 
 <ModelViewer src="/models/interface_case.stl" title="Interface Case" height="320px" />
 
-## 2 · Printing & clean-up notes
+## 2 · Printing & fit-check notes
 
-1. **Print the enclosure:** Print `interface_case` with the floor flat on the build plate and open top facing up (`0.20 mm` layer height, `2` walls, `15%` infill).
-2. **Print the faceplate:** Print `interface_panel` **button face down** for a clean textured finish on the top control surface.
-3. **Check cutouts:** Test-fit one `16 mm` push button into the panel holes and confirm the USB-C programming cutout on `interface_case` is clear.
+1. **Print `interface_case`:** Floor flat on the build plate, open top facing up (`0.20 mm` layers, `2` walls, `15%` infill). Auto supports for the side cutouts are optional — clear any stray bridging inside the `30 × 10 mm` front dual USB-C cutout, the `14 × 8.5 mm` left-wall XT30/JST-VH power slot, and the 16 rear servo wire slots.
+2. **Print `interface_panel`:** **Button face (textured top) down** for a clean cosmetic surface. Keep supports off the 4 cantilever snap legs.
+3. **Dry-fit checks (before wiring):**
+   - Drop your blank **`90 × 70 mm` perfboard** into the 4 corner L-cradles inside `interface_case` — it should rest flat on the `5 mm` corner standoffs with zero drilling required.
+   - Test-fit one `16 mm` push button into `interface_panel` and confirm the `5 mm` LED seats cleanly in its `Ø6.0 mm` diffuser window.
+   - Do **not** snap `interface_panel` shut tightly until final servo wiring is finished in **[5 · Assemble → Final Wiring & Power-On](../../assemble/final-wiring-and-poweron/)**.
 
-## 3 · Module sub-assembly
-
-1. **Mount panel controls:** Install the **4 × 16 mm push buttons** and the **5 mm status LED** (wired with its `220 Ω` resistor) into `interface_panel`. The buttons and LED wire back to the electronics board through one **6-pin JST-XH header** (pins left→right: GND, B1, B2, B3, B4, LED) — see [Buttons & Status LED](../../electronics/buttons-and-led/).
-2. **Mount the electronics board:** Set the single **90 × 70 mm** board into the case, retained by the cradle and the lid (see [Interface Enclosure](../../assemble/interface-enclosure/) for the mounting detail). M3 screws are optional — only if the board holes align with the case posts. The board's USB-C port must face the front cutout, and the PCA9685's 16 servo headers must face the rear wire slots.
-3. **Complete internal wiring:** Connect the I²C, power, button, and LED wires (see [3 · Build Electronics](../../electronics/overview/)).
-
-<Aside type="tip" title="Leave the lid open until final assembly">
-Wait to snap `interface_panel` shut until you have docked the case to your grid and plugged all servo cables into the PCA9685 in **[5 · Assemble → Final Wiring & Power-On](../../assemble/final-wiring-and-poweron/)**.
+<Aside type="tip" title="Next step">
+Proceed to **[Clean-up & Fit Check](../post-processing/)**, then build your electronics on the `90 × 70 mm` perfboard in **[3 · Build Electronics](../../electronics/overview/)**.
 </Aside>

@@ -10,15 +10,23 @@ BUILD_PLATE_Z = 256.0 * SCALE
 # ==============================================================================
 # SIZING PROFILES:
 # Profile 1 (Default): 256mm Build Plate -> 220mm True Squares (Max part: 244mm <= 245mm)
-# Profile 2 (Compact): 180mm Build Plate -> 145mm True Squares (Max part: 169mm <= 170mm)
+# Profile 2 (Compact): 180mm Build Plate -> ~155mm True Squares (set SCALE = 180.0 / 256.0)
 # ==============================================================================
-PANEL_WIDTH          = 220.0  # 220mm True Square
-PANEL_HEIGHT         = 220.0  # 220mm True Square
+PANEL_WIDTH          = 220.0 * SCALE  # 220mm True Square at SCALE=1.0
+PANEL_HEIGHT         = 220.0 * SCALE  # 220mm True Square at SCALE=1.0
 BASE_PANEL_THICKNESS = 15.0
 PADDLE_THICKNESS     = 2.4
 
 INTERFACE_PANEL_WIDTH  = 140.0
 INTERFACE_PANEL_HEIGHT = 120.0
+
+# Single 90 x 70 mm Unified Perfboard & Enclosure Ports
+PERFBOARD_WIDTH        = 90.0
+PERFBOARD_HEIGHT       = 70.0
+POWER_PORT_WIDTH       = 14.0  # Rectangular XT30 / JST-VH power-in slot
+POWER_PORT_HEIGHT      = 8.5
+DC_JACK_DIAMETER       = 11.50 # Legacy alias kept for backward compatibility
+BUTTON_HOLE_DIA        = 16.00
 
 # FDM Walls, Aesthetics & Printability Parameters
 WALL_THICKNESS         = 3.00
@@ -27,10 +35,8 @@ HOLE_CHAMFER           = 0.80
 ELEPHANTS_FOOT_CHAMFER = 0.40
 ACCENT_BEVEL_DEPTH     = 1.20
 
-# TPU Dampers & Interface Panel Cutouts
+# TPU Dampers
 TPU_BUMPER_DEPTH = 1.50
-DC_JACK_DIAMETER = 11.50
-BUTTON_HOLE_DIA  = 16.00
 
 # True Sliding Dovetail Geometry (Top-Slide Drop-In Lock - Fixed Universal Hardware)
 DOVETAIL_FLOOR_THICKNESS = 3.00  # 3.0mm bottom floor drop stop

@@ -30,7 +30,7 @@ export default defineConfig({
             items: [
               { slug: 'reference/store-and-support' },
               { slug: 'reference/faq' },
-              { label: 'Email to book a 1-Hour Video Call ($55)', link: '/contact/' },
+              { label: 'Email to book a 1-Hour Video Call ($55)', link: 'mailto:contact@air-robotics.ai' },
               { slug: 'reference/troubleshooting' },
               {
                 label: 'Fabrica on GitHub',
@@ -45,7 +45,6 @@ export default defineConfig({
             items: [
               { slug: 'reference/cad-and-parameters' },
               { slug: 'reference/expansion' },
-              { slug: 'reference/customization' },
               { slug: 'reference/pinout' },
               { slug: 'reference/contribute-and-license' },
             ],

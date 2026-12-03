@@ -1,35 +1,33 @@
 ---
 title: Clean-up & Fit Check
-description: Remove brims, clean mating features and run simple go/no-go fit tests on every 3D-printed part before assembly.
+description: Remove brims, clean mating features, and run simple go/no-go fit tests on every 3D-printed part before assembly.
 sidebar:
   order: 8
 ---
-import Img from '@components/Img.astro';
-
-Fifteen minutes here prevents hours of re-assembly. Do these checks **before** you start [assembling](../../assemble/prepare/).
+Fifteen minutes here prevents hours of rework. Run every check below **before** starting **[5 · Assemble](../../assemble/prepare/)**.
 
 ## Clean-up
 
-1. **Remove brims** and first-layer ooze with a hobby knife. Cut away from the part.
-2. **Knock off elephant foot** on bottom edges with a light pass of 220-grit paper.
-3. **Clear the hinge bores** and axle surfaces: scrape any burrs; wipe with a cloth. Do **not** sand axles round — reprint if oval.
-4. **Clear the square sockets** (diamond sockets) with a small file or the tip of a hex key.
-5. **Test-fit dovetails** (joiners and base sockets) — they must drop in by hand.
-
-<Img src="photos/print/cleanup-brim-removal.jpg" caption="Removing the brim with a hobby knife." />
+1. **Remove brims** and first-layer ooze with a hobby knife — always cut away from yourself and wear safety glasses.
+2. **Knock off elephant foot** on bottom edges with a light pass of `220`-grit sandpaper.
+3. **Clear the hinge bores (`Ø13.7 mm`)** and flap axles: scrape any stringing or seam blobs and wipe clean. Do **not** sand axles oval — reprint if warped.
+4. **Clear the `6.50 mm` diamond sockets** with a needle file or the flat edge of a hex key.
+5. **Clear dovetail pockets and M3 nut traps** of any stray support material or corner blobs.
 
 ## Go / no-go fit tests
 
-| Test | Pass | If it fails |
+| Test | Pass criteria | If it fails |
 |---|---|---|
-| **Axle in bore**: slide a flap axle through a frame knuckle | Spins freely, no wobble | Lightly ream the bore by hand, or reprint |
-| **Peg in socket**: push a drive coupler end into a flap socket | Slides in by hand with light resistance, no rocking | Clean socket; lightly file the peg corners; reprint if tight |
-| **Joiner in socket**: drop a joiner into a base module socket | Drops in with light hand pressure, sits flush with the deck | Sand the dovetail flanks very lightly; do not force |
-| **Pin snap**: push an end pivot pin into a follower flap | Click when the barb passes the knuckle; head sits flush | Trim the barb ramp slightly; try PETG |
-| **Servo fit**: place an MG996R in the motorized frame bay | Sits flat, tab holes line up with the 4 holes | Lightly clear the mounting holes |
-| **Nut pockets**: drop an M3 nut in each pocket | Seats fully, doesn't spin | Clean pocket; press with a hex key |
-| **Case fit**: place the ESP32-S3, PCA9685 and power board in the interface case | Boards sit on standoffs without touching walls | Trim burrs |
+| **Axle in bore:** lay a flap axle into a frame knuckle | Spins freely `0° → 180°` with zero wobble | Lightly ream the bore by hand, or reprint |
+| **Coupler in socket:** push both ends of `drive_coupler` into flap sockets | Slides in fully (`12 mm`) by hand with light resistance, no rocking | Clean socket; lightly file peg corners; reprint if cracked |
+| **Joiner in socket:** drop `frame_joiner` into a frame/base dovetail | Drops in by hand and sits flush with the deck | Sand dovetail flanks very lightly; never hammer bare PLA |
+| **Servo fit:** dry-fit an MG996R in `motorized_frame`'s bay | Sits flat on bay floor; 4 ear holes line up cleanly | Clear burrs inside servo tower holes |
+| **Nut pockets:** drop an `M3` hex nut into each front captive pocket | Seats fully below surface and does not spin | Clean pocket corners; press nut home with a hex key |
+| **Perfboard fit:** drop your `90 × 70 mm` perfboard into `interface_case` | Drops flat onto the 5 mm corner standoffs inside the 4 L-cradles; front USB-C & left power slots unobstructed | Trim any corner blobs on the perfboard or cradle |
+| **Button & LED fit:** drop one `16 mm` button and `5 mm` LED into `interface_panel` | Seats cleanly without forcing | Lightly chamfer hole rim with a hobby knife |
 
 ## Flatness check
 
-Place each frame and base module on a flat surface (glass, tile). Press a corner: no rocking. Warped parts will not mate with joiners — reprint with more bed adhesion or a hotter bed.
+Place every `motorized_frame`, `follower_frame`, and `base_module` on a flat table (glass or tile) and press opposite corners: **zero rocking**. Warped frames will bind hinges and misalign dovetails — reprint with better bed adhesion (`55–60 °C` PEI + clean plate).
+
+Next up: **[3 · Build Electronics](../../electronics/overview/)**.

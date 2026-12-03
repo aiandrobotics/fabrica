@@ -1,46 +1,48 @@
 ---
 title: Calibration & First Fold
-description: Verify flap resting angles, test 165° sweeps, and fold your first garment cleanly.
+description: Verify 0° resting flat and 165° fold clearance mechanically (or via the app Calibrator tab), then run your first garment fold.
 sidebar:
   order: 1
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-## Before you press B1 — read this first
+Now that your grid is assembled, wired, and powered, run this quick calibration check before folding your first garment.
 
-Button 1 runs a **4-step** factory preset: **Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`)**. Any channel without a servo plugged in simply passes silently with a brief pause, and any extra motorized panels on `Ch 4–15` stay flat at `0°` unless programmed in `firmware/main/storage.c`. See [Daily Operation](../daily-operation/) for the full preset table.
+## 1. Check resting angle (`0°`)
 
-## 1. Check resting angle (0°)
+Power on the robot with **no garment** on the table:
+- Every motorized flap (and coupled follower) must lie **100% flat** on its frame rails (`0°`) with no lifted edge and no downward binding.
+- **If a flap sits crooked at `0°`:** The servo horn is off by one or more spline teeth (**1 MG996R spline tooth = `360° ÷ 25 = 14.4°`** — the firmware has no per-channel software trim offset, so fix it mechanically):
+  1. **Unplug the 5 V supply.**
+  2. Pop off `motorized_servo_cover`, release `end_pivot_pin` (or slide `drive_coupler` out), lift the flap off the adapter peg, and unscrew the horn's center spline screw.
+  3. Lift the horn+adapter straight off the spline, rotate it **one tooth (`14.4°`)** in the needed direction, press it straight back on, re-seat the flap, and power on to verify it sits dead flat.
 
-Power on the robot with no garment on the grid:
-- Every **motorized flap** (plus any coupled follower) should lie **completely flat** on the frame rails (`0°`).
-- If one flap sits slightly raised or presses hard into the frame at rest:
-  1. Unplug 5 V power.
-  2. Remove the `motorized_servo_cover` and `end_pivot_pin`, lift the flap off the adapter peg, and unscrew the center horn screw.
-  3. Rotate the `motorized_servo_adapter` by **1 spline tooth (14.4°)** on the servo shaft, re-seat, and test again. One tooth is a coarse adjustment — 14.4° is a big jump, so move one tooth at a time and re-check. Fine tweaks are done in the app's **Calibrator** tab (live-jog the flap to check exactly where `0°` and `165°` sit), not by forcing the horn between teeth.
-  4. Alternatively, use the app's **Calibrator** tab (`CMD_JOG_MOTOR_ANGLE`, `0x0D`) to verify where `0°` and `165°` sit mechanically.
+## 2. Optional: live-jog check with the Mobile App (or nRF Connect)
 
-### Calibration timeouts — the robot will move on its own
+If you paired the **AIR Robotics** app in **[6 · Mobile App](../../app/pair-and-control/)**:
+1. Open the **Calibrator** tab (shows jog sliders for **`Ch 0–3`**; live 10 Hz telemetry displays angles as you move).
+2. Jog **`Ch 0`** to **`0°`** (must sit flat) and slowly up to **`165°`** (must reach full fold with zero frame or panel collision).
+3. Repeat for **`Ch 1`**, **`Ch 2`**, and **`Ch 3`**. *(Extra channels **`Ch 4–5`** do not have app jog sliders — confirm they sit flat at `0°` on boot and have free mechanical clearance.)*
+4. *(Using **nRF Connect** instead of the app? Write `0D 00 00` for `Ch 0 → 0°` and `0D 00 A5` for `Ch 0 → 165°` to `FAB1` — see [BLE Protocol](../../app/ble-protocol/).)*
 
-Two safety timeouts apply while you are in calibration mode, and both surprise beginners:
-- **10-second thermal cutoff:** if a servo sits still under load for 10 seconds in calibration mode, the firmware puts the PCA9685 to sleep to stop the servo overheating. The flap goes slack — that is the cutoff working, not a fault. Move the jog slider again to wake it.
-- **15-second inactivity auto-home:** if you do nothing in calibration mode for 15 seconds, the robot homes all flaps to `0°` and exits calibration mode by itself. If the flaps suddenly return flat while you are looking at the app, this is why — just re-enter calibration and continue.
+<Aside type="note" title="Two calibration timeouts that move or relax the servos">
+- **10-second thermal cutoff:** If a servo stays stationary in Calibration mode for `10 s`, the firmware puts the PCA9685 to sleep so coils don't overheat — the flap goes limp. Moving the slider wakes it immediately.
+- **15-second inactivity auto-home:** After `15 s` with no jog input, the firmware automatically returns all flaps to `0°` and exits Calibration mode. Simply re-open the Calibrator tab to continue.
+</Aside>
 
-## 2. Verify sweep & landing
+## 3. Dry-run sweep & landing check (no garment)
 
-Tap **Button 1 (`B1`)** with no garment:
-- **Forward sweep**: `0° → 165°` in `900 ms`
-- **Return & brake**: `165° → 30°` in `600 ms`
-- **Soft-landing ramp**: `30° → 0°` in `500 ms` (`-1.2°` per `20 ms` frame)
-- Steps 3 and 4 (**Bottom `Ch 2`**, **Top `Ch 3`**) move if those modules are installed, or pass silently with a brief pause if not.
-- Flaps should sweep cleanly past each other over the centre column without colliding with each other or the centre panels.
-- Expect a **firm landing**, not a cushioned one: the 30° → 0° ramp is linear over 500 ms, and the v1 build landed firmly. If a flap **slams hard** at 0° or 165°, check the hinge for binding and the horn seating (one spline tooth = 14.4°).
+Tap **Button 1 (`B1`)** on the front panel:
+- **Sequence:** Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`). *(Any unpopulated channel passes silently with a brief pause; `Ch 4–5` stay flat unless added in `firmware/main/storage.c`.)*
+- **Motion profile per step:** `0° → 165°` (`900 ms`), return & brake `165° → 30°` (`600 ms`), linear landing ramp `30° → 0°` (`500 ms` at `60°/s`).
+- Confirm all moving flaps sweep cleanly over the center column with no rubbing or collision. Expect a **firm landing** at `0°` — if a flap **slams hard** or shudders, power off and check the hinge bore for binding and re-check horn tooth alignment.
 
-## 3. Your first garment fold
+## 4. Your first garment fold
 
-1. Lay a standard **adult T-shirt face-down** on the grid: collar toward the **top edge**, hem toward the **bottom edge**, and the shirt **centred left–right on the center column**.
-2. **Spread both sleeves flat onto the side flaps**, with the cuffs inside the outer edge of the flaps. Do not bunch or tuck the sleeves; a folded-over sleeve gets folded into the shirt instead of lying flat.
-3. Smooth the body flat with your hands so there are no wrinkles or folds under the shirt, and keep the shirt's side edges inside the outer edges of the flaps.
-4. Tap **Button 1 (`B1`)**.
-5. Left (`Ch 0`) folds inward and returns; Right (`Ch 1`) folds inward and returns; Bottom (`Ch 2`) and Top (`Ch 3`) fold if installed (any unpowered or `Ch 4+` panels are finished by hand).
-6. Lift the shirt off — you have a neatly folded shirt.
+1. Lay a standard **short-sleeve T-shirt face-down** on the board: collar toward the **top edge**, hem toward the **bottom edge**, body centered on the center column.
+2. **Spread both sleeves flat onto the side flaps** with cuffs kept inside the outer flap edges. Smooth out wrinkles so fabric cannot snag in a hinge seam.
+3. Tap **Button 1 (`B1`)** (and keep hands clear — tap **any button** if you ever need an instant `< 50 ms` Emergency Stop).
+4. Left (`Ch 0`) folds inward and returns; Right (`Ch 1`) folds inward and returns; Bottom (`Ch 2`) and Top (`Ch 3`) fold if installed *(finish any unpowered panels by hand)*.
+5. Lift off your neatly folded T-shirt!
+
+Next, explore all button gestures, LED patterns, and garment recipes in **[Daily Operation & Gestures](../daily-operation/)** and **[Folding Sequences](../folding-sequences/)**.

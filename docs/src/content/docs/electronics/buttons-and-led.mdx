@@ -1,44 +1,43 @@
 ---
 title: Buttons & Status LED
-description: Wire the 4 tactile preset buttons and the external status LED with 220 Ω current-limiting resistor.
+description: Wire the 4 tactile preset buttons and external status LED with its 220 Ω resistor into the single 6-pin JST-XH lid harness.
 sidebar:
   order: 4
 ---
-import Img from '@components/Img.astro';
+import { Aside } from '@astrojs/starlight/components';
 
-The 4 tactile push buttons (`B1–B4`) and the 5 mm Status LED mount into the top **Interface Panel** and connect to a contiguous block of pins on the **left header (`J1`, Pins 4–8)** of the ESP32-S3-DevKitC-1.
+The 4 tactile push buttons (`B1–B4`) and the `5 mm` Status LED mount into **`interface_panel`** (the top snap-lock lid) and connect back to the `90 × 70 mm` perfboard through **one 6-pin JST-XH harness** — a single removable plug so you can open the enclosure lid anytime for maintenance.
 
-The panel connects back to the board through **one 6-pin JST-XH harness** — a single plug, not separate button and LED connectors. The harness pins, **left to right**, are:
+## 6-pin JST-XH harness pin order (left → right)
 
-| Harness pin (left → right) | Signal | Board connection |
-|---|---|---|
-| 1 | `GND` | Common ground (shared by all 4 buttons and the LED cathode) |
-| 2 | `B1` | `GPIO 4` |
-| 3 | `B2` | `GPIO 5` |
-| 4 | `B3` | `GPIO 6` |
-| 5 | `B4` | `GPIO 7` |
-| 6 | `LED` | `GPIO 15` (through the 220 Ω resistor, which lives in the enclosure with the LED) |
-
-## Pinout
-
-| Panel Part | ESP32-S3 Pin | Resistor / Mode | Function |
+| Harness pin | Signal | ESP32-S3 Pin | Mode / Notes |
 |---|---|---|---|
-| **Button 1 (`B1`)** | `GPIO 4` (J1 Pin 4) | Internal Pull-Up (Active Low) | Preset 1 (Adult T-Shirt) / E-Stop / 3s Pair |
-| **Button 2 (`B2`)** | `GPIO 5` (J1 Pin 5) | Internal Pull-Up (Active Low) | Preset 2 (Long-Sleeve) / E-Stop / 3s Pair |
-| **Button 3 (`B3`)** | `GPIO 6` (J1 Pin 6) | Internal Pull-Up (Active Low) | Preset 3 (Trousers) / E-Stop / 3s Pair |
-| **Button 4 (`B4`)** | `GPIO 7` (J1 Pin 7) | Internal Pull-Up (Active Low) | Preset 4 (Towel) / E-Stop / 3s Pair |
-| **Status LED (+)** | `GPIO 15` (J1 Pin 8) | **220 Ω series resistor** | Multi-pattern system status indicator |
-| **Common GND** | Any `GND` pin | Shared return | One leg of every button + LED cathode (`−`) |
+| **1** | `GND` | Any `GND` (Star GND) | Common ground shared by all 4 buttons and the LED cathode (`−`) |
+| **2** | `B1` | `GPIO 4` (`J1` Pin 4) | Internal Pull-Up, Active Low — Preset 1 / E-Stop / 3 s Pair |
+| **3** | `B2` | `GPIO 5` (`J1` Pin 5) | Internal Pull-Up, Active Low — Preset 2 / E-Stop / 3 s Pair |
+| **4** | `B3` | `GPIO 6` (`J1` Pin 6) | Internal Pull-Up, Active Low — Preset 3 / E-Stop / 3 s Pair |
+| **5** | `B4` | `GPIO 7` (`J1` Pin 7) | Internal Pull-Up, Active Low — Preset 4 / E-Stop / 3 s Pair |
+| **6** | `LED` | `GPIO 15` (`J1` Pin 8) | Active High — wired through a **`220 Ω` series resistor in the lid** |
 
-## Wiring steps
+<Aside type="tip" title="Use a pre-crimped 6-pin JST-XH pigtail (no crimper needed)">
+Instead of buying a specialized JST crimping tool, use a **pre-crimped 6-pin JST-XH female pigtail** (~200 mm long, `FAB-E23`) and a matching 6-pin vertical PCB header soldered onto the left edge of the `90 × 70 mm` perfboard. Match wire colours to pins 1–6 in the table above, solder to the buttons/LED, and insulate every joint with heat-shrink tubing.
+</Aside>
 
-1. **Mount the 4× 16 mm push buttons** into the interface panel (left-to-right: `B1`, `B2`, `B3`, `B4`) and tighten their retaining nuts. Leave ~150 mm wire leads so the lid can open later.
-2. **Daisy-chain one terminal of all 4 buttons** to a single **Common GND** wire.
-3. **Wire the other terminal** of each button to `GPIO 4`, `GPIO 5`, `GPIO 6`, and `GPIO 7` respectively. (Momentary buttons are non-polarized, so either terminal works.)
-4. **Prepare the 5 mm Status LED** (in the enclosure, not on the board):
-   - Identify the **longer leg (Anode `+`)** and solder a **220 Ω resistor** in series with it; insulate with heat-shrink. The resistor lives in the case with the LED — do not put it on the perfboard.
-   - Connect the resistor end to the **`LED` wire of the 6-pin harness** (which goes to `GPIO 15`).
-   - Connect the **shorter leg / flat-edge side (Cathode `−`)** to the **Common GND** rail shared with the buttons (harness pin 1).
-5. **Crimp the 6 wires into the JST-XH housing in the order above** (`GND`, `B1`, `B2`, `B3`, `B4`, `LED` left to right) and plug the harness into the matching 6-pin header on the perfboard. Leave ~150 mm of slack so the lid can open later.
+<Aside type="caution" title="Using 4-pin illuminated buttons instead of 2-pin buttons?">
+Buy **2-pin non-illuminated normally-open (NO)** 16 mm momentary buttons (`FAB-E05`). If your buttons have 4 terminals (2 for the switch + 2 for a built-in LED marked `+`/`−`), wire **only the 2 unlabelled switch terminals** (test with a multimeter in continuity mode: they beep only while pressed) and leave the built-in LED terminals unused.
+</Aside>
 
-<Img src="photos/electronics/buttons-led-wired.jpg" caption="4 push buttons and 5 mm status LED wired to the 6-pin JST-XH harness." />
+## Step-by-step lid wiring
+
+1. **Mount the 4 × 16 mm push buttons** into `interface_panel` (left-to-right as viewed from the top: **`B1`, `B2`, `B3`, `B4`**) and snug their rear retaining nuts.
+2. **Daisy-chain Common GND:** Solder a `24 AWG` black wire linking **one terminal of every button (`B1–B4`)** together, and join it to **Pin 1 (`GND`)** of your 6-pin JST-XH pigtail.
+3. **Wire the 4 button signals:** Solder the remaining terminal of each button to its matching pigtail wire (**Pin 2 = `B1`**, **Pin 3 = `B2`**, **Pin 4 = `B3`**, **Pin 5 = `B4`**). Momentary NO buttons are non-polarized, so either terminal works.
+4. **Prepare the 5 mm Status LED (in the lid, not on the perfboard):**
+   - Find the **longer leg (Anode `+`)** and solder the **`220 Ω` resistor** in series with it. Cover the exposed leads and resistor body with heat-shrink tubing.
+   - Connect the free end of the `220 Ω` resistor to **Pin 6 (`LED`)** of the JST-XH pigtail.
+   - Find the **shorter leg / flat-edge side (Cathode `−`)** and connect it to the **Common GND** bus shared with the buttons (**Pin 1**).
+   - Seat the LED dome into the `Ø6.0 mm` top diffuser hole on `interface_panel` (a small dab of hot glue on the underside holds it neatly).
+5. **Check slack & test with a multimeter (unplugged from board):**
+   - Leave **~150–200 mm** of harness slack so the lid opens comfortably without straining wires.
+   - Touch your multimeter probes (Continuity mode) between **Pin 1 (`GND`)** and **Pin 2 (`B1`)**: it should stay open at rest and **beep only while pressing `B1`**. Repeat for `B2`, `B3`, and `B4`.
+6. **Plug the 6-pin JST-XH harness** into the matching 6-pin header on the perfboard (confirm **Pin 1 `GND`** matches the perfboard `GND` pin!).

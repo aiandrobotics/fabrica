@@ -1,61 +1,52 @@
 ---
 title: Pair & Control
-description: Pair your phone over BLE, operate the robot wirelessly, and program custom folding routines onto physical Buttons 1–4.
+description: Pair your phone over BLE, operate Fabrica wirelessly, and save custom folding routines onto physical Buttons 1–4.
 sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
 ## 1. Pair your phone
 
-1. **First-time pairing (0 bonded phones)**: Out of the box (or after a full reset), Fabrica automatically enters BLE pairing mode and **stays there indefinitely until the first phone bonds** — the Status LED does a **fast double-blink** while pairing is open. There is no timeout on the first bond, so take your time.
-2. **Adding another phone later**: Hold **any physical button (`B1–B4`) for 3 seconds** to open a fresh **120-second pairing window**.
-3. Open the **AIR Robotics** app → tap **Add New Robot** → select **`Fabrica-XXXX`** when it appears → accept the OS Bluetooth pairing/bonding prompt.
-4. The Status LED glows **Solid ON for 1.0 second** (`LED_STATE_BLE_CONNECTED`) to confirm the bond. Future connections reconnect automatically!
+1. **First-time pairing (`0` bonded phones):** Out of the box (or after a full factory reset), Fabrica automatically enters BLE pairing mode and **stays open indefinitely until the first phone bonds** — the Status LED shows a **fast double-blink**.
+2. **Adding another phone later:** Hold **any physical button (`B1–B4`) for `3 seconds`** to open a **120-second pairing window**.
+3. Open the **AIR Robotics** app → tap **Add New Robot** → select **`Fabrica-XXXX`** → accept the OS Bluetooth pairing/bonding prompt.
+4. The Status LED glows **Solid ON for `1.0 s`** (`LED_STATE_BLE_CONNECTED`) to confirm the bond. Future connections reconnect automatically!
 
 ### What is `Fabrica-XXXX`?
 
-`XXXX` is the **last 4 hex digits of your robot's Bluetooth address** — the last two bytes of its BLE MAC address, shown as four uppercase hex characters (for example, `Fabrica-3FA1`). Every robot has a different suffix, so match the full name in the app's scan list to the robot in front of you. If two Fabrica robots are in range, the suffix is how you tell them apart.
+`XXXX` is the **last 4 uppercase hex digits** of your robot's Bluetooth MAC address (e.g. `Fabrica-3FA1`), matching the boot log line `BLE GATT Server ready (Fabrica-XXXX)`.
 
 ### Pairing troubleshooting
 
-- **Fabrica-XXXX never appears in the app:** check the phone's Bluetooth is on and the robot is in pairing mode — the fast double-blink tells you it is. On a fresh device (0 bonded phones) pairing stays open indefinitely, so if the LED is doing its idle heartbeat instead, the robot already has a bond: hold any button for 3 seconds to open a fresh 120-second window, then scan again. Also move the phone within a metre or two of the robot for the first bond.
-- **The robot was already bonded to another phone:** Fabrica keeps up to 4 bonds. If it won't enter pairing, hold **`B1 + B4` together for 5 seconds** to clear all stored bonds, then hold any button for **3 seconds** to open a fresh 120-second window.
-- **The pairing prompt never appears / bonding fails:** unpair ("Forget") any stale `Fabrica-XXXX` entry in the phone's Bluetooth settings first, then try again inside a fresh 120-second window.
-- **The app sees the robot but won't connect:** the robot may still be connected to another phone — BLE allows one connection at a time. Disconnect or move the other phone out of range, then retry.
+- **`Fabrica-XXXX` never appears:** Confirm Bluetooth & Nearby Devices/Location permissions are on, stand within `1–2 m`, and verify the Status LED is doing a **fast double-blink**. If it shows the slow idle heartbeat instead, hold any button for **`3 seconds`** to open a 120-second pairing window.
+- **Already bonded to another phone:** Fabrica holds up to **4 bonds** (1 active connection at a time). Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds, then re-pair.
+- **Bonding fails or drops immediately:** Open your phone's Bluetooth settings, **Forget** any stale `Fabrica-XXXX` entry, and pair fresh inside a 120-second window.
 
 ## 2. Operate from the mobile app
 
-- **Control tab**:
-  - Tap a preset card (**Button 1 – Button 4**, shown as `#1`–`#4`) to run any of the 4 stored presets on the robot. While a preset runs, the active card shows live step progress (`Step X/Y (Z%)`) with a progress bar.
-  - Tap **EMERGENCY STOP** at any time to abort motion in under `50 ms` and return all flaps flat to `0°` (tap **Clear & Unlatch E-Stop** to resume).
-- **Calibrator tab**: Live-jog individual flaps (`0°–180°`) to check mechanical alignment, or tap **Home All** to return flat.
-- **Diagnostics tab**: View live 10 Hz channel angles, free heap, RSSI, fault flags, unpair, or run a Factory Reset.
-
-<Img src="photos/app/app-control-screen.png" caption="AIR Robotics app Control screen showing Buttons 1–4 and Emergency Stop." />
+- **Control tab:**
+  - Tap any preset card (**Button 1 – Button 4**, `#1`–`#4`) to trigger a stored routine with live step progress (`Step X/Y (Z%)`).
+  - Tap **EMERGENCY STOP** at any time to abort motion in `< 50 ms` and home all flaps to `0°` (tap **Clear & Unlatch E-Stop** to resume).
+- **Calibrator tab:** Live-jog individual flaps (`0°–180°`) to check mechanical alignment, or tap **Home All** to return flat.
+- **Diagnostics tab:** View live 10 Hz channel angles, free heap, RSSI, fault flags, unpair, or run a Factory Reset.
 
 ## 3. Program custom routines onto Buttons 1–4
 
-You can overwrite any physical button (`B1–B4`) with your own folding sequence — once saved, it stays in the robot's flash memory even without your phone. The Sequencer is called **Timeline Sequencer** in the app.
+You can overwrite any physical button (`B1–B4`) with your own sequence — once saved to NVS flash, it runs offline without your phone.
 
-1. Open the **Sequencer** tab.
-2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** total — the button reads `ROUTINE FULL (16/16 STEPS)` when you reach the limit).
-3. In the **Add Motion Step** dialog, pick the flap from the **Primary Flap** dropdown. To fold two flaps at the same time in one step, tick **Simultaneous Dual Motion** and pick the second flap from the **Secondary Flap** dropdown. Tap **ADD**.
-   - The Primary and Secondary Flap dropdowns list only the four named flaps — **Left (Ch 0), Right (Ch 1), Bottom (Ch 2), Top (Ch 3)**. Extra channels (`Ch 4–15`) are not listed in the app picker.
-   - Each step only chooses *which flap(s) move* — there are no speed, angle, or pause settings per step. Every step sweeps its flap(s) `0° → 165°` in 900 ms, back to `30°` in 600 ms, then ramps `30° → 0°` in 500 ms, because that timing is fixed in the firmware. If you want a slower or longer hold, that is not something the current app can set.
-   - Steps are listed in order with their flap names (dual steps carry a `DUAL` badge). Tap the × on a step to remove it.
-   - Tip: tap the ⋮ menu at the top of the Sequencer to load a starter routine — **Adult T-Shirt Template**, **Long Sleeve Template**, or **Dual Sweep Template** — then edit its steps.
-4. Tap **PREVIEW ON ROBOT** to test the sequence live on the hardware *without* overwriting any saved button yet.
-5. When happy with the fold, tap **SAVE TO BUTTON**. In the **Program Hardware Preset Button** dialog, choose **Button 1, 2, 3, or 4**, then tap **COMMIT TO FLASH**.
-   - The app calculates the CRC32 checksum and writes the routine to NVS flash.
-   - The robot's **Status LED glows Solid ON for 2.0 seconds** (`LED_STATE_SAVE_SUCCESS`) to confirm it is saved.
-6. You can now trigger your custom routine anytime by tapping that physical button on the robot — no phone needed.
+1. Open the **Sequencer** (**Timeline Sequencer**) tab.
+2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** per button).
+3. Pick a flap from **Primary Flap**. To fold two flaps simultaneously in one step, enable **Simultaneous Dual Motion** and pick **Secondary Flap**, then tap **ADD**.
+   - The app dropdowns list the four named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Extra channels (`Ch 4–15`) are configured in firmware (`firmware/main/storage.c`).
+   - Step timing is fixed in firmware (`0° → 165°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
+   - Tip: tap the `⋮` menu at the top of the Sequencer to load starter templates (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) and customize them.
+4. Tap **PREVIEW ON ROBOT** to test your routine live on hardware *without* overwriting any button yet.
+5. Tap **SAVE TO BUTTON**, choose **Button 1, 2, 3, or 4**, and tap **COMMIT TO FLASH**. The robot's **Status LED glows Solid ON for `2.0 s`** to confirm the CRC32-verified NVS write.
+6. Trigger your custom routine anytime from that physical button — no phone needed.
 
-<Img src="photos/app/app-sequencer-screen.png" caption="AIR Robotics app Timeline Sequencer for building and saving custom routines." />
+*(Restore factory presets anytime via **RESTORE FACTORY PRESETS** in the Sequencer, or by holding **`B1 + B3 + B4` for `10 seconds`** on the robot. Prefer a BLE scanner like nRF Connect? See [BLE Protocol](../ble-protocol/).)*
 
-*(To restore the 4 factory presets later, tap **RESTORE FACTORY PRESETS** in the Sequencer, or hold **`B1 + B3 + B4` for 10 seconds** on the robot. Prefer a BLE scanner app like nRF Connect? See [BLE Protocol](../ble-protocol/).)*
-
-<Aside type="caution" title="Saving overwrites a factory preset">
-Saving a routine to a button replaces that button's factory preset. Make a note of which button you overwrote — you can always get the factory presets back with **RESTORE FACTORY PRESETS**, but your custom routine will be gone.
+<Aside type="caution" title="Saving overwrites that button's preset">
+Committing a custom routine replaces that button slot's previous routine. **RESTORE FACTORY PRESETS** restores all 4 factory defaults (and erases custom routines).
 </Aside>

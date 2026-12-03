@@ -1,74 +1,49 @@
 ---
 title: Frequently Asked Questions (FAQ)
-description: Answers to common questions about building, 3D printing, wiring, powering, and using Fabrica.
+description: Answers to common pre-build, hardware, 3D printing, and daily usage questions about Fabrica.
 sidebar:
   order: 7
 ---
+Have a hardware fault, wiring issue, or BLE connection error? Jump straight to the step-by-step diagnostic table in **[Troubleshooting & Diagnostics](../troubleshooting/)**.
 
 ## General
 
-**Do I need to own a 3D printer to build Fabrica?**
-No. You can 3D-print the parts yourself, order them from a local or online 3D printing service using our free `.stl` / `.step` files, or buy pre-printed parts and kits from the [AIR Robotics Store](/store/).
+**Do I need to own a 3D printer to build Fabrica?**  
+No. You can 3D-print the parts yourself, upload the free `.stl` / `.step` files from [Parts & Downloads](../../print/parts-and-downloads/) to a local makerspace or online print service, or check [Store, Kits & Support](../store-and-support/) for upcoming pre-printed kits.
 
-**How long does a full build take?**
-Printing all 67 parts for the standard 3 × 4 build takes several days of printer time (mostly unattended). The smaller 3 × 2 variant (29 parts) takes roughly **2–3 days**. Soldering, flashing firmware, mechanical assembly, and calibration take about **4–6 hours** of hands-on work.
+**How long does a full build take?**  
+Printing all **63 parts** for the standard `3 × 4` build takes roughly **30–45 hours** of unattended printer time (~2–3 days). The smaller `3 × 2` starter build (**27 parts**) takes **14–20 hours**. Soldering the `90 × 70 mm` perfboard, flashing firmware, assembling the grid, and calibrating take about **4–6 hours** of hands-on time.
 
-**What garments can Fabrica fold?**
-The standard 3 × 4 build folds T-shirts, polo shirts, tank tops, and light sweaters cleanly — top sides, hem, and collar — with the bottom side panels finished by hand (see [Folding Sequences](../../use/folding-sequences/)). The smaller 3 × 2 variant folds the sides only, with the hem finished by hand. Expanding to a custom grid handles larger shirts, hoodies, pants, and towels.
+**What garments can Fabrica fold?**  
+The `3 × 4` grid (`680 × 910 mm`) handles adult T-shirts, polo shirts, tank tops, light sweaters, towels, and folded trousers. The `3 × 2` starter grid (`680 × 450 mm`) folds side panels cleanly with the hem finished by hand. See [Folding Sequences](../../use/folding-sequences/) for placement tips.
 
-## Technical & Hardware
+## Hardware & electronics
 
-**Why ESP32-S3 + PCA9685 instead of driving servos directly?**
-The PCA9685 generates rock-steady 50 Hz hardware PWM for up to **16 servos** over just two I²C wires (`SDA`/`SCL`), while the dual-core ESP32-S3 handles BLE communication and smooth motion interpolation without timing jitter.
+**Why ESP32-S3 + PCA9685 instead of driving servos directly from GPIO?**  
+The PCA9685 generates jitter-free `50 Hz` hardware PWM for up to **16 servos** over just two I²C wires (`SCL` = `GPIO 1`, `SDA` = `GPIO 2`), leaving the dual-core ESP32-S3 free for deterministic motion steps, `< 50 ms` E-Stop, and Bluetooth LE.
 
-**Can I use SG90 or smaller micro-servos instead of MG996R?**
-No — micro-servos lack the torque and metal gears needed to lift 220 mm flaps and fabric reliably. Stick with **MG996R** (or equivalent standard-size `~10 kg·cm` metal-gear 180° servos).
+**Can I use SG90 micro-servos instead of MG996R?**  
+No — micro-servos lack the torque and metal gears needed to lift `220 mm` panels and fabric. Use standard-size **180° metal-gear MG996R** servos (`~10 kg·cm`), not 360° continuous-rotation or plastic-gear clones.
 
-**Why is a 5 V, 10 A power supply required?**
-MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold. Use one regulated **5 V, 10 A** supply for the standard 6-servo build (`5 V, 5 A` for the smaller 2-servo 3 × 2 variant; `3 A` is marginal). Firmware runs at most 2 motors per step, so you never need more than 10 A with stock firmware.
+**Should I worry about counterfeit MG996R servos?**  
+Yes — cheap plastic-gear clones strip easily. Buy from reputable suppliers listed in the [Bill of Materials](../../plan/bill-of-materials/) and verify each servo has metal gears and a full 180° travel range during bench testing.
 
-## Usage & App
+**Why is a 5 V, 10 A supply recommended if the PTC fuse (`MF-R500`) holds 5 A?**  
+Each MG996R servo can surge `1.5–2.5 A` on startup or stall. Because stock firmware drives at most **2 motors simultaneously** (`MAX_MOTORS_PER_STEP = 2`), normal peak draw stays within the `MF-R500`'s `5 A` hold rating (`10 A` trip) while the `10 A` supply gives generous headroom without voltage sag.
 
-**Does Fabrica work without my phone after setup?**
-Yes. Once you save routines in the AIR Robotics app, they are stored in the ESP32-S3's flash memory (NVS) and run offline at the press of any of the **4 physical buttons**.
+**Why do I need `600 mm` and `1000 mm` servo extension cables instead of all `300 mm`?**  
+An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center `interface_case` takes `~1100–1250 mm` of total cable length — see the row-matched cable table in [Choose Your Grid Size](../../plan/choose-your-grid/).
 
-**Can I change the grid size later?**
-Yes. Every module snaps together with dovetail joiners. Print additional motorized or follower modules and plug new servos into open PCA9685 channels. Note the app has no Arrangement tab and its Sequencer offers only Ch 0–3, so panels on Ch 4 or above do not move under factory presets or app-built routines until firmware presets are updated — see [Custom Grid & Module Configurations](../expansion/).
+## Software, app & expansion
 
-**Why don't the bottom-left and bottom-right panels move?**
-On the standard 3 × 4 build the Ch 4/Ch 5 pairs are installed and wired, but no factory preset step references them and the app's Sequencer offers only Ch 0–3, so they stay flat through every preset and app-built routine. That is expected, not a fault — finish those panels by hand. The firmware supports all 16 channels, so making them move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` and reflashing.
+**Does Fabrica work without the mobile app?**  
+Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the companion Flutter app is completely optional.
 
-## Common Issues
+**Why don't the bottom-left and bottom-right panels (`Ch 4` / `Ch 5`) move out of the box?**  
+Stock factory presets and the mobile app's Sequencer currently reference the four named channels (`Ch 0–3`). On a `3 × 4` build, `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you add `Ch 4`/`Ch 5` steps in `firmware/main/storage.c` — see the copy-paste code snippet in [Custom Grids & Expansion](../expansion/).
 
-**A servo twitches or resets the board when a flap moves.**
-Check your 5 V power supply rating (regulated **5 V, 5 A** for 2 servos; **5 V, 10 A** for 6 servos) and verify the `2200 µF` capacitors on the power distribution board are soldered with correct polarity.
+**Can I print Fabrica on a `180 mm` bed (like a Prusa MINI or Bambu A1 mini)?**  
+There are no pre-exported `180 mm` STL files, but `cad-designs/params.py` supports scaling: set `SCALE = 180.0 / 256.0` and run `./run.sh export_all` in FreeCAD (see [CAD & Parameters](../cad-and-parameters/)).
 
-**A flap hits the frame or stops short of 165°.**
-The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn, run bench-zero in firmware/calibration, and re-seat the horn with the flap resting flat.
-
-**The mobile app can't find Fabrica over Bluetooth.**
-Make sure Bluetooth and Location/Nearby Devices permissions are enabled on your phone, power-cycle the robot, and confirm no other phone is currently connected to it over BLE.
-
-**The PCA9685 power LED is dark / the servos have no power.**
-The PCA9685 servo rail (`V+`) is powered separately from the ESP32 logic rail. Check the 5 V supply is on and connected to the power board, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal — then check the `2200 µF` / `470 µF` capacitors are soldered with correct polarity. See [Troubleshooting](../troubleshooting/).
-
-**A servo doesn't move at all.**
-Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` Left, `Ch 1` Right, `Ch 2` Bottom, `Ch 3` Top). Extra servos on `Ch 4–15` do not move under factory presets or app-built routines unless added in `firmware/main/storage.c`. A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
-
-**The ESP32 reboots mid-fold.**
-This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor (see the power board page), and the supply must be regulated and sized for your servo count (`5 V, 5 A` for 2 servos; `5 V, 10 A` for 6 servos). Never power the servos from the ESP32's `5V` or `3V3` pins.
-
-**A flap slams hard at 0° or 165°.**
-A hard slam at the ends of travel usually means hinge binding or the servo horn seated one tooth off (one MG996R spline tooth is 14.4°). Power off, check the flap swings freely by hand through its range, then re-zero the servo and re-seat the horn. Note the firmware's soft landing only ramps the last 30°→0° of the return (500 ms); it cannot fix a mechanically binding hinge.
-
-**I put the servo horn on backwards.**
-The flap will fold the wrong way (or hit the frame at rest). Power off, remove the horn, bench-zero the servo to 0° with the flap resting flat, and re-seat the horn the correct way round — see the bench-test page for the zeroing procedure.
-
-**`Fabrica-XXXX` never appears when pairing.**
-`XXXX` is the last 4 hex digits of the device address — look for a name starting with `Fabrica-` in the app's scan list. First make sure the robot is in pairing mode: hold any button **3 seconds** for a 120-second pairing window (fast double-blink on the status LED). If the window has closed, hold any button 3 seconds again; if the robot is bonded to another phone, hold **B1+B4 for 5 s** to clear bonds, then re-pair.
-
-**Where are the 180 mm bed files?**
-There are no pre-exported 180 mm files. Regenerate them yourself: set `SCALE = 180.0 / 256.0` in `cad-designs/params.py` (see [CAD & Parametric Dimensions](../cad-and-parameters/)) and run `./run.sh export_all` from `cad-designs/`.
-
-**Should I worry about counterfeit MG996R servos?**
-Yes — counterfeits are common. Buy from a reputable seller (see the supplier links in the [Bill of Materials](../../plan/bill-of-materials/)) and check the servo has metal gears and a full 180° range before installing it.
+**Something isn't working — where do I check?**  
+See **[Troubleshooting & Diagnostics](../troubleshooting/)** for power brown-outs, I²C errors, BLE pairing, flap slams, reversed horns, and flashing errors.

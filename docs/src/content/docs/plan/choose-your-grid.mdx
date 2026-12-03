@@ -1,0 +1,57 @@
+---
+title: Choose Your Grid Size & Part Counts
+description: Compare Fabrica grid layouts (3×2 starter, 3×4 standard, or custom) with exact printed part counts, servo cable lengths, filament estimates, and power supply ratings.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Fabrica's build steps (**3D Print → Electronics → Firmware → Assemble**) are **grid-independent** — every module locks together with identical sliding dovetails and the PCA9685 supports up to **16 servo channels**. Pick your layout here so you order the right quantity of parts, filament, and cable lengths up front.
+
+## Layout comparison
+
+| Metric | **3 × 4 Standard Build** *(full shirt / hem / collar)* | **3 × 2 Starter Build** *(compact / budget)* | **Custom Grid** *(up to 16 servos)* |
+|---|---|---|---|
+| **Assembled footprint** | `680 × 910 mm` | `680 × 450 mm` | `(cols × 220 + (cols−1) × 10)` × `(rows × 220 + (rows−1) × 10) mm` |
+| **Motorized modules** | **6** (`Ch 0–5`) | **2** (`Ch 0–1`) | 1 per active folding panel (max 16) |
+| **Follower modules** | **4** (below Ch 0, 1, 4, 5) | **2** (below Ch 0, 1) | 1 per passive coupled flap |
+| **Base modules** | **2** (center spine) | **2** (center spine) | As needed for stationary center |
+| **Interface module** | **1** (`case` + `panel`) | **1** (`case` + `panel`) | **1** |
+| **Frame joiners** | **17** (1 per shared edge) | **7** (1 per shared edge) | 1 per shared edge between adjacent frames |
+| **Drive couplers** | **4** (1 per follower) | **2** (1 per follower) | 1 per follower coupled to a motorized flap |
+| **End pivot pins** | **6** *(4 followers + 2 standalone center Ch 2/3)* | **2** *(2 followers only)* | 1 per follower + 1 per *standalone* (uncoupled) motorized flap |
+| **Total 3D-printed parts** | **63 parts** | **27 parts** | Sum of parts above |
+| **Estimated PLA filament** | **~1.5 – 1.8 kg** *(buy 2 × 1 kg spools)* | **~0.7 – 0.9 kg** *(1 × 1 kg spool)* | See per-module table below |
+| **Estimated print time** *(Bambu P1/P2 / modern CoreXY)* | **~30 – 45 h** *(2–3 days unattended)* | **~14 – 20 h** | See per-module table below |
+| **MG996R servos** | **6** *(4 active in stock presets; see note below)* | **2** | 1 per motorized module |
+| **5 V DC power supply** | **5 V, 10 A** regulated | **5 V, 5 A** regulated | `5 A` (≤ 3 servos) · `10 A` (4–16 servos) |
+| **Est. DIY parts cost** | **~\$95 – \$155** | **~\$65 – \$105** | Scales with servos & filament |
+
+<Aside type="caution" title="Important before ordering 6 servos: Ch 4 & Ch 5 on the 3 × 4 build">
+Stock firmware presets (`B1–B4`) and the mobile app's **Sequencer** / **Calibrator** currently control the four named channels: **Ch 0 (Left)**, **Ch 1 (Right)**, **Ch 2 (Bottom)**, and **Ch 3 (Top)**. On the **3 × 4** build, **Ch 4** (bottom-left) and **Ch 5** (bottom-right) home to `0°` on boot and stay flat under factory presets unless you add steps referencing channels 4 and 5 in `firmware/main/storage.c` and reflash (see [Custom Grid & Expansion](../../reference/expansion/)).
+
+- Want **every servo you buy to move out of the box** without editing C code? Build the **3 × 2 starter** (`2` servos) or populate **Ch 0–3** first (`4` servos) and add Ch 4/5 later.
+- Want the **full 680 × 910 mm adult-shirt table** ready for firmware expansion? Order all **6 servos** for the standard **3 × 4** build.
+</Aside>
+
+## Per-module 3D print budget
+
+Use these reference estimates (`0.20 mm` layers, `2` walls, `15%` grid infill, PLA on a `256 mm` bed) to calculate filament and time for any custom grid:
+
+| Module | Unique Parts Included | Est. PLA Weight | Est. Print Time |
+|---|---|---|---|
+| **1 × Motorized Module** | `motorized_frame`, `motorized_flap`, `motorized_servo_adapter`, `motorized_servo_cover` (+ `end_pivot_pin` if standalone) | ~135 g | ~3.0 – 4.0 h |
+| **1 × Follower Module** | `follower_frame`, `follower_flap`, `drive_coupler`, `end_pivot_pin` | ~115 g | ~2.5 – 3.5 h |
+| **1 × Base Module** | `base_module` | ~125 g | ~2.0 – 2.5 h |
+| **1 × Interface Module** | `interface_case`, `interface_panel` | ~130 g | ~2.5 – 3.0 h |
+| **Frame Joiner (each)** | `frame_joiner` | ~5 g | ~12 min |
+
+## Servo extension cable lengths (do not buy all 300 mm!)
+
+An MG996R servo's built-in lead is only **~300 mm**. Routing neatly underneath the grid through the `frame_joiner` and `base_module` conduits into the front-center `interface_case` takes more cable for upper rows:
+
+| Servo Row (distance from front Interface Case) | Recommended Extension Cable (`FAB-E13`) | Total Reach (300 mm lead + ext.) |
+|---|---|---|
+| **Front row** (e.g. `Ch 2` Bottom-Center) | **300 mm** | ~600 mm |
+| **Middle rows** (e.g. `Ch 4`, `Ch 5` on `3 × 4`; or `Ch 0`, `Ch 1` on `3 × 2`) | **600 mm** *(or 2 × 300 mm joined & taped)* | ~900 mm |
+| **Top row** (e.g. `Ch 0`, `Ch 1`, `Ch 3` on `3 × 4`) | **1000 mm** *(or 1 × 600 mm + 1 × 300 mm joined & taped)* | ~1200–1300 mm |

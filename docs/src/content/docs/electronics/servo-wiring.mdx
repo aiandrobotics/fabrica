@@ -1,55 +1,63 @@
 ---
 title: Servo Wiring & Channels
-description: Servo channel assignments, extension cables, and routing rules for MG996R servos.
+description: Row-matched servo extension lengths, PCA9685 header polarity, channel mapping, and pre-power sign-off checklist.
 sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
-import Img from '@components/Img.astro';
 
 ## Channel mapping
 
-The firmware maps PCA9685 PWM channels as follows. The standard build is the **3×4 grid (680 × 910 mm)**: 6 motorized modules + 4 follower modules + 2 base modules, with a servo on each motorized panel — left column top→bottom is Ch 0 then Ch 4, right column top→bottom is Ch 1 then Ch 5, and the center column top→bottom is Ch 3 (Top), Base, Base, Ch 2 (Bottom).
+Plug each motorized module's servo into the PCA9685 channel matching its role on your grid:
 
-| PCA9685 Channel | Flap | Panel position (3×4 standard) | Standard 3×4 build | Smaller 3×2 variant |
-|---|---|---|---|---|
-| **Channel 0** | **Left Flap** | Left column, top | Connected | Connected |
-| **Channel 1** | **Right Flap** | Right column, top | Connected | Connected |
-| **Channel 2** | **Bottom Flap** | Center column, bottom | Connected | Empty — steps that use it pass silently |
-| **Channel 3** | **Top Flap** | Center column, top | Connected | Empty — steps that use it pass silently |
-| **Channel 4** | **Left-Bottom Flap** | Left column, bottom | Connected | Empty — no factory preset step references it |
-| **Channel 5** | **Right-Bottom Flap** | Right column, bottom | Connected | Empty — no factory preset step references it |
+| PCA9685 Channel | Flap Role | Standard `3 × 4` Position | `3 × 2` Starter |
+|---|---|---|---|
+| **Channel 0** | **Left Flap** | Left column, top pair | Connected |
+| **Channel 1** | **Right Flap** | Right column, top pair | Connected |
+| **Channel 2** | **Bottom Flap (Hem)** | Center column, bottom | Empty *(steps pass silently)* |
+| **Channel 3** | **Top Flap (Collar)** | Center column, top | Empty *(steps pass silently)* |
+| **Channel 4** | **Left-Bottom Flap** | Left column, bottom pair | Empty |
+| **Channel 5** | **Right-Bottom Flap** | Right column, bottom pair | Empty |
+| **Channels 6–15** | **Custom / Expansion** | Free for larger custom grids | Free |
 
-Buy **6 × MG996R servos for the standard 3×4 build** (Channels 0–5 as mapped above), or **2 × MG996R for the smaller 3×2 variant** (Channels 0 and 1 only).
-
-Channels 2 and 3 are the standard firmware mapping for the Bottom and Top flaps: the factory presets already reference them (Preset 1 runs Left → Right → Bottom → Top), so on the smaller 3×2 variant the Bottom/Top steps simply do nothing because no servo is plugged in.
-
-<Aside type="caution" title="Channels 4 and 5 have no preset step — and the app cannot add one">
-Channels 4 and 5 drive the two extra bottom side panels of the standard 3×4 build, but **no factory preset step references them** — `config.h` names only Channels 0–3 — and the app has **no Arrangement tab** and its Sequencer picker offers only Channels 0–3, so the app **cannot assign or program Channels 4 and 5**. On the standard build, factory Preset 1 (B1: Left → Right → Bottom → Top) moves the top-left, top-right, bottom-center, and top-center flaps (Channels 0–3); the Channels 4 and 5 panels stay flat. A Channel 4 or 5 servo has no jog slider in the app (the Calibrate screen shows only Ch 0–3) — it goes to 0° on power-on, when the firmware homes all 16 channels, so zero it then (see [Bench Test & Zero Servos](../../firmware/bench-test/)). It cannot be jogged to 165° from the app and does not move on a B1 press — that is expected behaviour, not a wiring fault.
+<Aside type="caution" title="Ch 4 and Ch 5 stay flat under stock presets">
+Factory presets and the mobile app's **Sequencer** / **Calibrator** control the four named channels (**Ch 0–3**). On a `3 × 4` build, **Ch 4** and **Ch 5** home to `0°` on boot and stay flat during `B1–B4` routines unless you add steps referencing channels 4 and 5 in `firmware/main/storage.c` and reflash — see [Custom Grid & Expansion](../../reference/expansion/).
 </Aside>
 
-## Servo header pin order
+## Servo header pin order (check polarity!)
 
-Each PCA9685 servo header is a 3-pin row. Looking at the board with the servo headers along the top edge:
+Looking at the PCA9685 board with the 16 servo channels along the top/outer edge:
 
-| Header pin | Wire colour | Signal |
+| Header Pin | Wire Colour | Signal |
 |---|---|---|
-| Top pin (nearest the board edge) | Yellow/Orange | **Signal (`PWM`)** |
-| Middle pin | Red | **`V+` (5 V)** |
-| Bottom pin | Brown/Black | **`GND`** |
+| **Top pin** (marked `PWM` / yellow row) | Yellow or Orange | **Signal (`PWM`)** |
+| **Middle pin** (marked `V+` / red row) | Red | **`V+` (5 V Servo Power)** |
+| **Bottom pin** (marked `GND` / black row) | Brown or Black | **`GND`** |
 
-<Aside type="caution" title="Check servo connector orientation — a reversed plug can damage the servo">
-On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`PWM`), **Red (`+`)** to the middle pin (`V+`), and **Brown/Black (`−`)** to the bottom pin (`GND`). Plugging a servo in reversed connects 5 V to the signal line and ground to the power line — it **can damage the servo or the PCA9685**. If a servo doesn't move, unplug power first and check the orientation before trying again; never force a plug in the wrong way round.
+<Aside type="danger" title="Never plug a servo connector in backwards">
+Reversing a servo plug feeds `5 V` into the signal line and can damage the MG996R or PCA9685. Always match **Yellow/Orange → PWM**, **Red → V+**, and **Brown/Black → GND** with power **unplugged**.
 </Aside>
 
-## Preparing the extension cables
+## Preparing row-matched extension cables
 
-1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead (1 per motorized module).
-2. Wrap a small piece of **heat-shrink or electrical tape** over the mid-cable plug-and-socket joint so vibration during folding cannot pull them apart.
-3. Label the PCA9685 end of each cable with masking tape according to its channel: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, and **`CH 4`–`CH 15`** for any additional motorized modules.
+An MG996R's built-in lead is only **~300 mm**. Choose extension lengths based on how far each motorized module sits from the front-center `interface_case` so cables reach cleanly through the under-grid raceways:
 
-<Img src="photos/electronics/servo-cables-labeled.jpg" caption="Servo extension cables labeled by PCA9685 channel." />
+| Module Distance from Interface Case | Recommended Extension (`FAB-E13`) | Total Length |
+|---|---|---|
+| **Front row** (`Ch 2` Bottom-Center) | **300 mm** | ~600 mm |
+| **Middle rows** (`Ch 4`, `Ch 5` on `3 × 4`; or `Ch 0`, `Ch 1` on `3 × 2`) | **600 mm** *(or 2 × 300 mm)* | ~900 mm |
+| **Top row** (`Ch 0`, `Ch 1`, `Ch 3` on `3 × 4`) | **1000 mm** *(or 600 + 300 mm)* | ~1200–1300 mm |
 
-<Aside type="danger" title="Next step: zero servos before assembly">
-Do **not** mount the servo horns or install the servos into the 3D-printed frames yet. First, head to **[4 · Firmware](../../firmware/setup/)** to flash the ESP32-S3 and bench-zero every servo to **`0°`**, otherwise the flap can hit its mechanical stop and strip gears.
-</Aside>
+1. Plug the row-matched **3-pin servo extension cable** onto each MG996R lead (match wire colours across the joint!).
+2. Wrap **heat-shrink tubing or electrical tape** tightly around every mid-cable plug-and-socket joint so folding vibrations cannot pull them apart.
+3. Label the PCA9685 end of each cable with masking tape: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, **`CH 4`**, **`CH 5`** (matching your grid).
+
+## Pre-power electronics sign-off checklist
+
+Confirm every box before moving to **[4 · Firmware](../../firmware/setup/)**:
+
+- [ ] **Power-OFF continuity passed:** No short between `+5V` and `GND` on Branch A or Branch B, and no short between `3V3` and `GND`.
+- [ ] **Unloaded voltages passed:** Branch A (`PCA9685 V+`) = `4.90–5.20 V`; Branch B (`ESP32 5V`) = `4.50–4.85 V`.
+- [ ] **I²C & `OE` verified:** `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, `GND → GND`, and `OE` bridged to `GND` (`A0–A5` open).
+- [ ] **6-pin lid harness verified:** Pressing `B1–B4` shorts only that button's pin to `GND`, and the `220 Ω` resistor is in series with the LED anode (`+`).
+- [ ] **All servo horns are OFF:** Do **not** attach any horns, adapters, or flaps yet — first flash firmware and bench-zero every bare spline to `0°` in **[4 · Firmware](../../firmware/setup/)**.

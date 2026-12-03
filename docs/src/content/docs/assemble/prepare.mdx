@@ -1,41 +1,35 @@
 ---
 title: Assembly Overview & Prep
-description: How completed modules, wired electronics, and frame joiners come together into your final Fabrica robot.
+description: How cleaned 3D-printed parts, zeroed servos, and the unified 90 × 70 mm electronics board come together into your finished Fabrica robot.
 sidebar:
   order: 1
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-In this section, you combine your **sub-assembled modules**, **wired electronics**, and **servo cables** into the finished Fabrica folding table.
+In this stage you combine your **cleaned 3D-printed parts**, **bench-zeroed MG996R servos**, and **tested `90 × 70 mm` electronics perfboard** into a finished folding table. Every step below works for **any grid layout** (see [Choose Your Grid Size](../../plan/choose-your-grid/) for exact `3 × 4` vs. `3 × 2` part counts).
 
-This guide builds the **standard 3 × 4 grid**: 6 motorized modules + 4 follower modules + 2 base modules, driven by **6 servos** (Ch 0–5) and locked together with **17 frame joiners**. The finished board measures **680 × 910 mm**. The 3 × 2 grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm) is the smaller starter variant — the same procedure applies with fewer modules; see [Custom Grid & Module Configurations](../../reference/expansion/).
-
-<Aside type="danger" title="Zero servos before mechanical assembly">
-Flash the firmware and command every servo to **`0°`** *before* bolting on its horn, adapter, or flap. Mounting a horn at an arbitrary angle can slam the flap into its mechanical stop and strip the gears. See the zeroing procedure in [Bench Test & Zeroing](../../firmware/bench-test/) if you haven't done this yet.
+<Aside type="danger" title="Stop — are all servos zeroed at 0°?">
+Before bolting on any servo horn, adapter, or flap, every MG996R must have its bare spline commanded to **`0°`** in **[4 · Firmware → Bench Test & Zero Servos](../../firmware/bench-test/)** and powered off while resting at `0°`. Mounting a horn at an arbitrary angle will smash the flap into the frame and strip gears on first power-up.
 </Aside>
 
-<Img src="cad/assembly-iso.png" caption="Completed 3 × 4 assembly: left wing (two motorized + follower pairs), center column (top motorized, two base modules, bottom motorized), and right wing (two motorized + follower pairs)." />
+<Img src="cad/assembly-iso.png" caption="Completed 3 × 4 folding grid: motorized panels, coupled follower panels, stationary center base panels, and drop-in dovetail joiners." />
 
-## What you need on the table
+## What you need on the workbench
 
-- **Sub-assembled [Motorized Modules](../../print/motorized-module/)** (6 — one per active folding panel, Ch 0–5, with servos zeroed to `0°` per the [zeroing procedure](../../firmware/bench-test/))
-- **Sub-assembled [Follower Modules](../../print/follower-module/)** (4 — one coupled below each of the Ch 0, Ch 1, Ch 4, and Ch 5 motorized modules)
-- **Cleaned [Base Modules & Frame Joiners](../../print/base-module/)** (2 × `base_module` for the center column + 17 × `frame_joiner`, 1 per shared edge)
-- **[Interface Module](../../print/interface-module/)** with the **wired electronics** mounted inside — a single `90 × 70 mm` perf board carrying the power circuit, `ESP32-S3`, and `PCA9685`, plus the 4 buttons and status LED wired back through one 6-pin JST-XH header. Keep `interface_panel` open for final servo wiring.
-- **Servo extension cables** (e.g. `300 mm` extensions, one per motorized channel — 6 total) and **100 mm nylon cable ties**
+- **Cleaned & fit-checked 3D-printed parts** ([Clean-up & Fit Check](../../print/post-processing/)) — frames, flaps, adapters, covers, couplers, end pivot pins, joiners, and `interface_case` + `interface_panel`
+- **Bench-zeroed & channel-labeled MG996R servos** (`CH 0 — ZEROED`, `CH 1 — ZEROED`, …) with row-matched extension cables fitted and taped
+- **Tested unified `90 × 70 mm` perfboard** (power protection + `ESP32-S3` + `PCA9685`) and wired **`interface_panel`** lid (4 buttons + status LED on the 6-pin JST-XH harness)
+- **Fasteners & tools:** `M3 × 16 mm` socket-head screws (`2.5 mm` hex key), `M3` hex nuts, `M2 × 8 mm` horn screws (+ Phillips driver), `100 mm` nylon cable ties
 
-## Final assembly sequence
+## Assembly sequence
 
-1. **[Motorized modules (all six, Ch 0–5)](../motorized-modules/)** — verify zeroed servos, adapters, flaps, and covers are seated on every Motorized Module.
-2. **[Follower modules (four)](../follower-modules/)** — couple each Follower Module to its matching Motorized Module (Ch 0, Ch 1, Ch 4, Ch 5) at `0°` flat using `drive_coupler` and `frame_joiner`.
-3. **[Base & full grid](../base-and-grid/)** — lock the center column (Top motorized, 2 Base Modules, Bottom motorized) and all four folding pairs together into one rigid 680 × 910 mm board with `frame_joiner` dovetails.
-4. **[Interface enclosure](../interface-enclosure/)** — verify the single `90 × 70 mm` perf board inside `interface_case` and dock the enclosure onto the dovetail pocket at the front centre of the grid.
-5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route every servo cable (6) through the under-grid raceways to the `PCA9685`, snap `interface_panel` shut, and run the first powered test.
+1. **[Motorized modules](../motorized-modules/)** — bolt horns to adapters, mount zeroed servos into frames, seat flaps, and snap covers on. *(Leave the bottom socket open on any motorized module that will couple to a follower!)*
+2. **[Follower modules](../follower-modules/)** — seat follower flaps, click outer `end_pivot_pin`s home, and couple each follower flat (`0°`) to its matching motorized module with `drive_coupler` + `frame_joiner`.
+3. **[Base & full grid](../base-and-grid/)** — lock the center `base_module` spine and all folding wings together with drop-in `frame_joiner` dovetails.
+4. **[Interface enclosure](../interface-enclosure/)** — drop the unified `90 × 70 mm` perfboard into `interface_case` and position/dock the enclosure at the front center of the grid.
+5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route servo cables cleanly underneath the grid to the `PCA9685`, snap `interface_panel` shut, and run your first powered dry test + E-Stop check.
 
-<Aside type="tip" title="Left vs. Right rule">
-Looking from the **front** of the robot (bottom of the grid):
-- **Left wing** = two stacked pairs: top pair **Ch 0** (motorized above follower), bottom pair **Ch 4** (motorized above follower). Hinge axes on the **outer left edge**, flaps fold **inward to the right**.
-- **Right wing** = the same assembly rotated 180° on the board: top pair **Ch 1**, bottom pair **Ch 5**. Hinge axes on the **outer right edge**, flaps fold **inward to the left**.
-- **Center column**, top → bottom: Top motorized (**Ch 3**), base, base, Bottom motorized (**Ch 2**).
+<Aside type="tip" title="Left wing vs. right wing orientation (no mirrored STLs required)">
+All frames and flaps print from the **same non-mirrored STL files**. When you rotate an identical `Motorized + Follower` pair **180° around Z** to form the right wing so its hinge axis sits on the outer right edge and folds inward to the left, the motorized servo bay naturally sits at the **bottom** of that right-wing pair (with the follower above it) — both halves still move in exact lockstep through `drive_coupler`.
 </Aside>

@@ -1,41 +1,39 @@
 ---
 title: 3D Printing Overview
-description: The 12 unique 3D-printable part designs, 4 modular units (print & sub-assembly guides), PLA vs. PETG, and workflow for any custom grid layout.
+description: The 12 unique 3D-printable part designs, 4 modular units, PLA vs. PETG, and the print & fit-check workflow for any custom grid layout.
 sidebar:
   order: 1
 ---
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Fabrica is built from **12 unique 3D-printable part designs** organized into **four modular units**. Every part prints on a standard FDM printer.
+Fabrica is built from **12 unique 3D-printable part designs** organized into **four modular units**. Every part prints on a standard FDM printer (`220 × 220 mm` or `256 × 256 mm` recommended).
 
-Because every module locks together with sliding dovetails and the controller supports **up to 16 motorized channels**, you can choose whatever grid layout fits the garments you want to fold — print as many Motorized, Follower, and Base modules as your layout needs, plus **1 Interface Module**. See [What You Are Building](../../plan/what-you-are-building/) and [Bill of Materials](../../plan/bill-of-materials/) for a worked **3 × 4 example build**.
+Print the exact number of Motorized, Follower, and Base modules needed for your layout (plus **1 Interface Module**) — see [Choose Your Grid Size](../../plan/choose-your-grid/) for exact counts, filament weight, and print times. **Do not bolt servos or electronics into the printed parts yet** — this stage covers printing, clean-up, and fit checks; mechanical assembly comes in **[5 · Assemble](../../assemble/prepare/)** after you wire the electronics and bench-zero every servo.
 
-<Img src="cad/3d-overview.png" caption="Example layout: motorized modules (red), follower modules (orange), base modules (green), and the front interface module." />
+<Img src="cad/3d-overview.png" caption="Example 3 × 4 layout: motorized modules (red), follower modules (orange), base modules (green), and the front interface module." />
 
-## The 4 modules (print & sub-assembly guides)
-
-Each module has its own dedicated page covering its unique parts, 3D previews, print orientation, and **step-by-step module sub-assembly**:
+## The 4 modules (parts, 3D previews & print notes)
 
 <CardGrid>
   <LinkCard
     title="1. Motorized Module"
-    description="Servo-driven folding flap. Parts, print orientation & sub-assembly."
+    description="Servo-driven folding flap: 5 unique parts, 3D preview & print notes."
     href="../motorized-module/"
   />
   <LinkCard
     title="2. Follower Module"
-    description="Passive flap coupled to a motorized flap. Parts, print orientation & sub-assembly."
+    description="Passive coupled flap: 4 unique parts, 3D preview & print notes."
     href="../follower-module/"
   />
   <LinkCard
     title="3. Base Module & Joiners"
-    description="Stationary center panels plus dovetail joiners. Parts, print orientation & prep."
+    description="Stationary center panels plus dovetail joiners: parts & fit checks."
     href="../base-module/"
   />
   <LinkCard
     title="4. Interface Module"
-    description="Front control enclosure. Parts, print orientation & sub-assembly."
+    description="Front control enclosure for the 90 × 70 mm perfboard: parts & print notes."
     href="../interface-module/"
   />
 </CardGrid>
@@ -44,18 +42,18 @@ Each module has its own dedicated page covering its unique parts, 3D previews, p
 
 | Feature | PLA *(Recommended)* | PETG *(Alternative)* |
 |---|---|---|
-| **Printability** | Easy to print, minimal warping | Moderate; needs higher bed/nozzle temps (`230–250 °C`) |
-| **Fit & accuracy** | Very crisp dovetails & hinge axles | Slightly more stringing around small sockets |
+| **Printability** | Easy to print, minimal warping | Moderate; higher bed/nozzle temps (`230–250 °C`) |
+| **Fit & accuracy** | Crisp dovetails, bores, and diamond sockets | Slightly more stringing around small sockets |
 | **Strength & heat** | Plenty strong for room-temperature folding | Higher impact resistance and heat tolerance |
 | **Typical cost** | ~\$15–\$25 / kg | ~\$20–\$30 / kg |
 
 ## Workflow
 
-1. **[Parts & Free 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for the 12 unique parts, or print directly from [Bambu Lab MakerWorld](https://makerworld.com/), [Creality Cloud](https://www.crealitycloud.com/), or [Prusa Printables](https://www.printables.com/).
-2. **[3D Print Settings & Slicing](../settings-and-slicing/)** — Slice with `0.20 mm` layers, `2` walls, `15%` infill, auto supports for overhangs, and a `5 mm` brim on tall flaps.
-3. **[Clean-up & Fit Check](../post-processing/)** — Trim brims and test pin, joiner, and servo fits.
-4. **Build each module** using the 4 module pages above, then combine them with your wiring in **[5 · Assemble](../../assemble/prepare/)**.
+1. **[Parts & Free 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for all 12 unique parts.
+2. **[3D Print Settings & Slicing](../settings-and-slicing/)** — Slice with `0.20 mm` layers, `2` walls, `15%` infill, auto supports for overhangs (blocked out of dovetails/nut pockets), and a `5 mm` brim on tall flaps.
+3. **[Clean-up & Fit Check](../post-processing/)** — Trim brims and pass every go/no-go fit test *before* starting electronics and assembly.
+4. **Move to [3 · Build Electronics](../../electronics/overview/)** *(you can solder the perfboard in parallel while your printer runs!)*
 
 <Aside type="tip" title="No 3D printer?">
-You can buy pre-printed **3D Parts Kits** from the [AIR Robotics Store](/store/), or upload the [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.2 mm layers, 15% infill, 2 walls**).
+Upload the free [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.20 mm layers, 15% infill, 2 walls**), or check [Store, Kits & Support](../../reference/store-and-support/) for upcoming pre-printed **3D Parts Kits**.
 </Aside>

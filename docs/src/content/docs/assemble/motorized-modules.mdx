@@ -1,68 +1,59 @@
 ---
-title: Motorized Modules (Ch 0–5)
-description: Assemble the six motorized modules with zeroed MG996R servos, adapters, flaps, and covers.
+title: Motorized Modules
+description: Assemble each motorized module with a bench-zeroed MG996R servo, drive adapter, flap, and snap-on servo cover.
 sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Build the **top-left Motorized Module** first — its servo plugs into **PCA9685 Channel 0 (Ch 0)** — then repeat identically for the other five: **Ch 1** (top-right), **Ch 3** (top-center), **Ch 2** (bottom-center), **Ch 4** (bottom-left), and **Ch 5** (bottom-right). Each module is the same assembly; only its channel and its position on the grid differ. See the layout in [Base & Full Grid](../base-and-grid/).
+Build your first Motorized Module (`Ch 0`) completely using the steps below, then repeat identically for every motorized panel in your grid (`6` modules `Ch 0–5` for `3 × 4`; `2` modules `Ch 0–1` for `3 × 2`).
 
 <Aside type="danger" title="Stop — are your servos zeroed at 0°?">
-Flash the firmware and command every servo to **`0°`** *before* bolting on its horn and flap, otherwise the flap can hit its stop and strip gears. If you haven't zeroed them yet, run [Bench Test & Zeroing](../../firmware/bench-test/) first.
+Verify every servo spline was commanded to **`0°`** in **[Bench Test & Zero Servos](../../firmware/bench-test/)** and powered off at `0°` before starting. **Never turn an MG996R spline by hand** — back-driving metal gears can strip the gearbox and ruins your `0°` reference.
 </Aside>
 
-<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: frame, flap, servo adapter, MG996R servo, servo cover, end pivot pin, and joiners." />
+<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame, motorized_flap, motorized_servo_adapter, MG996R servo, motorized_servo_cover, end_pivot_pin (standalone only), and frame_joiners." />
 
-## 1. Bolt the servo adapter to the round horn
+## 1. Bolt the drive adapter to the round servo horn
 
 1. Take one **round MG996R servo horn** and one **`motorized_servo_adapter`**.
-2. Align the 4 holes on the horn circle and bolt the horn into the adapter's recessed pocket using **4 × M2 × 8 mm screws** (do not overtighten into plastic).
-3. Press this horn+adapter assembly onto the **zeroed MG996R spline** ([zeroing procedure](../../firmware/bench-test/)) so the **45° diamond square peg** sits square to the hinge: viewed end-on, the peg is a square turned 45°, so it looks like a diamond rather than a square. Secure with the servo's **center spline screw**.
-   - *Check*: Keep the flap flat (0°). If the flap sits crooked at 0° — one edge raised, the other pressed into the frame — the adapter is one spline tooth off. Pull the horn off, rotate it **one spline tooth (14.4°)** on the shaft, and re-seat until the flap lies **100% flat** on the frame rails at 0°. Move one tooth at a time; each tooth is a coarse 14.4° jump, so don't overshoot by rotating two teeth at once.
+   - *Tip:* Many MG996R plastic round horns have `Ø1.5 mm` holes. If your `M2 × 8 mm` screws feel very tight, lightly ream the 4 horn holes with a `2.0 mm` drill bit by hand so the plastic horn doesn't crack.
+2. Align the 4 holes on the round horn inside the adapter's recessed pocket and fasten with **4 × `M2 × 8 mm` pan-head screws** (snug, do not strip the PLA).
+3. Press this horn+adapter assembly straight onto the **zeroed MG996R spline** so the **45° diamond square peg** sits square to the hinge line (viewed end-on, the square peg points like a diamond `◆` matching the flap's diamond socket when the flap lies flat at `0°`), then tighten the servo's **center spline screw**.
 
-## 2. Mount the MG996R servo into the frame
+## 2. Mount the MG996R servo into `motorized_frame`
 
-1. Drop **4 × M3 hex nuts** into the 4 front captive hex pockets on the `motorized_frame` servo bay.
-2. Slide the **zeroed MG996R servo** (with adapter attached, **Ch 0** for this top-left module) into the rear slide-in bay so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
-3. Route the servo cable out through the rear/side wire channel.
-4. Insert **4 × M3 × 16 mm socket-head screws** from the rear through the servo ears into the captive M3 nuts and snug them down evenly.
+1. Drop **4 × `M3` hex nuts** into the 4 front captive hex pockets on `motorized_frame`'s servo bay.
+2. Slide the **zeroed MG996R servo** (with horn+adapter attached) into the rear slide-in bay until its mounting ears sit flat against the front towers and the **diamond peg protrudes into the top hinge knuckle**.
+3. Route the servo cable cleanly out through the side wire exit conduit.
+4. Insert **4 × `M3 × 16 mm` socket-head screws** from the rear through the servo ears into the captive `M3` nuts and tighten evenly with a `2.5 mm` hex key.
 
-<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in the motorized frame, adapter attached (rendered from the CAD model)." />
+<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in motorized_frame with motorized_servo_adapter aligned to the hinge knuckle." />
 
-## 3. Install the motorized flap & end pivot pin
+## 3. Seat `motorized_flap` (and check whether to install `end_pivot_pin`!)
 
-1. Lay the **`motorized_flap`** flat (`0°`) onto the frame rails so its **axle** rests inside the frame's bearing cradles and its **top diamond socket** slides onto the **servo adapter peg**.
-   - *Check*: The flap should sit flush on the frame rails with no binding.
-2. Insert the **`end_pivot_pin`** into the **bottom knuckle** of the frame/flap until its cantilever snap barb **clicks** behind the knuckle face. The pin's outer cap head sits flush on the outside.
-3. Gently lift the flap by hand? **No — do not back-drive the MG996R gears!** Leave the servo at 0°; you will test motion electrically in [Final wiring](../final-wiring-and-poweron/) (step 4), including the Emergency Stop test.
+1. Lay **`motorized_flap`** completely **flat (`0°`)** onto the frame rails so its axle rests inside the semi-circular bearing cradle and its **top `6.50 mm` diamond socket** slides fully onto the servo adapter peg.
+   - *Flatness check:* The flap must rest **100% flat** on the frame rails at `0°` — no raised outer edge and no pressure pushing down into the frame. If it sits tilted, your horn is **1 spline tooth (`14.4°`) off**: lift the flap off, remove the center horn screw, lift the horn off the spline, rotate it **1 tooth (`14.4°`)**, re-seat, and check again.
+2. **CRITICAL — Check whether this module couples to a Follower before inserting `end_pivot_pin`:**
+   - **If this module drives a Follower** *(e.g. `Ch 0, 1, 4, 5` on `3 × 4`, or `Ch 0, 1` on `3 × 2`)*: **DO NOT install `end_pivot_pin`!** Leave the bottom knuckle and bottom diamond socket **open** — the `drive_coupler` will lock into this socket on the very next page ([Follower Modules](../follower-modules/)).
+   - **If this is a standalone Motorized Module with NO follower** *(e.g. Top-Center `Ch 3` and Bottom-Center `Ch 2` on `3 × 4`)*: push **`end_pivot_pin`** through the bottom knuckle into the flap's bottom socket until the cantilever snap barb **clicks** flush.
 
-## 4. Snap on the servo cover
+<Aside type="caution" title="Do NOT click end_pivot_pin into coupled modules!">
+`end_pivot_pin` has a locking snap barb. If you click it into a motorized flap that needs to couple to a follower, you will have to pry it back out to insert `drive_coupler` — which can break the barb.
+</Aside>
 
-1. Tuck the servo wire cleanly through the strain-relief notch.
-2. Slide **`motorized_servo_cover`** over the servo bay until both lateral retention tongues click into place.
+## 4. Snap on `motorized_servo_cover`
 
-## 5. Post-assembly check (no power, no hand-turning)
+1. Tuck the servo lead neatly through the wire relief slot.
+2. Slide **`motorized_servo_cover`** over the servo bay until both side retention tongues **click** flush.
 
-Check each of these **without pushing the flap by hand** — back-driving the servo strips its gears, so there is no hand-rotation test for a motorized module:
-- Flap lies **flat at 0°** on the frame rails, with no edge raised or pressed into the frame.
-- The flap's top diamond socket is fully seated on the servo adapter peg.
-- The `end_pivot_pin` snap barb has **clicked** and its cap head sits flush.
-- The servo cover tongues have clicked and the servo cable runs cleanly out through the wire channel.
-- If the flap sits crooked at 0°, the horn is one spline tooth off — go back to Step 1, rotate one tooth (14.4°), and re-seat. If anything binds or the flap won't sit flat, do not power it on — re-check the adapter seating and pivot pin first.
+## 5. Visual check (no hand-turning!)
 
-## 6. Repeat for the other five motorized modules
+Confirm without forcing the flap by hand (back-driving strips gears):
+- Flap rests **dead flat at `0°`** on the frame rails.
+- Top diamond socket is fully seated on the servo adapter peg with zero gap.
+- Bottom knuckle has `end_pivot_pin` clicked flush (**standalone modules only**) OR is left open (**coupled modules**).
+- Servo cover is clicked flush and servo cable exits cleanly with its channel tape label (`CH 0`, `CH 1`, …).
 
-Repeat Steps 1–5 for each remaining module, using the **`ZEROED`** servo labelled for its channel (zeroed per the [zeroing procedure](../../firmware/bench-test/)):
-
-| Channel | Position on the grid |
-|---|---|
-| **Ch 0** | Top-left (left wing, top pair) — built first, above |
-| **Ch 1** | Top-right (right wing, top pair) |
-| **Ch 2** | Bottom-center (center column, bottom row) |
-| **Ch 3** | Top-center (center column, top row) |
-| **Ch 4** | Bottom-left (left wing, bottom pair) |
-| **Ch 5** | Bottom-right (right wing, bottom pair) |
-
-On the smaller 3 × 2 variant, build only the **Ch 0** (left) and **Ch 1** (right) modules.
+Repeat Steps 1–5 for every remaining motorized module in your grid, then proceed to **[Follower Modules](../follower-modules/)**.

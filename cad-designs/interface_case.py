@@ -1,31 +1,27 @@
 """
-Fabrica Cloth Folding Robot - Interface Case (Compact Triple-Board Enclosure with Filleted Rounded Corners)
+Fabrica Cloth Folding Robot - Interface Case (Unified 90 x 70 mm Single-Perfboard Enclosure)
 Part of Phase 5: Interface Module & Electronics Enclosure.
 
 Features:
 1. Compact ergonomic rectangular enclosure chassis (140.0 x 120.0 x 45.0mm)
-   - Sleek R=8.0mm filleted vertical corners removing all sharp boxy edges for a premium consumer aesthetic
-   - Width reduced to 140.0mm (41% narrower than 220mm frame width) by arranging PDB vertically alongside ESP32 & PCA9685
-   - 45.0mm chassis height provides >25mm of generous overhead space for wire routing
-2. Houses 3 Circuit Boards in Compact Spatial Layout:
-   - Power Distribution Board (PDB) / 5V-6V Step-Down Buck Module (M3 standoffs @ 24.0 x 37.0mm pitch, Left Bay @ X=25mm)
-   - ESP32 DevKit V1 / NodeMCU-32S (M3 standoffs @ 23.0 x 46.0mm pitch + perimeter cradle, Front-Right Bay @ X=88mm, Y=35mm)
-   - PCA9685 16-Channel 12-Bit PWM Servo Driver Board (M2.5 standoffs @ 55.88 x 19.05mm pitch, Rear-Right Bay @ X=88mm, Y=88mm)
+   - Sleek R=8.0mm filleted vertical corners removing all sharp boxy edges
+   - 45.0mm chassis height provides >25mm of generous overhead space for wire routing and 16mm panel buttons
+2. Unified Single 90 x 70 mm Perfboard Bay (Power Section + ESP32-S3-DevKitC-1 Left + PCA9685 Right):
+   - 5.0mm-tall corner support standoffs + perimeter retention cradle (90.8 x 70.8mm inner pocket, 0.4mm/side FDM clearance)
+   - Zero drilling required: any standard 90 x 70 mm perfboard drops flat into the cradle and is held by the cradle + closed lid
+   - Optional M3 corner standoff pilot holes at 84.0 x 64.0mm pitch
 3. Direct Wall Snap-Lock Retention Windows (Zero Internal Boss Clutter):
    - 4x Retention windows cut directly through the front and rear perimeter walls (2 on Front, 2 on Rear @ X=35, 105mm)
-   - 100% unobstructed, smooth interior chamber maximizing cable routing volume
 4. 16 Discrete Motor Wire Slots (1 Slot Per Servo Motor):
    - 16x vertical wire ports (4.0mm wide x 16.0mm high, extending from Z=8.0mm to Z=24.0mm)
-   - Solid 2.0mm structural pillars between adjacent slots (6.0mm pitch) aligned directly with PCA9685 pin headers on the right half of rear wall
-5. Integrated External Male Sliding Dovetail Key with Standard Wire Raceway on Left End (@ X = 25.0mm / behind PDB):
+   - Solid 2.0mm structural pillars between adjacent slots (6.0mm pitch) on the right half of rear wall
+5. Integrated External Male Sliding Dovetail Key with Standard Wire Raceway on Left End (@ X = 25.0mm):
    - Flared male sliding dovetail key matching frame_joiner geometry (11.6mm neck -> 17.6mm flare, 12mm height)
-   - High-capacity internal wire raceway conduit (6.8 x 8.6mm with 1.0mm fillets) passing directly through the dovetail arm into the enclosure power bay
-   - Completely isolated from motor wire slots on the right half of rear wall
+   - High-capacity internal wire raceway conduit (6.8 x 8.6mm with 1.0mm fillets)
 6. Ports & Thermal Management:
-   - High-current DC Power Barrel Jack (Ø11.5mm) on Left Wall (X=0) feeding PDB input directly
-   - ESP32 USB programming / debug port cutout (12.0 x 7.5mm) on Front Wall (Y=0)
-   - Passive convection chimney cooling slots directly below all 3 boards
-   - 4x Anti-slip rubber foot sockets (Ø20.1 x 2.0mm)
+   - High-current XT30 / JST-VH rectangular power-in slot (14.0 x 8.5mm) on Left Wall (X=0)
+   - Wide dual USB-C programming / debug port cutout (30.0 x 10.0mm) on Front Wall (Y=0) aligned to ESP32-S3-DevKitC-1 (left half of perfboard)
+   - Passive convection cooling slots directly below the 90 x 70 mm perfboard
    - Continuous 100% flush top perimeter rim
 """
 
@@ -88,67 +84,66 @@ def construct_interface_case():
     inner_cavity.translate(App.Vector(wall_t, wall_t, floor_t))
     case_body = outer_box.cut(inner_cavity).removeSplitter()
     
-    # 3. Internal Electronics Mounting (3 Distinct Functional Bays):
-    # A) Power Distribution Board (PDB) Standoffs (Left Bay - Oriented Vertically along Y):
-    pdb_cx = 25.0
-    pdb_cy = 60.0
-    pdb_pitch_x = 24.0
-    pdb_pitch_y = 37.0
-    pdb_standoff_h = 5.0
-    pdb_boss_r = 3.0
-    pdb_pilot_r = 1.3
-    
-    pdb_bosses = []
-    for dx in [-pdb_pitch_x / 2.0, pdb_pitch_x / 2.0]:
-        for dy in [-pdb_pitch_y / 2.0, pdb_pitch_y / 2.0]:
-            bx = pdb_cx + dx
-            by = pdb_cy + dy
-            boss = Part.makeCylinder(pdb_boss_r, floor_t + pdb_standoff_h, App.Vector(bx, by, 0))
-            pilot = Part.makeCylinder(pdb_pilot_r, pdb_standoff_h + 1.0, App.Vector(bx, by, floor_t))
-            pdb_bosses.append(boss.cut(pilot))
-            
-    # B) ESP32 DevKit Standoffs & Universal Retention Cradle (Front-Right Bay - Oriented along Y):
-    esp_cx = 88.0
-    esp_cy = 35.0
-    esp_pitch_x = 23.0
-    esp_pitch_y = 46.0
-    esp_standoff_h = 5.0
-    esp_boss_r = 3.0
-    esp_pilot_r = 1.3
-    
-    esp_bosses = []
-    for dx in [-esp_pitch_x / 2.0, esp_pitch_x / 2.0]:
-        for dy in [-esp_pitch_y / 2.0, esp_pitch_y / 2.0]:
-            bx = esp_cx + dx
-            by = esp_cy + dy
-            boss = Part.makeCylinder(esp_boss_r, floor_t + esp_standoff_h, App.Vector(bx, by, 0))
-            pilot = Part.makeCylinder(esp_pilot_r, esp_standoff_h + 1.0, App.Vector(bx, by, floor_t))
-            esp_bosses.append(boss.cut(pilot))
-            
-    # ESP32 Perimeter Alignment Cradle:
-    cradle_box = Part.makeBox(31.0, 54.0, 3.5, App.Vector(esp_cx - 15.5, esp_cy - 27.0, floor_t))
-    cradle_pocket = Part.makeBox(29.0, 52.0, 4.0, App.Vector(esp_cx - 14.5, esp_cy - 26.0, floor_t))
-    esp_cradle = cradle_box.cut(cradle_pocket)
-    
-    # C) PCA9685 16-Channel PWM Servo Driver Standoffs (Rear-Right Bay):
-    pca_cx = 88.0
-    pca_cy = 88.0
-    pca_pitch_x = 55.88
-    pca_pitch_y = 19.05
-    pca_standoff_h = 5.0
-    pca_boss_r = 2.5
-    pca_pilot_r = 1.1
-    
-    pca_bosses = []
-    for dx in [-pca_pitch_x / 2.0, pca_pitch_x / 2.0]:
-        for dy in [-pca_pitch_y / 2.0, pca_pitch_y / 2.0]:
-            bx = pca_cx + dx
-            by = pca_cy + dy
-            boss = Part.makeCylinder(pca_boss_r, floor_t + pca_standoff_h, App.Vector(bx, by, 0))
-            pilot = Part.makeCylinder(pca_pilot_r, pca_standoff_h + 1.0, App.Vector(bx, by, floor_t))
-            pca_bosses.append(boss.cut(pilot))
-            
-    elec_mounts = pdb_bosses + esp_bosses + [esp_cradle] + pca_bosses
+    # 3. Internal Electronics Mounting (Unified 90 x 70 mm Single Perfboard Cradle & Corner Standoffs):
+    pb_w = params.PERFBOARD_WIDTH   # 90.0mm
+    pb_d = params.PERFBOARD_HEIGHT  # 70.0mm
+    pb_cx = 70.0                    # Centered horizontally in 140mm chassis (X in [25, 115])
+    pb_cy = 55.0                    # Y in [20, 90] -> 17mm front USB clearance, 27mm rear servo plug clearance
+    pb_clear = 0.4                  # 0.4mm per-side FDM drop-in clearance
+    standoff_h = 5.0                # 5.0mm underside clearance for solder joints & bus wires (board sits at Z = 8.0mm)
+    cradle_lip_h = 3.5              # 3.5mm perimeter retention lip above board bottom (Z = 8.0 to 11.5mm)
+    cradle_wall = 2.0               # 2.0mm thick corner guide walls
+
+    # 4 Corner Cylindrical Standoff Bosses (84.0 x 64.0mm pitch, 3mm inset from 90 x 70mm edges; M3 screws optional)
+    pb_pitch_x = pb_w - 6.0  # 84.0mm
+    pb_pitch_y = pb_d - 6.0  # 64.0mm
+    pb_boss_r = 3.2
+    pb_pilot_r = 1.3
+
+    pb_bosses = []
+    for dx in [-pb_pitch_x / 2.0, pb_pitch_x / 2.0]:
+        for dy in [-pb_pitch_y / 2.0, pb_pitch_y / 2.0]:
+            bx = pb_cx + dx
+            by = pb_cy + dy
+            boss = Part.makeCylinder(pb_boss_r, floor_t + standoff_h, App.Vector(bx, by, 0))
+            pilot = Part.makeCylinder(pb_pilot_r, standoff_h + 1.0, App.Vector(bx, by, floor_t))
+            pb_bosses.append(boss.cut(pilot))
+
+    # 2 Center Edge Support Pillars (prevents board flex when plugging in USB-C or servo headers)
+    for dy in [-pb_d / 2.0 + 3.0, pb_d / 2.0 - 3.0]:
+        pb_bosses.append(Part.makeCylinder(2.5, floor_t + standoff_h, App.Vector(pb_cx, pb_cy + dy, 0)))
+
+    # Perimeter Alignment Cradle around 90 x 70 mm board (notched at front USB & left power entry)
+    inner_w = pb_w + 2.0 * pb_clear
+    inner_d = pb_d + 2.0 * pb_clear
+    cradle_outer = Part.makeBox(
+        inner_w + 2.0 * cradle_wall,
+        inner_d + 2.0 * cradle_wall,
+        standoff_h + cradle_lip_h,
+        App.Vector(pb_cx - inner_w / 2.0 - cradle_wall, pb_cy - inner_d / 2.0 - cradle_wall, floor_t)
+    )
+    cradle_inner = Part.makeBox(
+        inner_w,
+        inner_d,
+        standoff_h + cradle_lip_h + 1.0,
+        App.Vector(pb_cx - inner_w / 2.0, pb_cy - inner_d / 2.0, floor_t)
+    )
+    # Cut side/front openings in cradle walls so only 4 sturdy 14mm corner L-brackets remain (unobstructed wire access)
+    cut_front_back = Part.makeBox(
+        inner_w - 24.0,
+        inner_d + 2.0 * cradle_wall + 2.0,
+        standoff_h + cradle_lip_h + 2.0,
+        App.Vector(pb_cx - (inner_w - 24.0) / 2.0, pb_cy - inner_d / 2.0 - cradle_wall - 1.0, floor_t - 0.5)
+    )
+    cut_left_right = Part.makeBox(
+        inner_w + 2.0 * cradle_wall + 2.0,
+        inner_d - 24.0,
+        standoff_h + cradle_lip_h + 2.0,
+        App.Vector(pb_cx - inner_w / 2.0 - cradle_wall - 1.0, pb_cy - (inner_d - 24.0) / 2.0, floor_t - 0.5)
+    )
+    pb_cradle = cradle_outer.cut(Part.makeCompound([cradle_inner, cut_front_back, cut_left_right])).removeSplitter()
+
+    elec_mounts = pb_bosses + [pb_cradle]
     case_body = case_body.fuse(Part.makeCompound(elec_mounts)).removeSplitter()
     
     # 4. Integrated External Male Dovetail Key on Left End of Rear Wall (@ X = 25.0mm / behind PDB):
@@ -223,33 +218,31 @@ def construct_interface_case():
         wall_snap_holes.extend([f_hole, r_hole])
         
     # B) Ports:
-    # DC Power Barrel Jack (Ø11.5mm) on Left Wall (X=0) feeding PDB:
-    dc_jack_r = params.DC_JACK_DIAMETER / 2.0
-    dc_jack_y = pdb_cy  # 60.0mm
-    dc_jack_z = 14.0
-    dc_jack_cut = Part.makeCylinder(dc_jack_r, wall_t + 2.0, App.Vector(-1.0, dc_jack_y, dc_jack_z), App.Vector(1, 0, 0))
-    
-    # ESP32 Micro-USB / USB-C Port Cutout on Front Wall (Y=0):
-    usb_w = 12.0
-    usb_h = 7.5
-    usb_z = floor_t + esp_standoff_h + 0.5
-    usb_cut = Part.makeBox(usb_w, wall_t + 2.0, usb_h, App.Vector(esp_cx - usb_w / 2.0, -1.0, usb_z))
-    
-    # C) Relief and Cooling Slots:
+    # XT30 / JST-VH Rectangular Power Input Slot (14.0 x 8.5mm) on Left Wall (X=0):
+    pwr_w = params.POWER_PORT_WIDTH   # 14.0mm along Y
+    pwr_h = params.POWER_PORT_HEIGHT  # 8.5mm along Z
+    pwr_y = 38.0                      # Near bottom-left power section of the 90 x 70 mm perfboard
+    pwr_z = 10.0
+    pwr_cut = Part.makeBox(wall_t + 2.0, pwr_w, pwr_h, App.Vector(-1.0, pwr_y - pwr_w / 2.0, pwr_z))
+
+    # ESP32-S3-DevKitC-1 Wide Dual USB-C Port Cutout on Front Wall (Y=0) aligned to left half of perfboard:
+    esp_usb_cx = 48.0  # Left half of 90 x 70 mm perfboard (X in [25, 115])
+    usb_w = 30.0       # Wide enough for both UART & USB-C ports on ESP32-S3-DevKitC-1
+    usb_h = 10.0
+    usb_z = floor_t + standoff_h + 1.0  # Z = 9.0 to 19.0mm
+    usb_cut = Part.makeBox(usb_w, wall_t + 2.0, usb_h, App.Vector(esp_usb_cx - usb_w / 2.0, -1.0, usb_z))
+
+    # C) Passive Convection Cooling Slots directly below the 90 x 70 mm perfboard:
     cooling_slots = []
-    for i in [-1, 0, 1]:
-        cooling_slots.append(Part.makeBox(20.0, 2.5, floor_t + 2.0, App.Vector(pdb_cx - 10.0, pdb_cy + i * 8.0 - 1.25, -1.0)))
-    for i in [-1, 0, 1]:
-        cooling_slots.append(Part.makeBox(20.0, 2.5, floor_t + 2.0, App.Vector(esp_cx - 10.0, esp_cy + i * 8.0 - 1.25, -1.0)))
-    for i in [-1, 0, 1]:
-        cooling_slots.append(Part.makeBox(45.0, 2.5, floor_t + 2.0, App.Vector(pca_cx - 22.5, pca_cy + i * 6.0 - 1.25, -1.0)))
-        
+    for i in [-2, -1, 0, 1, 2]:
+        cooling_slots.append(Part.makeBox(60.0, 2.5, floor_t + 2.0, App.Vector(pb_cx - 30.0, pb_cy + i * 9.0 - 1.25, -1.0)))
+
     # D) Standardized 16 Discrete Motor Wire Slots (1 Slot Per Servo Motor on Right Half of Rear Wall):
     slot_w = 4.0
     slot_h = 16.0
     slot_pitch = 6.0
     slot_z_start = 8.0
-    slot_start_x = pca_cx - (15 * slot_pitch + slot_w) / 2.0  # 41.0mm
+    slot_start_x = 88.0 - (15 * slot_pitch + slot_w) / 2.0  # 41.0mm
     
     motor_slots = []
     for i in range(16):
@@ -263,7 +256,7 @@ def construct_interface_case():
     ef_inner.translate(App.Vector(params.ELEPHANTS_FOOT_CHAMFER, params.ELEPHANTS_FOOT_CHAMFER, -0.1))
     ef_ring = ef_cutter.cut(ef_inner)
     
-    all_cuts = [usb_cut, dc_jack_cut, ef_ring, raceway_box] + wall_snap_holes + motor_slots + cooling_slots
+    all_cuts = [usb_cut, pwr_cut, ef_ring, raceway_box] + wall_snap_holes + motor_slots + cooling_slots
     case_body = case_body.cut(Part.makeCompound(all_cuts)).removeSplitter()
     
     return case_body

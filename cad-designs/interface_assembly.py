@@ -124,9 +124,50 @@ def construct_led_diffuser_cad_reference():
     legs = Part.makeBox(1.5, 0.6, 12.0, App.Vector(-0.75, -0.3, -13.2))
     return lens.fuse([dome, flange, legs]).removeSplitter()
 
+def construct_unified_perfboard_cad_reference():
+    """
+    CAD Reference solid for the unified 90.0 x 70.0 mm double-sided perfboard
+    carrying the power protection section (bottom-left), ESP32-S3-DevKitC-1 (left),
+    and PCA9685 16-ch PWM driver (right).
+    """
+    pb_w = params.PERFBOARD_WIDTH   # 90.0mm
+    pb_d = params.PERFBOARD_HEIGHT  # 70.0mm
+    t_pcb = 1.6
+
+    # Green 90 x 70 mm perfboard substrate
+    board = Part.makeBox(pb_w, pb_d, t_pcb)
+    # 4 corner mounting holes (84 x 64 mm pitch)
+    holes = []
+    for dx in [-42.0, 42.0]:
+        for dy in [-32.0, 32.0]:
+            holes.append(Part.makeCylinder(1.25, t_pcb + 1.0, App.Vector(pb_w / 2.0 + dx, pb_d / 2.0 + dy, -0.5)))
+    board = board.cut(Part.makeCompound(holes))
+
+    # Power section along bottom edge: XT30/JST-VH plug + 2x 2200uF caps + IRF4905 + 1N5819
+    xt30 = Part.makeBox(10.0, 6.0, 7.0, App.Vector(2.0, 6.0, t_pcb))
+    cap1 = Part.makeCylinder(5.0, 16.0, App.Vector(18.0, 10.0, t_pcb))
+    cap2 = Part.makeCylinder(5.0, 16.0, App.Vector(31.0, 10.0, t_pcb))
+    jst6 = Part.makeBox(17.5, 6.0, 7.0, App.Vector(4.0, 42.0, t_pcb))
+
+    # ESP32-S3-DevKitC-1 mounted vertically on left half (25.4 x 62.7 mm, USB-C facing Y=0)
+    esp_pcb = Part.makeBox(25.4, 58.0, 5.0, App.Vector(13.0, 4.0, t_pcb + 2.0))
+    esp_shield = Part.makeBox(18.0, 22.0, 3.2, App.Vector(16.7, 36.0, t_pcb + 7.0))
+    esp_usb1 = Part.makeBox(9.0, 7.5, 3.2, App.Vector(15.5, 2.5, t_pcb + 7.0))
+    esp_usb2 = Part.makeBox(9.0, 7.5, 3.2, App.Vector(26.5, 2.5, t_pcb + 7.0))
+
+    # PCA9685 mounted on right half (25.4 x 62.5 mm, headers facing right/rear)
+    pca_pcb = Part.makeBox(25.4, 60.0, 4.0, App.Vector(58.0, 5.0, t_pcb + 2.0))
+    pca_term = Part.makeBox(10.0, 8.0, 10.0, App.Vector(65.0, 6.0, t_pcb + 6.0))
+    pca_hdrs = Part.makeBox(8.0, 46.0, 9.0, App.Vector(74.0, 16.0, t_pcb + 6.0))
+    pca_cap = Part.makeCylinder(4.0, 10.0, App.Vector(64.0, 20.0, t_pcb + 6.0))
+
+    return board.fuse([xt30, cap1, cap2, jst6, esp_pcb, esp_shield, esp_usb1, esp_usb2, pca_pcb, pca_term, pca_hdrs, pca_cap]).removeSplitter()
+
+
 def build_assembly():
     """
-    Constructs and positions all parts for the Compact Interface Assembly.
+    Constructs and positions all parts for the Compact Interface Assembly
+    with the unified 90 x 70 mm single perfboard.
     """
     for doc_name in list(App.listDocuments().keys()):
         App.closeDocument(doc_name)
@@ -141,21 +182,11 @@ def build_assembly():
     # 2. Interface Panel (Compact Flat Horizontal Top Faceplate):
     deck = construct_interface_panel()
     
-    # 3. PCA9685 Servo Driver Board (Rear-Right Bay @ X=88mm, Y=88mm):
-    pca = construct_pca9685_cad_reference()
-    pca.translate(App.Vector(88.0 - 62.5 / 2.0, 88.0 - 25.4 / 2.0, 8.0))
+    # 3. Unified 90 x 70 mm Perfboard (centered at X=70, Y=55, Z=8.0mm):
+    perfboard = construct_unified_perfboard_cad_reference()
+    perfboard.translate(App.Vector(70.0 - params.PERFBOARD_WIDTH / 2.0, 55.0 - params.PERFBOARD_HEIGHT / 2.0, 8.0))
     
-    # 4. ESP32 DevKit Board (Front-Right Bay @ X=88mm, Y=35mm):
-    esp = construct_esp32_cad_reference()
-    # Rotated so USB port faces front wall (Y=0):
-    esp.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 90)
-    esp.translate(App.Vector(88.0 + 28.5 / 2.0, 35.0 - 51.5 / 2.0, 8.0))
-    
-    # 5. Power Distribution Board (Left Bay @ X=25mm, Y=60mm):
-    pdb = construct_pdb_cad_reference()
-    pdb.translate(App.Vector(25.0 - 32.0 / 2.0, 60.0 - 45.0 / 2.0, 8.0))
-    
-    # 6. 4x Ø16.0mm Tactile Push Buttons:
+    # 4. 4x Ø16.0mm Tactile Push Buttons:
     btn_pitch = 30.0  # 30.0mm pitch
     btn_cx = w / 2.0  # 70.0mm
     btn_xs = [btn_cx - 1.5 * btn_pitch, btn_cx - 0.5 * btn_pitch, btn_cx + 0.5 * btn_pitch, btn_cx + 1.5 * btn_pitch]
@@ -167,7 +198,7 @@ def build_assembly():
         btn.translate(App.Vector(bx, btn_y, h_case + 2.2))
         buttons.append(btn)
         
-    # 7. Status LED Diffuser / Round Indicator:
+    # 5. Status LED Diffuser / Round Indicator:
     led = construct_led_diffuser_cad_reference()
     led_y = d * 0.72  # 86.4mm
     led.translate(App.Vector(btn_cx, led_y, h_case))
@@ -183,21 +214,11 @@ def build_assembly():
     if hasattr(obj_deck, "ViewObject") and obj_deck.ViewObject:
         obj_deck.ViewObject.ShapeColor = (0.95, 0.75, 0.15)  # Control Deck Yellow
         
-    obj_pca = doc.addObject("Part::Feature", "PCA9685_Board")
-    obj_pca.Shape = pca
-    if hasattr(obj_pca, "ViewObject") and obj_pca.ViewObject:
-        obj_pca.ViewObject.ShapeColor = (0.1, 0.3, 0.8)  # Driver PCB Blue
-        
-    obj_esp = doc.addObject("Part::Feature", "ESP32_DevKit")
-    obj_esp.Shape = esp
-    if hasattr(obj_esp, "ViewObject") and obj_esp.ViewObject:
-        obj_esp.ViewObject.ShapeColor = (0.15, 0.15, 0.15)  # MCU PCB Black
-        
-    obj_pdb = doc.addObject("Part::Feature", "PowerDistributionBoard")
-    obj_pdb.Shape = pdb
-    if hasattr(obj_pdb, "ViewObject") and obj_pdb.ViewObject:
-        obj_pdb.ViewObject.ShapeColor = (0.85, 0.25, 0.2)  # PDB Red/Copper
-        
+    obj_pb = doc.addObject("Part::Feature", "Unified_Perfboard_90x70")
+    obj_pb.Shape = perfboard
+    if hasattr(obj_pb, "ViewObject") and obj_pb.ViewObject:
+        obj_pb.ViewObject.ShapeColor = (0.12, 0.45, 0.22)  # Perfboard Green
+            
     btn_colors = [(0.2, 0.4, 0.8), (0.2, 0.7, 0.3), (0.9, 0.7, 0.1), (0.85, 0.2, 0.2)]
     for i, b in enumerate(buttons):
         obj_b = doc.addObject("Part::Feature", f"Button_{i+1}")
@@ -213,7 +234,7 @@ def build_assembly():
     doc.recompute()
     
     # Export full multi-body assembly compound:
-    assy_compound = Part.makeCompound([case, deck, pca, esp, pdb] + buttons + [led])
+    assy_compound = Part.makeCompound([case, deck, perfboard] + buttons + [led])
     out_dir = params.EXPORT_DIR
     os.makedirs(out_dir, exist_ok=True)
     step_path = os.path.join(out_dir, "interface_assembly.step")
