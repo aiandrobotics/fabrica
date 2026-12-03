@@ -1,9 +1,9 @@
 ---
 /** Download pill button. `file` is a path under the GitHub repo root. */
-interface Props { file: string; label?: string; }
-const { file, label } = Astro.props;
+interface Props { file: string; label?: string; downloadName?: string; }
+const { file, label, downloadName } = Astro.props;
 const base = 'https://github.com/aiandrobotics/fabrica/raw/main/';
-const name = file.split('/').pop();
+const name = downloadName ?? file.split('/').pop();
 ---
 <a class="fab-dl" href={`${base}${file}`} download={name} target="_blank" rel="noopener noreferrer">
   <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
