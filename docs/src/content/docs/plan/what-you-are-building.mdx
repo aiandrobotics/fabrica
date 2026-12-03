@@ -33,7 +33,7 @@ See **[Choose Your Grid Size](../choose-your-grid/)** to compare exact part coun
 <Img src="cad/fabrica-architecture.png" caption="System architecture: physical buttons and BLE AIR Robotics mobile app → ESP32-S3 → PCA9685 (I²C) → MG996R servos on a dedicated 5 V rail." />
 
 - **Mechanics & 3D-printed parts** — interlocking dovetail modules, hinged flaps, and the front enclosure.
-- **Electronics & wiring** — ESP32-S3 controller, PCA9685 16-channel PWM driver, dedicated **5 V ≥ 10 A** power board with decoupling capacitors, MG996R servos, 4 push buttons, and status LED.
+- **Electronics & wiring** — ESP32-S3 controller, PCA9685 16-channel PWM driver, dedicated **5 V, 3 A** power board with decoupling capacitors, MG996R servos, 4 push buttons, and status LED.
 - **Firmware** — dual-core FreeRTOS C firmware handling smooth servo interpolation, button/LED control, NVS routine storage, and the BLE GATT server.
 - **Mobile app** — BLE pairing, servo endpoint calibration, and a visual routine sequencer (Ch0–3 only).
 

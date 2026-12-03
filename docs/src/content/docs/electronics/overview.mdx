@@ -30,7 +30,7 @@ Factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequenc
 ## Why power isolation matters
 
 <Aside type="caution" title="Never power servos from the ESP32">
-An MG996R servo can draw **1.5–2.5 A** at startup or stall. Powering servos from the ESP32-S3 `5V` or `3V3` pin will brown out the microcontroller, reset the chip mid-fold, or damage the onboard regulator. Always feed the PCA9685 `V+` terminal directly from a regulated external 5 V supply (`5 V, 5 A` for 2 servos; `5 V, 10 A` for 4–16 servos).
+An MG996R servo can draw **1.5–2.5 A** at startup or stall. Powering servos from the ESP32-S3 `5V` or `3V3` pin will brown out the microcontroller, reset the chip mid-fold, or damage the onboard regulator. Always feed the PCA9685 `V+` terminal directly from a regulated external **5 V, 3 A** supply (sized to run two motors in parallel).
 </Aside>
 
 - **Diode isolation (`Branch B`):** The **1N5819 Schottky diode** + **2200 µF + 100 nF** capacitors let current flow into the ESP32-S3 `5V` pin (`~4.75 V`) while blocking transient voltage drops on the servo rail from draining the microcontroller.

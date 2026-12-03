@@ -36,7 +36,7 @@ Before heating your iron, dry-fit the female headers, `ESP32-S3`, `PCA9685`, `6-
 
 ## Wiring your external 5 V power supply to XT30 / JST-VH
 
-Most off-the-shelf `5 V, 10 A` supplies ship with either screw terminals or a `5.5 × 2.1 mm` barrel plug:
+Most off-the-shelf `5 V, 3 A` supplies ship with either screw terminals or a `5.5 × 2.1 mm` barrel plug:
 1. If your supply has screw terminals, attach a short **18 AWG** red (`+5V`) and black (`GND`) lead terminating in the mating **XT30 / JST-VH** plug.
 2. If your supply has a barrel plug, cut the barrel plug off, strip the two wires, and **verify `+5V` vs. `GND` with a multimeter** (never trust wire stripes alone!) before soldering to the XT30 / JST-VH plug (`+` to red, `−` to black) and insulating with heat-shrink.
 
@@ -55,7 +55,7 @@ Most off-the-shelf `5 V, 10 A` supplies ship with either screw terminals or a `5
    - Across the Protected `+5V` bus and **Star GND**, solder **`D1` TVS `P6KE6.8A`** with its **silver/white cathode band toward `+5V`** (non-banded end to `GND`).
    - Next to `D1`, solder **`C1` `2200 µF`** (`+` longer leg to Protected `+5V`, white/grey `−` stripe to **Star GND**).
 4. **Reinforce the high-current buses (critical on perfboard!):**
-   - Do **not** rely on thin solder-bridged perfboard pads to carry `5–10 A`. Lay bare or silicone **18 AWG** red wire underneath the `+5V Servo` bus and **18 AWG** black wire along the **Star GND** bus, soldering each power component leg directly to the bus wire.
+   - Do **not** rely on thin solder-bridged perfboard pads to carry high servo current (`3 A+` peaks). Lay bare or silicone **18 AWG** red wire underneath the `+5V Servo` bus and **18 AWG** black wire along the **Star GND** bus, soldering each power component leg directly to the bus wire.
 5. **Build Branch A (Servo Rail, 18 AWG):**
    - Run **18 AWG red (`+5V`)** and **18 AWG black (`Star GND`)** from `C1` to the PCA9685 green `V+ / GND` screw terminal.
    - Solder **`C2` `470 µF`** directly across the PCA9685 `V+` (`+`) and `GND` (`−`) screw terminal legs.
@@ -81,7 +81,7 @@ Leave the **ESP32-S3** and **PCA9685** **out of their sockets** for this entire 
    - Probe between **Branch A (`V+`)** and **Star GND**, and between **Branch B (`ESP32 5V` socket)** and **Star GND**.
    - A brief chirp as the `2200 µF` capacitors charge is normal, then resistance must climb to **several kΩ / OL (open)**. A **continuous beep / `< 10 Ω` reading means a dead short** — find and fix the solder bridge before plugging in power!
 2. **STEP 2 — Live Unloaded Voltage Check:**
-   - Plug in your regulated **5 V DC supply** (`5 V, 10 A` for `3 × 4`; `5 V, 5 A` for `3 × 2`).
+   - Plug in your regulated **5 V, 3 A DC supply**.
    - Set your multimeter to **DC Volts (`V⎓`)**:
      - **Branch A (`PCA9685 V+` ↔ `GND`):** expect **`4.90 V – 5.20 V`**.
      - **Branch B (`ESP32 5V` socket ↔ `GND`):** expect **`4.50 V – 4.85 V`** (~0.25–0.40 V drop across `1N5819`).

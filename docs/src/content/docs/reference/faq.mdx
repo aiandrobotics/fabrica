@@ -28,8 +28,8 @@ No — micro-servos lack the torque and metal gears needed to lift `220 mm` pane
 **Should I worry about counterfeit MG996R servos?**  
 Yes — cheap plastic-gear clones strip easily. Buy from reputable suppliers listed in the [Bill of Materials](../../plan/bill-of-materials/) and verify each servo has metal gears and a full 180° travel range during bench testing.
 
-**Why is a 5 V, 10 A supply recommended if the PTC fuse (`MF-R500`) holds 5 A?**  
-Each MG996R servo can surge `1.5–2.5 A` on startup or stall. Because stock firmware drives at most **2 motors simultaneously** (`MAX_MOTORS_PER_STEP = 2`), normal peak draw stays within the `MF-R500`'s `5 A` hold rating (`10 A` trip) while the `10 A` supply gives generous headroom without voltage sag.
+**Why is a 5 V, 3 A supply required instead of a 1 A USB charger?**  
+Each MG996R servo draws `~1.5 A` under load, and firmware runs at most **2 motors in parallel** (`MAX_MOTORS_PER_STEP = 2`). A regulated **`5 V, 3 A`** external supply handles dual-motor folds cleanly without browning out the ESP32-S3, while the `MF-R500` PTC fuse (`5 A` hold / `10 A` trip) protects against stalled servos and shorts.
 
 **Why do I need `600 mm` and `1000 mm` servo extension cables instead of all `300 mm`?**  
 An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center `interface_case` takes `~1100–1250 mm` of total cable length — see the row-matched cable table in [Choose Your Grid Size](../../plan/choose-your-grid/).
