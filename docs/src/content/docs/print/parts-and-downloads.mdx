@@ -9,7 +9,7 @@ import Img from '@components/Img.astro';
 import Dl from '@components/Dl.astro';
 import PrintPlatforms from '@components/PrintPlatforms.astro';
 
-Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print the quantity needed for your grid layout ([Choose Your Grid Size](../../plan/choose-your-grid/)), or scale further in `cad-designs/params.py` ([CAD & Parameters](../../reference/cad-and-parameters/)).
+Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print the quantity needed for your grid layout ([Choose Your Grid Size](../../plan/choose-your-grid/)).
 
 ## Community 3D print platforms
 
@@ -63,6 +63,6 @@ Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 m
 
 ## Custom panel sizes
 
-Want a custom panel size? Edit `SCALE` (or `PANEL_WIDTH` / `PANEL_HEIGHT`) in `cad-designs/params.py` and regenerate all STL/STEP files with FreeCAD — see [CAD & Parameters](../../reference/cad-and-parameters/).
+Want a custom panel size beyond `180 mm` and `256 mm`? See **[Core Developers → CAD Designs](../../developers/cad-designs/)** to regenerate parametric STL/STEP files with FreeCAD.
 
 <Img src="cad/follower-exploded.png" caption="Follower module: frame, flap, end pivot pin, drive coupler and joiners (CAD render)." />

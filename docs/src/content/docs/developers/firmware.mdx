@@ -56,6 +56,21 @@ cd firmware
 make test
 ```
 
+## Enabling extra servo channels (`Ch 4–15`) in factory presets
+
+The motion engine supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets in `firmware/main/storage.c` reference only `Ch 0–3`. To drive `Ch 4` and `Ch 5` (e.g. bottom side wings on a `3 × 4` grid) alongside `Ch 0` and `Ch 1`, update `storage_get_default_routine()` in `firmware/main/storage.c`, reflash, and run **Restore Factory Presets**:
+
+```c
+/* Example: fold full Left column (Ch 0 + Ch 4) together, then full Right column (Ch 1 + Ch 5) */
+routine->steps[0].motor_count = 2;
+routine->steps[0].motor_ids[0] = 0;  /* Left-Top (Ch 0) */
+routine->steps[0].motor_ids[1] = 4;  /* Left-Bottom (Ch 4) */
+
+routine->steps[1].motor_count = 2;
+routine->steps[1].motor_ids[0] = 1;  /* Right-Top (Ch 1) */
+routine->steps[1].motor_ids[1] = 5;  /* Right-Bottom (Ch 5) */
+```
+
 <Aside type="caution" title="Firmware PR requirements">
 All code must compile cleanly with zero warnings under `make test` (`-Wall -Wextra -Werror`) and `idf.py build`. Do not commit `firmware/build/` or local `sdkconfig` overrides unrelated to your change.
 </Aside>

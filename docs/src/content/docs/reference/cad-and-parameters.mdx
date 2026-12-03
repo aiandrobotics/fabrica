@@ -1,71 +1,31 @@
 ---
-title: CAD & Parametric Scripts
-description: How to customize dimensions in params.py and regenerate all STEP/STL files headlessly with FreeCAD.
+title: Dimensions & Custom Sizing
+description: Physical module dimensions, mechanical clearances, and how Fabrica scales between 256 mm and 180 mm printer beds.
 sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-All mechanical parts are generated from parametric FreeCAD Python scripts in `cad-designs/`, driven by one master configuration file: `cad-designs/params.py`. For FreeCAD developer conventions and contribution workflow, see **[Core Developers → CAD Designs](../../developers/cad-designs/)**.
+All mechanical parts are parametric and pre-exported in two standard sizes on **[Parts & Downloads](../../print/parts-and-downloads/)** — **Large (`256 mm` bed)** and **Small (`180 mm` bed)**.
 
-## Prerequisites
+## Module & hardware dimensions
 
-- **FreeCAD ≥ 1.0** (`freecad` / `freecadcmd` CLI and GUI)
-- **Python 3** (used by `export_all.py`)
+| Dimension | Large (`256 mm` bed) | Small (`180 mm` bed) | Notes |
+|---|---|---|---|
+| **Panel footprint** | `220 × 220 mm` | `~155 × 155 mm` | Square footprint per module |
+| **Inter-module gap** | `10.0 mm` | `~7.0 mm` | Fabric relief & joiner bridge gap |
+| **Frame height / hinge centerline** | `15.0 mm` | `15.0 mm` | Unchanged so hardware fits identically |
+| **Flap blade thickness** | `2.4 mm` | `2.4 mm` | Stiff folding paddle |
+| **Flap axle / knuckle bore** | `Ø12.80 mm` / `Ø13.7 mm` | `Ø12.80 mm` / `Ø13.7 mm` | Rotating hinge clearance |
+| **Square drive socket** | `6.50 mm` | `6.50 mm` | 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
+| **Dovetail clearance** | `0.20 mm` per side | `0.20 mm` per side | Sliding fit (`0.40 mm` total) |
+| **Perfboard cradle** | `90.0 × 70.0 mm` | `90.0 × 70.0 mm` | Single-perfboard drop-in bay inside the interface case |
+| **Power port cutout** | `14.0 × 8.5 mm` | `14.0 × 8.5 mm` | Left-wall XT30 / JST-VH slot |
 
-If FreeCAD is installed in a non-standard path, export `FREECAD_CMD` and `FREECAD_GUI` before running scripts.
+## Custom grid layouts
 
-## Key files (`cad-designs/`)
+Snap **Base**, **Motorized** (3-sided dovetails), and **Follower** (3-sided dovetails) modules together in any `rows × columns` arrangement using **1 Frame Joiner** per shared edge. Print individual part STLs in the quantities listed on **[Choose Your Grid Size](../../plan/choose-your-grid/)**.
 
-- `params.py` — Master parametric dimensions, tolerances, `90 × 70 mm` perfboard enclosure ports, and global `SCALE`.
-- Part generators (12 unique parts): `motorized_frame.py` (3-sided dovetail pockets), `motorized_flap.py`, `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `follower_frame.py`, `follower_flap.py`, `base_module.py`, `frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`, `interface_case.py` (unified `90 × 70 mm` perfboard cradle + dual USB-C + XT30/JST-VH slot), `interface_panel.py`.
-- Assembly scripts: `motorized_assembly.py`, `follower_assembly.py`, `interface_assembly.py`, and `assembly.py` (builds the 6-module `3 × 2` starter reference assembly).
-- `export_all.py` — Batch exporter generating all `.stl` and `.step` files into `cad-designs/exports/`.
-
-## Key parameters (`cad-designs/params.py`)
-
-| Parameter | Default | Purpose |
-|---|---|---|
-| `SCALE` | `1.0` | Global scale factor (`180.0 / 256.0` for `180 mm` beds) |
-| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 * SCALE` | Square module footprint (`220 mm` at `SCALE = 1.0`, `~154.7 mm` at `180/256`) |
-| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` hinge centerline |
-| `PADDLE_THICKNESS` | `2.4 mm` | Folding flap blade thickness |
-| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (rotates in `Ø13.7 mm` knuckle bore) |
-| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
-| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance (`0.40 mm` total) |
-| `MODULE_GAP` | `10.0 * SCALE` | Inter-module fabric relief & joiner bridge gap |
-| `PERFBOARD_WIDTH` / `HEIGHT` | `90.0` / `70.0 mm` | Unified single-perfboard drop-in cradle inside `interface_case` |
-| `POWER_PORT_WIDTH` / `HEIGHT` | `14.0` / `8.5 mm` | Left-wall XT30 / JST-VH rectangular power slot |
-| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented reference dimensions (`TOTAL_GRID_WIDTH` / `HEIGHT`) |
-
-**Custom grid layouts:** Snap `Base`, `Motorized` (3-sided dovetails), and `Follower` (3-sided dovetails) modules together in any rows × columns arrangement using 1 `frame_joiner` per shared edge. Note that `assembly.py` builds the 6-module `3 × 2` visual reference assembly; for custom or `3 × 4` builds, print individual part STLs in the quantities listed on [Choose Your Grid Size](../../plan/choose-your-grid/).
-
-## Regenerating STEP & STL files
-
-Run from inside `cad-designs/` using `run.sh`:
-
-```bash
-cd cad-designs
-
-# Regenerate all STL / STEP part exports
-./run.sh export_all
-
-# Regenerate a single part headlessly
-./run.sh interface_case.py
-
-# Build the 3x2 reference assembly
-./run.sh assembly
-
-# Open an exported STEP model in FreeCAD GUI
-./run.sh open interface_assembly
-```
-
-Direct alternative: `python3 export_all.py` from inside `cad-designs/`.
-
-<Aside type="tip" title="Syncing interactive 3D previews in Docs">
-After regenerating STLs, copy any updated individual part `.stl` files from `cad-designs/exports/` into `docs/public/models/` so the in-browser 3D viewers stay in sync.
+<Aside type="tip" title="Modifying CAD parameters or generating custom sizes">
+Want to change tolerances, flap thickness, or scale panels for a non-standard printer bed? See **[Core Developers → CAD Designs](../../developers/cad-designs/)** for the parametric FreeCAD scripts and export commands.
 </Aside>
-
-### Scaling for `180 mm` printers
-
-Set `SCALE = 180.0 / 256.0` at line 1 of `cad-designs/params.py` and run `./run.sh export_all`. Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case`) stay full size for off-the-shelf electronics.

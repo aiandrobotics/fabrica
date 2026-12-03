@@ -12,14 +12,14 @@ Fabrica's firmware is written in **C** on **ESP-IDF (FreeRTOS)** for the **ESP32
 
 | Core | Responsibilities | Why it runs here |
 |---|---|---|
-| **Core 0 (Motion)** | `app_main` command loop, state machine, motion engine, `pca9685` I²C driver | Motion runs synchronously in the `app_main` loop, so fold steps execute deterministically with no task-switching in the middle of a step |
-| **Core 1 (UI & wireless)** | 4-button debouncing (`app_ui_task`), status LED (`app_led_task`), NimBLE GATT server, advertising, incoming routine writes, status notifications, telemetry (`app_telem_task`) | Keeps button response instant and BLE radio work off the motion core |
+| **Core 0 (Motion)** | Command loop, state machine, motion engine, PCA9685 I²C driver | Motion runs synchronously in the main command loop, so fold steps execute deterministically with no task-switching in the middle of a step |
+| **Core 1 (UI & wireless)** | 4-button debouncing, status LED, NimBLE GATT server, advertising, incoming routine writes, status notifications, telemetry | Keeps button response instant and BLE radio work off the motion core |
 
-There is **no separate motion task** — `motion_execute_routine()` is called from the state machine, which runs in `app_main`'s command loop on Core 0. The three Core 1 tasks are created with `xTaskCreatePinnedToCore(..., 1)` in `buttons.c`, `led.c`, and `telemetry.c`, and the NimBLE host task is pinned to Core 1 by `CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y` in `firmware/sdkconfig.defaults`. This is the canonical core table — the same table appears in [Firmware Setup](../setup/).
+There is **no separate motion task** — routines run synchronously from the state machine on Core 0, while button polling, status LED updates, telemetry, and the NimBLE Bluetooth stack are pinned to Core 1. *(For source-level task definitions and SDK configuration, see [Core Developers → Firmware](../../developers/firmware/).)*
 
 ## Motion planning
 
-Each fold step runs the same 2000 ms, three-phase profile (`firmware/main/motion.c`, `motion_execute_step()`):
+Each fold step runs the same 2000 ms, three-phase profile:
 
 1. **Forward sweep: 0° → 165° in 900 ms.** The firmware sends a single angle command for 165° and waits 900 ms. It does **not** interpolate the angle in small steps — the servo slews to 165° at its own speed and stops abruptly there.
 2. **Return & brake: 165° → 30° in 600 ms.** One command for 30°, then a 600 ms wait so the panel's momentum dies down before the final approach.
@@ -40,7 +40,7 @@ What is **not** stored: per-channel calibration offsets (the firmware has none �
 
 If you want to customize pins, default servo pulse widths, or debug over serial:
 
-- **Pin assignments:** See [Pinout & Wiring Reference](../../reference/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. Always cross-check against `firmware/main/config.h` — it is the source of truth (see [Firmware Setup](../setup/)).
+- **Pin assignments:** See [Pinout & Wiring Reference](../../reference/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. To customize pin assignments or firmware behavior in C, see [Core Developers → Firmware](../../developers/firmware/).
 - **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">

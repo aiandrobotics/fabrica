@@ -54,14 +54,14 @@ Drop-in dovetail **frame joiners** lock the modules together into a rigid board,
 
 ## Custom grid arrangement & routines
 
-Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the PCA9685 supports **up to 16 motorized servo channels**, so you can build any grid that fits your clothes — snap Base, Motorized and Follower modules together in any rows × columns arrangement with frame joiners (one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are parameters in `cad-designs/params.py` (`PANEL_WIDTH` / `PANEL_HEIGHT`, `MODULE_GAP`); servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels). Note: `GRID_ROWS` / `GRID_COLS` in `params.py` only set the documented grid dimensions — the provided assembly script builds the reference layout, so a custom arrangement means placing the modules yourself. Routines for the four named flaps (Ch0–3) can be programmed in the [AIR Robotics mobile app](../../app/download/) without touching firmware:
+Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the controller supports **up to 16 motorized panels**, so you can build any layout that fits your clothes — snap Base, Motorized, and Follower modules together in any `rows × columns` arrangement with frame joiners (one per shared edge) and plug each servo into any channel (`0–15`). Routines for the four named flaps (`Left`, `Right`, `Bottom`, `Top`) can be programmed in the [AIR Robotics mobile app](../../app/download/) without touching code:
 
-1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (such as `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into any PCA9685 channel (`0–15`).
-2. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which of the four named flaps (`Ch 0–3`) fold in each step, then test live over BLE. *(To actuate extra channels `Ch 4–15`, add steps in `firmware/main/storage.c` and reflash — see [Custom Grids & Expansion](../../reference/expansion/).)*
-3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in ESP32-S3 flash memory so the board works standalone with one tap.
+1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (such as `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into its channel (`0–15`).
+2. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which of the four named flaps (`Ch 0–3`) fold in each step, then test live over BLE. *(Want to customize firmware for extra channels `Ch 4–15`? See [Core Developers → Firmware](../../developers/firmware/).)*
+3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in onboard flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
-Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** on [Parts & Free 3D Downloads](../../print/parts-and-downloads/), or scale to any custom size in `cad-designs/params.py`!
+Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** on [Parts & Free 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 </Aside>
 
 ## Build order (and two rules that save rework)

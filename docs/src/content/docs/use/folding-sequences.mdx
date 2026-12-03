@@ -9,7 +9,7 @@ import { Aside } from '@astrojs/starlight/components';
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
 
 <Aside type="caution" title="How presets map to your grid">
-Factory presets drive the four named channels (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Any channel without a servo passes silently, and any extra panels on **`Ch 4–15`** stay flat unless added in `firmware/main/storage.c` — finish any unpowered panels by hand.
+Factory presets drive the four named channels (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Any channel without a servo passes silently, and any extra panels on **`Ch 4–15`** stay flat unless customized in [Core Developers → Firmware](../../developers/firmware/) — finish any unpowered panels by hand.
 </Aside>
 
 ## What fits on the grid

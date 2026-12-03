@@ -50,16 +50,16 @@ idf.py --version
 
 Expect output starting with **`ESP-IDF v6.0.2`**.
 
-## 3. Confirm `config.h` matches your wiring
+## 3. Confirm your wiring matches the pinout
 
-Open `firmware/main/config.h` and confirm the pin numbers match what you wired in **[3 · Build Electronics](../../electronics/controller-wiring/)**:
+Confirm the GPIO pin numbers you wired in **[3 · Build Electronics](../../electronics/controller-wiring/)** match the default pinout:
 
-- `I2C_SCL_GPIO` = **`1`**, `I2C_SDA_GPIO` = **`2`**
-- `BTN1_GPIO`–`BTN4_GPIO` = **`4, 5, 6, 7`**
-- `STATUS_LED_GPIO` = **`15`**
-- `PCA9685_I2C_ADDR` = **`0x40`**, `PCA9685_I2C_FREQ_HZ` = **`100000`**, `PCA9685_PWM_FREQ_HZ` = **`50`**
+- **I²C Bus:** `SCL` = GPIO **`1`**, `SDA` = GPIO **`2`**
+- **Buttons (`B1–B4`):** GPIO **`4, 5, 6, 7`**
+- **Status LED:** GPIO **`15`**
+- **PCA9685 defaults:** I²C address **`0x40`**, `100 kHz` bus, **`50 Hz`** servo PWM
 
-If your wiring differs, fix the wire — do not edit `config.h` to work around a miswired pin.
+If your wiring differs, fix the wire to match the pinout. *(To customize pin assignments in firmware, see [Core Developers → Firmware](../../developers/firmware/).)*
 
 ## 4. Optional: run the host unit test suite
 

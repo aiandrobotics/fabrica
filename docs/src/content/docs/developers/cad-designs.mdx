@@ -6,7 +6,27 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep solids) driven by shared dimensions in `cad-designs/params.py`. For the parameter table and builder-level scaling commands, see **[CAD & Parametric Scripts](../../reference/cad-and-parameters/)**.
+All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep solids) driven by shared dimensions in `cad-designs/params.py`. For high-level physical dimensions and pre-exported `180 mm` / `256 mm` print downloads, see **[Dimensions & Custom Sizing](../../reference/cad-and-parameters/)** and **[Parts & Downloads](../../print/parts-and-downloads/)**.
+
+## Key parameters (`cad-designs/params.py`)
+
+| Parameter | Default | Purpose |
+|---|---|---|
+| `SCALE` | `1.0` | Global scale factor (`180.0 / 256.0` for `180 mm` beds) |
+| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 * SCALE` | Square module footprint (`220 mm` at `SCALE = 1.0`, `~154.7 mm` at `180/256`) |
+| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` hinge centerline |
+| `PADDLE_THICKNESS` | `2.4 mm` | Folding flap blade thickness |
+| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (rotates in `Ø13.7 mm` knuckle bore) |
+| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
+| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance (`0.40 mm` total) |
+| `MODULE_GAP` | `10.0 * SCALE` | Inter-module fabric relief & joiner bridge gap |
+| `PERFBOARD_WIDTH` / `HEIGHT` | `90.0` / `70.0 mm` | Unified single-perfboard drop-in cradle inside `interface_case` |
+| `POWER_PORT_WIDTH` / `HEIGHT` | `14.0` / `8.5 mm` | Left-wall XT30 / JST-VH rectangular power slot |
+| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented reference dimensions (`TOTAL_GRID_WIDTH` / `HEIGHT`) |
+
+### Scaling for `180 mm` printers
+
+Set `SCALE = 180.0 / 256.0` at line 1 of `cad-designs/params.py` and run `./run.sh export_all`. Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case`) stay full size for off-the-shelf electronics.
 
 ## Module & script architecture
 

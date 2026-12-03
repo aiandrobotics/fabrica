@@ -11,7 +11,7 @@ import { Aside } from '@astrojs/starlight/components';
 1. **First-time pairing (`0` bonded phones):** Out of the box (or after a full factory reset), Fabrica automatically enters BLE pairing mode and **stays open indefinitely until the first phone bonds** — the Status LED shows a **fast double-blink**.
 2. **Adding another phone later:** Hold **any physical button (`B1–B4`) for `3 seconds`** to open a **120-second pairing window**.
 3. Open the [**AIR Robotics mobile app**](../download/) → tap **Add New Robot** → select **`Fabrica-XXXX`** → accept the OS Bluetooth pairing/bonding prompt.
-4. The Status LED glows **Solid ON for `1.0 s`** (`LED_STATE_BLE_CONNECTED`) to confirm the bond. Future connections reconnect automatically!
+4. The Status LED glows **Solid ON for `1.0 s`** to confirm the bond. Future connections reconnect automatically!
 
 ### What is `Fabrica-XXXX`?
 
@@ -38,7 +38,7 @@ You can overwrite any physical button (`B1–B4`) with your own sequence — onc
 1. Open the **Sequencer** (**Timeline Sequencer**) tab.
 2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** per button).
 3. Pick a flap from **Primary Flap**. To fold two flaps simultaneously in one step, enable **Simultaneous Dual Motion** and pick **Secondary Flap**, then tap **ADD**.
-   - The app dropdowns list the four named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Extra channels (`Ch 4–15`) are configured in firmware (`firmware/main/storage.c`).
+   - The app dropdowns list the four named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Extra channels (`Ch 4–15`) can be configured in firmware ([Core Developers → Firmware](../../developers/firmware/)).
    - Step timing is fixed in firmware (`0° → 165°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
    - Tip: tap the `⋮` menu at the top of the Sequencer to load starter templates (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) and customize them.
 4. Tap **PREVIEW ON ROBOT** to test your routine live on hardware *without* overwriting any button yet.

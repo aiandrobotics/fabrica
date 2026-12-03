@@ -7,7 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="Factory presets & app Sequencer control Ch 0–3">
-The four factory presets and the app's Sequencer control the four named channels: **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), Top (`Ch 3`)**. If your grid doesn't have a servo on one of those channels (for example `Ch 2` or `Ch 3` on a 2-flap build), that step passes silently with a brief pause — do not press buttons again during those pauses. Any extra motorized modules on **`Ch 4–15`** stay flat at `0°` unless added to `firmware/main/storage.c`.
+The four factory presets and the app's Sequencer control the four named channels: **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), Top (`Ch 3`)**. If your grid doesn't have a servo on one of those channels (for example `Ch 2` or `Ch 3` on a 2-flap build), that step passes silently with a brief pause — do not press buttons again during those pauses. Any extra motorized modules on **`Ch 4–15`** stay flat at `0°` unless customized in [Core Developers → Firmware](../../developers/firmware/).
 </Aside>
 
 ## Two ways to operate Fabrica

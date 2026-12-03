@@ -21,7 +21,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 
 ## 2. Zero every servo spline to `0°` (canonical procedure)
 
-1. The instant 5 V power turns on, the firmware calls `pca9685_home_all()`, commanding **all 16 channels (`Ch 0–15`) to `0°` (`500 µs` pulse)**. Every plugged-in servo will twitch briefly to its `0°` home stop and hold there.
+1. The instant 5 V power turns on, the firmware homes **all 16 channels (`Ch 0–15`) to `0°` (`500 µs` pulse)**. Every plugged-in servo will twitch briefly to its `0°` home stop and hold there.
 2. Confirm the **Status LED** is doing a **fast double-blink** (zero-bond pairing mode) or a **soft `0.5 Hz` heartbeat** (if already paired).
 3. Wait 2 seconds for all splines to stop moving. **Do not turn the splines by hand** — back-driving an MG996R can strip metal gears and moves the spline off `0°`.
 
@@ -34,10 +34,10 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
    - When the sequence finishes, the Status LED returns to idle and **all servos are sitting back at `0°`**.
 2. **Test Emergency Stop:**
    - Tap **`B1`** again, then immediately tap **any button (`B1–B4`)** while `Ch 0` is moving.
-   - The servo must abort and snap back to **`0°`** within **`50 ms`**, and the Status LED will flash **5 rapid bursts** (`LED_STATE_ESTOP`).
+   - The servo must abort and snap back to **`0°`** within **`50 ms`**, and the Status LED will flash **5 rapid bursts**.
    - Tap **any button** once more to clear E-Stop.
 
-### What each fold step does (`firmware/main/motion.c`)
+### What each fold step does
 
 1. **Forward sweep (`0° → 165°`, `900 ms`):** Commands `165°` and waits `900 ms` while the servo slews cleanly to full fold.
 2. **Return & brake (`165° → 30°`, `600 ms`):** Commands `30°` and holds so momentum settles mid-air.

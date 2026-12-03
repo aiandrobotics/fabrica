@@ -33,7 +33,7 @@ If you paired the [**AIR Robotics mobile app**](../../app/download/) in **[6 · 
 ## 3. Dry-run sweep & landing check (no garment)
 
 Tap **Button 1 (`B1`)** on the front panel:
-- **Sequence:** Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`). *(Any unpopulated channel passes silently with a brief pause; `Ch 4–5` stay flat unless added in `firmware/main/storage.c`.)*
+- **Sequence:** Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`). *(Any unpopulated channel passes silently with a brief pause; `Ch 4–5` stay flat unless customized in [Core Developers → Firmware](../../developers/firmware/).)*
 - **Motion profile per step:** `0° → 165°` (`900 ms`), return & brake `165° → 30°` (`600 ms`), linear landing ramp `30° → 0°` (`500 ms` at `60°/s`).
 - Confirm all moving flaps sweep cleanly over the center column with no rubbing or collision. Expect a **firm landing** at `0°` — if a flap **slams hard** or shudders, power off and check the hinge bore for binding and re-check horn tooth alignment.
 

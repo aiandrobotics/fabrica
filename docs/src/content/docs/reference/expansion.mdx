@@ -24,32 +24,21 @@ Full pinout and PWM pulse timing: [Pinout & System Limits](../pinout/).
 
 ## Enabling `Ch 4–15` in firmware presets
 
-The motion engine already supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer picker currently list only `Ch 0–3`.
+The controller already supports all **16 PCA9685 channels** and **up to 2 simultaneous motors per step**. Stock factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer picker currently list only `Ch 0–3`.
 
-To drive **`Ch 4` (bottom-left)** in sync with **`Ch 0` (top-left)** and **`Ch 5` (bottom-right)** in sync with **`Ch 1` (top-right)** on a `3 × 4` build, update Preset 1 inside `firmware/main/storage.c` (`storage_get_default_routine()`), reflash, and run **Restore Factory Presets**:
-
-```c
-/* Example: fold full Left column (Ch 0 + Ch 4) together, then full Right column (Ch 1 + Ch 5) */
-routine->steps[0].motor_count = 2;
-routine->steps[0].motor_ids[0] = 0;  /* Left-Top (Ch 0) */
-routine->steps[0].motor_ids[1] = 4;  /* Left-Bottom (Ch 4) */
-
-routine->steps[1].motor_count = 2;
-routine->steps[1].motor_ids[0] = 1;  /* Right-Top (Ch 1) */
-routine->steps[1].motor_ids[1] = 5;  /* Right-Bottom (Ch 5) */
-```
+To drive extra channels such as **`Ch 4` (bottom-left)** and **`Ch 5` (bottom-right)** on a `3 × 4` build, see **[Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets)** for the preset customization snippet and reflash instructions.
 
 ## Power supply sizing
 
-Firmware actuates at most **2 motors simultaneously** (`MAX_MOTORS_PER_STEP = 2`), so **every grid size** (`3 × 2`, `3 × 4`, or custom up to 16 channels) uses the same regulated **`5 V, 3 A`** DC power supply.
+Fabrica actuates at most **2 motors simultaneously**, so **every grid size** (`3 × 2`, `3 × 4`, or custom up to 16 channels) uses the same regulated **`5 V, 3 A`** DC power supply.
 
 ## Practical hardware mods
 
-- **Silent TPU landing bumpers:** Print or cut `5 × 14 × 1.5 mm` pads from `95A` TPU and glue them into the recessed landing slots on each `motorized_frame` and `follower_frame` so flaps land quietly.
+- **Silent TPU landing bumpers:** Print or cut `5 × 14 × 1.5 mm` pads from `95A` TPU and glue them into the recessed landing slots on each motorized and follower frame so flaps land quietly.
 - **Non-slip garment grip:** Add thin strips of silicone tape or non-slip drawer liner to flap faces if slick athletic fabrics slide during folds.
-- **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on `base_module` to bolt or clamp the grid flat to a laundry table.
-- **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or edit `PADDLE_THICKNESS` in `cad-designs/params.py`).
-- **Custom button faceplates:** Edit `interface_panel.step` to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.
+- **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on base modules to bolt or clamp the grid flat to a laundry table.
+- **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or increase flap thickness in CAD — see [Core Developers → CAD Designs](../../developers/cad-designs/)).
+- **Custom button faceplates:** Modify the `interface_panel.step` model to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.
 
 <Aside type="tip" title="Share your mods">
 Built a custom grid, wall-mounted folder, or new garment routine? See [Contributing & PR Workflow](../../developers/contributing/) to share your build with the community.
