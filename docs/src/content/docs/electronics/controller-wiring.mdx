@@ -5,6 +5,7 @@ sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 The ESP32-S3-DevKitC-1 and PCA9685 sit side-by-side on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power section along the bottom edge. All I²C logic connections sit at the top edge, while the high-current 5 V servo rail stays at the bottom edge.
 
@@ -47,3 +48,14 @@ Power the board from **one source at a time** — USB-C *or* the external 5 V su
 
 - Standard PCA9685 breakout boards already include 10 kΩ pull-up resistors to `VCC` (`3.3 V`) on `SDA` and `SCL`, and the ESP32-S3 firmware also enables internal pull-ups.
 - Leave all 6 address solder jumpers (`A0–A5`) **open** — the firmware expects the default I²C address **`0x40`**.
+
+<Img src="photos/electronics/esp-pca-wired.jpg" caption="ESP32-S3 and PCA9685 wired side-by-side on the perfboard." />
+
+## Pre-power multimeter smoke test (before plugging in 5 V)
+
+1. **Continuity check (power OFF):** Set your multimeter to continuity/ohms and confirm **`+5V` ↔ `GND` is NOT shorted** on both Branch A (PCA9685 `V+` ↔ `GND`) and Branch B (ESP32 `5V` ↔ `GND`).
+2. **Diode & capacitor polarity check:** Confirm the `1N5819` silver band points *toward* the ESP32 `5V` pin and every electrolytic capacitor's white/grey `−` stripe goes to `GND`.
+3. **Unloaded voltage check (ESP32-S3 & servos disconnected):** Plug in the 5 V supply briefly and measure:
+   - **Branch A (`V+` ↔ `GND`)**: **`~5.0 V`**
+   - **Branch B (`5V` ↔ `GND`)**: **`~4.7 V`** (diode drop across `1N5819`)
+4. **Unplug 5 V** before mounting or plugging in the ESP32-S3 and servos.

@@ -5,6 +5,7 @@ sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 ## Channel mapping
 
@@ -46,6 +47,8 @@ On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`P
 1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead (1 per motorized module).
 2. Wrap a small piece of **heat-shrink or electrical tape** over the mid-cable plug-and-socket joint so vibration during folding cannot pull them apart.
 3. Label the PCA9685 end of each cable with masking tape according to its channel: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, and **`CH 4`–`CH 15`** for any additional motorized modules.
+
+<Img src="photos/electronics/servo-cables-labeled.jpg" caption="Servo extension cables labeled by PCA9685 channel." />
 
 <Aside type="danger" title="Next step: zero servos before assembly">
 Do **not** mount the servo horns or install the servos into the 3D-printed frames yet. First, head to **[4 · Firmware](../../firmware/setup/)** to flash the ESP32-S3 and bench-zero every servo to **`0°`**, otherwise the flap can hit its mechanical stop and strip gears.

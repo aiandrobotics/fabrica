@@ -41,7 +41,7 @@ On the standard 3 × 4 build the Ch 4/Ch 5 pairs are installed and wired, but no
 ## Common Issues
 
 **A servo twitches or resets the board when a flap moves.**
-Check your 5 V power supply rating (regulated **5 V, 10 A** for the standard build; **5 V, 5 A** for the 3 × 2 variant) and verify the `1000 µF` capacitors on the power distribution board are soldered with correct polarity.
+Check your 5 V power supply rating (regulated **5 V, 5 A** for 2 servos; **5 V, 10 A** for 6 servos) and verify the `2200 µF` capacitors on the power distribution board are soldered with correct polarity.
 
 **A flap hits the frame or stops short of 165°.**
 The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn, run bench-zero in firmware/calibration, and re-seat the horn with the flap resting flat.
@@ -50,13 +50,13 @@ The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn
 Make sure Bluetooth and Location/Nearby Devices permissions are enabled on your phone, power-cycle the robot, and confirm no other phone is currently connected to it over BLE.
 
 **The PCA9685 power LED is dark / the servos have no power.**
-The PCA9685 servo rail (`V+`) is powered separately from the ESP32 logic rail. Check the 5 V supply is on and connected to the power board, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal — then check the `1000 µF` capacitor at the PCA9685 `V+` terminal is soldered with correct polarity. See [Troubleshooting](../troubleshooting/).
+The PCA9685 servo rail (`V+`) is powered separately from the ESP32 logic rail. Check the 5 V supply is on and connected to the power board, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal — then check the `2200 µF` / `470 µF` capacitors are soldered with correct polarity. See [Troubleshooting](../troubleshooting/).
 
 **A servo doesn't move at all.**
-Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` top-left, `Ch 1` top-right, `Ch 2` bottom-center, `Ch 3` top-center). A bottom-left (`Ch 4`) or bottom-right (`Ch 5`) servo that never moves under a factory preset or app-built routine is expected — no preset step references Ch 4/Ch 5. A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
+Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` Left, `Ch 1` Right, `Ch 2` Bottom, `Ch 3` Top). Extra servos on `Ch 4–15` do not move under factory presets or app-built routines unless added in `firmware/main/storage.c`. A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
 
 **The ESP32 reboots mid-fold.**
-This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor (see the power board page), and the supply must be a regulated **5 V, 10 A** unit (**5 V, 5 A** for the 3 × 2 variant). Never power the servos from the ESP32's `5V` or `3V3` pins.
+This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor (see the power board page), and the supply must be regulated and sized for your servo count (`5 V, 5 A` for 2 servos; `5 V, 10 A` for 6 servos). Never power the servos from the ESP32's `5V` or `3V3` pins.
 
 **A flap slams hard at 0° or 165°.**
 A hard slam at the ends of travel usually means hinge binding or the servo horn seated one tooth off (one MG996R spline tooth is 14.4°). Power off, check the flap swings freely by hand through its range, then re-zero the servo and re-seat the horn. Note the firmware's soft landing only ramps the last 30°→0° of the return (500 ms); it cannot fix a mechanically binding hinge.

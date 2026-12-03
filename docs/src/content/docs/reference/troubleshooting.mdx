@@ -13,8 +13,8 @@ Use the categories below to isolate and fix issues quickly. For common general q
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| PCA9685 power LED dark / servos have no power | No power on the servo `V+` rail (supply off, blown fuse, loose terminal) | Check the 5 V supply is on, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal; check the `1000 µF` cap at the `V+` terminal |
-| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V, 10 A** supply (**5 V, 5 A** for the smaller 3 × 2 variant); the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
+| PCA9685 power LED dark / servos have no power | No power on the servo `V+` rail (supply off, blown fuse, loose terminal) | Check the 5 V supply is on, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal; check the `2200 µF` / `470 µF` caps on the power rail |
+| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V** supply sized for your grid (`5 A` for 2 servos, `10 A` for 6 servos); the ESP32 logic rail must be diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
 | Servos don't move at all | `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped | Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC` |
 | Status LED stays off | LED reversed or missing `GND` | Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND` |
 | 5 rapid LED flashes | E-Stop latched | Tap any button or send BLE `0x02` |

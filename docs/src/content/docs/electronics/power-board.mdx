@@ -13,7 +13,7 @@ The power circuit is **not a separate board**. It is one section of the **single
 Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
 </Aside>
 
-<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: XT30/JST-VH input → PTC fuse (MF-R500) → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → 1000 µF bulk, then the star split into Branch A (high-current 5 V servo rail, 470 µF at the PCA9685 V+ terminal) and Branch B (1N5819 diode-isolated ~4.75 V logic rail, 1000 µF + 100 nF hold-up). Star ground at the input negative." />
+<Img src="circuits/power_circuit.jpg" caption="Power circuit schematic: XT30/JST-VH input → PTC fuse (MF-R500) → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → 2200 µF bulk, then the star split into Branch A (high-current 5 V servo rail, 470 µF at the PCA9685 V+ terminal) and Branch B (1N5819 diode-isolated ~4.75 V logic rail, 2200 µF + 100 nF hold-up). Star ground at the input negative." />
 
 ## Parts needed
 
@@ -22,9 +22,9 @@ Power the board from **one source at a time** — USB-C *or* the external 5 V su
 - 1 × **PTC fuse 5 A (MF-R500)** (over-current protection, first in the chain)
 - 1 × **P-ch MOSFET IRF4905** (reverse-polarity protection — wire it **drain to input, source to load, gate to GND**)
 - 1 × **TVS diode P6KE6.8A** (transient / over-voltage clamp, across the input after the MOSFET)
-- 1 × **1000 µF ≥ 10 V** low-ESR electrolytic capacitor (`C1` — servo rail bulk cap)
+- 1 × **2200 µF ≥ 10 V** low-ESR electrolytic capacitor (`C1` — servo rail bulk cap)
 - 1 × **1N5819** Schottky diode (`D2` — logic rail isolator)
-- 1 × **1000 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
+- 1 × **2200 µF ≥ 10 V** electrolytic capacitor (`C3` — logic hold-up cap)
 - 1 × **470 µF ≥ 10 V** electrolytic capacitor (at the PCA9685 `V+` screw terminal)
 - 1 × **100 nF** ceramic capacitor (`C4` — high-frequency decoupling)
 - 18 AWG red & black silicone wire (servo rail), 22–24 AWG wire (logic rail)
@@ -33,16 +33,18 @@ Power the board from **one source at a time** — USB-C *or* the external 5 V su
 
 1. **Lay out the bottom edge of the 90 × 70 mm perfboard** for the power section, keeping it clear of the ESP32-S3 (left) and PCA9685 (right) footprints above it.
 2. **Solder the input connector** (XT30 or JST-VH) at the bottom edge. Mark `+` and `−` clearly.
-3. **Build the protection chain in order** — input `+` → **PTC fuse MF-R500** → **IRF4905** (drain to input, source to load, gate to GND) → **TVS P6KE6.8A** (across `+` and `−`, after the MOSFET) → **1000 µF bulk cap (`C1`) `+`**.
+3. **Build the protection chain in order** — input `+` → **PTC fuse MF-R500** → **IRF4905** (drain to input, source to load, gate to GND) → **TVS P6KE6.8A** (across `+` and `−`, after the MOSFET) → **2200 µF bulk cap (`C1`) `+`**.
 4. **Build Branch A (Servo Rail, 18 AWG)**:
-   - Bridge the protected `+5V` to the **1000 µF cap (`C1`) `+` leg** (the longer leg; the stripe on the body marks `−`).
+   - Bridge the protected `+5V` to the **2200 µF cap (`C1`) `+` leg** (the longer leg; the stripe on the body marks `−`).
    - Connect `C1 −` to the **Star GND** bus (a single common ground point at the input `−`).
    - Run an **18 AWG red wire** (`+5V Servo`) and **18 AWG black wire** (`GND`) from `C1` out to the PCA9685 `V+` / `GND` screw terminal.
    - Solder the **470 µF capacitor directly at the PCA9685 `V+` / `GND` screw terminal** (`+` to `V+`, `−` to `GND`).
 5. **Build Branch B (Isolated Logic Rail)**:
    - Solder **1N5819 (`D2`)** with its **anode (no band)** to the protected `+5V` (after `C1`) and its **cathode (silver/white band)** toward the logic rail.
-   - After the cathode, solder **1000 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
+   - After the cathode, solder **2200 µF (`C3`) `+`** and **100 nF (`C4`)** to the logic rail, and both `−`/other legs to **Star GND**.
    - Run a **22–24 AWG red wire** (`~4.75V Clean Logic`) and **black wire** (`GND`) to the ESP32-S3 `5V/VIN` and `GND` pins.
+
+<Img src="photos/electronics/pdb-soldered.jpg" caption="Power distribution section soldered with capacitors and 1N5819 diode." />
 
 <Aside type="caution" title="Check capacitor & diode polarity">
 Electrolytic capacitors (`C1`, `C3`, and the 470 µF cap at the PCA9685 terminal) will vent or pop if wired backwards. Always match the **white/grey stripe** on the capacitor body to **GND**, and the **band on the 1N5819** away from the 5 V input.
