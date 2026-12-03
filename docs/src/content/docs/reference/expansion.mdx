@@ -22,11 +22,11 @@ Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, and FreeRTOS firmw
 
 Full pinout and PWM pulse timing: [Pinout & System Limits](../pinout/).
 
-## Enabling `Ch 4–15` in firmware presets
+## Programming `Ch 4–15` in routines
 
-The controller already supports all **16 PCA9685 channels** and **up to 2 simultaneous motors per step**. Stock factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer picker currently list only `Ch 0–3`.
+The controller supports all **16 PCA9685 channels (`Ch 0–15`)** and **up to 2 simultaneous motors per step**. Out of the box, the factory default presets only reference `Ch 0–3`.
 
-To drive extra channels such as **`Ch 4` (bottom-left)** and **`Ch 5` (bottom-right)** on a `3 × 4` build, see **[Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets)** for the preset customization snippet and reflash instructions.
+You can assign **all 16 channels (`Ch 0–15`)** directly from the **[AIR Robotics mobile app](../../app/download/)** — structured as **Preset (Button Slot 1–4) → Routine → Steps (up to 16) → Motors (max 2 simultaneous motors per step)** — and save them to flash without touching code. If you also want to change the compiled-in factory defaults, see **[Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets)**.
 
 ## Power supply sizing
 

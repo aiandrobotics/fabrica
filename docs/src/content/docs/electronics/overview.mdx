@@ -24,7 +24,7 @@ Power the ESP32-S3 from **one source at a time** — USB-C *or* the external 5 V
 <Img src="circuits/complete_wiring_schematic.jpg" caption="Complete wiring schematic: protected 5 V power (XT30/JST-VH input, MF-R500 PTC, IRF4905 reverse-polarity MOSFET, P6KE6.8A TVS, 2200 µF bulk) split into the 5 V servo rail and ~4.75 V isolated logic rail, ESP32-S3, PCA9685, 6-pin JST-XH lid controls, and MG996R servos (Ch 0–15)." />
 
 <Aside type="note" title="Channels 0–3 vs. Channels 4–15">
-Factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer/Calibrator control the four named channels (**Ch 0** Left, **Ch 1** Right, **Ch 2** Bottom, **Ch 3** Top). Any additional motorized modules plugged into **Ch 4–15** home to `0°` on boot and stay flat unless customized in firmware ([Core Developers → Firmware](../../developers/firmware/)).
+Out of the box, factory presets drive the four named channels (**Ch 0** Left, **Ch 1** Right, **Ch 2** Bottom, **Ch 3** Top). Any additional motorized modules plugged into **Ch 4–15** home to `0°` on boot and stay flat under the factory defaults until you program them in the [**AIR Robotics mobile app**](../../app/download/) (all **16 channels `Ch 0–15`** are supported across Buttons 1–4).
 </Aside>
 
 ## Why power isolation matters

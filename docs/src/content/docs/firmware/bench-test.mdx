@@ -30,7 +30,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 1. **Tap Button 1 (`B1`):**
    - The Status LED turns **Solid ON**.
    - **Ch 0 → Ch 1 → Ch 2 → Ch 3** each sweep `0° → 165° → 30° → 0°` in turn (2 seconds per step).
-   - *(Any unpopulated channel among Ch 0–3 passes silently with a brief 2 s pause; any extra servos on **Ch 4–15** remain still at `0°` because stock presets reference Ch 0–3 — that is expected, not a fault.)*
+   - *(Any unpopulated channel among Ch 0–3 passes silently with a brief 2 s pause; any extra servos on **Ch 4–15** remain still at `0°` under the factory preset until programmed in the [AIR Robotics mobile app](../../app/download/) — that is expected, not a fault.)*
    - When the sequence finishes, the Status LED returns to idle and **all servos are sitting back at `0°`**.
 2. **Test Emergency Stop:**
    - Tap **`B1`** again, then immediately tap **any button (`B1–B4`)** while `Ch 0` is moving.

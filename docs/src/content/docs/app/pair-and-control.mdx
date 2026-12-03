@@ -38,7 +38,8 @@ You can overwrite any physical button (`B1–B4`) with your own sequence — onc
 1. Open the **Sequencer** (**Timeline Sequencer**) tab.
 2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** per button).
 3. Pick a flap from **Primary Flap**. To fold two flaps simultaneously in one step, enable **Simultaneous Dual Motion** and pick **Secondary Flap**, then tap **ADD**.
-   - The app dropdowns list the four named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Extra channels (`Ch 4–15`) can be configured in firmware ([Core Developers → Firmware](../../developers/firmware/)).
+   - You can assign any of the **16 servo channels (`Ch 0–15`)** — structured as **Preset (Button Slot 1–4) → Routine → Steps (up to 16) → Motors (max 2 per step, mapped to `Ch 0–15`)**.
+   - Channels `Ch 0–3` correspond to the four standard named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**), while **`Ch 4–15`** map to any extra motorized panels on a `3 × 4` or custom grid.
    - Step timing is fixed in firmware (`0° → 165°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
    - Tip: tap the `⋮` menu at the top of the Sequencer to load starter templates (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) and customize them.
 4. Tap **PREVIEW ON ROBOT** to test your routine live on hardware *without* overwriting any button yet.

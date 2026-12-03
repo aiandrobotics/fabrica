@@ -28,11 +28,11 @@ sidebar:
 | `Ch 1` | Right (top) | Populated — top-right pair | Populated |
 | `Ch 2` | Bottom | Populated — bottom-center flap | Unpopulated — Bottom/Top steps in the factory presets pass silently |
 | `Ch 3` | Top | Populated — top-center flap | Unpopulated — Bottom/Top steps in the factory presets pass silently |
-| `Ch 4` | Left (bottom) | Populated — bottom-left pair, but no factory preset step references it (see note below) | Unused |
-| `Ch 5` | Right (bottom) | Populated — bottom-right pair, but no factory preset step references it (see note below) | Unused |
+| `Ch 4` | Left (bottom) | Populated — bottom-left pair (unused in factory defaults; programmable in app) | Unused |
+| `Ch 5` | Right (bottom) | Populated — bottom-right pair (unused in factory defaults; programmable in app) | Unused |
 | `Ch 6–15` | — | Unused | Free for custom grids (up to 16 channels total) |
 
-> **Ch 4/Ch 5 behavior:** on a `3 × 4` build the Ch 4 and Ch 5 servos are installed and wired, but no factory preset step references them — and the app's Sequencer offers only Ch 0–3, so no app-built routine can move them either. A Ch 4/Ch 5 pair that stays flat is expected behavior, not a fault. The firmware supports all 16 channels, so making them move requires customizing the factory presets in [Core Developers → Firmware](../../developers/firmware/) and reflashing.
+> **Ch 4/Ch 5 behavior:** on a `3 × 4` build the Ch 4 and Ch 5 servos are installed and wired, but the **factory default presets** only reference `Ch 0–3`, so `Ch 4` and `Ch 5` stay flat out of the box until you program them in the **[AIR Robotics mobile app](../../app/download/)** (which supports **all 16 channels `Ch 0–15`** across Buttons 1–4, up to 16 steps per routine and max 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/).
 
 ## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
 

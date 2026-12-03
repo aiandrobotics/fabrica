@@ -40,7 +40,7 @@ An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) gri
 Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the [AIR Robotics mobile app](../../app/download/) is completely optional.
 
 **Why don't the bottom-left and bottom-right panels (`Ch 4` / `Ch 5`) move out of the box?**  
-Stock factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer currently reference the four named channels (`Ch 0–3`). On a `3 × 4` build, `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you add `Ch 4`/`Ch 5` steps in firmware — see [Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets).
+Out of the box, the **factory default presets** only reference the four named channels (`Ch 0–3`), so `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you program them onto Buttons 1–4 in the **[AIR Robotics mobile app](../../app/download/)** (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets).
 
 **Can I print Fabrica on a `180 mm` bed (like a Prusa MINI or Bambu A1 mini)?**  
 Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files on [Parts & Downloads](../../print/parts-and-downloads/), and you can also generate any custom size using the parametric CAD scripts in [Core Developers → CAD Designs](../../developers/cad-designs/).

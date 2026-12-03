@@ -6,8 +6,8 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="caution" title="Factory presets & app Sequencer control Ch 0–3">
-The four factory presets and the app's Sequencer control the four named channels: **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), Top (`Ch 3`)**. If your grid doesn't have a servo on one of those channels (for example `Ch 2` or `Ch 3` on a 2-flap build), that step passes silently with a brief pause — do not press buttons again during those pauses. Any extra motorized modules on **`Ch 4–15`** stay flat at `0°` unless customized in [Core Developers → Firmware](../../developers/firmware/).
+<Aside type="note" title="Factory defaults use Ch 0–3; customize all 16 channels in the app">
+Out of the box, the four factory presets control **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), and Top (`Ch 3`)**. Any unpopulated channel passes silently with a brief pause (do not press buttons again during those pauses), and extra motorized modules on **`Ch 4–15`** stay flat at `0°` until you program them onto Buttons 1–4 using the [**AIR Robotics mobile app**](../../app/download/) (up to 16 steps per routine, max 2 motors per step across `Ch 0–15`).
 </Aside>
 
 ## Two ways to operate Fabrica
@@ -60,7 +60,7 @@ The table below matches the factory routines stored in the robot's flash (`Ch 0�
 
 ## If something goes wrong
 
-- **A flap doesn't move when you tap a button:** first check whether the step you are on names Ch 4 or Ch 5 — those pairs never move under any factory preset or app-built routine on the standard build; that is expected, not a fault (see the preset table above). On the 3 × 2 variant, any step naming Ch 2 (Bottom) or Ch 3 (Top) is likewise silent. If a Left/Right/Bottom/Top step doesn't move on the standard build, check the servo plug is seated on the right PCA9685 channel (Ch 0 top-left, Ch 1 top-right, Ch 2 bottom-center, Ch 3 top-center) and the 5 V supply is plugged in — see [Troubleshooting](../../reference/troubleshooting/).
+- **A flap doesn't move when you tap a button:** if you are running the **factory default presets**, `Ch 4` and `Ch 5` are not included until you program a custom routine for them in the [AIR Robotics mobile app](../../app/download/). On the 3 × 2 variant, any step naming Ch 2 (Bottom) or Ch 3 (Top) is likewise silent. If an active channel doesn't move, check the servo plug is seated on the right PCA9685 channel (`Ch 0` top-left, `Ch 1` top-right, `Ch 2` bottom-center, `Ch 3` top-center, `Ch 4/5` bottom sides) and the 5 V supply is plugged in — see [Troubleshooting](../../reference/troubleshooting/).
 - **Status LED flashes 3 times:** input error — the button's preset is empty or the command was invalid. Check the preset is saved (or restore factory presets) — see [Troubleshooting](../../reference/troubleshooting/).
 - **Status LED flashes 5 times:** Emergency Stop is latched. Tap any button once to clear it and return to Idle — see [Troubleshooting](../../reference/troubleshooting/).
 - **The robot pauses mid-routine with nothing moving:** on the 3 × 2 variant this is almost always a silent Ch 2/Ch 3 step. Wait — the routine continues on its own. Do not tap buttons or power-cycle during the pause.

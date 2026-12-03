@@ -46,7 +46,7 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | `idf.py flash` fails to connect | Charge-only USB-C cable, wrong port, or `dialout` permission | Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` |
 | No serial port appears when plugging in the ESP32 | Charge-only cable, driver missing, or wrong port | Try a known data USB-C cable on the **UART** port; install the CP210x USB-to-UART driver for your OS; check the port shows up (`ls /dev/ttyUSB*` on Linux, Device Manager → Ports on Windows) |
 | Saved button routine disappears | Power cut before NVS commit or wrong button slot | Re-save routine in the app's **Sequencer** tab and wait for confirmation |
-| Bottom-left / bottom-right flaps (Ch 4/Ch 5) never move | Expected behaviour, not a fault — no factory preset step references Ch 4/Ch 5, and the app's Sequencer offers only Ch 0–3 | Finish those panels by hand; to customize presets for Ch 4/Ch 5 in firmware, see [Core Developers → Firmware](../../developers/firmware/) |
+| Bottom-left / bottom-right flaps (Ch 4/Ch 5) never move | Factory default presets only reference Ch 0–3 | Program a custom routine using `Ch 4`/`Ch 5` in the [AIR Robotics mobile app](../../app/download/) and save it to any Button (1–4) — all 16 channels (`Ch 0–15`) are supported |
 
 ## 5 · Performance & folding quality
 
