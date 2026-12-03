@@ -6,7 +6,14 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-Quantities below are **totals for the standard 3 × 4 build** (`6` motorized + `4` follower + `2` base modules, `6` servos). Items marked **‡** scale with your grid — the **3 × 2 starter** quantity is listed in the same cell (see [Choose Your Grid Size](../choose-your-grid/) for custom layouts). Buy **one spare** of anything marked **★**.
+Quantities below are **totals for the standard 3 × 4 build** (`6` motorized + `4` follower + `2` base modules, `6` servos). Items marked **‡** scale with your grid — the **3 × 2 starter** quantity is listed in the same cell (and **Section D** below breaks down exact 3D-printed module counts for `3 × 4`, `3 × 2`, and custom grids). Buy **one spare** of anything marked **★**.
+
+<Aside type="caution" title="Before ordering 6 servos: Ch 4 & Ch 5 on the 3 × 4 build">
+Stock firmware presets (`B1–B4`) and the [AIR Robotics mobile app](../../app/download/)'s **Sequencer** / **Calibrator** currently control the four named channels: **Ch 0 (Left)**, **Ch 1 (Right)**, **Ch 2 (Bottom)**, and **Ch 3 (Top)**. On the **3 × 4** build, **Ch 4** (bottom-left) and **Ch 5** (bottom-right) home to `0°` on boot and stay flat under factory presets unless you customize the firmware presets ([Core Developers → Firmware](../../developers/firmware/)).
+
+- Want **every servo you buy to move out of the box** without editing code? Build the **3 × 2 starter** (`2` servos) or populate **Ch 0–3** first (`4` servos) and add Ch 4/5 later.
+- Want the **full 680 × 910 mm adult-shirt table** ready for firmware expansion? Order all **6 servos** for the **3 × 4** build.
+</Aside>
 
 <Aside type="tip" title="Prefer a kit or pre-printed parts?">
 Check [Store, Kits & Support](../../reference/store-and-support/) for planned **Complete Kits**, **3D Parts Kits**, and **Electronics Kits** (currently Coming Soon — email to be notified). If you already have a kit, skip completed stages and jump straight to [5 · Assemble](../../assemble/prepare/).
@@ -62,6 +69,42 @@ Check [Store, Kits & Support](../../reference/store-and-support/) for planned **
 <Aside type="tip" title="Don't own a 3D printer?">
 Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, 0.20 mm layers, 15% grid infill, 2 walls**), or check [Store, Kits & Support](../../reference/store-and-support/) for upcoming pre-printed **3D Parts Kits**.
 </Aside>
+
+## D · 3D-printed module counts & print budget
+
+| Item | `3 × 4` Standard | `3 × 2` Starter | Custom Grid *(up to 16 servos)* |
+|---|---|---|---|
+| **Motorized modules** | **6** (`Ch 0–5`) | **2** (`Ch 0–1`) | 1 per active folding panel (max 16) |
+| **Follower modules** | **4** (below Ch 0, 1, 4, 5) | **2** (below Ch 0, 1) | 1 per passive coupled flap |
+| **Base modules** | **2** (center spine) | **2** (center spine) | As needed for stationary center |
+| **Interface module** | **1** (`case` + `panel`) | **1** (`case` + `panel`) | **1** |
+| **Frame joiners** | **17** (1 per shared edge) | **7** (1 per shared edge) | 1 per shared edge between adjacent frames |
+| **Drive couplers** | **4** (1 per follower) | **2** (1 per follower) | 1 per follower coupled to a motorized flap |
+| **End pivot pins** | **6** *(4 followers + 2 standalone center Ch 2/3)* | **2** *(2 followers only)* | 1 per follower + 1 per uncoupled motorized flap |
+| **Total 3D-printed parts** | **63 parts** | **27 parts** | Sum of parts above |
+| **Est. print time** *(modern CoreXY)* | **~30 – 45 h** *(2–3 days)* | **~14 – 20 h** | See per-module budget below |
+
+### Per-module 3D print budget
+
+Reference estimates (`0.20 mm` layers, `2` walls, `15%` grid infill, PLA on a `256 mm` bed) for custom layouts:
+
+| Module | Unique Parts Included | Est. PLA Weight | Est. Print Time |
+|---|---|---|---|
+| **1 × Motorized Module** | `motorized_frame`, `motorized_flap`, `motorized_servo_adapter`, `motorized_servo_cover` (+ `end_pivot_pin` if standalone) | ~135 g | ~3.0 – 4.0 h |
+| **1 × Follower Module** | `follower_frame`, `follower_flap`, `drive_coupler`, `end_pivot_pin` | ~115 g | ~2.5 – 3.5 h |
+| **1 × Base Module** | `base_module` | ~125 g | ~2.0 – 2.5 h |
+| **1 × Interface Module** | `interface_case`, `interface_panel` | ~130 g | ~2.5 – 3.0 h |
+| **Frame Joiner (each)** | `frame_joiner` | ~5 g | ~12 min |
+
+## Servo extension cable lengths (do not buy all 300 mm!)
+
+An MG996R servo's built-in lead is only **~300 mm**. Routing neatly underneath the grid through the conduits into the front-center enclosure takes longer cables for upper rows:
+
+| Servo Row (distance from front Interface Case) | Recommended Extension Cable (`FAB-E13`) | Total Reach (300 mm lead + ext.) |
+|---|---|---|
+| **Front row** (e.g. `Ch 2` Bottom-Center) | **300 mm** | ~600 mm |
+| **Middle rows** (e.g. `Ch 4`, `Ch 5` on `3 × 4`; or `Ch 0`, `Ch 1` on `3 × 2`) | **600 mm** *(or 2 × 300 mm joined & taped)* | ~900 mm |
+| **Top row** (e.g. `Ch 0`, `Ch 1`, `Ch 3` on `3 × 4`) | **1000 mm** *(or 1 × 600 mm + 1 × 300 mm joined & taped)* | ~1200–1300 mm |
 
 ## Cost summary
 
