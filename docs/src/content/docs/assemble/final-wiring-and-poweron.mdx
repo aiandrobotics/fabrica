@@ -20,20 +20,16 @@ With the **5 V power supply UNPLUGGED**:
 
 ### Servo channel map
 
-| PCA9685 channel | Panel | Position on the standard 3 × 4 grid |
+| PCA9685 channel | Flap role | Notes |
 |---|---|---|
-| **Ch 0** | Left (top) | Top-left motorized + follower pair |
-| **Ch 1** | Right (top) | Top-right motorized + follower pair |
-| **Ch 2** | Bottom | Bottom-center motorized (center column, bottom row) |
-| **Ch 3** | Top | Top-center motorized (center column, top row) |
-| **Ch 4** | Left (bottom) | Bottom-left motorized + follower pair |
-| **Ch 5** | Right (bottom) | Bottom-right motorized + follower pair |
-| **Ch 6–15** | — | Spare — custom layouts only |
+| **Ch 0** | Left | Primary left folding flap (or top-left wing) |
+| **Ch 1** | Right | Primary right folding flap (or top-right wing) |
+| **Ch 2** | Bottom | Bottom / hem flap (if installed) |
+| **Ch 3** | Top | Top / collar flap (if installed) |
+| **Ch 4–15** | Custom / Extra | Additional motorized panels (e.g. bottom wings on larger grids) |
 
-<Aside type="caution" title="Ch 4/Ch 5 are wired but do not move — and that is expected">
-On the standard build all six servos are plugged in — but only **Ch 0–3** move. No factory preset step references **Ch 4** or **Ch 5**, and the app's Sequencer offers only the four named flaps (Ch 0–3), so the bottom-left (Ch 4) and bottom-right (Ch 5) pairs are installed and wired but **do not move under any factory preset or app-built routine today**. That is expected, not a wiring fault — see [Daily Operation](../../use/daily-operation/). The firmware supports all 16 channels, so making Ch 4/Ch 5 move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` and reflashing — a preset change, not a firmware limitation. Which steps they fire in is a firmware decision.
-
-On the smaller 3 × 2 variant, only Ch 0 and Ch 1 have servos. Channels 2 and 3 are defined in firmware (Bottom / Top) but have nothing plugged in, so any preset step that calls them passes silently.
+<Aside type="caution" title="Factory presets & app Sequencer drive Ch 0–3">
+Factory presets and the app's **Sequencer** / **Calibrator** tabs control the four named channels (**Ch 0–3**). Any extra servos plugged into **Ch 4–15** home to `0°` on boot and stay flat during factory presets — if your layout has no servo on `Ch 2` or `Ch 3`, those preset steps simply pass silently. To drive `Ch 4–15` in presets, add steps referencing those channels in `firmware/main/storage.c` and reflash.
 </Aside>
 
 ## 3. Close the interface enclosure

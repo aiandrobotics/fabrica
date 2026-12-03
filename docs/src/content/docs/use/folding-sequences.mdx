@@ -8,26 +8,26 @@ import { Aside } from '@astrojs/starlight/components';
 
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
 
-<Aside type="caution" title="What the standard build can and cannot fold">
-On the standard 3 × 4 build, Fabrica folds the **top-half sides** of a garment (top-left and top-right pairs), then the **hem** (bottom-center flap, Ch 2) and the **collar** (top-center flap, Ch 3). The **bottom side panels (Ch 4/Ch 5 pairs) stay flat** through every factory preset — no preset step references them — so **you finish those two panels by hand**. No preset produces a fully finished rectangle on its own yet. On the smaller 3 × 2 variant, Fabrica folds only the sides, and you finish the hem fold by hand as well. Every sequence below notes which of its steps actually move on the standard build.
+<Aside type="caution" title="How presets map to your grid">
+Factory presets drive the four named channels (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**). Any channel without a servo passes silently, and any extra panels on **`Ch 4–15`** stay flat unless added in `firmware/main/storage.c` — finish any unpowered panels by hand.
 </Aside>
 
 ## What fits on the grid
 
-The standard grid is **680 mm wide × 910 mm tall**. A garment fits if, laid flat, it sits inside that rectangle with its sleeves on the top side flaps and its body centred on the center column. If a garment is wider than 680 mm or taller than 910 mm laid flat, fold or roll the excess in by hand first — anything overhanging the outer edge of a flap will catch on the frame instead of folding. Each side flap is 220 mm wide, so a sleeve spread flat must fit inside 220 mm of flap width. (Smaller 3 × 2 variant: 680 × 450 mm.)
+A garment fits if, laid flat, it sits inside your assembled grid with sleeves resting on the side flaps and the body centered on the spine. Fold or roll any overhanging sleeves/hems inward before starting so nothing catches on the frame edges.
 
 ## Recommended garment sequences
 
-Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms out, 600 ms back to 30°, 500 ms ramp to 0°). The Ch 4/Ch 5 pairs stay flat through every factory preset on the standard build.
+Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms out, 600 ms back to 30°, 500 ms ramp to 0°).
 
-### 1 · Short-sleeve T-shirt (standard 3 × 4) — Button 1, 4 steps
+### 1 · Short-sleeve T-shirt — Button 1, 4 steps
 
-1. **Center & smooth:** Lay the T-shirt face-down, collar toward the top edge of the grid, hem toward the bottom edge, with sleeves spread flat onto the top-left and top-right flaps.
+1. **Center & smooth:** Lay the T-shirt face-down, collar toward the top edge of the grid, hem toward the bottom edge, with sleeves spread flat onto the side flaps.
 2. **Left fold (`0° → 165° → 0°`):** Folds the left sleeve and side edge inward over the center spine.
 3. **Right fold (`0° → 165° → 0°`):** Folds the right sleeve and side edge inward to match.
-4. **Bottom fold *(3 × 2 variant: silent — do this step by hand)*:** Folds the hem up.
-5. **Top fold *(3 × 2 variant: silent — do this step by hand)*:** Folds the collar down.
-6. **Bottom side panels (by hand, standard build too):** Fold the bottom-left and bottom-right side panels in by hand — the Ch 4/Ch 5 pairs stay flat through the whole preset.
+4. **Bottom fold (`Ch 2`):** Folds the hem up (finish by hand if no bottom servo is installed).
+5. **Top fold (`Ch 3`):** Folds the collar down (finish by hand if no top servo is installed).
+6. **Extra panels (if any):** Fold any `Ch 4+` panels in by hand.
 
 ### 2 · Long-sleeve shirt or polo — Button 2, 5 steps
 - Lay sleeves straight out across the outer flaps (or angled slightly downward so cuffs stay inside the 220 mm panel width).

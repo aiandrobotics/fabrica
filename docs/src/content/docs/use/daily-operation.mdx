@@ -6,16 +6,14 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="caution" title="On the standard 3 × 4 build, every preset step moves — but Ch 4/Ch 5 never do">
-The factory presets were written for the four named flaps, and the standard build has servos on all four: **Left (Ch 0), Right (Ch 1), Bottom (Ch 2), Top (Ch 3)**. The bottom-left (**Ch 4**) and bottom-right (**Ch 5**) pairs never move under a factory preset — no preset step references them, and the app's Sequencer cannot add steps for them either. That is expected, not a fault — finish those panels by hand.
-
-On the smaller 3 × 2 variant, only the Left and Right steps move; every step naming the **Bottom flap (Ch 2)** or the **Top flap (Ch 3)** has no servo attached, so it **passes silently** — the robot pauses briefly with nothing moving, then carries on. **Button 1**, for example, is 4 steps but only the first two (Left, Right) move anything on the variant build. Do not press buttons again or power-cycle the robot during those pauses; it is not stalled.
+<Aside type="caution" title="Factory presets & app Sequencer control Ch 0–3">
+The four factory presets and the app's Sequencer control the four named channels: **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), Top (`Ch 3`)**. If your grid doesn't have a servo on one of those channels (for example `Ch 2` or `Ch 3` on a 2-flap build), that step passes silently with a brief pause — do not press buttons again during those pauses. Any extra motorized modules on **`Ch 4–15`** stay flat at `0°` unless added to `firmware/main/storage.c`.
 </Aside>
 
 ## Two ways to operate Fabrica
 
 ### Option A · Using the physical keys (no phone needed)
-1. Lay your garment flat and centered on the **3 × 4 grid** (680 × 910 mm).
+1. Lay your garment flat and centered on the grid.
 2. Short-tap (**< 500 ms**) **Button 1, 2, 3, or 4** on the front control panel to run its programmed folding routine.
 3. The Status LED stays **Solid ON** while folding and returns to a **Soft Heartbeat** when finished.
 4. Need to stop immediately? Tap **any button** during motion for an under-50 ms **Emergency Stop**, then tap any button once more to clear it.
@@ -27,14 +25,14 @@ On the smaller 3 × 2 variant, only the Left and Right steps move; every step na
 
 ## Factory default presets
 
-The table below is the firmware truth — it matches the factory routines stored in the robot's flash. On the standard 3 × 4 build every step below moves a flap; the bottom-left (Ch 4) and bottom-right (Ch 5) pairs stay flat through all four presets. Steps marked *(silent on the 3 × 2 variant)* name Ch 2 or Ch 3, which have no servos attached on the smaller variant build.
+The table below matches the factory routines stored in the robot's flash (`Ch 0–3`). Any channel without an attached servo passes silently:
 
 | Button | Garment | Steps | Sequence |
 |---|---|---|---|
-| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
-| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`, *silent on the 3 × 2 variant*) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) |
-| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
-| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
+| **Button 1** | Adult T-Shirt | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) |
+| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
 
 ## Physical button gestures
 

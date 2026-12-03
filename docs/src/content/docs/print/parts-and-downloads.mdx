@@ -1,6 +1,6 @@
 ---
 title: Parts & Free 3D Downloads (STL / STEP)
-description: All 12 unique 3D-printable part designs with module usage, quantities for the standard 3×4 build and the 3×2 starter variant, and direct STL/STEP downloads.
+description: All 12 unique 3D-printable part designs with per-module usage, 3D print orientations, and direct STL/STEP downloads.
 sidebar:
   order: 2
 ---
@@ -8,7 +8,7 @@ import Img from '@components/Img.astro';
 import Dl from '@components/Dl.astro';
 import PrintPlatforms from '@components/PrintPlatforms.astro';
 
-Fabrica uses **12 unique 3D-printable part designs**. The table gives the quantity of each part for the **standard 3×4 build** (6 motorized + 4 follower + 2 base modules, 17 joiners, 6 servos) and for the **3×2 starter variant** (2 motorized + 2 follower + 2 base modules, 7 joiners, 2 servos). Print orientations for every part are on the [3D Print Settings & Slicing](../settings-and-slicing/) page, and you can preview each part in 3D on its module page. Download the files below, or use **Bambu Lab MakerWorld**, **Creality Cloud**, or **Prusa Printables**.
+Fabrica uses **12 unique 3D-printable part designs**. Print the quantity of each part needed for your chosen grid configuration (see [Bill of Materials](../../plan/bill-of-materials/) for a worked **3 × 4 example**, or [Custom Grid & Module Configurations](../../reference/expansion/) for other layouts). Print orientations for every part are on the [3D Print Settings & Slicing](../settings-and-slicing/) page, and you can preview each part in 3D on its module page. Download the files below, or use **Bambu Lab MakerWorld**, **Creality Cloud**, or **Prusa Printables**.
 
 ## Community 3D print platforms
 
@@ -18,22 +18,20 @@ Print directly from our official model pages on **Bambu Lab MakerWorld**, **Crea
 
 ## The 12 unique 3D-printable parts
 
-| # | Part | File (Download) | Used in | Qty — 3×4 standard | Qty — 3×2 variant |
-|---|---|---|---|---|---|
-| 1 | **Motorized frame** | <Dl file="cad-designs/exports/motorized_frame.stl" label="motorized_frame.stl" /> <Dl file="cad-designs/exports/motorized_frame.step" label="motorized_frame.step" /> | [Motorized Module](../motorized-module/) (1 per module) | 6 | 2 |
-| 2 | **Motorized flap** | <Dl file="cad-designs/exports/motorized_flap.stl" label="motorized_flap.stl" /> <Dl file="cad-designs/exports/motorized_flap.step" label="motorized_flap.step" /> | [Motorized Module](../motorized-module/) (1 per module) | 6 | 2 |
-| 3 | **Servo drive adapter** | <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="motorized_servo_adapter.step" /> | [Motorized Module](../motorized-module/) (1 per module) | 6 | 2 |
-| 4 | **Servo cover** | <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="motorized_servo_cover.step" /> | [Motorized Module](../motorized-module/) (1 per module) | 6 | 2 |
-| 5 | **Follower frame** | <Dl file="cad-designs/exports/follower_frame.stl" label="follower_frame.stl" /> <Dl file="cad-designs/exports/follower_frame.step" label="follower_frame.step" /> | [Follower Module](../follower-module/) (1 per module) | 4 | 2 |
-| 6 | **Follower flap** | <Dl file="cad-designs/exports/follower_flap.stl" label="follower_flap.stl" /> <Dl file="cad-designs/exports/follower_flap.step" label="follower_flap.step" /> | [Follower Module](../follower-module/) (1 per module) | 4 | 2 |
-| 7 | **Base module** | <Dl file="cad-designs/exports/base_module.stl" label="base_module.stl" /> <Dl file="cad-designs/exports/base_module.step" label="base_module.step" /> | [Base Module](../base-module/) (1 per center grid cell) | 2 | 2 |
-| 8 | **Frame joiner** | <Dl file="cad-designs/exports/frame_joiner.stl" label="frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" label="frame_joiner.step" /> | [Motorized](../motorized-module/) & [Follower](../follower-module/) (1 per shared edge) | 17 | 7 |
-| 9 | **Drive coupler pin** | <Dl file="cad-designs/exports/drive_coupler.stl" label="drive_coupler.stl" /> <Dl file="cad-designs/exports/drive_coupler.step" label="drive_coupler.step" /> | [Follower Module](../follower-module/) (1 per follower flap) | 4 | 2 |
-| 10 | **End pivot pin** | <Dl file="cad-designs/exports/end_pivot_pin.stl" label="end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="end_pivot_pin.step" /> | [Motorized](../motorized-module/) & [Follower](../follower-module/) (1 per hinged flap) | 10 | 4 |
-| 11 | **Interface case** | <Dl file="cad-designs/exports/interface_case.stl" label="interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" label="interface_case.step" /> | [Interface Module](../interface-module/) (1 per robot) | 1 | 1 |
-| 12 | **Interface panel** | <Dl file="cad-designs/exports/interface_panel.stl" label="interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" label="interface_panel.step" /> | [Interface Module](../interface-module/) (1 per robot) | 1 | 1 |
-
-That is **67 printed parts for the standard 3×4 build** (29 for the 3×2 starter variant), plus 6 servos and the fasteners in the [Bill of Materials](../../plan/bill-of-materials/).
+| # | Part | File (Download) | Used in |
+|---|---|---|---|
+| 1 | **Motorized frame** | <Dl file="cad-designs/exports/motorized_frame.stl" label="motorized_frame.stl" /> <Dl file="cad-designs/exports/motorized_frame.step" label="motorized_frame.step" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 2 | **Motorized flap** | <Dl file="cad-designs/exports/motorized_flap.stl" label="motorized_flap.stl" /> <Dl file="cad-designs/exports/motorized_flap.step" label="motorized_flap.step" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 3 | **Servo drive adapter** | <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="motorized_servo_adapter.step" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 4 | **Servo cover** | <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="motorized_servo_cover.step" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 5 | **Follower frame** | <Dl file="cad-designs/exports/follower_frame.stl" label="follower_frame.stl" /> <Dl file="cad-designs/exports/follower_frame.step" label="follower_frame.step" /> | [Follower Module](../follower-module/) (1 per module) |
+| 6 | **Follower flap** | <Dl file="cad-designs/exports/follower_flap.stl" label="follower_flap.stl" /> <Dl file="cad-designs/exports/follower_flap.step" label="follower_flap.step" /> | [Follower Module](../follower-module/) (1 per module) |
+| 7 | **Base module** | <Dl file="cad-designs/exports/base_module.stl" label="base_module.stl" /> <Dl file="cad-designs/exports/base_module.step" label="base_module.step" /> | [Base Module](../base-module/) (1 per center grid cell) |
+| 8 | **Frame joiner** | <Dl file="cad-designs/exports/frame_joiner.stl" label="frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" label="frame_joiner.step" /> | [Motorized](../motorized-module/) & [Follower](../follower-module/) (1 per shared edge) |
+| 9 | **Drive coupler pin** | <Dl file="cad-designs/exports/drive_coupler.stl" label="drive_coupler.stl" /> <Dl file="cad-designs/exports/drive_coupler.step" label="drive_coupler.step" /> | [Follower Module](../follower-module/) (1 per follower flap) |
+| 10 | **End pivot pin** | <Dl file="cad-designs/exports/end_pivot_pin.stl" label="end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="end_pivot_pin.step" /> | [Motorized](../motorized-module/) & [Follower](../follower-module/) (1 per hinged flap) |
+| 11 | **Interface case** | <Dl file="cad-designs/exports/interface_case.stl" label="interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" label="interface_case.step" /> | [Interface Module](../interface-module/) (1 per robot) |
+| 12 | **Interface panel** | <Dl file="cad-designs/exports/interface_panel.stl" label="interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" label="interface_panel.step" /> | [Interface Module](../interface-module/) (1 per robot) |
 
 ## Smaller printers (180 mm bed)
 

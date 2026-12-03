@@ -8,12 +8,12 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Before you press B1 — read this first
 
-Button 1 runs a **4-step** factory preset: **Left → Right → Bottom → Top**. On the standard 3 × 4 build, all four steps move something: Left is the top-left pair (**Ch 0**), Right is the top-right pair (**Ch 1**), Bottom is the bottom-center flap (**Ch 2**), and Top is the top-center flap (**Ch 3**). The bottom-left (**Ch 4**) and bottom-right (**Ch 5**) pairs stay flat through every factory preset — no preset step references them, so that is expected, not a fault. On the smaller 3 × 2 variant, only the first two steps move — the **Bottom (Ch 2)** and **Top (Ch 3)** steps have no servos attached, so they pass silently and the robot pauses briefly with nothing moving. See [Daily Operation](../daily-operation/) for the full preset table.
+Button 1 runs a **4-step** factory preset: **Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`)**. Any channel without a servo plugged in simply passes silently with a brief pause, and any extra motorized panels on `Ch 4–15` stay flat at `0°` unless programmed in `firmware/main/storage.c`. See [Daily Operation](../daily-operation/) for the full preset table.
 
 ## 1. Check resting angle (0°)
 
 Power on the robot with no garment on the grid:
-- All six **motorized flaps** (plus their coupled followers) should lie **completely flat** on the frame rails (`0°`).
+- Every **motorized flap** (plus any coupled follower) should lie **completely flat** on the frame rails (`0°`).
 - If one flap sits slightly raised or presses hard into the frame at rest:
   1. Unplug 5 V power.
   2. Remove the `motorized_servo_cover` and `end_pivot_pin`, lift the flap off the adapter peg, and unscrew the center horn screw.
@@ -32,17 +32,15 @@ Tap **Button 1 (`B1`)** with no garment:
 - **Forward sweep**: `0° → 165°` in `900 ms`
 - **Return & brake**: `165° → 30°` in `600 ms`
 - **Soft-landing ramp**: `30° → 0°` in `500 ms` (`-1.2°` per `20 ms` frame)
-- Steps 3 and 4 of the preset (Bottom, Top) move on the standard build — the bottom-center flap folds up and the top-center flap folds down. The Ch 4/Ch 5 pairs stay flat throughout; that is expected, not a fault. (On the smaller 3 × 2 variant, steps 3 and 4 pass silently — expect a brief pause with no motion between the Right fold and the end of the routine.)
+- Steps 3 and 4 (**Bottom `Ch 2`**, **Top `Ch 3`**) move if those modules are installed, or pass silently with a brief pause if not.
 - Flaps should sweep cleanly past each other over the centre column without colliding with each other or the centre panels.
 - Expect a **firm landing**, not a cushioned one: the 30° → 0° ramp is linear over 500 ms, and the v1 build landed firmly. If a flap **slams hard** at 0° or 165°, check the hinge for binding and the horn seating (one spline tooth = 14.4°).
 
 ## 3. Your first garment fold
 
-On the standard 3 × 4 build, Fabrica folds the **top-half sides** of the shirt (top-left and top-right pairs), then the **hem** (bottom-center flap) and the **collar** (top-center flap). The bottom side panels (Ch 4/Ch 5 pairs) stay flat, so **you finish those by hand** after the robot does the rest. (On the smaller 3 × 2 variant, Fabrica folds only the sides — the left and right flaps — and you finish the hem fold by hand as well.)
-
-1. Lay a standard **adult T-shirt face-down** on the grid: collar toward the **top edge** of the grid, hem toward the **bottom edge**, and the shirt **centred left–right on the center column** so the centre of the shirt sits over the centre spine of the grid.
-2. **Spread both sleeves flat onto the top side flaps** — left sleeve fully out on the top-left flap, right sleeve fully out on the top-right flap, with the cuffs inside the outer edge of the flaps. Do not bunch or tuck the sleeves; a folded-over sleeve gets folded into the shirt instead of lying flat.
+1. Lay a standard **adult T-shirt face-down** on the grid: collar toward the **top edge**, hem toward the **bottom edge**, and the shirt **centred left–right on the center column**.
+2. **Spread both sleeves flat onto the side flaps**, with the cuffs inside the outer edge of the flaps. Do not bunch or tuck the sleeves; a folded-over sleeve gets folded into the shirt instead of lying flat.
 3. Smooth the body flat with your hands so there are no wrinkles or folds under the shirt, and keep the shirt's side edges inside the outer edges of the flaps.
 4. Tap **Button 1 (`B1`)**.
-5. Left pair folds inward and returns; right pair folds inward and returns; bottom-center flap folds the hem up; top-center flap folds the collar down. (The Ch 4/Ch 5 pairs stay flat throughout.)
-6. Lift the shirt off, fold the two bottom side panels in by hand to finish, and you have a neatly folded shirt.
+5. Left (`Ch 0`) folds inward and returns; Right (`Ch 1`) folds inward and returns; Bottom (`Ch 2`) and Top (`Ch 3`) fold if installed (any unpowered or `Ch 4+` panels are finished by hand).
+6. Lift the shirt off — you have a neatly folded shirt.
