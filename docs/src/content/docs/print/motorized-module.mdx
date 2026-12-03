@@ -9,7 +9,7 @@ import Dl from '@components/Dl.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Motorized Module** houses one **MG996R** servo and drives a hinged flap from `0° → 165°`. Print one set per motorized panel in your grid — every Motorized Module uses the same parts regardless of left or right placement (the right-hand modules are the same printed parts installed mirrored, so the hinge axis faces inward). In the standard 3×2 build the left module's servo plugs into PCA9685 **channel 0 (LEFT)** and the right module's into **channel 1 (RIGHT)**.
+Each **Motorized Module** houses one **MG996R** servo and drives a hinged flap from `0° → 165°`. Print one set per motorized panel in your grid — every Motorized Module uses the same parts regardless of left or right placement (the right-hand modules are the same printed parts installed mirrored, so the hinge axis faces inward). In the standard 3×4 build the six motorized modules plug into PCA9685 **channels 0–5**: left-top Ch0, right-top Ch1, bottom-center Ch2, top-center Ch3, left-bottom Ch4, right-bottom Ch5. (On the smaller 3×2 starter variant, the left module's servo plugs into channel 0 and the right module's into channel 1.) Note: the factory B1 routine and the app's Sequencer drive only Ch0–3, so on the standard 3×4 the Ch4/Ch5 bottom side panels stay flat.
 
 Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
 

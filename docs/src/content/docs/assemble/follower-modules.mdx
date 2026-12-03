@@ -1,6 +1,6 @@
 ---
-title: Follower Modules (Left & Right)
-description: Assemble the Left and Right passive follower modules and couple them synchronously to the motorized modules.
+title: Follower Modules (Four Followers)
+description: Assemble the four passive follower modules and couple them synchronously to the motorized modules.
 sidebar:
   order: 3
 ---
@@ -8,6 +8,8 @@ import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
 Each **Follower Module** sits directly below its matching Motorized Module and is driven synchronously through a **double-male `drive_coupler`** pin — no second servo needed.
+
+The standard 3 × 4 build has **four followers**, one below each of the **Ch 0, Ch 1, Ch 4, and Ch 5** motorized modules. The center column has no followers: its top and bottom rows are motorized modules (Ch 3 and Ch 2) with two base modules between them.
 
 The left and right follower frames are the **identical printed part** (`follower_frame`) — there is no mirrored version. The right wing is the same assembly rotated 180° on the board (see the Left vs. Right rule in [Assembly Overview](../prepare/)).
 
@@ -30,8 +32,8 @@ The left and right follower frames are the **identical printed part** (`follower
 The `drive_coupler` has a **12 mm diamond peg on each end** (12 mm engagement depth per side). Push each peg **fully home** — not halfway:
 
 1. Push one 12 mm peg fully into the **top diamond socket** of the follower flap, until the coupler's journal shoulder seats against the frame knuckle.
-2. Bring the **Left Motorized Module** above the **Left Follower Module** and guide the **other 12 mm peg** fully into the **bottom diamond socket** of the motorized flap. The coupler's journal bridges the 10 mm gap between the two modules.
-3. Drop a **`frame_joiner`** into the dovetail pocket bridging the motorized frame and follower frame (`Joiner_Row_Left`).
+2. Bring the **matching Motorized Module** above the **Follower Module** and guide the **other 12 mm peg** fully into the **bottom diamond socket** of the motorized flap. The coupler's journal bridges the 10 mm gap between the two modules.
+3. Drop a **`frame_joiner`** into the dovetail pocket bridging the motorized frame and follower frame.
 
 <Aside type="caution" title="Keep both flaps flat (0°) when coupling">
 Make sure **both** the motorized flap and follower flap are lying **100% flat at 0°** when you slide the `drive_coupler` in — the motorized flap must be at its zeroed 0° (see the [zeroing procedure](../../firmware/bench-test/)). If one flap is tilted, the two flaps will be permanently out of phase!
@@ -43,6 +45,8 @@ After joining, check by eye against the base and frame rails: **both flaps must 
 - If one flap sits tilted while the other is flat, the coupler was seated while a flap was tilted: pull the `drive_coupler` out, lay both flaps flat at 0° again, and re-seat both pegs fully. (Do not try to fix this by rotating the coupler — its diamond peg is square-symmetric, so rotating it changes nothing. If the *motorized* flap itself sits tilted at rest even with the coupler out, its horn is one spline tooth off — fix that on the [Motorized Module](../motorized-modules/) page, step 1.)
 - If the flaps bind or jam partway, stop — re-check that both pegs are fully home (12 mm each side) and that neither flap was tilted during coupling.
 
-## 5. Repeat for the Right wing
+## 5. Repeat for the other three followers
 
-Repeat Steps 1–4 with another set of `follower_frame`, `follower_flap`, `end_pivot_pin`, and `drive_coupler` to complete the Right Wing.
+Repeat Steps 1–4 with another set of `follower_frame`, `follower_flap`, `end_pivot_pin`, and `drive_coupler` for each remaining pair — top-right (coupled to **Ch 1**), bottom-left (coupled to **Ch 4**), and bottom-right (coupled to **Ch 5**) — to complete all four pairs of the standard 3 × 4 grid.
+
+On the smaller 3 × 2 variant there are only two followers: top-left (Ch 0) and top-right (Ch 1).

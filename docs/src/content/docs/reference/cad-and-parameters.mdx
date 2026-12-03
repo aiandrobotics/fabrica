@@ -34,9 +34,11 @@ If FreeCAD is installed in a non-standard location, export `FREECAD_CMD` and `FR
 | `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket |
 | `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance |
 | `MODULE_GAP` | `10.0 mm` | Inter-module gap bridged by joiners |
-| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Parametric grid default (the standard build uses a 3 × 2 subset of this grid) |
+| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented grid dimensions only — see the note below |
 
 There is no `PANEL_SIZE` parameter — panel size is set with `SCALE` together with `PANEL_WIDTH` / `PANEL_HEIGHT`.
+
+**Configuring any grid.** The grid is parametric: snap Base, Motorized and Follower modules together in any rows × columns arrangement (frame joiners lock one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are real parameters — change `PANEL_WIDTH` / `PANEL_HEIGHT` or `MODULE_GAP` above and re-run `./run.sh export_all` to regenerate the parts. `GRID_COLS` / `GRID_ROWS` only set the documented grid dimensions (`TOTAL_GRID_WIDTH` / `TOTAL_GRID_HEIGHT`); no script reads them to place modules, so a custom arrangement means placing the modules yourself — the provided `assembly.py` builds the reference 3 × 4 layout. Servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels); the motion engine accepts any channel 0–15. The app does not configure the grid.
 
 ## Regenerating STEP & STL files
 

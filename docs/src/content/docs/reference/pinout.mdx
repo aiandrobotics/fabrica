@@ -22,14 +22,17 @@ sidebar:
 
 ## Servo channel map (PCA9685)
 
-| Channel | Flap | Standard 3 × 2 build | 3 × 4 expansion |
+| Channel | Flap | Standard 3 × 4 build | Smaller 3 × 2 variant |
 |---|---|---|---|
-| `Ch 0` | Left | Populated | Populated |
-| `Ch 1` | Right | Populated | Populated |
-| `Ch 2` | Bottom | Unpopulated — Bottom/Top steps in the factory presets pass silently | Populated (bottom flap) |
-| `Ch 3` | Top | Unpopulated — Bottom/Top steps in the factory presets pass silently | Populated (top flap) |
-| `Ch 4–5` | Extra motorized panels | Unused | Populated by the expansion's additional motorized panels |
+| `Ch 0` | Left (top) | Populated — top-left pair | Populated |
+| `Ch 1` | Right (top) | Populated — top-right pair | Populated |
+| `Ch 2` | Bottom | Populated — bottom-center flap | Unpopulated — Bottom/Top steps in the factory presets pass silently |
+| `Ch 3` | Top | Populated — top-center flap | Unpopulated — Bottom/Top steps in the factory presets pass silently |
+| `Ch 4` | Left (bottom) | Populated — bottom-left pair, but no factory preset step references it (see note below) | Unused |
+| `Ch 5` | Right (bottom) | Populated — bottom-right pair, but no factory preset step references it (see note below) | Unused |
 | `Ch 6–15` | — | Unused | Free for custom grids (up to 16 channels total) |
+
+> **Ch 4/Ch 5 honesty:** on the standard build the Ch 4 and Ch 5 servos are installed and wired, but no factory preset step references them and `config.h` names only Ch 0–3 — and the app's Sequencer offers only Ch 0–3, so no app-built routine can move them either. A Ch 4/Ch 5 pair that stays flat is expected behaviour, not a fault. The firmware supports all 16 channels, so making them move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` and reflashing — a preset change, not a firmware limitation.
 
 ## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
 

@@ -39,6 +39,7 @@ You can overwrite any physical button (`B1–B4`) with your own folding sequence
 1. Open the **Sequencer** tab.
 2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** total — the button reads `ROUTINE FULL (16/16 STEPS)` when you reach the limit).
 3. In the **Add Motion Step** dialog, pick the flap from the **Primary Flap** dropdown. To fold two flaps at the same time in one step, tick **Simultaneous Dual Motion** and pick the second flap from the **Secondary Flap** dropdown. Tap **ADD**.
+   - The Primary and Secondary Flap dropdowns list only the four named flaps — **Left (Ch 0), Right (Ch 1), Bottom (Ch 2), Top (Ch 3)**. There is no Ch 4 or Ch 5 option, so no step in an app-built routine can move the bottom-left (Ch 4) or bottom-right (Ch 5) pairs of the standard 3 × 4 build.
    - Each step only chooses *which flap(s) move* — there are no speed, angle, or pause settings per step. Every step sweeps its flap(s) `0° → 165°` in 900 ms, back to `30°` in 600 ms, then ramps `30° → 0°` in 500 ms, because that timing is fixed in the firmware. If you want a slower or longer hold, that is not something the current app can set.
    - Steps are listed in order with their flap names (dual steps carry a `DUAL` badge). Tap the × on a step to remove it.
    - Tip: tap the ⋮ menu at the top of the Sequencer to load a starter routine — **Adult T-Shirt Template**, **Long Sleeve Template**, or **Dual Sweep Template** — then edit its steps.

@@ -5,17 +5,20 @@ sidebar:
   order: 2
 ---
 
-Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, firmware, and mobile app are designed so you are **not locked into a single grid**. The standard build in this guide is the **3 × 2 starter grid (2 motorized + 2 follower + 2 base modules, 2 servos)**. From there you can expand to the **3 × 4 grid (6 motorized panels)**, a compact grid, a 4 × 4, or custom non-square shapes — with as many motorized and follower modules as you need (up to **16 motorized channels**).
+Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, firmware, and mobile app are designed so you are **not locked into a single grid**. The standard build in this guide is the **3 × 4 grid (6 motorized + 4 follower + 2 base modules, 6 servos, 17 frame joiners, 680 × 910 mm)**. The smaller variant is the **3 × 2 starter grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm)**. From there you can build a compact grid, a 4 × 4, or custom non-square shapes — with as many motorized and follower modules as you need (up to **16 motorized channels**).
+
+**Any rows × columns.** The grid is parametric, not locked to 3 × 4: snap Base, Motorized and Follower modules together in any rows × columns arrangement with frame joiners (one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are parameters in `cad-designs/params.py` (`PANEL_WIDTH` / `PANEL_HEIGHT`, `MODULE_GAP`); servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels). Note: `GRID_ROWS` / `GRID_COLS` in `params.py` only set the documented grid dimensions — the provided assembly script builds the reference layout, so a custom arrangement means placing the modules yourself. The app does not configure the grid (no Arrangement tab; the Sequencer offers only the four named flaps, Ch 0–3).
 
 ## Servo channel map
 
-| Channel | Flap | Standard 3 × 2 build | 3 × 4 expansion |
+| Channel | Flap | Standard 3 × 4 build | Smaller 3 × 2 variant |
 |---|---|---|---|
-| `Ch 0` | Left | Populated | Populated |
-| `Ch 1` | Right | Populated | Populated |
-| `Ch 2` | Bottom | Unpopulated (preset Bottom/Top steps pass silently) | Populated (bottom flap) |
-| `Ch 3` | Top | Unpopulated (preset Bottom/Top steps pass silently) | Populated (top flap) |
-| `Ch 4–5` | Extra motorized panels | Unused | Populated by the expansion's additional motorized panels |
+| `Ch 0` | Left (top) | Populated — top-left pair | Populated |
+| `Ch 1` | Right (top) | Populated — top-right pair | Populated |
+| `Ch 2` | Bottom | Populated — bottom-center flap | Unpopulated (preset Bottom/Top steps pass silently) |
+| `Ch 3` | Top | Populated — top-center flap | Unpopulated (preset Bottom/Top steps pass silently) |
+| `Ch 4` | Left (bottom) | Populated — bottom-left pair, but no factory preset step references it (see below) | Unused |
+| `Ch 5` | Right (bottom) | Populated — bottom-right pair, but no factory preset step references it (see below) | Unused |
 | `Ch 6–15` | — | Unused | Free for custom grids |
 
 Full pinout and PWM timing: [Pinout & System Limits](../pinout/).
@@ -24,7 +27,7 @@ Full pinout and PWM timing: [Pinout & System Limits](../pinout/).
 
 1. **3D Printing**: Download the individual module STLs/STEPs (`motorized_*`, `follower_*`, `base_module`, `frame_joiner`, `drive_coupler`, `end_pivot_pin`) from [Parts & Downloads](../../print/parts-and-downloads/) and 3D print the exact count for your custom grid.
 2. **Electronics & Power**: Plug each motorized module's servo into its PCA9685 channel from the map above, and size the supply from the power table below.
-3. **Firmware & Mobile App**: No firmware edits are required — all 16 channels are active out of the box. Open the **AIR Robotics** app's **Arrangement** tab to set your custom rows/columns, place your Motorized, Follower, and Base panels, and program routines onto Buttons 1–4.
+3. **Firmware & Mobile App**: The motion engine accepts any channel 0–15, but that does not mean every channel moves out of the box. No factory preset step references Ch 4 or Ch 5, and `config.h` names only Ch 0–3. The firmware supports all 16 channels — making Ch 4/Ch 5 move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` (`storage_get_default_routine`) and reflashing; the motion engine already validates channels against `TOTAL_SERVO_CHANNELS` (16), so no motion-code change is needed. Which steps Ch 4/Ch 5 fire in is a firmware decision — these docs do not invent it. The app cannot do this today: it has no Arrangement tab (its screens are Control, Sequencer, Calibrate, and Diagnostics), and the Sequencer offers only the four named flaps (Ch 0–3). So the standard build's Ch 4/Ch 5 panels are installed and wired but do not move under any factory preset or app-built routine today. The same applies to any custom grid using channels beyond Ch 0–3.
 
 ## Power sizing
 
@@ -32,8 +35,8 @@ One supply spec for every build — regulated **5 V DC**:
 
 | Build | Supply |
 |---|---|
-| Standard 3 × 2 (2 servos) | **5 V, 5 A** (`3 A` marginal) |
-| 3 × 4 expansion (6 servos) | **5 V, 10 A** |
+| Standard 3 × 4 (6 servos) | **5 V, 10 A** |
+| Smaller 3 × 2 variant (2 servos) | **5 V, 5 A** (`3 A` marginal) |
 | Custom grids, 6+ servos | **5 V, 10 A** |
 
 Firmware runs at most **2 motors per step** (`MAX_MOTORS_PER_STEP 2` in `firmware/main/config.h`), so no stock-firmware build ever runs 4+ servos simultaneously — size the supply by servo count, not by simultaneous motion.

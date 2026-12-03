@@ -31,7 +31,7 @@ Each fold step runs the same 2000 ms, three-phase profile (`firmware/main/motion
 
 All user-configured data is stored in the ESP32-S3's **Non-Volatile Storage (NVS)** partition so your setup survives power cycles:
 
-- **4 Button routines** — the exact sequence of flap steps (channel, angle, and hold/pause delays) bound to Buttons 1–4. The factory presets are seeded into NVS on first boot: Preset 1 = 4 steps (Left → Right → Bottom → Top), Preset 2 = 5 steps (Left+Right together → Top → Left → Right → Bottom), Preset 3 = 3 steps (Left → Bottom → Top), Preset 4 = 4 steps (Left → Right → Bottom → Top). On the standard 3×2 build, steps that use Channels 2 and 3 pass silently because no servos are plugged in.
+- **4 Button routines** — the exact sequence of flap steps (channel, angle, and hold/pause delays) bound to Buttons 1–4. The factory presets are seeded into NVS on first boot: Preset 1 = 4 steps (Left → Right → Bottom → Top), Preset 2 = 5 steps (Left+Right together → Top → Left → Right → Bottom), Preset 3 = 3 steps (Left → Bottom → Top), Preset 4 = 4 steps (Left → Right → Bottom → Top). On the smaller 3×2 variant, steps that use Channels 2 and 3 pass silently because no servos are plugged in. On the standard 3×4 build all four preset channels (Channels 0–3) are populated; the two extra motorized panels (Channel 4 Left-Bottom, Channel 5 Right-Bottom) have no factory preset step, so they stay flat during every preset.
 - **Routine integrity** — every stored routine carries an IEEE 802.3 CRC32 checksum; a routine that fails its checksum falls back to the factory default.
 
 What is **not** stored: per-channel calibration offsets (the firmware has none — calibration is mechanical, see above), and panel arrangement (channel-to-flap mapping lives in the routines themselves).
@@ -44,5 +44,5 @@ If you want to customize pins, default servo pulse widths, or debug over serial:
 - **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">
-You rarely need to edit C code to change folding behavior — use the mobile app's **Arrangement** and **Sequencer** tabs over BLE to remap channels and update button routines live.
+You rarely need to edit C code to change folding behavior — use the mobile app's **Sequencer** tab over BLE to update button routines live. The Sequencer picker offers only Channels 0–3, and the app has no Arrangement tab, so Channels 4 and 5 cannot be assigned or programmed from the app — they have no jog slider either (the Calibrate screen shows only Ch 0–3); they go to 0° on power-on, when the firmware homes all 16 channels, and stay flat under every preset and app-built routine.
 </Aside>

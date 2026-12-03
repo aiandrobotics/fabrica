@@ -12,9 +12,9 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import StepFlow from '@components/StepFlow.astro';
 
-**Fabrica** is an open-source cloth folding robot. A modular grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. The standard build in this guide is the **3 × 2 starter grid — 2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners** — which folds the sides of a T-shirt; you finish the hem by hand. Every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**, so you can later expand to the **3 × 4 grid (6 motorized panels)** or any custom layout — see [Custom Grid & Module Configurations](./reference/expansion/) — and program each of the **4 physical buttons** with its own folding routine (or trigger them from the app).
+**Fabrica** is an open-source cloth folding robot. A modular grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. The standard build in this guide is the **3 × 4 grid — 6 motorized + 4 follower + 2 base modules, 6 servos, 17 joiners (680 × 910 mm)**. The factory B1 routine (Left→Right→Bottom→Top, Ch0–3) folds the top sides, the hem, and the collar — but the two bottom side panels stay flat, because no factory preset drives Ch4/Ch5. The smaller **3 × 2 starter grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm)** is the compact variant. Every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**. The grid is parametric — build the **3 × 4 grid**, the **3 × 2 starter grid**, or any rows × columns arrangement you like (see [Custom Grid & Module Configurations](./reference/expansion/)) — and program each of the **4 physical buttons** with its own folding routine (or trigger them from the app).
 
-<Img src="cad/3d-overview.png" caption="Fabrica 3 × 4 modular grid (6 motorized panels, 4 follower panels, 2 base panels, and Interface & Control) — the expansion layout. The standard build in this guide is the smaller 3 × 2 starter grid." />
+<Img src="cad/3d-overview.png" caption="Fabrica 3 × 4 modular grid (6 motorized panels, 4 follower panels, 2 base panels, and Interface & Control) — the standard layout. The smaller 3 × 2 starter grid is the compact variant." />
 
 ## Build steps
 
@@ -48,10 +48,10 @@ import StepFlow from '@components/StepFlow.astro';
 | | |
 |---|---|
 | **Skills Learned** | Soldering & power electronics, I²C & servo wiring, 3D printing & mechanical assembly, embedded C / FreeRTOS (ESP-IDF), Bluetooth LE (GATT), and Flutter mobile app setup |
-| **Cost** | DIY parts \$80–\$150+; kits \$97 / \$107 / \$227 (shipping included, US) |
+| **Cost** | DIY parts \$80–\$150+; kit prices — see [Store, Kits & Support](./reference/store-and-support/) (3×4 kit prices to be confirmed) |
 | **3D Printed Parts** | Pre-3D-printed kit, print service, or DIY (`256 mm` / `180 mm` bed) |
 | **Build Time** | 4–6 h electronics & assembly (plus ~2–4 days if 3D printing yourself) |
-| **Power** | `5 V DC`, `5 A` regulated external supply (`3 A` marginal; `10 A` for 6+ servos) |
+| **Power** | `5 V DC`, `10 A` regulated external supply (`5 A` for the 3×2 starter variant) |
 | **Controller** | ESP32-S3-DevKitC-1, PCA9685 (up to 16 servos), ESP-IDF firmware |
 | **Control** | 4 programmable physical buttons + Bluetooth LE mobile app |
 | **License** | MIT — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |

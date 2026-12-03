@@ -32,7 +32,7 @@ Fabrica is an **experimental DIY robotics project** — it is not a certified co
 
 ### Power supply & wiring safety
 - **Disconnect power** before making or changing any wiring connections.
-- **Never power servos from the ESP32-S3:** Servo power must come strictly from the external **5 V, 5 A** supply (3 A is marginal — servos can brown out mid-fold) via the [Power Board](../../electronics/power-board/).
+- **Never power servos from the ESP32-S3:** Servo power must come strictly from the external **5 V, 10 A** supply (5 A is undersized for the six-servo standard — servos can brown out mid-fold) via the [Power Board](../../electronics/power-board/).
 - **Check polarity with a multimeter** before connecting the power input. Power-in is an **XT30 or JST-VH connector** — this build does **not** use a barrel jack: barrel jacks can vibrate loose and risk a centre-negative connection. Reversed polarity can permanently destroy the ESP32-S3 and PCA9685.
 - **Use a certified supply:** Choose a UL/CE-listed regulated 5 V supply with overcurrent and short-circuit protection.
 - **Common ground & wire gauge:** Keep a shared ground across the power board, PCA9685, and ESP32-S3. Use **16–18 AWG** wire for the 5 V servo power bus and **22–24 AWG** for signal lines.

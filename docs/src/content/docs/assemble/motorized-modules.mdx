@@ -1,13 +1,13 @@
 ---
-title: Motorized Modules (Left & Right)
-description: Assemble the Left and Right motorized modules with zeroed MG996R servos, adapters, flaps, and covers.
+title: Motorized Modules (Ch 0–5)
+description: Assemble the six motorized modules with zeroed MG996R servos, adapters, flaps, and covers.
 sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Build the **Left Motorized Module** first — its servo plugs into **PCA9685 Channel 0 (Ch 0)** — then repeat identically for the **Right** module (**Ch 1**).
+Build the **top-left Motorized Module** first — its servo plugs into **PCA9685 Channel 0 (Ch 0)** — then repeat identically for the other five: **Ch 1** (top-right), **Ch 3** (top-center), **Ch 2** (bottom-center), **Ch 4** (bottom-left), and **Ch 5** (bottom-right). Each module is the same assembly; only its channel and its position on the grid differ. See the layout in [Base & Full Grid](../base-and-grid/).
 
 <Aside type="danger" title="Stop — are your servos zeroed at 0°?">
 Flash the firmware and command every servo to **`0°`** *before* bolting on its horn and flap, otherwise the flap can hit its stop and strip gears. If you haven't zeroed them yet, run [Bench Test & Zeroing](../../firmware/bench-test/) first.
@@ -25,7 +25,7 @@ Flash the firmware and command every servo to **`0°`** *before* bolting on its 
 ## 2. Mount the MG996R servo into the frame
 
 1. Drop **4 × M3 hex nuts** into the 4 front captive hex pockets on the `motorized_frame` servo bay.
-2. Slide the **zeroed MG996R servo** (with adapter attached, **Ch 0** for this Left module) into the rear slide-in bay so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
+2. Slide the **zeroed MG996R servo** (with adapter attached, **Ch 0** for this top-left module) into the rear slide-in bay so its mounting ears seat against the front mounting towers and the **square peg points toward the hinge cradle**.
 3. Route the servo cable out through the rear/side wire channel.
 4. Insert **4 × M3 × 16 mm socket-head screws** from the rear through the servo ears into the captive M3 nuts and snug them down evenly.
 
@@ -52,6 +52,17 @@ Check each of these **without pushing the flap by hand** — back-driving the se
 - The servo cover tongues have clicked and the servo cable runs cleanly out through the wire channel.
 - If the flap sits crooked at 0°, the horn is one spline tooth off — go back to Step 1, rotate one tooth (14.4°), and re-seat. If anything binds or the flap won't sit flat, do not power it on — re-check the adapter seating and pivot pin first.
 
-## 6. Repeat for the Right motorized module
+## 6. Repeat for the other five motorized modules
 
-Repeat Steps 1–5 using another set of motorized parts and the **`CH 1 — ZEROED`** servo (zeroed per the [zeroing procedure](../../firmware/bench-test/)).
+Repeat Steps 1–5 for each remaining module, using the **`ZEROED`** servo labelled for its channel (zeroed per the [zeroing procedure](../../firmware/bench-test/)):
+
+| Channel | Position on the grid |
+|---|---|
+| **Ch 0** | Top-left (left wing, top pair) — built first, above |
+| **Ch 1** | Top-right (right wing, top pair) |
+| **Ch 2** | Bottom-center (center column, bottom row) |
+| **Ch 3** | Top-center (center column, top row) |
+| **Ch 4** | Bottom-left (left wing, bottom pair) |
+| **Ch 5** | Bottom-right (right wing, bottom pair) |
+
+On the smaller 3 × 2 variant, build only the **Ch 0** (left) and **Ch 1** (right) modules.

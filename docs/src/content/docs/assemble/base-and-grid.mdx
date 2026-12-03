@@ -6,24 +6,39 @@ sidebar:
 ---
 import Img from '@components/Img.astro';
 
-Now lock your **Base Modules** and assembled **folding wings** together using drop-in **`frame_joiner`** dovetail bridges (1 joiner per shared edge between adjacent modules).
+Now lock your **Base Modules** and assembled **folding wings** together using drop-in **`frame_joiner`** dovetail bridges (1 joiner per shared edge between adjacent modules). The standard 3 × 4 grid has 12 modules and 17 shared edges, so it uses **17 joiners total** — count them as you go.
 
 ## Grid dimensions
 
-Each panel is **220 × 220 mm** and modules sit **10 mm** apart, so the standard **3 × 2 grid measures 680 mm wide × 450 mm tall** (3 × 220 + 2 × 10 = 680 mm; 2 × 220 + 10 = 450 mm). Check your assembled grid against those numbers — if it is wider or taller, a joiner is seated wrong or a module is rotated. The 3 × 4 expansion (3 columns × 4 rows) measures **680 mm wide × 910 mm tall** (4 × 220 + 3 × 10 = 910 mm).
+Each panel is **220 × 220 mm** and modules sit **10 mm** apart, so the standard **3 × 4 grid measures 680 mm wide × 910 mm tall** (3 × 220 + 2 × 10 = 680 mm; 4 × 220 + 3 × 10 = 910 mm). Check your assembled grid against those numbers — if it is wider or taller, a joiner is seated wrong or a module is rotated. The smaller 3 × 2 variant (3 columns × 2 rows) measures **680 mm wide × 450 mm tall** (2 × 220 + 10 = 450 mm) and uses 7 joiners.
 
 <Img src="cad/base-module.png" caption="Base module with reinforced dovetail bosses, wire conduits, and corner countersunk holes." />
 
 ## 1. Prepare the center Base Modules
 
-The standard 3 × 2 grid uses **2 × `base_module`** panels in the center.
+The standard 3 × 4 grid uses **2 × `base_module`** panels in the middle of the center column (rows 2 and 3, between the Top motorized module Ch 3 and the Bottom motorized module Ch 2).
 
 1. Lay your 2 center `base_module` panels end-to-end with the **10 mm** alignment gap between adjacent modules.
 2. Drop **1 × `frame_joiner`** into the centre seam so the base modules lock flush.
 
 ## 2. Join the folding wings to the base
 
-Drop **`frame_joiner`** bridges into every dovetail pocket between the center base modules and your left/right wing modules. The standard 3 × 2 layout uses **7 joiners total** — count them as you go:
+Drop **`frame_joiner`** bridges into every dovetail pocket between adjacent modules. The standard 3 × 4 layout uses **17 joiners total** — 8 between columns (2 per row) and 9 between rows (3 per column) — count them as you go:
+
+```
+[ Left Mot Ch0 ] ──(joiner)── [ Center Top Mot Ch3 ] ──(joiner)── [ Right Mot Ch1 ]
+       │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
+[ Left Foll Ch0 ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Foll Ch1 ]
+       │ (joiner)                     │ (joiner)                        │ (joiner)
+[ Left Mot Ch4 ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Mot Ch5 ]
+       │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
+[ Left Foll Ch4 ] ──(joiner)── [ Center Bot Mot Ch2 ] ──(joiner)── [ Right Foll Ch5 ]
+```
+
+- All joiners drop in from the **top** and stop flush with the deck.
+- If a joiner is snug, tap gently with a **rubber mallet** over a scrap piece of wood — never hammer bare PLA.
+
+Smaller 3 × 2 variant — 7 joiners total:
 
 ```
 [ Left Motorized ] ──(joiner)── [ Center Top Base ] ──(joiner)── [ Right Motorized ]
@@ -31,7 +46,4 @@ Drop **`frame_joiner`** bridges into every dovetail pocket between the center ba
 [ Left Follower  ] ──(joiner)── [ Center Bot Base ] ──(joiner)── [ Right Follower  ]
 ```
 
-- All joiners drop in from the **top** and stop flush with the deck.
-- If a joiner is snug, tap gently with a **rubber mallet** over a scrap piece of wood — never hammer bare PLA.
-
-<Img src="photos/assemble/grid-joined-top.jpg" caption="3 × 2 grid locked with frame joiners, top view (rendered from the CAD model)." />
+<Img src="photos/assemble/grid-joined-top.jpg" caption="3 × 4 grid locked with frame joiners, top view (rendered from the CAD model)." />

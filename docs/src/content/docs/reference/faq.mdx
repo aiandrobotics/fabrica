@@ -11,10 +11,10 @@ sidebar:
 No. You can 3D-print the parts yourself, order them from a local or online 3D printing service using our free `.stl` / `.step` files, or buy pre-printed parts and kits from the [AIR Robotics Store](/store/).
 
 **How long does a full build take?**
-Printing all 24 parts for the 3 × 2 starter build takes roughly **2–3 days** of printer time (mostly unattended). Soldering, flashing firmware, mechanical assembly, and calibration take about **4–6 hours** of hands-on work.
+Printing all 67 parts for the standard 3 × 4 build takes several days of printer time (mostly unattended). The smaller 3 × 2 variant (29 parts) takes roughly **2–3 days**. Soldering, flashing firmware, mechanical assembly, and calibration take about **4–6 hours** of hands-on work.
 
 **What garments can Fabrica fold?**
-The 3 × 2 starter build folds T-shirts, polo shirts, tank tops, and light sweaters cleanly. Expanding to a **3 × 4** or custom grid handles larger shirts, hoodies, pants, and towels.
+The standard 3 × 4 build folds T-shirts, polo shirts, tank tops, and light sweaters cleanly — top sides, hem, and collar — with the bottom side panels finished by hand (see [Folding Sequences](../../use/folding-sequences/)). The smaller 3 × 2 variant folds the sides only, with the hem finished by hand. Expanding to a custom grid handles larger shirts, hoodies, pants, and towels.
 
 ## Technical & Hardware
 
@@ -24,8 +24,8 @@ The PCA9685 generates rock-steady 50 Hz hardware PWM for up to **16 servos** ove
 **Can I use SG90 or smaller micro-servos instead of MG996R?**
 No — micro-servos lack the torque and metal gears needed to lift 220 mm flaps and fabric reliably. Stick with **MG996R** (or equivalent standard-size `~10 kg·cm` metal-gear 180° servos).
 
-**Why is a 5 V, 5 A power supply required?**
-MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold. Use one regulated **5 V, 5 A** supply for the standard 2-servo build (`3 A` is marginal; `10 A` for 6+ servos). Firmware runs at most 2 motors per step, so you never need more than 10 A with stock firmware.
+**Why is a 5 V, 10 A power supply required?**
+MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB charger will brown out and reset the ESP32-S3 mid-fold. Use one regulated **5 V, 10 A** supply for the standard 6-servo build (`5 V, 5 A` for the smaller 2-servo 3 × 2 variant; `3 A` is marginal). Firmware runs at most 2 motors per step, so you never need more than 10 A with stock firmware.
 
 ## Usage & App
 
@@ -33,12 +33,15 @@ MG996R servos draw `1.5–2.5 A` each under load or stall. A weak 1–2 A USB ch
 Yes. Once you save routines in the AIR Robotics app, they are stored in the ESP32-S3's flash memory (NVS) and run offline at the press of any of the **4 physical buttons**.
 
 **Can I change the grid size later?**
-Yes. Every module snaps together with dovetail joiners. Print additional motorized or follower modules, plug new servos into open PCA9685 channels, and update your layout in the app's **Arrangement** tab.
+Yes. Every module snaps together with dovetail joiners. Print additional motorized or follower modules and plug new servos into open PCA9685 channels. Note the app has no Arrangement tab and its Sequencer offers only Ch 0–3, so panels on Ch 4 or above do not move under factory presets or app-built routines until firmware presets are updated — see [Custom Grid & Module Configurations](../expansion/).
+
+**Why don't the bottom-left and bottom-right panels move?**
+On the standard 3 × 4 build the Ch 4/Ch 5 pairs are installed and wired, but no factory preset step references them and the app's Sequencer offers only Ch 0–3, so they stay flat through every preset and app-built routine. That is expected, not a fault — finish those panels by hand. The firmware supports all 16 channels, so making them move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` and reflashing.
 
 ## Common Issues
 
 **A servo twitches or resets the board when a flap moves.**
-Check your 5 V power supply rating (regulated **5 V, 5 A**) and verify the `1000 µF` capacitors on the power distribution board are soldered with correct polarity.
+Check your 5 V power supply rating (regulated **5 V, 10 A** for the standard build; **5 V, 5 A** for the 3 × 2 variant) and verify the `1000 µF` capacitors on the power distribution board are soldered with correct polarity.
 
 **A flap hits the frame or stops short of 165°.**
 The servo horn was likely mounted before bench-zeroing to `0°`. Detach the horn, run bench-zero in firmware/calibration, and re-seat the horn with the flap resting flat.
@@ -50,10 +53,10 @@ Make sure Bluetooth and Location/Nearby Devices permissions are enabled on your 
 The PCA9685 servo rail (`V+`) is powered separately from the ESP32 logic rail. Check the 5 V supply is on and connected to the power board, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal — then check the `1000 µF` capacitor at the PCA9685 `V+` terminal is soldered with correct polarity. See [Troubleshooting](../troubleshooting/).
 
 **A servo doesn't move at all.**
-Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` Left, `Ch 1` Right). A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
+Check the PCA9685 power LED first (above), then confirm `OE` is tied to `GND`, the servo plug is the right way round (`GND`/`V+`/signal — see the servo wiring page), and the servo is plugged into the channel the preset uses (`Ch 0` top-left, `Ch 1` top-right, `Ch 2` bottom-center, `Ch 3` top-center). A bottom-left (`Ch 4`) or bottom-right (`Ch 5`) servo that never moves under a factory preset or app-built routine is expected — no preset step references Ch 4/Ch 5. A servo that hums but doesn't turn may be stalled against a jammed flap — power off and check the flap swings freely.
 
 **The ESP32 reboots mid-fold.**
-This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor (see the power board page), and the supply must be a regulated **5 V, 5 A** unit. Never power the servos from the ESP32's `5V` or `3V3` pins.
+This is a brown-out: the servos are dragging the logic rail down. The fix is the power design, not just a bigger supply — the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor (see the power board page), and the supply must be a regulated **5 V, 10 A** unit (**5 V, 5 A** for the 3 × 2 variant). Never power the servos from the ESP32's `5V` or `3V3` pins.
 
 **A flap slams hard at 0° or 165°.**
 A hard slam at the ends of travel usually means hinge binding or the servo horn seated one tooth off (one MG996R spline tooth is 14.4°). Power off, check the flap swings freely by hand through its range, then re-zero the servo and re-seat the horn. Note the firmware's soft landing only ramps the last 30°→0° of the return (500 ms); it cannot fix a mechanically binding hinge.

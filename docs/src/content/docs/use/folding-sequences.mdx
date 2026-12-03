@@ -9,35 +9,37 @@ import { Aside } from '@astrojs/starlight/components';
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
 
 <Aside type="caution" title="What the standard build can and cannot fold">
-On the standard 3 × 2 build, Fabrica folds the **sides** of a garment — the left and right flaps. **You finish the hem fold by hand**: there is no bottom flap on this build, so no preset produces a finished retail-style rectangle on its own. The bottom fold needs the 3 × 4 expansion (Bottom flap, Ch 2). Every sequence below notes which of its steps actually move on the standard build.
+On the standard 3 × 4 build, Fabrica folds the **top-half sides** of a garment (top-left and top-right pairs), then the **hem** (bottom-center flap, Ch 2) and the **collar** (top-center flap, Ch 3). The **bottom side panels (Ch 4/Ch 5 pairs) stay flat** through every factory preset — no preset step references them — so **you finish those two panels by hand**. No preset produces a fully finished rectangle on its own yet. On the smaller 3 × 2 variant, Fabrica folds only the sides, and you finish the hem fold by hand as well. Every sequence below notes which of its steps actually move on the standard build.
 </Aside>
 
 ## What fits on the grid
 
-The standard grid is **680 mm wide × 450 mm tall**. A garment fits if, laid flat, it sits inside that rectangle with its sleeves on the side flaps and its body centred on the two base modules. If a garment is wider than 680 mm or taller than 450 mm laid flat, fold or roll the excess in by hand first — anything overhanging the outer edge of a flap will catch on the frame instead of folding. Each side flap is 220 mm wide, so a sleeve spread flat must fit inside 220 mm of flap width.
+The standard grid is **680 mm wide × 910 mm tall**. A garment fits if, laid flat, it sits inside that rectangle with its sleeves on the top side flaps and its body centred on the center column. If a garment is wider than 680 mm or taller than 910 mm laid flat, fold or roll the excess in by hand first — anything overhanging the outer edge of a flap will catch on the frame instead of folding. Each side flap is 220 mm wide, so a sleeve spread flat must fit inside 220 mm of flap width. (Smaller 3 × 2 variant: 680 × 450 mm.)
 
 ## Recommended garment sequences
 
-Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms out, 600 ms back to 30°, 500 ms ramp to 0°). Steps that name Ch 2 or Ch 3 are silent on the standard build.
+Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms out, 600 ms back to 30°, 500 ms ramp to 0°). The Ch 4/Ch 5 pairs stay flat through every factory preset on the standard build.
 
-### 1 · Short-sleeve T-shirt (3 × 2 or 3 × 4) — Button 1, 4 steps
+### 1 · Short-sleeve T-shirt (standard 3 × 4) — Button 1, 4 steps
 
-1. **Center & smooth:** Lay the T-shirt face-down, collar toward the top edge of the grid, hem toward the bottom edge, with sleeves spread flat onto the left and right flaps.
+1. **Center & smooth:** Lay the T-shirt face-down, collar toward the top edge of the grid, hem toward the bottom edge, with sleeves spread flat onto the top-left and top-right flaps.
 2. **Left fold (`0° → 165° → 0°`):** Folds the left sleeve and side edge inward over the center spine.
 3. **Right fold (`0° → 165° → 0°`):** Folds the right sleeve and side edge inward to match.
-4. **Bottom fold *(3 × 4 only — silent on the standard build)*:** Folds the hem up. On the standard build, do this step by hand after the robot finishes.
-5. **Top fold *(3 × 4 only — silent on the standard build)*:** Folds the collar down to finish a neat retail-style rectangle.
+4. **Bottom fold *(3 × 2 variant: silent — do this step by hand)*:** Folds the hem up.
+5. **Top fold *(3 × 2 variant: silent — do this step by hand)*:** Folds the collar down.
+6. **Bottom side panels (by hand, standard build too):** Fold the bottom-left and bottom-right side panels in by hand — the Ch 4/Ch 5 pairs stay flat through the whole preset.
 
 ### 2 · Long-sleeve shirt or polo — Button 2, 5 steps
 - Lay sleeves straight out across the outer flaps (or angled slightly downward so cuffs stay inside the 220 mm panel width).
-- The preset runs: **Left+Right together → Top *(silent)* → Left → Right → Bottom *(silent)***. On the standard build, 3 of the 5 steps move: the parallel sleeve fold, then the left body fold, then the right body fold.
+- The preset runs: **Left+Right together → Top → Left → Right → Bottom**. On the standard build, all 5 steps move. On the 3 × 2 variant, Top and Bottom are silent, so 3 of the 5 steps move: the parallel sleeve fold, then the left body fold, then the right body fold.
+- On either build, the Ch 4/Ch 5 bottom side panels stay flat — finish them by hand.
 - For heavier cotton, smooth the cuffs flat and make sure they lie fully on the flaps before you start — a cuff hanging off the flap edge will not crease cleanly.
 
 ### 3 · Pants & shorts — Button 3, 3 steps
-- Fold pants in half lengthwise by hand first if needed, lay along the center + one side flap, and trigger the Button 3 routine: **Left → Bottom *(silent)* → Top *(silent)***. On the standard build only the Left step moves, so this preset is mostly a single-side fold — finish the hem by hand.
+- Fold pants in half lengthwise by hand first if needed, lay along the center + one side flap, and trigger the Button 3 routine: **Left → Bottom → Top**. On the standard build all three steps move. On the 3 × 2 variant only the Left step moves, so this preset is mostly a single-side fold — finish the hem by hand.
 
 ### 4 · Towels & linens — Button 4, 4 steps
-- Center the towel across the board and run the Button 4 routine: **Left → Right → Bottom *(silent)* → Top *(silent)***. On the standard build you get a Left → Right half-fold (great for bath towels or pillowcases); fold the remaining half by hand if you want quarters.
+- Center the towel across the board and run the Button 4 routine: **Left → Right → Bottom → Top**. On the standard build all four steps move (Left → Right half-fold, then hem, then collar); fold the bottom side panels by hand to finish. On the 3 × 2 variant only Left → Right move — you get a Left → Right half-fold (great for bath towels or pillowcases); fold the remaining half by hand if you want quarters.
 
 ## Creating & saving custom sequences
 
@@ -47,6 +49,8 @@ You can program each of the **4 physical buttons** independently from the AIR Ro
 2. Tap **ADD MOTION STEP (n/16)**. In the **Add Motion Step** dialog, pick the flap from the **Primary Flap** dropdown; to move two flaps at once, tick **Simultaneous Dual Motion** and pick the second flap from the **Secondary Flap** dropdown. Tap **ADD**. Repeat for up to 16 steps.
 3. Tap **PREVIEW ON ROBOT** to test the sequence live on the physical robot with a garment on the board, without overwriting anything yet.
 4. Tap **SAVE TO BUTTON**, choose **Button 1, 2, 3, or 4** in the **Program Hardware Preset Button** dialog, and tap **COMMIT TO FLASH** — the routine is written to flash (NVS) for instant offline use without your phone.
+
+The Sequencer offers only the four named flaps (**Ch 0–3**) — no step can move the Ch 4/Ch 5 pairs; see [Pair & Control](../../app/pair-and-control/).
 
 There are no per-step speed, angle, or pause settings in the current app — every step uses the firmware's fixed timing (900 ms out to 165°, 600 ms back to 30°, 500 ms ramp to 0°). So if a heavy garment doesn't crease fully, the fix is preparation, not a setting: smooth the fabric flat, keep sleeves and hems inside the flap edges, and run the routine a second time or finish the fold by hand.
 

@@ -14,7 +14,7 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | PCA9685 power LED dark / servos have no power | No power on the servo `V+` rail (supply off, blown fuse, loose terminal) | Check the 5 V supply is on, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal; check the `1000 µF` cap at the `V+` terminal |
-| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V, 5 A** supply; the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
+| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V, 10 A** supply (**5 V, 5 A** for the smaller 3 × 2 variant); the ESP32 logic rail must be diode-isolated from the servo rail with its own `1000 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
 | Servos don't move at all | `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped | Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC` |
 | Status LED stays off | LED reversed or missing `GND` | Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND` |
 | 5 rapid LED flashes | E-Stop latched | Tap any button or send BLE `0x02` |
@@ -46,13 +46,14 @@ Use the categories below to isolate and fix issues quickly. For common general q
 | `idf.py flash` fails to connect | Charge-only USB-C cable, wrong port, or `dialout` permission | Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` |
 | No serial port appears when plugging in the ESP32 | Charge-only cable, driver missing, or wrong port | Try a known data USB-C cable on the **UART** port; install the CP210x USB-to-UART driver for your OS; check the port shows up (`ls /dev/ttyUSB*` on Linux, Device Manager → Ports on Windows) |
 | Saved button routine disappears | Power cut before NVS commit or wrong button slot | Re-save routine in the app's **Sequencer** tab and wait for confirmation |
+| Bottom-left / bottom-right flaps (Ch 4/Ch 5) never move | Expected behaviour, not a fault — no factory preset step references Ch 4/Ch 5, and the app's Sequencer offers only Ch 0–3 | Finish those panels by hand; to make them move, add Ch 4/Ch 5 steps to the presets in `firmware/main/storage.c` and reflash (the firmware already supports all 16 channels) |
 
 ## 5 · Performance & folding quality
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Garment slides off flap | Slick fabric or snap too fast | Slow fold speed in **Sequencer** or add thin silicone grip strips on flaps |
-| Heavy hoodies don't crease | Hold time at `165°` too brief | Increase pause at `165°` by `150–250 ms` so thick fabric settles |
+| Garment slides off flap | Slick fabric or snap too fast | Add thin silicone grip strips on flaps (the Sequencer has no speed setting) |
+| Heavy hoodies don't crease | Hold time at `165°` too brief | The firmware returns from `165°` immediately and the app has no pause setting — press the crease by hand after the fold |
 
 ## 6 · Quick diagnostic checklist
 

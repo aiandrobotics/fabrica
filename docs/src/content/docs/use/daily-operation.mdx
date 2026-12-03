@@ -6,14 +6,16 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="caution" title="On the standard 3 × 2 build, half of every preset does nothing — and that is normal">
-The factory presets were written for a 4-flap robot, but the standard build only has **2 flaps** (Left on Ch 0, Right on Ch 1). Every preset step that names the **Bottom flap (Ch 2)** or the **Top flap (Ch 3)** has no servo attached, so it **passes silently** — the robot pauses briefly with nothing moving, then carries on. **Button 1**, for example, is 4 steps but only the first two (Left, Right) move anything on your build. Do not press buttons again or power-cycle the robot during those pauses; it is not stalled. If you want presets that only use your two flaps, program custom 2-flap routines in the app's Sequencer — see [Pair & Control](../../app/pair-and-control/).
+<Aside type="caution" title="On the standard 3 × 4 build, every preset step moves — but Ch 4/Ch 5 never do">
+The factory presets were written for the four named flaps, and the standard build has servos on all four: **Left (Ch 0), Right (Ch 1), Bottom (Ch 2), Top (Ch 3)**. The bottom-left (**Ch 4**) and bottom-right (**Ch 5**) pairs never move under a factory preset — no preset step references them, and the app's Sequencer cannot add steps for them either. That is expected, not a fault — finish those panels by hand.
+
+On the smaller 3 × 2 variant, only the Left and Right steps move; every step naming the **Bottom flap (Ch 2)** or the **Top flap (Ch 3)** has no servo attached, so it **passes silently** — the robot pauses briefly with nothing moving, then carries on. **Button 1**, for example, is 4 steps but only the first two (Left, Right) move anything on the variant build. Do not press buttons again or power-cycle the robot during those pauses; it is not stalled.
 </Aside>
 
 ## Two ways to operate Fabrica
 
 ### Option A · Using the physical keys (no phone needed)
-1. Lay your garment flat and centered on the **3 × 2 grid**.
+1. Lay your garment flat and centered on the **3 × 4 grid** (680 × 910 mm).
 2. Short-tap (**< 500 ms**) **Button 1, 2, 3, or 4** on the front control panel to run its programmed folding routine.
 3. The Status LED stays **Solid ON** while folding and returns to a **Soft Heartbeat** when finished.
 4. Need to stop immediately? Tap **any button** during motion for an under-50 ms **Emergency Stop**, then tap any button once more to clear it.
@@ -25,14 +27,14 @@ The factory presets were written for a 4-flap robot, but the standard build only
 
 ## Factory default presets
 
-The table below is the firmware truth — it matches the factory routines stored in the robot's flash. Steps marked *(silent on the standard build)* name Ch 2 or Ch 3, which have no servos attached on the 3 × 2 build.
+The table below is the firmware truth — it matches the factory routines stored in the robot's flash. On the standard 3 × 4 build every step below moves a flap; the bottom-left (Ch 4) and bottom-right (Ch 5) pairs stay flat through all four presets. Steps marked *(silent on the 3 × 2 variant)* name Ch 2 or Ch 3, which have no servos attached on the smaller variant build.
 
 | Button | Garment | Steps | Sequence |
 |---|---|---|---|
-| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`, *silent on the standard build*) → Top (`Ch 3`, *silent on the standard build*) |
-| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`, *silent*) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent*) |
-| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`, *silent*) → Top (`Ch 3`, *silent*) |
-| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent*) → Top (`Ch 3`, *silent*) |
+| **Button 1** | Adult T-Shirt | 4 | Left flap (`Ch 0`) → Right flap (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
+| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`, *silent on the 3 × 2 variant*) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) |
+| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
+| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`, *silent on the 3 × 2 variant*) → Top (`Ch 3`, *silent on the 3 × 2 variant*) |
 
 ## Physical button gestures
 
@@ -60,7 +62,7 @@ The table below is the firmware truth — it matches the factory routines stored
 
 ## If something goes wrong
 
-- **A flap doesn't move when you tap a button:** first check whether the step you are on is a silent one — any preset step naming Ch 2 (Bottom) or Ch 3 (Top) does nothing on the standard build (see the preset table above). If a Left/Right step doesn't move, check the servo plug is seated on the right PCA9685 channel (Ch 0 Left, Ch 1 Right) and the 5 V supply is plugged in — see [Troubleshooting](../../reference/troubleshooting/).
+- **A flap doesn't move when you tap a button:** first check whether the step you are on names Ch 4 or Ch 5 — those pairs never move under any factory preset or app-built routine on the standard build; that is expected, not a fault (see the preset table above). On the 3 × 2 variant, any step naming Ch 2 (Bottom) or Ch 3 (Top) is likewise silent. If a Left/Right/Bottom/Top step doesn't move on the standard build, check the servo plug is seated on the right PCA9685 channel (Ch 0 top-left, Ch 1 top-right, Ch 2 bottom-center, Ch 3 top-center) and the 5 V supply is plugged in — see [Troubleshooting](../../reference/troubleshooting/).
 - **Status LED flashes 3 times:** input error — the button's preset is empty or the command was invalid. Check the preset is saved (or restore factory presets) — see [Troubleshooting](../../reference/troubleshooting/).
 - **Status LED flashes 5 times:** Emergency Stop is latched. Tap any button once to clear it and return to Idle — see [Troubleshooting](../../reference/troubleshooting/).
-- **The robot pauses mid-routine with nothing moving:** almost always a silent Ch 2/Ch 3 step. Wait — the routine continues on its own. Do not tap buttons or power-cycle during the pause.
+- **The robot pauses mid-routine with nothing moving:** on the 3 × 2 variant this is almost always a silent Ch 2/Ch 3 step. Wait — the routine continues on its own. Do not tap buttons or power-cycle during the pause.

@@ -13,9 +13,9 @@ Fabrica is designed to be modified — from panel count and printer bed size to 
 The PCA9685 PWM driver supports **16 independent servo channels (`0–15`)**, and every frame uses the same dovetail joiner profile:
 
 1. **Print or source extra modules** — add motorized modules for independent bottom/top folds, or follower modules to extend length.
-2. **Plug into open PCA9685 headers** — connect new MG996R servos to the free channels for your build: on the standard 3 × 2 build, channels `2–15` are free (`Ch 2` = Bottom, `Ch 3` = Top, `Ch 4–5` = the 3 × 4 expansion's extra motorized panels); on the 3 × 4 build, channels `6–15` are free. See the channel map on [Custom Grid & Module Configurations](../expansion/).
-3. **Upgrade the 5 V supply if needed** — see the power-sizing table on [Custom Grid & Module Configurations](../expansion/) (`5 V, 5 A` for the standard 2-servo build; `5 V, 10 A` for 6+ servos).
-4. **Update your layout in the app** — open the **Arrangement** tab and map each new panel to its PCA9685 channel.
+2. **Plug into open PCA9685 headers** — connect new MG996R servos to the free channels for your build: on the standard 3 × 4 build, channels `6–15` are free; on the smaller 3 × 2 variant, channels `2–15` are free (`Ch 2` = Bottom, `Ch 3` = Top, `Ch 4–5` = the standard build's lower motorized pairs). See the channel map on [Custom Grid & Module Configurations](../expansion/).
+3. **Upgrade the 5 V supply if needed** — see the power-sizing table on [Custom Grid & Module Configurations](../expansion/) (`5 V, 10 A` for the standard 6-servo build; `5 V, 5 A` for the 2-servo 3 × 2 variant).
+4. **Update your routines** — the app has no Arrangement tab (its screens are Control, Sequencer, Calibrate, and Diagnostics), and the Sequencer offers only the four named flaps (Ch 0–3). Panels on Ch 4 or above do not move under factory presets or app-built routines; the firmware supports all 16 channels, so making them move means adding steps that reference those channels to the factory presets in `firmware/main/storage.c` and reflashing. See [Custom Grid & Module Configurations](../expansion/).
 
 See [Custom Grid & Module Configurations](../expansion/) for tested layout examples.
 

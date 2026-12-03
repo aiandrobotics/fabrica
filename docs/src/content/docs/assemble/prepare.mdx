@@ -9,32 +9,33 @@ import Img from '@components/Img.astro';
 
 In this section, you combine your **sub-assembled modules**, **wired electronics**, and **servo cables** into the finished Fabrica folding table.
 
-This guide builds the **standard 3 × 2 starter grid**: 2 motorized modules + 2 follower modules + 2 base modules, driven by **2 servos** (Ch 0 Left, Ch 1 Right) and locked together with **7 frame joiners**. The 3 × 4 grid with 6 motorized panels is a documented expansion, not the standard build — see [Custom Grid & Module Configurations](../../reference/expansion/).
+This guide builds the **standard 3 × 4 grid**: 6 motorized modules + 4 follower modules + 2 base modules, driven by **6 servos** (Ch 0–5) and locked together with **17 frame joiners**. The finished board measures **680 × 910 mm**. The 3 × 2 grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm) is the smaller starter variant — the same procedure applies with fewer modules; see [Custom Grid & Module Configurations](../../reference/expansion/).
 
 <Aside type="danger" title="Zero servos before mechanical assembly">
 Flash the firmware and command every servo to **`0°`** *before* bolting on its horn, adapter, or flap. Mounting a horn at an arbitrary angle can slam the flap into its mechanical stop and strip the gears. See the zeroing procedure in [Bench Test & Zeroing](../../firmware/bench-test/) if you haven't done this yet.
 </Aside>
 
-<Img src="cad/assembly-iso.png" caption="Example completed assembly: Left Wing (Motorized + Follower), Center Base, and Right Wing (Motorized + Follower)." />
+<Img src="cad/assembly-iso.png" caption="Completed 3 × 4 assembly: left wing (two motorized + follower pairs), center column (top motorized, two base modules, bottom motorized), and right wing (two motorized + follower pairs)." />
 
 ## What you need on the table
 
-- **Sub-assembled [Motorized Modules](../../print/motorized-module/)** (1 per active folding panel, with servos zeroed to `0°` per the [zeroing procedure](../../firmware/bench-test/))
-- **Sub-assembled [Follower Modules](../../print/follower-module/)** (if your layout uses passive inline extension panels)
-- **Cleaned [Base Modules & Frame Joiners](../../print/base-module/)** (2 × `base_module` for the standard 3 × 2 grid + 7 × `frame_joiner`, 1 per shared edge)
+- **Sub-assembled [Motorized Modules](../../print/motorized-module/)** (6 — one per active folding panel, Ch 0–5, with servos zeroed to `0°` per the [zeroing procedure](../../firmware/bench-test/))
+- **Sub-assembled [Follower Modules](../../print/follower-module/)** (4 — one coupled below each of the Ch 0, Ch 1, Ch 4, and Ch 5 motorized modules)
+- **Cleaned [Base Modules & Frame Joiners](../../print/base-module/)** (2 × `base_module` for the center column + 17 × `frame_joiner`, 1 per shared edge)
 - **[Interface Module](../../print/interface-module/)** with the **wired electronics** mounted inside — a single `90 × 70 mm` perf board carrying the power circuit, `ESP32-S3`, and `PCA9685`, plus the 4 buttons and status LED wired back through one 6-pin JST-XH header. Keep `interface_panel` open for final servo wiring.
-- **Servo extension cables** (e.g. `300 mm` extensions per motorized channel) and **100 mm nylon cable ties**
+- **Servo extension cables** (e.g. `300 mm` extensions, one per motorized channel — 6 total) and **100 mm nylon cable ties**
 
 ## Final assembly sequence
 
-1. **[Motorized modules (Left & Right)](../motorized-modules/)** — verify zeroed servos, adapters, flaps, and covers are seated on every Motorized Module.
-2. **[Follower modules (Left & Right)](../follower-modules/)** — couple each Follower Module to its Motorized Module at `0°` flat using `drive_coupler` and `frame_joiner`.
-3. **[Base & full grid](../base-and-grid/)** — lock the center Base Modules and all folding wings together into one rigid board with `frame_joiner` dovetails.
-4. **[Interface enclosure](../interface-enclosure/)** — verify the single `90 × 70 mm` perf board inside `interface_case` and dock the enclosure onto the front-most `base_module` dovetail pocket.
-5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route every servo cable through the under-grid raceways to the `PCA9685`, snap `interface_panel` shut, and run the first powered test.
+1. **[Motorized modules (all six, Ch 0–5)](../motorized-modules/)** — verify zeroed servos, adapters, flaps, and covers are seated on every Motorized Module.
+2. **[Follower modules (four)](../follower-modules/)** — couple each Follower Module to its matching Motorized Module (Ch 0, Ch 1, Ch 4, Ch 5) at `0°` flat using `drive_coupler` and `frame_joiner`.
+3. **[Base & full grid](../base-and-grid/)** — lock the center column (Top motorized, 2 Base Modules, Bottom motorized) and all four folding pairs together into one rigid 680 × 910 mm board with `frame_joiner` dovetails.
+4. **[Interface enclosure](../interface-enclosure/)** — verify the single `90 × 70 mm` perf board inside `interface_case` and dock the enclosure onto the dovetail pocket at the front centre of the grid.
+5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route every servo cable (6) through the under-grid raceways to the `PCA9685`, snap `interface_panel` shut, and run the first powered test.
 
 <Aside type="tip" title="Left vs. Right rule">
 Looking from the **front** of the robot (bottom of the grid):
-- **Left wing** = hinge axis on the **outer left edge**, flaps fold **inward to the right**.
-- **Right wing** = rotated 180° on the board, hinge axis on the **outer right edge**, flaps fold **inward to the left**.
+- **Left wing** = two stacked pairs: top pair **Ch 0** (motorized above follower), bottom pair **Ch 4** (motorized above follower). Hinge axes on the **outer left edge**, flaps fold **inward to the right**.
+- **Right wing** = the same assembly rotated 180° on the board: top pair **Ch 1**, bottom pair **Ch 5**. Hinge axes on the **outer right edge**, flaps fold **inward to the left**.
+- **Center column**, top → bottom: Top motorized (**Ch 3**), base, base, Bottom motorized (**Ch 2**).
 </Aside>

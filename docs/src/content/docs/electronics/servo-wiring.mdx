@@ -8,16 +8,24 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Channel mapping
 
-The firmware and mobile app map PCA9685 PWM channels as follows:
+The firmware maps PCA9685 PWM channels as follows. The standard build is the **3×4 grid (680 × 910 mm)**: 6 motorized modules + 4 follower modules + 2 base modules, with a servo on each motorized panel — left column top→bottom is Ch 0 then Ch 4, right column top→bottom is Ch 1 then Ch 5, and the center column top→bottom is Ch 3 (Top), Base, Base, Ch 2 (Bottom).
 
-| PCA9685 Channel | Flap | Standard 3×2 build | 3×4 expansion |
-|---|---|---|---|
-| **Channel 0** | **Left Flap** | Connected | Connected |
-| **Channel 1** | **Right Flap** | Connected | Connected |
-| **Channel 2** | **Bottom Flap** | Empty — steps that use it pass silently | Connected |
-| **Channel 3** | **Top Flap** | Empty — steps that use it pass silently | Connected |
+| PCA9685 Channel | Flap | Panel position (3×4 standard) | Standard 3×4 build | Smaller 3×2 variant |
+|---|---|---|---|---|
+| **Channel 0** | **Left Flap** | Left column, top | Connected | Connected |
+| **Channel 1** | **Right Flap** | Right column, top | Connected | Connected |
+| **Channel 2** | **Bottom Flap** | Center column, bottom | Connected | Empty — steps that use it pass silently |
+| **Channel 3** | **Top Flap** | Center column, top | Connected | Empty — steps that use it pass silently |
+| **Channel 4** | **Left-Bottom Flap** | Left column, bottom | Connected | Empty — no factory preset step references it |
+| **Channel 5** | **Right-Bottom Flap** | Right column, bottom | Connected | Empty — no factory preset step references it |
 
-Buy **2 × MG996R servos for the standard 3×2 build** (Channels 0 and 1), or **6 × MG996R for the 3×4 expansion** (Channels 0–3 as mapped here, plus two more — see the expansion page for where the extra two plug in). Channels 2 and 3 are the standard firmware mapping for the Bottom and Top flaps, not a vague "4-flap expansion": the factory presets already reference them (Preset 1 runs Left → Right → Bottom → Top), so on the standard build the Bottom/Top steps simply do nothing because no servo is plugged in.
+Buy **6 × MG996R servos for the standard 3×4 build** (Channels 0–5 as mapped above), or **2 × MG996R for the smaller 3×2 variant** (Channels 0 and 1 only).
+
+Channels 2 and 3 are the standard firmware mapping for the Bottom and Top flaps: the factory presets already reference them (Preset 1 runs Left → Right → Bottom → Top), so on the smaller 3×2 variant the Bottom/Top steps simply do nothing because no servo is plugged in.
+
+<Aside type="caution" title="Channels 4 and 5 have no preset step — and the app cannot add one">
+Channels 4 and 5 drive the two extra bottom side panels of the standard 3×4 build, but **no factory preset step references them** — `config.h` names only Channels 0–3 — and the app has **no Arrangement tab** and its Sequencer picker offers only Channels 0–3, so the app **cannot assign or program Channels 4 and 5**. On the standard build, factory Preset 1 (B1: Left → Right → Bottom → Top) moves the top-left, top-right, bottom-center, and top-center flaps (Channels 0–3); the Channels 4 and 5 panels stay flat. A Channel 4 or 5 servo has no jog slider in the app (the Calibrate screen shows only Ch 0–3) — it goes to 0° on power-on, when the firmware homes all 16 channels, so zero it then (see [Bench Test & Zero Servos](../../firmware/bench-test/)). It cannot be jogged to 165° from the app and does not move on a B1 press — that is expected behaviour, not a wiring fault.
+</Aside>
 
 ## Servo header pin order
 
@@ -35,9 +43,9 @@ On the PCA9685 3-pin headers: **Yellow/Orange (Signal)** goes to the top pin (`P
 
 ## Preparing the extension cables
 
-1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead.
+1. Plug a **300 mm 3-pin servo extension cable** onto each MG996R servo lead (6 cables for the standard 3×4 build, 2 for the smaller 3×2 variant).
 2. Wrap a small piece of **heat-shrink or electrical tape** over the mid-cable plug-and-socket joint so vibration during folding cannot pull them apart.
-3. Label the PCA9685 end of each cable **`CH 0 (LEFT)`** and **`CH 1 (RIGHT)`** with masking tape. (On the 3×4 expansion, label the extra cables `CH 2 (BOTTOM)` and `CH 3 (TOP)` as well.)
+3. Label the PCA9685 end of each cable with masking tape: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, **`CH 4 (LEFT-BOTTOM)`**, and **`CH 5 (RIGHT-BOTTOM)`**. (On the smaller 3×2 variant, label only `CH 0 (LEFT)` and `CH 1 (RIGHT)`.)
 
 <Aside type="danger" title="Next step: zero servos before assembly">
 Do **not** mount the servo horns or install the servos into the 3D-printed frames yet. First, head to **[4 · Firmware](../../firmware/setup/)** to flash the ESP32-S3 and bench-zero every servo to **`0°`**, otherwise the flap can hit its mechanical stop and strip gears.
