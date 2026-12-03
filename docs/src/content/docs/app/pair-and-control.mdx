@@ -33,7 +33,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 3. Program custom routines onto Buttons 1–4
 
-You can overwrite any physical button (`B1–B4`) with your own sequence — once saved to NVS flash, it runs offline without your phone.
+<Aside type="caution" title="Set routines for your grid size — default routines may not work">
+The built-in factory default presets only target **`Ch 0–3`**, so they **may not match your grid** (for example, `Ch 4–5` on a `3 × 4` build will stay flat, and unpopulated channels on a smaller grid will pause silently). Always configure your routines in the **Sequencer** to match the exact channels (`Ch 0–15`) you wired on your physical board.
+</Aside>
+
+You can overwrite any physical button (`B1–B4`) with your own sequence — once saved to NVS flash, it runs offline without your phone:
 
 1. Open the **Sequencer** (**Timeline Sequencer**) tab.
 2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** per button).
