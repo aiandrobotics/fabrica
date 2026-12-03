@@ -28,7 +28,7 @@ Fabrica's build steps (**3D Print → Electronics → Firmware → Assemble**) a
 | **Est. DIY parts cost** | **~\$95 – \$155** | **~\$65 – \$105** | Scales with servos & filament |
 
 <Aside type="caution" title="Important before ordering 6 servos: Ch 4 & Ch 5 on the 3 × 4 build">
-Stock firmware presets (`B1–B4`) and the AIR Robotics mobile app's **Sequencer** / **Calibrator** currently control the four named channels: **Ch 0 (Left)**, **Ch 1 (Right)**, **Ch 2 (Bottom)**, and **Ch 3 (Top)**. On the **3 × 4** build, **Ch 4** (bottom-left) and **Ch 5** (bottom-right) home to `0°` on boot and stay flat under factory presets unless you add steps referencing channels 4 and 5 in `firmware/main/storage.c` and reflash (see [Custom Grid & Expansion](../../reference/expansion/)).
+Stock firmware presets (`B1–B4`) and the [AIR Robotics mobile app](../../app/download/)'s **Sequencer** / **Calibrator** currently control the four named channels: **Ch 0 (Left)**, **Ch 1 (Right)**, **Ch 2 (Bottom)**, and **Ch 3 (Top)**. On the **3 × 4** build, **Ch 4** (bottom-left) and **Ch 5** (bottom-right) home to `0°` on boot and stay flat under factory presets unless you add steps referencing channels 4 and 5 in `firmware/main/storage.c` and reflash (see [Custom Grid & Expansion](../../reference/expansion/)).
 
 - Want **every servo you buy to move out of the box** without editing C code? Build the **3 × 2 starter** (`2` servos) or populate **Ch 0–3** first (`4` servos) and add Ch 4/5 later.
 - Want the **full 680 × 910 mm adult-shirt table** ready for firmware expansion? Order all **6 servos** for the standard **3 × 4** build.

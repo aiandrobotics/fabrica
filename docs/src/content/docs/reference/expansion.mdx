@@ -24,7 +24,7 @@ Full pinout and PWM pulse timing: [Pinout & System Limits](../pinout/).
 
 ## Enabling `Ch 4–15` in firmware presets
 
-The motion engine already supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets and the AIR Robotics mobile app's Sequencer picker currently list only `Ch 0–3`.
+The motion engine already supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets and the [AIR Robotics mobile app](../../app/download/)'s Sequencer picker currently list only `Ch 0–3`.
 
 To drive **`Ch 4` (bottom-left)** in sync with **`Ch 0` (top-left)** and **`Ch 5` (bottom-right)** in sync with **`Ch 1` (top-right)** on a `3 × 4` build, update Preset 1 inside `firmware/main/storage.c` (`storage_get_default_routine()`), reflash, and run **Restore Factory Presets**:
 

@@ -1,0 +1,38 @@
+---
+title: Download AIR Robotics Mobile App
+description: Download links for the AIR Robotics mobile app on Android (Google Play) and iOS (App Store), plus source build instructions.
+sidebar:
+  order: 1
+---
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, program custom routines onto Buttons 1–4 with the **Timeline Sequencer**, live-jog servos in the **Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
+
+<Aside type="note" title="Store listings coming soon (placeholder links below)">
+The **Google Play** and **Apple App Store** links below are **placeholder links** while store review is finalized. Want to install it on your phone right now? Follow **[AIR Robotics Mobile App Setup (Build from Source)](../install/)**, or test every BLE command immediately with **nRF Connect** / **LightBlue** ([BLE Protocol](../ble-protocol/)).
+</Aside>
+
+## Download for Android & iOS
+
+<CardGrid>
+  <LinkCard
+    title="Android — Google Play (Coming Soon)"
+    description="Android 8.0+ (API 26+) · Placeholder store link"
+    href="https://play.google.com/store/apps/details?id=ai.airrobotics.app"
+  />
+  <LinkCard
+    title="iOS — Apple App Store (Coming Soon)"
+    description="iOS 14.0+ (iPhone & iPad) · Placeholder store link"
+    href="https://apps.apple.com/app/air-robotics/id0000000000"
+  />
+</CardGrid>
+
+## Other ways to install & test
+
+| Option | Best for | Link |
+|---|---|---|
+| **Build from Source (Flutter)** | Installing on your iOS/Android phone today | [AIR Robotics Mobile App Setup](../install/) |
+| **nRF Connect / LightBlue** | Quick BLE testing with zero toolchain setup | [BLE Protocol & Hex Reference](../ble-protocol/) |
+| **Physical Buttons (`B1–B4`)** | 100% phone-free offline cloth folding | [Daily Operation & Gestures](../../use/daily-operation/) |
+
+Once installed, head to **[Pair & Control](../pair-and-control/)** to bond your phone to `Fabrica-XXXX`.
