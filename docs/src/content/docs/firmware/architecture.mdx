@@ -6,7 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-Fabrica's firmware is written in **C** on **ESP-IDF (FreeRTOS)** for the **ESP32-S3**. Splitting real-time servo motion and Bluetooth communication across the two CPU cores keeps folds smooth even while the mobile app is connected.
+Fabrica's firmware is written in **C** on **ESP-IDF (FreeRTOS)** for the **ESP32-S3**. Splitting real-time servo motion and Bluetooth communication across the two CPU cores keeps folds smooth even while the AIR Robotics mobile app is connected.
 
 ## Dual-core FreeRTOS layout
 
@@ -44,5 +44,5 @@ If you want to customize pins, default servo pulse widths, or debug over serial:
 - **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">
-You rarely need to edit C code to change folding behavior — use the mobile app's **Sequencer** tab over BLE to update button routines live. The Sequencer picker offers only Channels 0–3, and the app has no Arrangement tab, so Channels 4 and 5 cannot be assigned or programmed from the app — they have no jog slider either (the Calibrate screen shows only Ch 0–3); they go to 0° on power-on, when the firmware homes all 16 channels, and stay flat under every preset and app-built routine.
+You rarely need to edit C code to change folding behavior — use the AIR Robotics mobile app's **Sequencer** tab over BLE to update button routines live. The Sequencer picker offers only Channels 0–3, and the app has no Arrangement tab, so Channels 4 and 5 cannot be assigned or programmed from the app — they have no jog slider either (the Calibrate screen shows only Ch 0–3); they go to 0° on power-on, when the firmware homes all 16 channels, and stay flat under every preset and app-built routine.
 </Aside>

@@ -22,7 +22,7 @@ export default defineConfig({
           { label: '3 · Build Electronics', collapsed: true, items: [{ autogenerate: { directory: 'electronics' } }] },
           { label: '4 · Firmware', collapsed: true, items: [{ autogenerate: { directory: 'firmware' } }] },
           { label: '5 · Assemble', collapsed: true, items: [{ autogenerate: { directory: 'assemble' } }] },
-          { label: '6 · Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
+          { label: '6 · AIR Robotics Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
           { label: '7 · Calibrate & Fold', collapsed: true, items: [{ autogenerate: { directory: 'use' } }] },
           {
             label: 'Help & Support',

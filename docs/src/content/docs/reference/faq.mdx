@@ -36,11 +36,11 @@ An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) gri
 
 ## Software, app & expansion
 
-**Does Fabrica work without the mobile app?**  
-Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the companion Flutter app is completely optional.
+**Does Fabrica work without the AIR Robotics mobile app?**  
+Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the AIR Robotics mobile app is completely optional.
 
 **Why don't the bottom-left and bottom-right panels (`Ch 4` / `Ch 5`) move out of the box?**  
-Stock factory presets and the mobile app's Sequencer currently reference the four named channels (`Ch 0–3`). On a `3 × 4` build, `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you add `Ch 4`/`Ch 5` steps in `firmware/main/storage.c` — see the copy-paste code snippet in [Custom Grids & Expansion](../expansion/).
+Stock factory presets and the AIR Robotics mobile app's Sequencer currently reference the four named channels (`Ch 0–3`). On a `3 × 4` build, `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you add `Ch 4`/`Ch 5` steps in `firmware/main/storage.c` — see the copy-paste code snippet in [Custom Grids & Expansion](../expansion/).
 
 **Can I print Fabrica on a `180 mm` bed (like a Prusa MINI or Bambu A1 mini)?**  
 Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files on [Parts & Downloads](../../print/parts-and-downloads/), and you can also generate any custom size via `SCALE` in `cad-designs/params.py` ([CAD & Parameters](../cad-and-parameters/)).
