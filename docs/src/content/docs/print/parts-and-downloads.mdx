@@ -43,20 +43,20 @@ Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 m
   </TabItem>
   <TabItem label="180 mm Bed (Small Panels · ~155 × 155 mm)">
 
-| # | Part | Download (`180 mm`) | Notes |
+| # | Part | Download (`180 mm`) | Used in |
 |---|---|---|---|
-| 1 | **Motorized frame (180 mm)** | <Dl file="cad-designs/exports/180mm/motorized_frame.stl" label="STL (180 mm)" /> <Dl file="cad-designs/exports/180mm/motorized_frame.step" label="STEP (180 mm)" /> | Scaled panel (`~155 mm`) with full-size servo bay |
-| 2 | **Motorized flap (180 mm)** | <Dl file="cad-designs/exports/180mm/motorized_flap.stl" label="STL (180 mm)" /> <Dl file="cad-designs/exports/180mm/motorized_flap.step" label="STEP (180 mm)" /> | Scaled panel (`~155 mm`) |
-| 3 | **Servo drive adapter** | <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP" /> | Shared universal hardware (fits MG996R) |
-| 4 | **Servo cover** | <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP" /> | Shared universal hardware |
-| 5 | **Follower frame (180 mm)** | <Dl file="cad-designs/exports/180mm/follower_frame.stl" label="STL (180 mm)" /> <Dl file="cad-designs/exports/180mm/follower_frame.step" label="STEP (180 mm)" /> | Scaled panel (`~155 mm`) |
-| 6 | **Follower flap (180 mm)** | <Dl file="cad-designs/exports/180mm/follower_flap.stl" label="STL (180 mm)" /> <Dl file="cad-designs/exports/180mm/follower_flap.step" label="STEP (180 mm)" /> | Scaled panel (`~155 mm`) |
-| 7 | **Base module (180 mm)** | <Dl file="cad-designs/exports/180mm/base_module.stl" label="STL (180 mm)" /> <Dl file="cad-designs/exports/180mm/base_module.step" label="STEP (180 mm)" /> | Scaled panel (`~155 mm`) |
-| 8 | **Frame joiner** | <Dl file="cad-designs/exports/frame_joiner.stl" label="STL" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP" /> | Shared universal dovetail |
-| 9 | **Drive coupler pin** | <Dl file="cad-designs/exports/drive_coupler.stl" label="STL" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP" /> | Shared universal coupler |
-| 10 | **End pivot pin** | <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> | Shared universal pivot pin |
-| 11 | **Interface case** | <Dl file="cad-designs/exports/interface_case.stl" label="STL" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP" /> | Shared universal enclosure (`90 × 70 mm` perfboard) |
-| 12 | **Interface panel** | <Dl file="cad-designs/exports/interface_panel.stl" label="STL" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP" /> | Shared universal faceplate |
+| 1 | **Motorized frame** | <Dl file="cad-designs/exports/180mm/motorized_frame.stl" label="STL" /> <Dl file="cad-designs/exports/180mm/motorized_frame.step" label="STEP" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 2 | **Motorized flap** | <Dl file="cad-designs/exports/180mm/motorized_flap.stl" label="STL" /> <Dl file="cad-designs/exports/180mm/motorized_flap.step" label="STEP" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 3 | **Servo drive adapter** | <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 4 | **Servo cover** | <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP" /> | [Motorized Module](../motorized-module/) (1 per module) |
+| 5 | **Follower frame** | <Dl file="cad-designs/exports/180mm/follower_frame.stl" label="STL" /> <Dl file="cad-designs/exports/180mm/follower_frame.step" label="STEP" /> | [Follower Module](../follower-module/) (1 per module) |
+| 6 | **Follower flap** | <Dl file="cad-designs/exports/180mm/follower_flap.stl" label="STL" /> <Dl file="cad-designs/exports/180mm/follower_flap.step" label="STEP" /> | [Follower Module](../follower-module/) (1 per module) |
+| 7 | **Base module** | <Dl file="cad-designs/exports/180mm/base_module.stl" label="STL" /> <Dl file="cad-designs/exports/180mm/base_module.step" label="STEP" /> | [Base Module](../base-module/) (1 per center grid cell) |
+| 8 | **Frame joiner** | <Dl file="cad-designs/exports/frame_joiner.stl" label="STL" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP" /> | [Motorized](../motorized-module/) & [Follower](../follower-module/) (1 per shared edge) |
+| 9 | **Drive coupler pin** | <Dl file="cad-designs/exports/drive_coupler.stl" label="STL" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP" /> | [Follower Module](../follower-module/) (1 per follower flap) |
+| 10 | **End pivot pin** | <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> | [Motorized (standalone)](../motorized-module/) & [Follower](../follower-module/) |
+| 11 | **Interface case** | <Dl file="cad-designs/exports/interface_case.stl" label="STL" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP" /> | [Interface Module](../interface-module/) (1 per robot) |
+| 12 | **Interface panel** | <Dl file="cad-designs/exports/interface_panel.stl" label="STL" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP" /> | [Interface Module](../interface-module/) (1 per robot) |
 
   </TabItem>
 </Tabs>
