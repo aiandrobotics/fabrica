@@ -1,12 +1,12 @@
 ---
 title: Bill of Materials & Where to Buy
-description: Every part for Fabrica with exact specs, quantities for 3×4 and 3×2 builds, cable lengths, estimated prices, and supplier links.
+description: Every part for a 3×4 Fabrica build with specs, quantities, cable lengths, estimated prices, and supplier links.
 sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-Quantities below are **totals for the standard 3 × 4 build** (`6` motorized + `4` follower + `2` base modules, `6` servos). Items marked **‡** scale with your grid — the **3 × 2 starter** quantity is listed in the same cell (and **Section D** below breaks down exact 3D-printed module counts for `3 × 4`, `3 × 2`, and custom grids). Buy **one spare** of anything marked **★**.
+Quantities below are for the **3 × 4 grid** (`6` motorized + `4` follower + `2` base modules, `6` servos). **You may need more or less** of grid-dependent parts (servos, extension cables, fasteners, filament, and 3D-printed modules) depending on the grid size you choose. Buy **one spare** of anything marked **★**.
 
 <Aside type="note" title="Out-of-the-box presets vs. custom app routines on 3 × 4 builds">
 Out of the box, the **factory default presets** (`B1–B4`) drive **Ch 0 (Left)**, **Ch 1 (Right)**, **Ch 2 (Bottom)**, and **Ch 3 (Top)**. On a **3 × 4** build, **Ch 4** (bottom-left) and **Ch 5** (bottom-right) home to `0°` on boot and stay flat under the factory defaults until you program them in the **[AIR Robotics mobile app](../../app/download/)** (which supports **all 16 channels `Ch 0–15`** across **Buttons 1–4**).
@@ -18,11 +18,11 @@ Check [Store, Kits & Support](../../reference/store-and-support/) for planned **
 
 ## A · Electronics
 
-| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4`) | Est. Price | Buy |
 |---|---|---|---|---|---|
 | `FAB-E01` | **ESP32-S3-DevKitC-1-N16R8** | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports) | 1 | \$8–\$12 | [Espressif](https://www.espressif.com/en/products/devkits/esp32-s3-devkitc-1) · [DigiKey](https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1-N16R8) · [Mouser](https://www.mouser.com/c/?q=ESP32-S3-DevKitC-1-N16R8) · [Amazon](https://www.amazon.com/s?k=ESP32-S3-DevKitC-1-N16R8) |
 | `FAB-E02` | **PCA9685 16-ch PWM/servo driver** | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+` screw terminal | 1 | \$5–\$8 | [Adafruit 815](https://www.adafruit.com/product/815) · [Amazon](https://www.amazon.com/s?k=PCA9685+16+channel+servo+driver+I2C) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=PCA9685+16+channel+servo+driver) |
-| `FAB-E03` | **MG996R metal-gear servo** ★ | **180°** (not 360° continuous), metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + spline screw | **6 ‡** *(2 for `3 × 2`)* | \$7–\$10 ea | [Amazon](https://www.amazon.com/s?k=MG996R+metal+gear+servo+180+degree) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+metal+gear) · [Adafruit](https://www.adafruit.com/?q=MG996R) |
+| `FAB-E03` | **MG996R metal-gear servo** ★ | **180°** (not 360° continuous), metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + spline screw | **6** | \$7–\$10 ea | [Amazon](https://www.amazon.com/s?k=MG996R+metal+gear+servo+180+degree) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+metal+gear) · [Adafruit](https://www.adafruit.com/?q=MG996R) |
 | `FAB-E04` | **5 V DC regulated power supply** | **5 V, 3 A** regulated DC supply *(runs up to 2 motors in parallel on any grid)*, UL/CE-listed | 1 | \$10–\$16 | [Amazon](https://www.amazon.com/s?k=5V+3A+DC+power+supply) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5V+3A+wall+adapter) |
 | `FAB-E05` | **16 mm momentary push button** | Ø16 mm panel hole, **non-illuminated 2-pin**, normally-open (NO) | 4 | \$1–\$3 ea | [Amazon](https://www.amazon.com/s?k=16mm+momentary+push+button+normally+open) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=16mm+momentary+push+button) |
 | `FAB-E06` | **5 mm LED** | Any colour, diffused or clear (standard 20 mA) | 1 | \$0.30 | [Amazon](https://www.amazon.com/s?k=5mm+LED+assortment) · [DigiKey](https://www.digikey.com/en/products/result?keywords=5mm+LED) |
@@ -38,7 +38,7 @@ Check [Store, Kits & Support](../../reference/store-and-support/) for planned **
 | `FAB-E22` | **XT30 or JST-VH power connector pair** | Male + female pair (XT30 rated 30 A; JST-VH rated 10 A) — **no barrel jack, no JST-XH for power** | 1 pair | \$2–\$4 | [Amazon](https://www.amazon.com/s?k=XT30+connector+male+female+pigtail) · [DigiKey](https://www.digikey.com/en/products/result?keywords=JST+VH+2+pin) |
 | `FAB-E23` | **6-pin JST-XH connector + pre-crimped pigtail** | 1 × 6-pin vertical PCB header + 1 × pre-crimped 6-pin female pigtail (~200 mm) for lid buttons & LED | 1 set | \$2–\$4 | [Amazon](https://www.amazon.com/s?k=JST+XH+6+pin+connector+pigtail) |
 | `FAB-E24` | **2.54 mm female pin header strips** | 2 × 22-pin (for ESP32-S3) + 1 × 6-pin (for PCA9685) — sockets boards cleanly on perfboard | 1 pack | \$3 | [Amazon](https://www.amazon.com/s?k=2.54mm+female+pin+header+strip+assortment) |
-| `FAB-E13` | **3-pin servo extension cables** ★ | 22 AWG female–male, **row-matched lengths**: `3 × 1000 mm` (top row Ch 0/1/3) + `2 × 600 mm` (mid row Ch 4/5) + `1 × 300 mm` (front Ch 2). *(For `3 × 2`: `2 × 600 mm`)* | **6 ‡** *(lengths by row!)* | \$8–\$12 set | [Amazon](https://www.amazon.com/s?k=servo+extension+cable+600mm+1000mm+22AWG) |
+| `FAB-E13` | **3-pin servo extension cables** ★ | 22 AWG female–male, **row-matched lengths**: `3 × 1000 mm` (top row Ch 0/1/3) + `2 × 600 mm` (mid row Ch 4/5) + `1 × 300 mm` (front Ch 2) | **6** *(lengths by row)* | \$8–\$12 set | [Amazon](https://www.amazon.com/s?k=servo+extension+cable+600mm+1000mm+22AWG) |
 | `FAB-E14` | **Dupont jumper wires** *(optional for bench test)* | Female–female, 20 cm, assorted | 1 pack | \$3 | [Amazon](https://www.amazon.com/s?k=dupont+jumper+wires+female+to+female+20cm) |
 | `FAB-E15` | **Silicone hook-up wire** | **18 AWG** red + black (servo power & Star GND buses — fits PCA9685 screw terminals cleanly; `16 AWG` also ok), **24 AWG** assorted (signals) | 1 m / 3 m | \$6 | [Amazon](https://www.amazon.com/s?k=silicone+wire+18AWG+red+black) |
 | `FAB-E16` | **Heat-shrink tubing** | Assorted 2–6 mm | 1 kit | \$3 | [Amazon](https://www.amazon.com/s?k=heat+shrink+tubing+assorted+kit) |
@@ -46,11 +46,11 @@ Check [Store, Kits & Support](../../reference/store-and-support/) for planned **
 
 ## B · Fasteners & hardware
 
-| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4`) | Est. Price | Buy |
 |---|---|---|---|---|---|
-| `FAB-H01` | **M3 × 16 mm socket-head screw** ★ | ISO 4762, stainless/steel — servo mounting (`2.5 mm` hex) | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
-| `FAB-H02` | **M3 hex nut** ★ | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed captive pockets) | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
-| `FAB-H03` | **M2 × 8 mm pan-head screw** ★ | 4 per servo — bolts `motorized_servo_adapter` to MG996R round horn | **24 ‡** *(4 per servo; 8 for `3 × 2`)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
+| `FAB-H01` | **M3 × 16 mm socket-head screw** ★ | ISO 4762, stainless/steel — servo mounting (`2.5 mm` hex) | **24** *(4 per servo)* | \$3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
+| `FAB-H02` | **M3 hex nut** ★ | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed captive pockets) | **24** *(4 per servo)* | \$2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
+| `FAB-H03` | **M2 × 8 mm pan-head screw** ★ | 4 per servo — bolts `motorized_servo_adapter` to MG996R round horn | **24** *(4 per servo)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
 | `FAB-H04` | **M3 × 8 mm self-tapping screw** *(optional)* | Optional corner retention screws for the `90 × 70 mm` perfboard standoffs (`84 × 64 mm` pitch; cradle holds the board without screws) | 4 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+8mm+self+tapping+screws) |
 | `FAB-H06` | **Nylon cable ties** | 100 mm — secures under-grid servo cabling clear of hinges | 20 | \$2 | [Amazon](https://www.amazon.com/s?k=100mm+nylon+cable+ties) |
 | `FAB-H07` | **Adhesive rubber feet** *(optional)* | Ø20 mm, 2 mm tall (`base_module` has Ø20.1 mm recesses) | **8** *(4 per base module)* | \$3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
@@ -59,9 +59,9 @@ Check [Store, Kits & Support](../../reference/store-and-support/) for planned **
 
 ## C · 3D-printing filament
 
-| Part # | Part | Must match | Qty (`3 × 4` std) | Est. Price | Buy |
+| Part # | Part | Must match | Qty (`3 × 4`) | Est. Price | Buy |
 |---|---|---|---|---|---|
-| `FAB-F01` | **PLA or PLA+/PETG, 1.75 mm** | Contrasting colours for frames vs. flaps look best. Reference profile used **Bambu PLA Basic**. | **2 × 1 kg ‡** *(~1.5–1.8 kg for `3 × 4`; 1 × 1 kg for `3 × 2`)* | \$30–\$45 | [Amazon](https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg) |
+| `FAB-F01` | **PLA or PLA+/PETG, 1.75 mm** | Contrasting colours for frames vs. flaps look best. Reference profile used **Bambu PLA Basic**. | **2 × 1 kg** *(~1.5–1.8 kg)* | \$30–\$45 | [Amazon](https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg) |
 
 <Aside type="tip" title="Don't own a 3D printer?">
 Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, 0.20 mm layers, 15% grid infill, 2 walls**), or check [Store, Kits & Support](../../reference/store-and-support/) for upcoming pre-printed **3D Parts Kits**.
@@ -69,17 +69,18 @@ Upload the free [STL files](../../print/parts-and-downloads/) to a local makersp
 
 ## D · 3D-printed module counts & print budget
 
-| Item | `3 × 4` Standard | `3 × 2` Starter | Custom Grid *(up to 16 servos)* |
-|---|---|---|---|
-| **Motorized modules** | **6** (`Ch 0–5`) | **2** (`Ch 0–1`) | 1 per active folding panel (max 16) |
-| **Follower modules** | **4** (below Ch 0, 1, 4, 5) | **2** (below Ch 0, 1) | 1 per passive coupled flap |
-| **Base modules** | **2** (center spine) | **2** (center spine) | As needed for stationary center |
-| **Interface module** | **1** (`case` + `panel`) | **1** (`case` + `panel`) | **1** |
-| **Frame joiners** | **17** (1 per shared edge) | **7** (1 per shared edge) | 1 per shared edge between adjacent frames |
-| **Drive couplers** | **4** (1 per follower) | **2** (1 per follower) | 1 per follower coupled to a motorized flap |
-| **End pivot pins** | **6** *(4 followers + 2 standalone center Ch 2/3)* | **2** *(2 followers only)* | 1 per follower + 1 per uncoupled motorized flap |
-| **Total 3D-printed parts** | **63 parts** | **27 parts** | Sum of parts above |
-| **Est. print time** *(modern CoreXY)* | **~30 – 45 h** *(2–3 days)* | **~14 – 20 h** | See per-module budget below |
+Module counts below are for the **`3 × 4` grid** (`63` printed parts total). You may need more or fewer modules depending on your chosen grid size — use the per-module budget below to estimate filament and print time for smaller or larger layouts.
+
+| Item | Qty (`3 × 4`) | Notes |
+|---|---|---|
+| **Motorized modules** | **6** (`Ch 0–5`) | 1 per active folding panel |
+| **Follower modules** | **4** (below Ch 0, 1, 4, 5) | 1 per passive coupled flap |
+| **Base modules** | **2** (center spine) | Stationary center deck |
+| **Interface module** | **1** (`case` + `panel`) | Front control enclosure |
+| **Frame joiners** | **17** | 1 per shared edge between adjacent frames |
+| **Drive couplers** | **4** | 1 per follower coupled to a motorized flap |
+| **End pivot pins** | **6** | 1 per follower + 1 per uncoupled motorized flap (`Ch 2/3`) |
+| **Total 3D-printed parts** | **63 parts** | ~30–45 h print time on a modern CoreXY |
 
 ### Per-module 3D print budget
 
@@ -100,26 +101,28 @@ An MG996R servo's built-in lead is only **~300 mm**. Routing neatly underneath t
 | Servo Row (distance from front Interface Case) | Recommended Extension Cable (`FAB-E13`) | Total Reach (300 mm lead + ext.) |
 |---|---|---|
 | **Front row** (e.g. `Ch 2` Bottom-Center) | **300 mm** | ~600 mm |
-| **Middle rows** (e.g. `Ch 4`, `Ch 5` on `3 × 4`; or `Ch 0`, `Ch 1` on `3 × 2`) | **600 mm** *(or 2 × 300 mm joined & taped)* | ~900 mm |
-| **Top row** (e.g. `Ch 0`, `Ch 1`, `Ch 3` on `3 × 4`) | **1000 mm** *(or 1 × 600 mm + 1 × 300 mm joined & taped)* | ~1200–1300 mm |
+| **Middle rows** (e.g. `Ch 4`, `Ch 5`) | **600 mm** *(or 2 × 300 mm joined & taped)* | ~900 mm |
+| **Top row** (e.g. `Ch 0`, `Ch 1`, `Ch 3`) | **1000 mm** *(or 1 × 600 mm + 1 × 300 mm joined & taped)* | ~1200–1300 mm |
 
 ## Cost summary
 
-| Group | `3 × 4` Standard | `3 × 2` Starter |
-|---|---|---|
-| Electronics (`FAB-E01`–`FAB-E24`) | \$65–\$100 | \$40–\$65 |
-| Fasteners & hardware (`FAB-H01`–`FAB-H08`) | \$10–\$16 | \$8–\$12 |
-| Filament (`FAB-F01`) | \$30–\$45 | \$18–\$25 |
-| **Estimated DIY total** | **~\$105–\$160** | **~\$65–\$105** |
+Estimated cost for a **`3 × 4` build** *(smaller or larger grids cost proportionally less or more)*:
+
+| Group | Est. Cost (`3 × 4`) |
+|---|---|
+| Electronics (`FAB-E01`–`FAB-E24`) | \$65–\$100 |
+| Fasteners & hardware (`FAB-H01`–`FAB-H08`) | \$10–\$16 |
+| Filament (`FAB-F01`) | \$30–\$45 |
+| **Estimated DIY total** | **~\$105–\$160** |
 
 ## Before you order — checklist
 
 - [ ] `ESP32-S3-DevKitC-1-N16R8` (not a plain ESP32 or S2)
-- [ ] `MG996R` **180° metal-gear** servos (`6` for `3 × 4`, `2` for `3 × 2`) — not 360° continuous or plastic-gear clones
+- [ ] `MG996R` **180° metal-gear** servos (`6` for `3 × 4`; adjust for your grid size) — not 360° continuous or plastic-gear clones
 - [ ] Regulated `5 V, 3 A` DC supply + matching **XT30 or JST-VH connector pair**
 - [ ] Power protection parts: `MF-R500` PTC, `IRF4905` MOSFET, `P6KE6.8A` TVS, `1N5819` Schottky, **2 × `2200 µF` ≥ 10 V**, `470 µF` ≥ 10 V, `100 nF` ceramic
 - [ ] `90 × 70 mm` perfboard + `2.54 mm` female pin headers + **pre-crimped 6-pin JST-XH pigtail & PCB header**
 - [ ] 4 × `16 mm` **2-pin non-illuminated NO** push buttons + `5 mm` LED + `220 Ω` resistor
 - [ ] **Row-matched servo extension cables** (`1000 mm` for top row, `600 mm` for mid row, `300 mm` for front row) + `18 AWG` red/black wire
 - [ ] `M3 × 16 mm` screws, `M3` hex nuts, `M2 × 8 mm` horn screws
-- [ ] `1.75 mm` PLA filament (`2 kg` for `3 × 4`, `1 kg` for `3 × 2`)
+- [ ] `1.75 mm` PLA filament (`2 kg` for `3 × 4`; adjust for your grid size)
