@@ -12,9 +12,9 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import StepFlow from '@components/StepFlow.astro';
 
-**Fabrica** is an open-source cloth folding robot. A modular grid of hinged 3D-printed panels is driven by MG996R servos from an ESP32-S3. The standard build in this guide is the **3 × 4 grid — 6 motorized + 4 follower + 2 base modules, 6 servos, 17 joiners (680 × 910 mm)**. The factory B1 routine (Left→Right→Bottom→Top, Ch0–3) folds the top sides, the hem, and the collar — but the two bottom side panels stay flat, because no factory preset drives Ch4/Ch5. The smaller **3 × 2 starter grid (2 motorized + 2 follower + 2 base modules, 2 servos, 7 joiners, 680 × 450 mm)** is the compact variant. Every module interlocks with sliding dovetails and the controller supports up to **16 servo channels**. The grid is parametric — build the **3 × 4 grid**, the **3 × 2 starter grid**, or any rows × columns arrangement you like (see [Custom Grid & Module Configurations](./reference/expansion/)) — and program each of the **4 physical buttons** with its own folding routine (or trigger them from the app).
+**Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels interlock with sliding dovetails and are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [Choose Your Grid Size](./plan/choose-your-grid/) for exact part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or mobile app.
 
-<Img src="cad/3d-overview.png" caption="Fabrica 3 × 4 modular grid (6 motorized panels, 4 follower panels, 2 base panels, and Interface & Control) — the standard layout. The smaller 3 × 2 starter grid is the compact variant." />
+<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (motorized modules, follower modules, center base modules, and front Interface & Control). Every module interlocks with sliding dovetails so you can build any grid size." />
 
 ## Build steps
 

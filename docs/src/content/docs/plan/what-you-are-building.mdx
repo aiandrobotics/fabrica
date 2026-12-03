@@ -9,15 +9,14 @@ import Img from '@components/Img.astro';
 
 Fabrica is a **modular, open-source cloth folding robot** built from **3D-printed parts** (print your own, use a print service, or start from a kit) and off-the-shelf electronics. Lay a garment flat across the panels, press one of **4 physical buttons** (or tap a routine in the **mobile app**), and hinged flaps swing `0° → 165°` and back in sequence to fold it neatly in seconds.
 
-## The standard build: 3×4
+## Modular by design (pick your grid size)
 
-This guide works for **any grid size** — pick your layout and exact part/cable counts in **[Choose Your Grid Size](../choose-your-grid/)**. The **standard 3 × 4 grid** (`680 × 910 mm`, **63 printed parts**) uses **6 motorized modules + 4 follower modules + 2 base modules**, locked together with **17 frame joiners** and driven by **6 MG996R servos**. The **3 × 2 starter grid** (`680 × 450 mm`, **27 printed parts**) is the compact 2-servo variant.
+This guide is **grid-independent** — every 3D-printing, electronics, firmware, and assembly step applies to **any layout**. Every module locks together with identical sliding dovetails and the PCA9685 supports up to **16 servo channels**:
 
-**Standard 3×4 layout** (top→bottom): the left column is Motorized Ch0 + Follower, then Motorized Ch4 + Follower; the right column is Motorized Ch1 + Follower, then Motorized Ch5 + Follower; the center column is Motorized Ch3 (Top), Base, Base, Motorized Ch2 (Bottom). Channels: Ch0 = left-top, Ch1 = right-top, Ch2 = bottom-center, Ch3 = top-center, Ch4 = left-bottom, Ch5 = right-bottom.
+- **Choose your layout first:** Compare the **`3 × 2` starter** (`2` servos, `27` printed parts), **`3 × 4` full shirt grid** (`6` servos, `63` printed parts), and custom grids in **[Choose Your Grid Size](../choose-your-grid/)**.
+- **Factory presets (`Ch 0–3`):** Out of the box, Buttons 1–4 and the mobile app's Sequencer control the four named channels (`Ch 0` Left, `Ch 1` Right, `Ch 2` Bottom, `Ch 3` Top). Any unpopulated channels pass silently, and extra channels (`Ch 4–15`, such as `Ch 4`/`Ch 5` on a `3 × 4` build) can be added in `firmware/main/storage.c` ([Custom Grids & Expansion](../../reference/expansion/)).
 
-On the standard 3×4, the factory B1 routine (Left→Right→Bottom→Top, Ch0–3) moves the top-left, top-right, bottom-center, and top-center flaps — folding the top sides, the hem, and the collar — while the Ch4/Ch5 bottom side panels stay flat: no factory preset drives them, and the app's Sequencer offers only Ch0–3, so Ch4/Ch5 cannot be programmed from the app. The firmware supports all 16 channels — making Ch4/Ch5 move means adding steps that reference channels 4 and 5 to the factory presets in `firmware/main/storage.c` and reflashing.
-
-<Img src="cad/assembly-exploded.png" caption="Exploded view of the 3 × 4 Fabrica board: modular frames, hinged flaps, dovetail joiners, and servos." />
+<Img src="cad/assembly-exploded.png" caption="Exploded view of an example 3 × 4 Fabrica grid: modular frames, hinged flaps, dovetail joiners, and servos." />
 
 ## How a fold works
 
@@ -54,8 +53,8 @@ Drop-in dovetail **frame joiners** lock the modules together into a rigid board,
 
 Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the PCA9685 supports **up to 16 motorized servo channels**, so you can build any grid that fits your clothes — snap Base, Motorized and Follower modules together in any rows × columns arrangement with frame joiners (one per shared edge) and plug each servo into any PCA9685 channel (0–15). Panel size and spacing are parameters in `cad-designs/params.py` (`PANEL_WIDTH` / `PANEL_HEIGHT`, `MODULE_GAP`); servo channels are assigned in `firmware/main/config.h` (`SERVO_FLAP_LEFT` / `RIGHT` / `BOTTOM` / `TOP`, up to 16 channels). Note: `GRID_ROWS` / `GRID_COLS` in `params.py` only set the documented grid dimensions — the provided assembly script builds the reference layout, so a custom arrangement means placing the modules yourself. Routines for the four named flaps (Ch0–3) can be programmed in the mobile app without touching firmware:
 
-1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (the standard build is `3 × 4`; the smaller `3 × 2` starter variant and wider custom tables are also possible) and plug each servo into any PCA9685 channel (`0–15`).
-2. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which of the four named flaps (Ch0–3) fold in each step, then test live over BLE. The Sequencer offers only Ch0–3, so on the standard 3×4 the Ch4/Ch5 bottom side panels cannot be programmed from the app and stay flat under the factory routines — making them move means adding Ch4/Ch5 steps to the factory presets in `firmware/main/storage.c` and reflashing.
+1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (such as `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into any PCA9685 channel (`0–15`).
+2. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which of the four named flaps (`Ch 0–3`) fold in each step, then test live over BLE. *(To actuate extra channels `Ch 4–15`, add steps in `firmware/main/storage.c` and reflash — see [Custom Grids & Expansion](../../reference/expansion/).)*
 3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in ESP32-S3 flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="If you are 3D-printing parts yourself">
