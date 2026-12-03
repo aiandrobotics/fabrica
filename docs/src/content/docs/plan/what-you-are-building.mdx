@@ -11,10 +11,13 @@ Fabrica is a **modular, open-source cloth folding robot** built from **3D-printe
 
 ## Modular by design (pick your grid size)
 
-This guide is **grid-independent** — every 3D-printing, electronics, firmware, and assembly step applies to **any layout**. Every module locks together with identical sliding dovetails and the PCA9685 supports up to **16 servo channels**:
+Every Fabrica panel snaps together with the same sliding dovetails, so you can build the exact folding board that fits your space and clothes:
 
-- **Choose your layout first:** Compare the **`3 × 2` starter** (`2` servos, `27` printed parts), **`3 × 4` full shirt grid** (`6` servos, `63` printed parts), and custom grids in **[Choose Your Grid Size](../choose-your-grid/)**.
-- **Factory presets (`Ch 0–3`):** Out of the box, Buttons 1–4 and the [AIR Robotics mobile app](../../app/download/)'s Sequencer control the four named channels (`Ch 0` Left, `Ch 1` Right, `Ch 2` Bottom, `Ch 3` Top). Any unpopulated channels pass silently, and extra channels (`Ch 4–15`, such as `Ch 4`/`Ch 5` on a `3 × 4` build) can be added in `firmware/main/storage.c` ([Custom Grids & Expansion](../../reference/expansion/)).
+- **Starter (`3 × 2`):** Compact 6-panel table for basic shirt side-folding.
+- **Full shirt grid (`3 × 4`):** Larger 12-panel table that folds sleeves, sides, hem, and collar.
+- **Custom layouts:** Snap together more motorized or follower panels anytime (up to 16 motorized panels).
+
+See **[Choose Your Grid Size](../choose-your-grid/)** to compare exact part counts, cable lengths, and costs before you print or order.
 
 <Img src="cad/assembly-exploded.png" caption="Exploded view of an example 3 × 4 Fabrica grid: modular frames, hinged flaps, dovetail joiners, and servos." />
 
