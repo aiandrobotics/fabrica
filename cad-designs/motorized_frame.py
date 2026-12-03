@@ -77,10 +77,10 @@ def construct_motorized_frame():
     knuckle_pedestal = Part.makeBox(knuckle_r * 2.0, 15.0, pivot_z)
     knuckle_pedestal.translate(App.Vector(-knuckle_r, k_top_start_y, 0.0))
 
-    # Solid Housing Perimeter at Y in [173.2, 220.0mm] (height Z=0.0 to 27.2mm, sitting flush on Z=0.0mm planar base)
+    # Solid Housing Perimeter at Y in [h - 46.8, h] (height Z=0.0 to 27.2mm, sitting flush on Z=0.0mm planar base)
     t_servo = 27.2
-    towers_start_y = 173.2
-    bay_start_y = 173.2
+    towers_start_y = h - 46.8
+    bay_start_y = towers_start_y
     bay_len = h - bay_start_y # 46.8mm
     housing_box = Part.makeBox(72.0, bay_len, t_servo)
     housing_box.translate(App.Vector(-24.0, bay_start_y, 0.0))
@@ -182,7 +182,7 @@ def construct_motorized_frame():
     wire_port_w = 10.0
     wire_port_h = 8.6
     pocket_wire_left = Part.makeBox(14.0, wire_port_w, wire_port_h)
-    pocket_wire_left.translate(App.Vector(-24.0, 205.5 - (wire_port_w / 2.0), pivot_z - (wire_port_h / 2.0)))
+    pocket_wire_left.translate(App.Vector(-24.0, (h - 14.5) - (wire_port_w / 2.0), pivot_z - (wire_port_h / 2.0)))
     w_edges = [
         e for e in pocket_wire_left.Edges
         if abs(e.Length - 14.0) < 1e-3 and abs(e.tangentAt(0).x) > 0.99
@@ -190,23 +190,24 @@ def construct_motorized_frame():
     if len(w_edges) == 4:
         pocket_wire_left = pocket_wire_left.makeFillet(1.5, w_edges)
 
-    # Side Snap Barb Catch Undercuts in Frame Sidewalls (Y in [190.0, 200.0mm])
+    # Side Snap Barb Catch Undercuts in Frame Sidewalls (Y in [h - 30.0, h - 20.0mm])
+    snap_y = h - 30.0
     chan_l = Part.makeBox(2.5, 10.0, 8.0)
-    chan_l.translate(App.Vector(-17.4, 190.0, 18.0))
+    chan_l.translate(App.Vector(-17.4, snap_y, 18.0))
     undercut_l = Part.makeBox(3.5, 10.0, 4.0)
-    undercut_l.translate(App.Vector(-20.5, 190.0, 18.0))
+    undercut_l.translate(App.Vector(-20.5, snap_y, 18.0))
     catch_snap_left = chan_l.fuse(undercut_l).removeSplitter()
 
     chan_r = Part.makeBox(2.5, 10.0, 8.0)
-    chan_r.translate(App.Vector(38.0, 190.0, 18.0))
+    chan_r.translate(App.Vector(38.0, snap_y, 18.0))
     undercut_r = Part.makeBox(3.5, 10.0, 4.0)
-    undercut_r.translate(App.Vector(40.0, 190.0, 18.0))
+    undercut_r.translate(App.Vector(40.0, snap_y, 18.0))
     catch_snap_right = chan_r.fuse(undercut_r).removeSplitter()
 
     cutters = [pocket_towers_pass, pocket_bay_wide, pocket_rebate, pocket_wire_left, catch_snap_left, catch_snap_right] + screw_holes
-    # 2x Blind Rear Cover Alignment Holes in bay floor (Ø4.5mm at Y=216.0mm, leaving 1.75mm solid rear wall to Y=220.0mm)
+    # 2x Blind Rear Cover Alignment Holes in bay floor (Ø4.5mm at Y=h - 4.0mm, leaving 1.75mm solid rear wall)
     for px in [-6.0, 26.7]:
-        cutters.append(Part.makeCylinder(2.25, 3.75, App.Vector(px, 216.0, 1.60)))
+        cutters.append(Part.makeCylinder(2.25, 3.75, App.Vector(px, h - 4.0, 1.60)))
     for c in cutters:
         frame = frame.cut(c).removeSplitter()
 

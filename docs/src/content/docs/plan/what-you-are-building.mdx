@@ -57,8 +57,8 @@ Fabrica is **not locked to a single board size**. Every module uses the same int
 2. **Create folding routines in the Sequencer tab:** Build step-by-step routines by choosing which of the four named flaps (`Ch 0–3`) fold in each step, then test live over BLE. *(To actuate extra channels `Ch 4–15`, add steps in `firmware/main/storage.c` and reflash — see [Custom Grids & Expansion](../../reference/expansion/).)*
 3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in ESP32-S3 flash memory so the board works standalone with one tap.
 
-<Aside type="tip" title="If you are 3D-printing parts yourself">
-Standard parts fit **220 × 220 mm** (and 256 × 256 mm) print beds. There are **no pre-built 180 mm files** — owners of compact printers like the Prusa MINI or Bambu Lab A1 mini can regenerate scaled files as an advanced option by setting `SCALE = 180/256` in `cad-designs/params.py` (see [3D Print Settings & Slicing](../../print/settings-and-slicing/)). See [Parts & Free 3D Downloads](../../print/parts-and-downloads/) for files and [Custom Grid & Module Configurations](../../reference/expansion/) for layout ideas.
+<Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
+Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** on [Parts & Free 3D Downloads](../../print/parts-and-downloads/), or scale to any custom size in `cad-designs/params.py`!
 </Aside>
 
 ## Build order (and two rules that save rework)

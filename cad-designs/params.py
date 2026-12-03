@@ -1,6 +1,6 @@
-SCALE = 1.0
-
 import os
+
+SCALE = float(os.environ.get("FABRICA_SCALE", "1.0"))
 
 # Build plate dimensions (Default: 256 x 256 x 256 mm; scale down to 180mm using SCALE = 180.0 / 256.0)
 BUILD_PLATE_X = 256.0 * SCALE
@@ -66,7 +66,7 @@ TOTAL_GRID_HEIGHT = (PANEL_HEIGHT * GRID_ROWS) + (MODULE_GAP * (GRID_ROWS - 1))
 
 # Directory Paths
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-EXPORT_DIR  = os.path.join(PROJECT_DIR, "exports")
+EXPORT_DIR  = os.environ.get("FABRICA_EXPORT_DIR") or os.path.join(PROJECT_DIR, "exports")
 
 if __name__ == "__main__":
     print("=== Fabrica CAD Parameters loaded successfully ===")
