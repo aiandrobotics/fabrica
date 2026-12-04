@@ -1,40 +1,45 @@
 ---
-title: Base Module & Joiners
-description: Unique parts, 3D previews, print orientation, and preparation for Base Modules and Frame Joiners.
+title: Base Module & Joiners (Stationary Unit)
+description: Foundation and landing surface — parts, labeled diagram, print plates, 3D previews, downloads, and preparation for Base Modules and Frame Joiners.
 sidebar:
   order: 6
 ---
+import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
 import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-**Base Modules** form the stationary center surface where the garment rests, while drop-in dovetail **Frame Joiners** lock all adjacent frames (base, motorized, and follower) into a single rigid board (1 `frame_joiner` per shared edge between modules).
+Stationary units that provide **structural support and a flat landing surface** — anchoring the center spine of the grid where the garment rests throughout every folding sequence.
 
-Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
+<Img src="cad/base-module-callout.png" caption="Base Module (Stationary Unit) and Frame Joiners labeled breakdown." />
 
-<Img src="cad/base-module.png" caption="Base module with 4-sided dovetail pockets, under-deck wire conduits, rubber-foot recesses, and corner mounting countersinks." />
+<Aside type="tip" title="Scalable by design">
+Print additional Base Modules and **Frame Joiners** (`1` joiner per shared edge) to arrange any grid layout — `3 × 2`, `3 × 4`, or custom `rows × cols` — wherever stationary center anchor points are needed.
+</Aside>
 
-## 1 · Unique parts, 3D previews & downloads
+## Print Plates
 
-*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download individual `.stl` / `.step` files below (`256 mm` bed shown; `180 mm` small-panel files are on [Parts & Free 3D Downloads](../parts-and-downloads/)).
 
-| Part | Where used | Print orientation & role | Preview & Download |
+## Individual Parts
+
+| # | Part | Role & Print Orientation | Preview & Download |
 |---|---|---|---|
-| **Base module** (`base_module`) | 1 per center grid cell | **Deck face down** — 4-sided dovetails, `6.8 × 8.6 mm` cable raceways, `Ø20.1 mm` foot recesses | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" downloadName="base_module_256mm.stl" /> <Dl file="cad-designs/exports/base_module.step" downloadName="base_module_256mm.step" /> |
-| **Frame joiner** (`frame_joiner`) | 1 per shared edge | **Standing vertically** — drop-in dovetail bridge locking adjacent frames together | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" /> |
+| 1 | **Base Module** (`base_module`) | Stationary center frame + flat top deck with 4-sided dovetail pockets, `6.8 × 8.6 mm` under-deck cable raceways, `Ø20.1 mm` rubber-foot recesses, and corner mounting countersinks. **Print deck face down.** | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" downloadName="base_module_256mm.stl" /> <Dl file="cad-designs/exports/base_module.step" downloadName="base_module_256mm.step" /> |
+| 2 | **Frame Joiner** (`frame_joiner`) | Universal drop-in dovetail bridge clips used across all module types (Base, Motorized, Follower, and Interface) to lock adjacent frames rigidly together (`1` per shared edge). **Print standing vertically.** | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" /> |
 
 <ModelViewer src="/models/base_module.stl" title="Base Module" height="320px" />
 
-## 2 · Printing & fit-check notes
+## Printing & Fit-Check Notes
 
 1. **Print a test joiner first:** Before printing a batch of `frame_joiner` bridges, print **1 × `frame_joiner`** standing vertically and test-fit it into a frame's dovetail pocket. It should drop in with firm hand pressure.
-2. **Keep `0 mm` XY compensation:** Use the standard `0.20 mm` profile with `0 mm` XY contour compensation (see [Print Settings & Slicing](../settings-and-slicing/)). XY compensation shifts outer walls in or out in the slicer — `0 mm` keeps the dovetails at their designed size, so do not use a negative value to "fix" a tight joiner; sand the flanks lightly instead.
+2. **Keep `0 mm` XY compensation:** Use the standard `0.20 mm` profile with `0 mm` XY contour compensation (see [Print Settings & Slicing](../settings-and-slicing/)). `0 mm` keeps the dovetails at their designed size — sand tight flanks lightly instead of altering slicer XY compensation.
 3. **Print the base modules:** Print `base_module` **deck face down** on a clean PEI sheet for a flat, snag-free garment surface (`15%` infill, `2` walls).
 
-## 3 · Module preparation
+## Module Preparation
 
 1. **Clean dovetail pockets:** Scrape off any brim or corner blobs inside the dovetail sockets with a hobby knife or needle file.
-2. **Add optional rubber feet:** Press **4 × Ø20 mm, 2 mm tall adhesive rubber feet** into the underside recesses (Ø20.1 mm) of each `base_module`, or use the corner countersinks if anchoring to a workbench.
+2. **Add optional rubber feet:** Press **4 × Ø20 mm, 2 mm tall adhesive rubber feet** into the underside recesses (`Ø20.1 mm`) of each `base_module`, or use the corner countersinks if anchoring to a workbench.
 
 You will drop the `frame_joiner` bridges in to lock your layout together in **[5 · Assemble → Base & Full Grid](../../assemble/base-and-grid/)**.

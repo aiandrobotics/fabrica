@@ -1,6 +1,6 @@
 ---
-title: Motorized Module
-description: Unique parts, 3D previews, downloads, and print/fit-check notes for a single Motorized Module.
+title: Motorized Module (Active Unit)
+description: The drive mechanics of Fabrica — parts, labeled diagram, print plates, 3D previews, downloads, and fit-check notes for a Motorized Module.
 sidebar:
   order: 4
 ---
@@ -10,27 +10,33 @@ import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Motorized Module** houses one **MG996R** servo and actively drives a hinged folding flap (`0° → 165°`). Print one set per motorized panel in your grid (note: you only need an `end_pivot_pin` on *standalone* motorized modules that are **not** coupled to a follower — coupled motorized modules use `drive_coupler` in their bottom socket instead).
+The **drive mechanics of Fabrica** — houses one **MG996R** servo, drive adapter, hinged flap (`0° → 165°`), and structural chassis. This unit actively lifts and folds garments.
 
-<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame, motorized_flap, motorized_servo_adapter, MG996R servo, motorized_servo_cover, end_pivot_pin (standalone only), and frame_joiners." />
+<Img src="cad/motorized-module-callout.png" caption="Motorized Module (Active Unit) labeled part breakdown." />
 
-## 1 · Unique parts, 3D previews & downloads
+<Aside type="tip" title="Scalable by design">
+Print additional Motorized Modules and arrange them in any grid layout — `3 × 2`, `3 × 4`, or custom `rows × cols`. Add more wherever you need active folding axes (the controller supports up to **16 active motorized modules**).
+</Aside>
 
-*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+## Print Plates
 
-| Part | Qty / module | Print orientation & role | Preview & Download |
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download individual `.stl` / `.step` files below (`256 mm` bed shown; `180 mm` small-panel files are on [Parts & Free 3D Downloads](../parts-and-downloads/)).
+
+## Individual Parts
+
+| # | Part | Role & Print Orientation | Preview & Download |
 |---|---|---|---|
-| **Motorized frame** (`motorized_frame`) | 1 | **Flat on bed** — 3 dovetail pockets, rear MG996R bay, 4 × M3 nut traps | <View3DButton model="/models/motorized_frame.stl" title="Motorized Frame" /> <Dl file="cad-designs/exports/motorized_frame.stl" downloadName="motorized_frame_256mm.stl" /> <Dl file="cad-designs/exports/motorized_frame.step" downloadName="motorized_frame_256mm.step" /> |
-| **Motorized flap** (`motorized_flap`) | 1 | **Vertical on edge (`5 mm` brim)** — `Ø12.80 mm` axle + dual `6.50 mm` diamond sockets | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" downloadName="motorized_flap_256mm.stl" /> <Dl file="cad-designs/exports/motorized_flap.step" downloadName="motorized_flap_256mm.step" /> |
-| **Servo drive adapter** (`motorized_servo_adapter`) | 1 | **Vertical** — bolts to MG996R round horn (`4 × M2`) and drives flap socket | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" /> |
-| **Servo cover** (`motorized_servo_cover`) | 1 | **Flat** — snaps over rear servo bay with cable strain-relief notch | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 *(standalone only)* | **Vertical** — snap-lock pin supporting the non-coupled end of the flap | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
+| 1 | **Motorized Frame** (`motorized_frame`) | Main structural border housing the rear MG996R servo bay, 3 dovetail pockets, and 4 × M3 captive nut traps. **Print flat on bed.** | <View3DButton model="/models/motorized_frame.stl" title="Motorized Frame" /> <Dl file="cad-designs/exports/motorized_frame.stl" downloadName="motorized_frame_256mm.stl" /> <Dl file="cad-designs/exports/motorized_frame.step" downloadName="motorized_frame_256mm.step" /> |
+| 2 | **Motorized Flap** (`motorized_flap`) | Large perforated folding panel with integrated `Ø12.80 mm` drive axle and dual `6.50 mm` diamond sockets. **Print standing vertically on edge (`5 mm` brim).** | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" downloadName="motorized_flap_256mm.stl" /> <Dl file="cad-designs/exports/motorized_flap.step" downloadName="motorized_flap_256mm.step" /> |
+| 3 | **Servo Drive Adapter** (`motorized_servo_adapter`) | Connects the MG996R round horn (`4 × M2` screws) to the flap's top diamond socket, transferring servo torque cleanly. **Print vertically.** | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" /> |
+| 4 | **Servo Housing Cover** (`motorized_servo_cover`) | Lid enclosing the rear servo compartment with a strain-relief notch for the servo lead. **Print flat.** | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" /> |
+| 5 | **End Pivot Pin** (`end_pivot_pin`) | Snap-lock pin supporting the non-coupled end of the flap *(standalone motorized modules only — coupled modules use `drive_coupler` instead)*. **Print vertically.** | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
 
 <ModelViewer src="/models/motorized_frame.stl" title="Motorized Frame" height="320px" />
 
-## 2 · Printing & fit-check notes
+## Printing & Fit-Check Notes
 
-1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — `motorized_frame` flat on the bed (block supports out of the 3 dovetail pockets and M3 nut traps), `motorized_flap` standing vertically on edge with a `5 mm` brim, and `motorized_servo_adapter` / `end_pivot_pin` standing vertically.
+1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — block supports out of the 3 dovetail pockets and M3 nut traps on `motorized_frame`, and use a `5 mm` brim on `motorized_flap`.
 2. **Clean mating features:** Trim the brim cleanly off the flap's axle, clear the top & bottom diamond sockets, and check that `4 × M3` hex nuts seat fully inside the frame's captive pockets without spinning.
 3. **Dry-test flap freedom (no servo yet):** Lay `motorized_flap` into `motorized_frame`'s bearing cradles and swing it smoothly by hand through `0° → 180°` — it must rotate freely with zero binding. Test-fit `motorized_servo_adapter`'s diamond peg into the flap's top socket (snug slide fit by hand).
 

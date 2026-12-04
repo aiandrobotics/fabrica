@@ -1,6 +1,6 @@
 ---
-title: Follower Module
-description: Unique parts, 3D previews, downloads, and print/fit-check notes for a single Follower Module.
+title: Follower Module (Passive Unit)
+description: Extends folding surface economically — parts, labeled diagram, print plates, 3D previews, downloads, and fit-check notes for a Follower Module.
 sidebar:
   order: 5
 ---
@@ -10,27 +10,33 @@ import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending folding length without needing a second servo. Print one set per follower panel in your grid (all follower parts print identically — no left/right file variants).
+Passive units that complement Motorized Modules **without extra electronics** — mechanically coupled in lockstep via a double-male drive pin to create a larger folding area economically.
 
-<Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame, follower_flap, end_pivot_pin, drive_coupler, and frame_joiners." />
+<Img src="cad/follower-module-callout.png" caption="Follower Module (Passive Unit) labeled part breakdown." />
 
-## 1 · Unique parts, 3D previews & downloads
+<Aside type="tip" title="Scalable by design">
+Print additional Follower Modules and arrange them inline with Motorized Modules in any grid layout (`3 × 2`, `3 × 4`, or custom `rows × cols`) wherever synchronized passive panels are needed. All follower parts print identically — no left/right file variants.
+</Aside>
 
-*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+## Print Plates
 
-| Part | Qty / module | Print orientation & role | Preview & Download |
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download individual `.stl` / `.step` files below (`256 mm` bed shown; `180 mm` small-panel files are on [Parts & Free 3D Downloads](../parts-and-downloads/)).
+
+## Individual Parts
+
+| # | Part | Role & Print Orientation | Preview & Download |
 |---|---|---|---|
-| **Follower frame** (`follower_frame`) | 1 | **Flat on bed** — dual `Ø13.7 mm` bearing knuckles + 3 dovetail pockets | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" downloadName="follower_frame_256mm.stl" /> <Dl file="cad-designs/exports/follower_frame.step" downloadName="follower_frame_256mm.step" /> |
-| **Follower flap** (`follower_flap`) | 1 | **Vertical on edge (`5 mm` brim)** — passive hinged blade with diamond sockets | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" downloadName="follower_flap_256mm.stl" /> <Dl file="cad-designs/exports/follower_flap.step" downloadName="follower_flap_256mm.step" /> |
-| **Drive coupler pin** (`drive_coupler`) | 1 | **Vertical** — double-male tapered diamond peg coupling follower to motorized flap | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" /> <Dl file="cad-designs/exports/drive_coupler.step" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 | **Vertical** — snap-lock pin supporting the outer end of the follower flap | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
+| 1 | **Follower Frame** (`follower_frame`) | Structural body frame without motor housing — provides dual `Ø13.7 mm` bearing knuckles and 3 dovetail pockets for modular mounting. **Print flat on bed.** | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" downloadName="follower_frame_256mm.stl" /> <Dl file="cad-designs/exports/follower_frame.step" downloadName="follower_frame_256mm.step" /> |
+| 2 | **Follower Folding Flap** (`follower_flap`) | Large perforated passive folding panel with integrated axle and diamond sockets that moves in sync with its adjacent motorized flap. **Print standing vertically on edge (`5 mm` brim).** | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" downloadName="follower_flap_256mm.stl" /> <Dl file="cad-designs/exports/follower_flap.step" downloadName="follower_flap_256mm.step" /> |
+| 3 | **Drive Coupler Pin** (`drive_coupler`) | Double-male tapered diamond peg (`12 mm`) coupling the follower flap to the adjacent motorized flap for synchronized motion. **Print vertically.** | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" /> <Dl file="cad-designs/exports/drive_coupler.step" /> |
+| 4 | **End Pivot Pin** (`end_pivot_pin`) | Snap-lock pin supporting the outer end of the follower flap inside the frame's bearing knuckle. **Print vertically.** | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
 
 <ModelViewer src="/models/follower_frame.stl" title="Follower Frame" height="320px" />
 
-## 2 · Printing & fit-check notes
+## Printing & Fit-Check Notes
 
 1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — `follower_frame` flat on the bed, `follower_flap` standing vertically on edge with a `5 mm` brim, and `drive_coupler` / `end_pivot_pin` standing vertically.
-2. **Dry-test axle & sockets:** Verify the flap's axle spins freely in the frame's `Ø13.7 mm` bearing knuckles with zero binding, and confirm both 12 mm ends of `drive_coupler` slide smoothly by hand into the flap's diamond sockets with no rocking.
+2. **Dry-test axle & sockets:** Verify the flap's axle spins freely in the frame's `Ø13.7 mm` bearing knuckles with zero binding, and confirm both `12 mm` ends of `drive_coupler` slide smoothly by hand into the flap's diamond sockets with no rocking.
 3. **Wait to snap `end_pivot_pin`:** You can test-fit the pin's barrel, but wait to click the snap barb home until **[5 · Assemble → Follower Modules](../../assemble/follower-modules/)** so you don't have to pry it back out if any bore needs cleaning.
 
 <Aside type="tip" title="Next step">

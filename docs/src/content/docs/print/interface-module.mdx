@@ -1,6 +1,6 @@
 ---
-title: Interface Module
-description: Unique parts, 3D previews, downloads, and print/fit-check notes for the Interface Enclosure.
+title: Interface & Control Module
+description: Command center for programming and operation — parts, labeled diagram, print plates, 3D previews, downloads, and fit-check notes for the Interface Enclosure.
 sidebar:
   order: 7
 ---
@@ -10,24 +10,30 @@ import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-The **Interface Module** houses the **single 90 × 70 mm unified electronics perfboard** (`ESP32-S3-DevKitC-1` + `PCA9685` + power protection section), **4 × 16 mm push buttons**, and **5 mm status LED**. You only need **1 Interface Module** regardless of your grid size.
+The **command center for Fabrica** — houses the **single `90 × 70 mm` unified electronics perfboard** (`ESP32-S3-DevKitC-1` + `PCA9685` + power protection section), **4 × `16 mm` push buttons**, and **5 mm status LED** for programming and operating the robot.
 
-<Img src="cad/interface-exploded.png" caption="Interface module exploded stack-up: 4 buttons & 5 mm LED, snap-lock interface_panel, unified 90 × 70 mm perfboard, and interface_case with corner drop-in cradle, dual USB-C cutout, and XT30/JST-VH power slot." />
+<Img src="cad/interface-module-callout.png" caption="Interface & Control Module labeled part breakdown." />
 
-## 1 · Unique parts, 3D previews & downloads
+<Aside type="tip" title="Control up to 16 motorized modules">
+**One Interface Module** manages any grid arrangement — `3 × 2`, `3 × 4`, or custom layouts up to **16 servo channels**. Both enclosure parts are universal across `256 mm` and `180 mm` printer builds.
+</Aside>
 
-*(Both parts are universal across `256 mm` and `180 mm` builds — see [Parts & Free 3D Downloads](../parts-and-downloads/) for Bambu Studio / Creality Cloud / Printables profiles.)*
+## Print Plates
 
-| Part | Qty | Print orientation & role | Preview & Download |
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download the individual `.stl` / `.step` files below.
+
+## Individual Parts
+
+| # | Part | Role & Print Orientation | Preview & Download |
 |---|---|---|---|
-| **Interface case** (`interface_case`) | 1 | **Floor flat on bed** — `90 × 70 mm` perfboard cradle, dual USB-C, XT30/JST-VH slot, 16 rear wire slots | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" /> |
-| **Interface panel** (`interface_panel`) | 1 | **Button face down** — 4 × `Ø16 mm` button holes, `Ø6.0 mm` LED window, 4 snap-lock legs | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" /> |
+| 1 | **Buttons & LED Panel** (`interface_panel`) | Front/top snap-lock faceplate with `4 × Ø16 mm` button holes, `Ø6.0 mm` status LED window, and 4 cantilever snap legs. **Print button face down.** | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" /> |
+| 2 | **Interface Case / Board Mount** (`interface_case`) | Rounded chassis (`140 × 120 × 45 mm`) with drop-in `90 × 70 mm` perfboard cradle, `30 × 10 mm` front dual USB-C cutout, `14 × 8.5 mm` XT30/JST-VH power slot, and 16 rear servo cable slots. **Print floor flat on bed.** | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" /> |
 
 <ModelViewer src="/models/interface_case.stl" title="Interface Case" height="320px" />
 
-## 2 · Printing & fit-check notes
+## Printing & Fit-Check Notes
 
-1. **Print `interface_case`:** Floor flat on the build plate, open top facing up (`0.20 mm` layers, `2` walls, `15%` infill). Auto supports for the side cutouts are optional — clear any stray bridging inside the `30 × 10 mm` front dual USB-C cutout, the `14 × 8.5 mm` left-wall XT30/JST-VH power slot, and the 16 rear servo wire slots.
+1. **Print `interface_case`:** Floor flat on the build plate, open top facing up (`0.20 mm` layers, `2` walls, `15%` infill). Clear any stray bridging inside the `30 × 10 mm` front dual USB-C cutout, the `14 × 8.5 mm` left-wall XT30/JST-VH power slot, and the 16 rear servo wire slots.
 2. **Print `interface_panel`:** **Button face (textured top) down** for a clean cosmetic surface. Keep supports off the 4 cantilever snap legs.
 3. **Dry-fit checks (before wiring):**
    - Drop your blank **`90 × 70 mm` perfboard** into the 4 corner L-cradles inside `interface_case` — it should rest flat on the `5 mm` corner standoffs with zero drilling required.
