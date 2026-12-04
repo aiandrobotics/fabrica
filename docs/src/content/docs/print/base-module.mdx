@@ -5,6 +5,7 @@ sidebar:
   order: 6
 ---
 import Dl from '@components/Dl.astro';
+import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
@@ -12,12 +13,16 @@ import View3DButton from '@components/View3DButton.astro';
 
 Print orientations for every part are on the [Print Settings & Slicing](../settings-and-slicing/) page.
 
+<Img src="cad/base-module.png" caption="Base module with 4-sided dovetail pockets, under-deck wire conduits, rubber-foot recesses, and corner mounting countersinks." />
+
 ## 1 · Unique parts, 3D previews & downloads
 
-| Part | Where used | Preview & Download |
-|---|---|---|
-| **Base module** (`base_module`) | 1 per center grid cell | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" label="STL" /> <Dl file="cad-designs/exports/base_module.step" label="STEP" /> |
-| **Frame joiner** (`frame_joiner`) | 1 per shared edge between adjacent modules | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" label="STL" /> <Dl file="cad-designs/exports/frame_joiner.step" label="STEP" /> |
+*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+
+| Part | Where used | Print orientation & role | Preview & Download |
+|---|---|---|---|
+| **Base module** (`base_module`) | 1 per center grid cell | **Deck face down** — 4-sided dovetails, `6.8 × 8.6 mm` cable raceways, `Ø20.1 mm` foot recesses | <View3DButton model="/models/base_module.stl" title="Base Module" /> <Dl file="cad-designs/exports/base_module.stl" downloadName="base_module_256mm.stl" /> <Dl file="cad-designs/exports/base_module.step" downloadName="base_module_256mm.step" /> |
+| **Frame joiner** (`frame_joiner`) | 1 per shared edge | **Standing vertically** — drop-in dovetail bridge locking adjacent frames together | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> <Dl file="cad-designs/exports/frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" /> |
 
 <ModelViewer src="/models/base_module.stl" title="Base Module" height="320px" />
 

@@ -6,19 +6,24 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
+import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
 Each **Follower Module** adds a passive hinged panel inline with a Motorized Module and moves in lockstep via a double-male **`drive_coupler`** pin — extending folding length without needing a second servo. Print one set per follower panel in your grid (all follower parts print identically — no left/right file variants).
 
+<Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame, follower_flap, end_pivot_pin, drive_coupler, and frame_joiners." />
+
 ## 1 · Unique parts, 3D previews & downloads
 
-| Part | Qty per module | Preview & Download |
-|---|---|---|
-| **Follower frame** (`follower_frame`) | 1 | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" label="STL" /> <Dl file="cad-designs/exports/follower_frame.step" label="STEP" /> |
-| **Follower flap** (`follower_flap`) | 1 | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" label="STL" /> <Dl file="cad-designs/exports/follower_flap.step" label="STEP" /> |
-| **Drive coupler pin** (`drive_coupler`) | 1 | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" label="STL" /> <Dl file="cad-designs/exports/drive_coupler.step" label="STEP" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
+*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+
+| Part | Qty / module | Print orientation & role | Preview & Download |
+|---|---|---|---|
+| **Follower frame** (`follower_frame`) | 1 | **Flat on bed** — dual `Ø13.7 mm` bearing knuckles + 3 dovetail pockets | <View3DButton model="/models/follower_frame.stl" title="Follower Frame" /> <Dl file="cad-designs/exports/follower_frame.stl" downloadName="follower_frame_256mm.stl" /> <Dl file="cad-designs/exports/follower_frame.step" downloadName="follower_frame_256mm.step" /> |
+| **Follower flap** (`follower_flap`) | 1 | **Vertical on edge (`5 mm` brim)** — passive hinged blade with diamond sockets | <View3DButton model="/models/follower_flap.stl" title="Follower Flap" /> <Dl file="cad-designs/exports/follower_flap.stl" downloadName="follower_flap_256mm.stl" /> <Dl file="cad-designs/exports/follower_flap.step" downloadName="follower_flap_256mm.step" /> |
+| **Drive coupler pin** (`drive_coupler`) | 1 | **Vertical** — double-male tapered diamond peg coupling follower to motorized flap | <View3DButton model="/models/drive_coupler.stl" title="Drive Coupler Pin" /> <Dl file="cad-designs/exports/drive_coupler.stl" /> <Dl file="cad-designs/exports/drive_coupler.step" /> |
+| **End pivot pin** (`end_pivot_pin`) | 1 | **Vertical** — snap-lock pin supporting the outer end of the follower flap | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
 
 <ModelViewer src="/models/follower_frame.stl" title="Follower Frame" height="320px" />
 

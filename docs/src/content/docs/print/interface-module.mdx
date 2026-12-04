@@ -6,17 +6,22 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
+import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
 The **Interface Module** houses the **single 90 × 70 mm unified electronics perfboard** (`ESP32-S3-DevKitC-1` + `PCA9685` + power protection section), **4 × 16 mm push buttons**, and **5 mm status LED**. You only need **1 Interface Module** regardless of your grid size.
 
+<Img src="cad/interface-exploded.png" caption="Interface module exploded stack-up: 4 buttons & 5 mm LED, snap-lock interface_panel, unified 90 × 70 mm perfboard, and interface_case with corner drop-in cradle, dual USB-C cutout, and XT30/JST-VH power slot." />
+
 ## 1 · Unique parts, 3D previews & downloads
 
-| Part | Qty | Preview & Download |
-|---|---|---|
-| **Interface case** (`interface_case`) | 1 | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" label="STL" /> <Dl file="cad-designs/exports/interface_case.step" label="STEP" /> |
-| **Interface panel** (`interface_panel`) | 1 | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" label="STL" /> <Dl file="cad-designs/exports/interface_panel.step" label="STEP" /> |
+*(Both parts are universal across `256 mm` and `180 mm` builds — see [Parts & Free 3D Downloads](../parts-and-downloads/) for Bambu Studio / Creality Cloud / Printables profiles.)*
+
+| Part | Qty | Print orientation & role | Preview & Download |
+|---|---|---|---|
+| **Interface case** (`interface_case`) | 1 | **Floor flat on bed** — `90 × 70 mm` perfboard cradle, dual USB-C, XT30/JST-VH slot, 16 rear wire slots | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> <Dl file="cad-designs/exports/interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" /> |
+| **Interface panel** (`interface_panel`) | 1 | **Button face down** — 4 × `Ø16 mm` button holes, `Ø6.0 mm` LED window, 4 snap-lock legs | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> <Dl file="cad-designs/exports/interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" /> |
 
 <ModelViewer src="/models/interface_case.stl" title="Interface Case" height="320px" />
 

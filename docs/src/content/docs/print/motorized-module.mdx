@@ -6,20 +6,25 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
+import Img from '@components/Img.astro';
 import ModelViewer from '@components/ModelViewer.astro';
 import View3DButton from '@components/View3DButton.astro';
 
 Each **Motorized Module** houses one **MG996R** servo and actively drives a hinged folding flap (`0° → 165°`). Print one set per motorized panel in your grid (note: you only need an `end_pivot_pin` on *standalone* motorized modules that are **not** coupled to a follower — coupled motorized modules use `drive_coupler` in their bottom socket instead).
 
+<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame, motorized_flap, motorized_servo_adapter, MG996R servo, motorized_servo_cover, end_pivot_pin (standalone only), and frame_joiners." />
+
 ## 1 · Unique parts, 3D previews & downloads
 
-| Part | Qty per module | Preview & Download |
-|---|---|---|
-| **Motorized frame** (`motorized_frame`) | 1 | <View3DButton model="/models/motorized_frame.stl" title="Motorized Frame" /> <Dl file="cad-designs/exports/motorized_frame.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_frame.step" label="STEP" /> |
-| **Motorized flap** (`motorized_flap`) | 1 | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_flap.step" label="STEP" /> |
-| **Servo drive adapter** (`motorized_servo_adapter`) | 1 | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" label="STEP" /> |
-| **Servo cover** (`motorized_servo_cover`) | 1 | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" label="STL" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" label="STEP" /> |
-| **End pivot pin** (`end_pivot_pin`) | 1 *(standalone modules only)* | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" label="STL" /> <Dl file="cad-designs/exports/end_pivot_pin.step" label="STEP" /> |
+*(Downloads below are for `256 mm` beds; for `180 mm` small-panel files or Bambu Studio / Creality Cloud / Printables profiles, see [Parts & Free 3D Downloads](../parts-and-downloads/).)*
+
+| Part | Qty / module | Print orientation & role | Preview & Download |
+|---|---|---|---|
+| **Motorized frame** (`motorized_frame`) | 1 | **Flat on bed** — 3 dovetail pockets, rear MG996R bay, 4 × M3 nut traps | <View3DButton model="/models/motorized_frame.stl" title="Motorized Frame" /> <Dl file="cad-designs/exports/motorized_frame.stl" downloadName="motorized_frame_256mm.stl" /> <Dl file="cad-designs/exports/motorized_frame.step" downloadName="motorized_frame_256mm.step" /> |
+| **Motorized flap** (`motorized_flap`) | 1 | **Vertical on edge (`5 mm` brim)** — `Ø12.80 mm` axle + dual `6.50 mm` diamond sockets | <View3DButton model="/models/motorized_flap.stl" title="Motorized Flap" /> <Dl file="cad-designs/exports/motorized_flap.stl" downloadName="motorized_flap_256mm.stl" /> <Dl file="cad-designs/exports/motorized_flap.step" downloadName="motorized_flap_256mm.step" /> |
+| **Servo drive adapter** (`motorized_servo_adapter`) | 1 | **Vertical** — bolts to MG996R round horn (`4 × M2`) and drives flap socket | <View3DButton model="/models/motorized_servo_adapter.stl" title="Servo Drive Adapter" /> <Dl file="cad-designs/exports/motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/motorized_servo_adapter.step" /> |
+| **Servo cover** (`motorized_servo_cover`) | 1 | **Flat** — snaps over rear servo bay with cable strain-relief notch | <View3DButton model="/models/motorized_servo_cover.stl" title="Servo Cover" /> <Dl file="cad-designs/exports/motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/motorized_servo_cover.step" /> |
+| **End pivot pin** (`end_pivot_pin`) | 1 *(standalone only)* | **Vertical** — snap-lock pin supporting the non-coupled end of the flap | <View3DButton model="/models/end_pivot_pin.stl" title="End Pivot Pin" /> <Dl file="cad-designs/exports/end_pivot_pin.stl" /> <Dl file="cad-designs/exports/end_pivot_pin.step" /> |
 
 <ModelViewer src="/models/motorized_frame.stl" title="Motorized Frame" height="320px" />
 
