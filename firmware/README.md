@@ -312,6 +312,16 @@ Total: 880 / 880 checks passed (100% Success)
 ```
 
 ### 2. ESP-IDF Target Compilation
+Activate the ESP-IDF environment in your shell first (if `idf.py` is not already in `PATH`):
+```bash
+# Standard ESP-IDF installation:
+. ~/esp/esp-idf/export.sh
+
+# Or, if installed via ESP-IDF Installation Manager (EIM):
+. ~/.espressif/tools/activate_idf_v6.1.sh
+```
+To make `idf.py` available in every new terminal session, add the appropriate `. ... > /dev/null` line to your `~/.bashrc` (or `~/.zshrc`).
+
 Build the firmware binary targeting the ESP32-S3-DevKitC-1:
 ```bash
 idf.py set-target esp32s3
@@ -319,7 +329,23 @@ idf.py build
 ```
 
 ### 3. Flashing & Serial Monitor
+Identify the attached ESP32-S3 serial port on Linux:
+```bash
+# List serial ports
+ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+
+# List serial ports with device/chip names
+ls -l /dev/serial/by-id/
+
+# List raw USB devices (shows Espressif / CP210x / CH340 bridges)
+lsusb
+
+# Auto-detect and identify the ESP32 chip (requires active ESP-IDF env)
+python -m esptool chip_id
+```
+
 Flash the firmware to an attached ESP32-S3-DevKitC-1 and monitor diagnostic output:
 ```bash
-idf.py -p /dev/tty.usbserial-* flash monitor
+idf.py -p /dev/ttyACM0 flash monitor
 ```
+Press `Ctrl+]` to exit the serial monitor.
