@@ -8,23 +8,28 @@ import { Aside } from '@astrojs/starlight/components';
 
 The companion mobile application is the generic multi-robot **AIR** app — Fabrica is device #1 in it, not a Fabrica-only app. Its source code is maintained in a dedicated repository: **[aiandrobotics/air-robotics-app](https://github.com/aiandrobotics/air-robotics-app)**.
 
-In this `fabrica` repository, `mobile-app/README.md` serves as the **BLE integration and wire-protocol specification** shared between the firmware and the app. The user-facing protocol reference is [BLE Protocol & Hex Reference](../../app/ble-protocol/) — this page complements it with setup and the sync contract, and does not repeat the full opcode tables. There are no App Store / Google Play links yet: the app is currently build-from-source only (see the [install page](../../app/download/)).
+In this `fabrica` repository, `mobile-app/README.md` serves as the **BLE integration and wire-protocol specification** shared between the firmware and the app. The full opcode & packet reference lives in [BLE Protocol & Hex Reference](../ble-protocol/) — this page covers local Flutter setup and the sync contract.
 
 ## Setup & running locally
 
-Clone the [AIR Robotics mobile app](../../app/download/) repository and follow its platform setup:
+### Prerequisites
+
+- **Flutter SDK** `v3.19.0+` ([flutter.dev](https://docs.flutter.dev/get-started/install)) + Dart 3.x
+- **Android:** Android Studio with SDK API `34+` (`Android 8.0+` / min SDK `26`)
+- **iOS:** Xcode `15.0+` (`iOS 14.0+` deployment target)
+- **Physical phone** *(iOS/Android emulators cannot connect to BLE hardware)*
+
+### Build & run on a physical device
 
 ```bash
 git clone https://github.com/aiandrobotics/air-robotics-app.git
 cd air-robotics-app
-```
-
-Follow the `README.md` in `air-robotics-app` for Flutter/Dart SDK setup, installing dependencies (`flutter pub get`), and running on a physical iOS or Android device (a physical device is required for Bluetooth Low Energy testing):
-
-```bash
 flutter pub get
+dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
+
+Connect your phone via a data USB cable (Android: **USB Debugging** enabled; iOS: **Developer Mode** + Xcode signing configured) before running `flutter run`.
 
 Before opening a PR in `air-robotics-app`, run static analysis and tests:
 
@@ -38,7 +43,7 @@ flutter test
 Any change to BLE characteristics or opcodes must stay in sync across:
 
 1. `firmware/main/ble_transport.c`, `remote_cmd.c`, `telemetry.c`, and `command.h`
-2. `mobile-app/README.md` and `docs/src/content/docs/app/ble-protocol.mdx`
+2. `mobile-app/README.md` and `docs/src/content/docs/developers/ble-protocol.mdx`
 3. The BLE client layer in `air-robotics-app`
 
 ### Quick protocol summary (`FAB0`)
@@ -48,5 +53,5 @@ Any change to BLE characteristics or opcodes must stay in sync across:
 - **`FAB3` (Button Table)**: 212-byte (`4 × 53 B`) read/write/notify configuration for physical Buttons 1–4.
 
 <Aside type="tip" title="Testing firmware BLE changes without the app">
-You can inspect and write `FAB0`–`FAB3` characteristics directly using **nRF Connect** (iOS/Android) during firmware development.
+You can inspect and write `FAB0`–`FAB3` characteristics directly using **nRF Connect** (iOS/Android) during firmware development — see [BLE Protocol & Hex Reference](../ble-protocol/).
 </Aside>

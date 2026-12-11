@@ -1,15 +1,15 @@
 ---
 title: Download AIR Robotics Mobile App
-description: Download links for the AIR Robotics mobile app on Android (Google Play) and iOS (App Store), plus source build instructions.
+description: Download links for the AIR Robotics mobile app on Android (Google Play) and iOS (App Store).
 sidebar:
   order: 1
 ---
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, program custom routines onto Buttons 1–4 with the **Timeline Sequencer**, live-jog servos in the **Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
+Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, configure your grid in **Arrangement**, program custom routines onto Buttons 1–4 with the **Sequencer**, live-jog servos in the **Debug Panel → Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
 
 <Aside type="note" title="Store listings coming soon (placeholder links below)">
-The **Google Play** and **Apple App Store** links below are **placeholder links** while store review is finalized. Want to install it on your phone right now? Follow **[AIR Robotics Mobile App Setup (Build from Source)](../install/)**, or test every BLE command immediately with **nRF Connect** / **LightBlue** ([BLE Protocol](../ble-protocol/)).
+The **Google Play** and **Apple App Store** links below are **placeholder links** while store review is finalized. Want to build and run the app from source locally? See **[Core Developers → AIR Robotics Mobile App](../../developers/mobile-app/)**.
 </Aside>
 
 ## Download for Android & iOS
@@ -27,12 +27,8 @@ The **Google Play** and **Apple App Store** links below are **placeholder links*
   />
 </CardGrid>
 
-## Other ways to install & test
+<Aside type="tip" title="No phone required for daily folding">
+Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — see **[Daily Operation & Gestures](../../use/daily-operation/)**.
+</Aside>
 
-| Option | Best for | Link |
-|---|---|---|
-| **Build from Source (Flutter)** | Installing on your iOS/Android phone today | [AIR Robotics Mobile App Setup](../install/) |
-| **nRF Connect / LightBlue** | Quick BLE testing with zero toolchain setup | [BLE Protocol & Hex Reference](../ble-protocol/) |
-| **Physical Buttons (`B1–B4`)** | 100% phone-free offline cloth folding | [Daily Operation & Gestures](../../use/daily-operation/) |
-
-Once installed, head to **[Pair & Control](../pair-and-control/)** to bond your phone to `Fabrica-XXXX`.
+Once installed, head to **[Pair & Control](../pair-and-control/)** to bond your phone to `Fabrica-XXXX` and set up your grid.

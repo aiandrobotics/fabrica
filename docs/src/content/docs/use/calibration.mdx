@@ -17,13 +17,12 @@ Power on the robot with **no garment** on the table:
   2. Pop off `motorized_servo_cover`, release `end_pivot_pin` (or slide `drive_coupler` out), lift the flap off the adapter peg, and unscrew the horn's center spline screw.
   3. Lift the horn+adapter straight off the spline, rotate it **one tooth (`14.4°`)** in the needed direction, press it straight back on, re-seat the flap, and power on to verify it sits dead flat.
 
-## 2. Optional: live-jog check with the AIR Robotics Mobile App (or nRF Connect)
+## 2. Optional: live-jog check with the AIR Robotics Mobile App
 
 If you paired the [**AIR Robotics mobile app**](../../app/download/) in **[6 · AIR Robotics Mobile App](../../app/pair-and-control/)**:
-1. Open the **Calibrator** tab (live 10 Hz telemetry displays angles as you move).
-2. Jog **`Ch 0`** to **`0°`** (must sit flat) and slowly up to **`165°`** (must reach full fold with zero frame or panel collision).
-3. Repeat for every populated channel on your grid (`Ch 1`, `Ch 2`, `Ch 3`, and any extra channels such as `Ch 4–5` on a `3 × 4` or custom build).
-4. *(Using **nRF Connect** instead of the app? Write `0D 00 00` for `Ch 0 → 0°` and `0D 00 A5` for `Ch 0 → 165°` to `FAB1` — see [BLE Protocol](../../app/ble-protocol/).)*
+1. Tap the top-right **`⋮`** menu → **Debug Panel** (opens on the **Calibrator** tab with all 16 channels `Channel 1`–`Channel 16` in order and live `10 Hz` angle readouts).
+2. Drag **`Channel 1`** (`Ch 0`) to **`0°`** (must sit flat) and slowly up to **`165°`** (must reach full fold with zero frame or panel collision).
+3. Repeat for every populated channel on your grid (`Channel 2`, `Channel 3`, `Channel 4`, and any extra channels on a `3 × 4` or custom build), then tap **HOME ALL** when finished.
 
 <Aside type="note" title="Two calibration timeouts that move or relax the servos">
 - **10-second thermal cutoff:** If a servo stays stationary in Calibration mode for `10 s`, the firmware puts the PCA9685 to sleep so coils don't overheat — the flap goes limp. Moving the slider wakes it immediately.

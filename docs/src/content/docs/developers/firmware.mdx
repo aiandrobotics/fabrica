@@ -10,9 +10,19 @@ The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3`
 
 ## Prerequisites
 
-- **ESP-IDF v6.0.2** (configured in your shell via `export.sh`) targeting `esp32s3`
+- **ESP-IDF v6.0.2+** targeting `esp32s3` (configured in your shell via `export.sh`, or `~/.espressif/tools/activate_idf_v6.1.sh` if installed via ESP-IDF Installation Manager (EIM))
 - **GCC** (`gcc`) for running the host-side C unit and integration test suite
 - USB-C data cable connected to the ESP32-S3
+
+If `idf.py: command not found` appears, activate ESP-IDF in your current shell (or add the line to `~/.bashrc` / `~/.zshrc` so `idf.py` is available in every new terminal):
+
+```bash
+# Standard ESP-IDF installation:
+. "$HOME/esp/esp-idf/export.sh"
+
+# Or, if installed via ESP-IDF Installation Manager (EIM):
+. "$HOME/.espressif/tools/activate_idf_v6.1.sh"
+```
 
 > **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Pinout & System Limits](../../reference/pinout/). The pin definitions live in `firmware/main/config.h`; check that file if wiring and firmware ever disagree.
 
@@ -26,7 +36,15 @@ The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3`
 - `storage.c/.h` — NVS persistence for button routines with IEEE 802.3 CRC32 verification.
 - `ble_transport.c/.h`, `remote_cmd.c/.h`, `telemetry.c/.h`, `command.h` — NimBLE GATT server (`FAB0`–`FAB3`), command parser, and `10 Hz` / `1 Hz` telemetry notifications.
 
-## Build, flash, and monitor
+## Build, flash, and monitor (CLI)
+
+First, check which serial port your ESP32-S3 is attached to (on Linux, `/dev/ttyUSB0` for the `UART` port or `/dev/ttyACM0` for the native `USB` port):
+
+```bash
+ls /dev/ttyUSB* /dev/ttyACM*
+```
+
+Then build, flash, and open the serial monitor from `firmware/`:
 
 ```bash
 cd firmware
@@ -35,17 +53,38 @@ cd firmware
 idf.py set-target esp32s3
 
 # Build firmware
-make build        # or: idf.py build
+idf.py build                    # or: make build
 
-# Flash & open serial monitor
-make flash        # or: idf.py flash
-make monitor      # or: idf.py monitor
+# Flash and monitor in one command (replace /dev/ttyUSB0 with your port)
+idf.py -p /dev/ttyUSB0 flash monitor
+
+# Or build, flash, and monitor together
+idf.py -p /dev/ttyUSB0 build flash monitor
 
 # Clean build artifacts
-make clean        # or: idf.py fullclean
+idf.py fullclean                # or: make clean
 ```
 
+Press **`Ctrl + ]`** to exit the serial monitor.
+
 Flash over the **UART port** — it is the reliable choice. Under the current pinout (`SCL = GPIO 1`) the native USB port also works, since no I²C line uses the native USB pins (`GPIO 19/20`); on older firmware that used `SCL = GPIO 20`, the native USB port was disabled and only the UART port worked. Disconnect external 5 V power before flashing over USB.
+
+## Using the VS Code ESP-IDF extension
+
+You can also build, flash, and monitor from VS Code using the official **ESP-IDF** extension (`espressif.esp-idf-extension`):
+
+1. **Open the `firmware/` folder** in VS Code (`File → Open Folder...` → select `fabrica/firmware/`) so VS Code picks up `firmware/.vscode/settings.json` (which pre-configures `IDF_TARGET = esp32s3`, `idf.flashType = UART`, and `clangd` IntelliSense).
+2. **Verify your ESP-IDF path & port** in the bottom status bar (or update `"idf.currentSetup"` and `"idf.port"` in `firmware/.vscode/settings.json` to match your machine, e.g. `/dev/ttyUSB0` or `/dev/ttyACM0`):
+   - **ESP-IDF version/setup** icon — select your local ESP-IDF installation (e.g. `v6.1`).
+   - **Port** (plug icon) — select `/dev/ttyUSB0` or `/dev/ttyACM0`.
+   - **Target** (`esp32s3`) — confirm `esp32s3` is selected.
+   - **Flash method** — select `UART`.
+3. **Run Build, Flash, and Monitor** from the bottom status bar icons or the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
+   - **Build:** `ESP-IDF: Build your project` (wrench/cylinder icon)
+   - **Flash:** `ESP-IDF: Flash your project` (lightning bolt icon)
+   - **Monitor:** `ESP-IDF: Monitor your device` (screen/monitor icon)
+   - **All-in-one:** `ESP-IDF: Build, Flash and Start a Monitor on your Device` (flame icon)
+4. **Exit the monitor** inside the VS Code terminal with **`Ctrl + ]`**.
 
 ## Run host-side unit tests
 

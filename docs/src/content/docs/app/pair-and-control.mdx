@@ -1,10 +1,11 @@
 ---
 title: Pair & Control
-description: Pair your phone over BLE, operate Fabrica wirelessly, and save custom folding routines onto physical Buttons 1–4.
+description: Pair your phone over BLE, configure your grid in Arrangement, run presets in Control, program routines in Sequencer, and calibrate servos in the Debug Panel.
 sidebar:
-  order: 3
+  order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 ## 1. Pair your phone
 
@@ -23,35 +24,65 @@ import { Aside } from '@astrojs/starlight/components';
 - **Already bonded to another phone:** Fabrica holds up to **4 bonds** (1 active connection at a time). Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds, then re-pair.
 - **Bonding fails or drops immediately:** Open your phone's Bluetooth settings, **Forget** any stale `Fabrica-XXXX` entry, and pair fresh inside a 120-second window.
 
-## 2. Operate from the AIR Robotics mobile app
+---
 
-- **Control tab:**
-  - Tap any preset card (**Button 1 – Button 4**, `#1`–`#4`) to trigger a stored routine with live step progress (`Step X/Y (Z%)`).
-  - Tap **EMERGENCY STOP** at any time to abort motion in `< 50 ms` and home all flaps to `0°` (tap **Clear & Unlatch E-Stop** to resume).
-- **Calibrator tab:** Live-jog individual flaps (`0°–180°`) to check mechanical alignment, or tap **Home All** to return flat.
-- **Diagnostics tab:** View live 10 Hz channel angles, free heap, RSSI, fault flags, unpair, or run a Factory Reset.
+## 2. Control tab (run presets & emergency stop)
 
-## 3. Program custom routines onto Buttons 1–4
+The **Control** tab is your everyday remote control for Fabrica:
 
-<Aside type="caution" title="Set routines for your grid size — default routines may not work">
-The built-in factory default presets only target **`Ch 0–3`**, so they **may not match your grid** (for example, `Ch 4–5` on a `3 × 4` build will stay flat, and unpopulated channels on a smaller grid will pause silently). Always configure your routines in the **Sequencer** to match the exact channels (`Ch 0–15`) you wired on your physical board.
+<Img src="app/app-control.png" caption="Control tab: live BLE status, Identify & Home All quick actions, 4 customizable Preset Buttons, and Emergency Stop." />
+
+- **Status banner:** Shows connection state (`IDLE` / `RUNNING`), LED state, signal strength, **IDENTIFY** (blinks the robot's LED so you know which unit is connected), and **HOME ALL** (returns all flaps flat to `0°`).
+- **Preset Buttons (`1–4`):** Tap any card to run that physical button's stored folding routine with live step progress (`Step X/Y (Z%)`). Custom names and button colors you set in the **Sequencer** appear here automatically.
+- **EMERGENCY STOP:** Aborts motion in `< 50 ms` and homes all flaps to `0°`.
+
+---
+
+## 3. Arrangement tab (match your physical grid)
+
+Before programming custom sequences, set up the **Arrangement** tab so the app's virtual grid matches the exact modules and servo channels you built and wired:
+
+<Img src="app/app-arrangement.png" caption="Arrangement tab: configure Cols/Rows, set each panel as Motorized (with its PCA9685 channel), Follower, or Base." />
+
+1. Open the **Arrangement** tab at the bottom right.
+2. Set **Cols** and **Rows** (`3 × 4` for the standard build, `3 × 2` for compact, or any custom layout up to `6 × 6`).
+3. Tap **+ ADD PANEL** if you need extra panels, or tap any panel tile on the grid to edit its **type** and **servo channel**:
+   - **Motorized (`Channel 1–16`):** Active folding panel connected to a `PCA9685` channel (`Channel 1` = firmware `Ch 0`, `Channel 2` = `Ch 1`, …, `Channel 16` = `Ch 15`).
+   - **Follower:** Passive panel mechanically coupled to an adjacent Motorized panel.
+   - **Base:** Stationary center spine panel.
+4. Once your Arrangement matches your hardware, switch to the **Sequencer** tab — the compact flap map there updates automatically.
+
+---
+
+## 4. Sequencer tab (program Buttons 1–4)
+
+<Aside type="caution" title="Set routines for your grid size — default routines may not match">
+The built-in factory default presets only target **`Ch 0–3`** (`Channel 1–4`), so extra channels (like `Ch 4–5` on a `3 × 4` build) stay flat until you program them in the **Sequencer**.
 </Aside>
 
-You can overwrite any physical button (`B1–B4`) with your own sequence — once saved to NVS flash, it runs offline without your phone:
+Use the **Sequencer** tab to build custom folding routines and save them directly to NVS flash on Buttons 1–4 (so they work offline without your phone):
 
-1. Open the **Sequencer** (**Timeline Sequencer**) tab.
-2. Tap **ADD MOTION STEP (n/16)** (up to **16 steps** per button).
-3. Pick a flap from **Primary Flap**. To fold two flaps simultaneously in one step, enable **Simultaneous Dual Motion** and pick **Secondary Flap**, then tap **ADD**.
-   - You can assign any of the **16 servo channels (`Ch 0–15`)** — structured as **Preset (Button Slot 1–4) → Routine → Steps (up to 16) → Motors (max 2 per step, mapped to `Ch 0–15`)**.
-   - Channels `Ch 0–3` correspond to the four standard named flaps (**Left `Ch 0`**, **Right `Ch 1`**, **Bottom `Ch 2`**, **Top `Ch 3`**), while **`Ch 4–15`** map to any extra motorized panels on a `3 × 4` or custom grid.
+<Img src="app/app-sequencer.png" caption="Sequencer tab: 1×4 button selector with Edit Button N pill, interactive compact flap map, step list, Preview on Robot, and 1-tap Save to Button N." />
+
+1. **Select a button (`1–4`):** Tap one of the 4 button tiles at the top to load its current routine.
+   - **Rename or recolor a button:** Tap **Edit Button N** in the top-right header (or **long-press** any of the 4 button tiles) to set a custom subtitle (e.g. *Quick Shirts*) and button color. Changes sync to the **Control** tab.
+   - **Starter templates:** Tap the `⋮` menu next to **Edit Button N** to load a starter template (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) onto the selected button.
+2. **Edit or add steps (up to `16` steps):**
+   - Tap any step in the list to select it, then **tap `1` or `2` Motorized panels** on the compact flap map above to assign which servo(s) move in that step (2 panels = simultaneous dual motion).
+   - Tap **+ ADD STEP (n/16)** to append another step, or tap `×` on a step to remove it.
    - Step timing is fixed in firmware (`0° → 165°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
-   - Tip: tap the `⋮` menu at the top of the Sequencer to load starter templates (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) and customize them.
-4. Tap **PREVIEW ON ROBOT** to test your routine live on hardware *without* overwriting any button yet.
-5. Tap **SAVE TO BUTTON**, choose **Button 1, 2, 3, or 4**, and tap **COMMIT TO FLASH**. The robot's **Status LED glows Solid ON for `2.0 s`** to confirm the CRC32-verified NVS write.
-6. Trigger your custom routine anytime from that physical button — no phone needed.
+3. **Preview safely:** Tap **PREVIEW ON ROBOT** to run your sequence live on the hardware *without* overwriting the button's saved routine yet.
+4. **Save to robot flash:** Tap **SAVE TO BUTTON N** to write the sequence to NVS flash (Status LED glows **Solid ON for `2.0 s`** to confirm). You can now trigger it anytime from that physical button with no phone needed.
 
-*(Restore factory presets anytime via **RESTORE FACTORY PRESETS** in the Sequencer, or by holding **`B1 + B3 + B4` for `10 seconds`** on the robot. Prefer a BLE scanner like nRF Connect? See [BLE Protocol](../ble-protocol/).)*
+*(To wipe custom routines and restore factory defaults, open `⋮ → Erase Saved Presets` or hold **`B1 + B3 + B4` for `10 seconds`** on the robot.)*
 
-<Aside type="caution" title="Saving overwrites that button's preset">
-Committing a custom routine replaces that button slot's previous routine. **RESTORE FACTORY PRESETS** restores all 4 factory defaults (and erases custom routines).
-</Aside>
+---
+
+## 5. Debug Panel (Calibrator & Diagnostics)
+
+Tap the top-right **`⋮`** menu → **Debug Panel** whenever you want to test individual servos or inspect live telemetry:
+
+<Img src="app/app-calibrator.png" caption="Debug Panel → Calibrator: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16) and Home All." />
+
+- **Calibrator tab:** Shows all **16 channels (`Channel 1`–`Channel 16`)** in order regardless of Arrangement, with commanded vs. actual angle readouts and **HOME ALL** at the top. Drag any slider to verify `0°` flat rest and `165°` full fold clearance.
+- **Diagnostics tab:** Shows live `10 Hz` telemetry (channel angles, packet rate, free heap, BLE RSSI, and fault flags) plus active device profile info.

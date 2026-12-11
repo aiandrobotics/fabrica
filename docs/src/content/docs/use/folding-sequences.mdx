@@ -43,12 +43,13 @@ Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms o
 
 ## Creating & saving custom sequences
 
-You can program each of the **4 physical buttons** independently from the [AIR Robotics mobile app](../../app/download/) — full walkthrough in [Pair & Control](../../app/pair-and-control/):
+You can program each of the **4 physical buttons** independently from the [AIR Robotics mobile app](../../app/download/) — see the illustrated walkthrough in [Pair & Control](../../app/pair-and-control/):
 
-1. Open the **Sequencer** tab while connected over BLE.
-2. Tap **ADD MOTION STEP (n/16)**. In the **Add Motion Step** dialog, pick the flap from the **Primary Flap** dropdown; to move two flaps at once, tick **Simultaneous Dual Motion** and pick the second flap from the **Secondary Flap** dropdown. Tap **ADD**. Repeat for up to 16 steps.
-3. Tap **PREVIEW ON ROBOT** to test the sequence live on the physical robot with a garment on the board, without overwriting anything yet.
-4. Tap **SAVE TO BUTTON**, choose **Button 1, 2, 3, or 4** in the **Program Hardware Preset Button** dialog, and tap **COMMIT TO FLASH** — the routine is written to flash (NVS) for instant offline use without your phone.
+1. Confirm your grid layout and servo channels in the **Arrangement** tab.
+2. Open the **Sequencer** tab and select Button **1, 2, 3, or 4** at the top (use **Edit Button N** or long-press a tile to rename/recolor it).
+3. Tap **ADD STEP (n/16)**, select a step, and tap **1–2 Motorized panels** on the compact flap map to assign which servo(s) move in that step. Repeat for up to 16 steps.
+4. Tap **PREVIEW ON ROBOT** to test the sequence live on the physical robot with a garment on the board, without overwriting anything yet.
+5. Tap **SAVE TO BUTTON N** — the routine is written to flash (NVS) for instant offline use without your phone.
 
 The Sequencer lets you program **all 16 servo channels (`Ch 0–15`)** onto any of the **4 physical buttons** — structured as **Preset (Button Slot 1–4) → Routine → Steps (up to 16) → Motors (max 2 simultaneous motors per step)**; see [Pair & Control](../../app/pair-and-control/).
 
