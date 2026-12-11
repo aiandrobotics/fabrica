@@ -32,6 +32,7 @@ ENV/
 # CAD Designs & FreeCAD Exports
 # Full assembly STL meshes exceed GitHub's 100MB limit (assembly STEP files are used instead)
 cad-designs/exports/*assembly.stl
+cad-designs/exports/**/*assembly.stl
 *.FCBak
 
 # Documentation & Web App Build Artifacts

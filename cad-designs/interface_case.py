@@ -1,46 +1,50 @@
 """
-Fabrica Cloth Folding Robot - Interface Case (Unified 90 x 70 mm Single-Perfboard Enclosure)
+Fabrica Cloth Folding Robot - Interface Case (Consumer-Grade 90 x 70 mm Single-Perfboard Enclosure)
 Part of Phase 5: Interface Module & Electronics Enclosure.
 
+Print Orientation:
+  - Bottom flat face (Z = 0) directly on build plate. Zero supports required.
+
 Features:
-1. Compact ergonomic rectangular enclosure chassis (140.0 x 120.0 x 45.0mm)
-   - Sleek R=8.0mm filleted vertical corners removing all sharp boxy edges
-   - 45.0mm chassis height provides >25mm of generous overhead space for wire routing and 16mm panel buttons
-2. Unified Single 90 x 70 mm Perfboard Bay (Power Section + ESP32-S3-DevKitC-1 Left + PCA9685 Right):
-   - 5.0mm-tall corner support standoffs + perimeter retention cradle (90.8 x 70.8mm inner pocket, 0.4mm/side FDM clearance)
-   - Zero drilling required: any standard 90 x 70 mm perfboard drops flat into the cradle and is held by the cradle + closed lid
-   - Optional M3 corner standoff pilot holes at 84.0 x 64.0mm pitch
-3. Direct Wall Snap-Lock Retention Windows (Zero Internal Boss Clutter):
-   - 4x Retention windows cut directly through the front and rear perimeter walls (2 on Front, 2 on Rear @ X=35, 105mm)
-4. 16 Discrete Motor Wire Slots (1 Slot Per Servo Motor):
-   - 16x vertical wire ports (4.0mm wide x 16.0mm high, extending from Z=8.0mm to Z=24.0mm)
-   - Solid 2.0mm structural pillars between adjacent slots (6.0mm pitch) on the right half of rear wall
-5. Integrated External Male Sliding Dovetail Key with Standard Wire Raceway on Left End (@ X = 25.0mm):
-   - Flared male sliding dovetail key matching frame_joiner geometry (11.6mm neck -> 17.6mm flare, 12mm height)
-   - High-capacity internal wire raceway conduit (6.8 x 8.6mm with 1.0mm fillets)
-6. Ports & Thermal Management:
-   - High-current XT30 / JST-VH rectangular power-in slot (14.0 x 8.5mm) on Left Wall (X=0)
-   - Wide dual USB-C programming / debug port cutout (30.0 x 10.0mm) on Front Wall (Y=0) aligned to ESP32-S3-DevKitC-1 (left half of perfboard)
-   - Passive convection cooling slots directly below the 90 x 70 mm perfboard
-   - Continuous 100% flush top perimeter rim
+1. Sleek Consumer Desktop Console Chassis (140.0 x 120.0 x 44.0 mm):
+   - Generous R = 12.0 mm vertical corners, 1.6 mm x 45 deg floating plinth base chamfer,
+     and 0.8 mm top perimeter reveal chamfer forming a crisp two-tone shadow line with the lid.
+2. Rock-Solid 90 x 70 mm Perfboard Mounting (4x M2 Screws + Underside Captive Hex Nut Traps):
+   - 4x stepped M2 standoffs at exact 84.0 x 64.0 mm pitch (board rests at Z = 8.5 mm, 5.5 mm underside wire clearance).
+   - Recessed underside M2 hex nut pockets (4.30 mm AF x 3.20 mm deep from Z = 0) with 0.4 mm lead-in chamfer:
+     push standard M2 hex nuts in from the flat bottom; nuts stay recessed so the underside stays 100% flat!
+   - Works with both M2 x 8 mm and M2 x 10 mm screws from top down through the perfboard.
+   - 4x slim corner alignment L-guides + 2x center edge anti-flex support pads.
+3. Hidden Internal Snap-Fit Retention (Zero Holes on Front or Side Walls):
+   - 4x internal self-supporting snap catch pockets (2 Front, 2 Rear @ X = 35, 105 mm) recessed 1.2 mm into 3.5 mm walls.
+   - 1x discreet rear-seam thumbnail pry notch (@ X = 70 mm) for easy toolless lid opening.
+4. Clean Consumer Exterior & 16 Rounded Servo Wire Slots:
+   - Front Wall (Y = 0): 100% solid, seamless consumer face (ESP32-S3 USB-C safely hidden inside under toolless lid).
+   - Left Wall (X = 0): Compact chamfered Ø7.0 mm 5V power-cord entry port (@ Y = 32.0 mm).
+   - Rear Wall (Y = 120): 16x pill-shaped vertical servo wire slots (3.6 x 15.0 mm, 5.4 mm pitch, X = 40.0..124.6 mm).
+   - Bottom Floor: 5x pill-shaped passive convection vent slots centered below the perfboard.
+5. Integrated External Male Sliding Dovetail Key + Wire Raceway on Rear Left (@ X = 25.0 mm):
+   - 100% compatible with Fabrica frame_joiner dovetail sockets.
 """
 
 import os
 import sys
 import math
+import importlib
 
-# Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import FreeCAD as App
 import Part
 import params
 
+importlib.reload(params)
+
+
 def make_rounded_box(w, d, h, r):
-    """
-    Constructs a solid rectangular box with 4 rounded vertical corners of radius r.
-    Origin at (0, 0, 0).
-    """
+    """Constructs a solid box with 4 rounded vertical corners of radius r. Origin at (0, 0, 0)."""
+    r = min(r, w / 2.0 - 0.01, d / 2.0 - 0.01)
+    k = 1.0 - math.sin(math.pi / 4.0)
     p1 = App.Vector(r, 0, 0)
     p2 = App.Vector(w - r, 0, 0)
     p3 = App.Vector(w, r, 0)
@@ -49,143 +53,229 @@ def make_rounded_box(w, d, h, r):
     p6 = App.Vector(r, d, 0)
     p7 = App.Vector(0, d - r, 0)
     p8 = App.Vector(0, r, 0)
-    
-    edge_bottom = Part.makeLine(p1, p2)
-    arc_br = Part.Edge(Part.Arc(p2, App.Vector(w - r * (1.0 - math.sin(math.pi / 4.0)), r * (1.0 - math.sin(math.pi / 4.0)), 0), p3))
-    edge_right = Part.makeLine(p3, p4)
-    arc_tr = Part.Edge(Part.Arc(p4, App.Vector(w - r * (1.0 - math.sin(math.pi / 4.0)), d - r * (1.0 - math.sin(math.pi / 4.0)), 0), p5))
-    edge_top = Part.makeLine(p5, p6)
-    arc_tl = Part.Edge(Part.Arc(p6, App.Vector(r * (1.0 - math.sin(math.pi / 4.0)), d - r * (1.0 - math.sin(math.pi / 4.0)), 0), p7))
-    edge_left = Part.makeLine(p7, p8)
-    arc_bl = Part.Edge(Part.Arc(p8, App.Vector(r * (1.0 - math.sin(math.pi / 4.0)), r * (1.0 - math.sin(math.pi / 4.0)), 0), p1))
-    
-    wire = Part.Wire([edge_bottom, arc_br, edge_right, arc_tr, edge_top, arc_tl, edge_left, arc_bl])
+
+    edges = [
+        Part.makeLine(p1, p2),
+        Part.Edge(Part.Arc(p2, App.Vector(w - r * k, r * k, 0), p3)),
+        Part.makeLine(p3, p4),
+        Part.Edge(Part.Arc(p4, App.Vector(w - r * k, d - r * k, 0), p5)),
+        Part.makeLine(p5, p6),
+        Part.Edge(Part.Arc(p6, App.Vector(r * k, d - r * k, 0), p7)),
+        Part.makeLine(p7, p8),
+        Part.Edge(Part.Arc(p8, App.Vector(r * k, r * k, 0), p1)),
+    ]
+    wire = Part.Wire(edges)
     face = Part.Face(wire)
     return face.extrude(App.Vector(0, 0, h))
 
+
+def make_stadium_prism_x(length_y, height_z, depth_x, r=None):
+    """
+    Creates a pill/stadium-shaped prism extruded along +X (depth_x),
+    centered at Y=0, Z=0 in the YZ plane.
+    """
+    if r is None:
+        r = min(length_y, height_z) / 2.0 - 0.01
+    r = min(r, length_y / 2.0 - 0.01, height_z / 2.0 - 0.01)
+    box = make_rounded_box(length_y, height_z, depth_x, r)
+    # box is in XY extruded along Z. Center in XY, then rotate so X->Y, Y->Z, Z->X
+    box.translate(App.Vector(-length_y / 2.0, -height_z / 2.0, 0))
+    box.rotate(App.Vector(0, 0, 0), App.Vector(0, 1, 0), 90)
+    box.rotate(App.Vector(0, 0, 0), App.Vector(1, 0, 0), 90)
+    return box
+
+
+def make_stadium_prism_y(width_x, height_z, depth_y, r=None):
+    """
+    Creates a pill/stadium-shaped prism extruded along +Y (depth_y),
+    centered at X=0, Z=0 in the XZ plane.
+    """
+    if r is None:
+        r = min(width_x, height_z) / 2.0 - 0.01
+    r = min(r, width_x / 2.0 - 0.01, height_z / 2.0 - 0.01)
+    box = make_rounded_box(width_x, height_z, depth_y, r)
+    box.translate(App.Vector(-width_x / 2.0, -height_z / 2.0, 0))
+    box.rotate(App.Vector(0, 0, 0), App.Vector(1, 0, 0), -90)
+    return box
+
+
+def make_hex_prism(af, height, center_x, center_y, z_start):
+    """Creates a regular hexagonal prism with width across flats = af, extruded along +Z."""
+    r_circum = (af / 2.0) / math.cos(math.pi / 6.0)
+    pts = []
+    for i in range(6):
+        ang = math.radians(i * 60.0)
+        pts.append(App.Vector(center_x + r_circum * math.cos(ang), center_y + r_circum * math.sin(ang), z_start))
+    pts.append(pts[0])
+    face = Part.Face(Part.makePolygon(pts))
+    return face.extrude(App.Vector(0, 0, height))
+
+
+def make_internal_snap_pocket(cx, y_inner, z_bot, width_x, depth_y, catch_h, direction):
+    """
+    Creates a self-supporting internal snap catch pocket (vertical catch zone + 45 deg upper ramp).
+    direction = -1 for front wall (cuts into -Y from y_inner)
+    direction = +1 for rear wall (cuts into +Y from y_inner)
+    """
+    ramp_h = depth_y  # 45 deg overhang prints cleanly with zero supports
+    y0 = y_inner - 0.2 * direction  # slight overlap into cavity for clean boolean cut
+    y1 = y_inner + depth_y * direction
+
+    pts = [
+        App.Vector(cx - width_x / 2.0, y0, z_bot),
+        App.Vector(cx - width_x / 2.0, y1, z_bot),
+        App.Vector(cx - width_x / 2.0, y1, z_bot + catch_h),
+        App.Vector(cx - width_x / 2.0, y0, z_bot + catch_h + ramp_h),
+        App.Vector(cx - width_x / 2.0, y0, z_bot),
+    ]
+    face = Part.Face(Part.makePolygon(pts))
+    return face.extrude(App.Vector(width_x, 0, 0))
+
+
 def construct_interface_case():
     """
-    Constructs the compact monolithic 3D printable electronics chassis
-    with sleek R=8.0mm filleted vertical corners, integrated dovetail key, and internal wire raceway.
+    Constructs the consumer-grade 3D printable electronics chassis for the unified 90 x 70 mm perfboard,
+    with M2 underside captive hex nut traps, hidden internal snap pockets, recessed pill ports,
+    and integrated Fabrica dovetail key + wire raceway.
     """
-    w = params.INTERFACE_PANEL_WIDTH  # 140.0mm compact width
-    d = params.INTERFACE_PANEL_HEIGHT  # 120.0mm
-    h = 45.0  # 45.0mm spacious height for wiring
-    wall_t = params.WALL_THICKNESS  # 3.0mm
-    floor_t = 3.0  # 3.0mm solid bottom floor
-    corner_r = 8.0  # 8.0mm sleek corner fillet radius
-    
-    # 1. Main outer rounded rectangular solid:
+    w = params.INTERFACE_PANEL_WIDTH     # 140.0 mm
+    d = params.INTERFACE_PANEL_HEIGHT    # 120.0 mm
+    h = params.INTERFACE_CASE_HEIGHT     # 44.0 mm
+    wall_t = params.INTERFACE_WALL_THICK # 3.5 mm
+    floor_t = params.INTERFACE_FLOOR_THICK  # 3.0 mm
+    corner_r = params.INTERFACE_CORNER_R    # 12.0 mm
+
+    # 1. Sculpted Outer Chassis with Floating Plinth Base Bevel & Top Shadow Reveal Chamfer:
     outer_box = make_rounded_box(w, d, h, corner_r)
-    
-    # 2. Hollow internal cavity:
-    inner_r = max(1.0, corner_r - wall_t)  # 5.0mm inner corner radius
-    inner_cavity = make_rounded_box(w - 2 * wall_t, d - 2 * wall_t, h - floor_t + 2.0, inner_r)
+    try:
+        bottom_edges = [e for e in outer_box.Edges if abs(e.BoundBox.ZMax) < 0.01]
+        if bottom_edges:
+            outer_box = outer_box.makeChamfer(1.6, bottom_edges)
+        top_edges = [e for e in outer_box.Edges if abs(e.BoundBox.ZMin - h) < 0.01]
+        if top_edges:
+            outer_box = outer_box.makeChamfer(0.8, top_edges)
+    except Exception as exc:
+        print(f"Warning: outer chamfer skipped: {exc}")
+
+    # 2. Hollow Internal Cavity:
+    inner_r = max(2.0, corner_r - wall_t)  # 8.5 mm
+    inner_cavity = make_rounded_box(w - 2.0 * wall_t, d - 2.0 * wall_t, h - floor_t + 2.0, inner_r)
     inner_cavity.translate(App.Vector(wall_t, wall_t, floor_t))
     case_body = outer_box.cut(inner_cavity).removeSplitter()
-    
-    # 3. Internal Electronics Mounting (Unified 90 x 70 mm Single Perfboard Cradle & Corner Standoffs):
-    pb_w = params.PERFBOARD_WIDTH   # 90.0mm
-    pb_d = params.PERFBOARD_HEIGHT  # 70.0mm
-    pb_cx = 70.0                    # Centered horizontally in 140mm chassis (X in [25, 115])
-    pb_cy = 55.0                    # Y in [20, 90] -> 17mm front USB clearance, 27mm rear servo plug clearance
-    pb_clear = 0.4                  # 0.4mm per-side FDM drop-in clearance
-    standoff_h = 5.0                # 5.0mm underside clearance for solder joints & bus wires (board sits at Z = 8.0mm)
-    cradle_lip_h = 3.5              # 3.5mm perimeter retention lip above board bottom (Z = 8.0 to 11.5mm)
-    cradle_wall = 2.0               # 2.0mm thick corner guide walls
 
-    # 4 Corner Cylindrical Standoff Bosses (84.0 x 64.0mm pitch, 3mm inset from 90 x 70mm edges; M3 screws optional)
-    pb_pitch_x = pb_w - 6.0  # 84.0mm
-    pb_pitch_y = pb_d - 6.0  # 64.0mm
-    pb_boss_r = 3.2
-    pb_pilot_r = 1.3
+    # 3. Unified 90 x 70 mm Perfboard Mounting (4x M2 Stepped Standoffs + Corner L-Guides + Anti-Flex Pads):
+    pb_w = params.PERFBOARD_WIDTH         # 90.0 mm
+    pb_d = params.PERFBOARD_HEIGHT        # 70.0 mm
+    pb_cx = params.PERFBOARD_CENTER_X     # 70.0 mm
+    pb_cy = params.PERFBOARD_CENTER_Y     # 51.0 mm
+    pb_pitch_x = params.PERFBOARD_PITCH_X # 84.0 mm
+    pb_pitch_y = params.PERFBOARD_PITCH_Y # 64.0 mm
+    pb_clear = params.PERFBOARD_CLEARANCE # 0.35 mm
+    standoff_h = params.PERFBOARD_STANDOFF_H  # 5.5 mm
+    board_seat_z = floor_t + standoff_h       # 8.5 mm
 
-    pb_bosses = []
+    pb_mounts = []
+    m2_cuts = []
+
+    hex_af = params.M2_HEX_NUT_AF            # 4.30 mm across flats
+    hex_depth = params.M2_HEX_POCKET_DEPTH   # 3.20 mm from Z=0
+    hex_r_circum = (hex_af / 2.0) / math.cos(math.pi / 6.0)
+    m2_bore_r = params.M2_SCREW_CLEARANCE_DIA / 2.0  # 1.20 mm
+
     for dx in [-pb_pitch_x / 2.0, pb_pitch_x / 2.0]:
         for dy in [-pb_pitch_y / 2.0, pb_pitch_y / 2.0]:
             bx = pb_cx + dx
             by = pb_cy + dy
-            boss = Part.makeCylinder(pb_boss_r, floor_t + standoff_h, App.Vector(bx, by, 0))
-            pilot = Part.makeCylinder(pb_pilot_r, standoff_h + 1.0, App.Vector(bx, by, floor_t))
-            pb_bosses.append(boss.cut(pilot))
 
-    # 2 Center Edge Support Pillars (prevents board flex when plugging in USB-C or servo headers)
+            # Stepped cylindrical standoff boss (sturdy base around hex pocket, slim top clearing solder pads)
+            base_cyl = Part.makeCylinder(4.0, floor_t + 2.0, App.Vector(bx, by, 0))
+            taper = Part.makeCone(4.0, 2.9, 1.5, App.Vector(bx, by, floor_t + 2.0))
+            top_cyl = Part.makeCylinder(2.9, board_seat_z - (floor_t + 3.5), App.Vector(bx, by, floor_t + 3.5))
+            pb_mounts.extend([base_cyl, taper, top_cyl])
+
+            # Underside captive M2 hex nut pocket (push nut in from flat bottom; recessed flush)
+            hex_trap = make_hex_prism(hex_af, hex_depth + 0.1, bx, by, -0.1)
+            # 0.4 mm lead-in chamfer at bottom entrance for easy nut push-in
+            hex_chamfer = Part.makeCone(hex_r_circum + 0.45, hex_r_circum, 0.45, App.Vector(bx, by, -0.05))
+            # M2 screw clearance bore from hex pocket ceiling straight up through standoff
+            screw_bore = Part.makeCylinder(m2_bore_r, board_seat_z - hex_depth + 1.0, App.Vector(bx, by, hex_depth - 0.2))
+            m2_cuts.extend([hex_trap, hex_chamfer, screw_bore])
+
+    # 2x Center Edge Anti-Flex Support Pads (under front & rear edges of perfboard)
     for dy in [-pb_d / 2.0 + 3.0, pb_d / 2.0 - 3.0]:
-        pb_bosses.append(Part.makeCylinder(2.5, floor_t + standoff_h, App.Vector(pb_cx, pb_cy + dy, 0)))
+        pb_mounts.append(Part.makeCylinder(2.4, board_seat_z, App.Vector(pb_cx, pb_cy + dy, 0)))
 
-    # Perimeter Alignment Cradle around 90 x 70 mm board (notched at front USB & left power entry)
+    # 4x Low-Profile Corner Alignment L-Guides (self-centers perfboard onto M2 holes before screwing)
     inner_w = pb_w + 2.0 * pb_clear
     inner_d = pb_d + 2.0 * pb_clear
-    cradle_outer = Part.makeBox(
-        inner_w + 2.0 * cradle_wall,
-        inner_d + 2.0 * cradle_wall,
-        standoff_h + cradle_lip_h,
-        App.Vector(pb_cx - inner_w / 2.0 - cradle_wall, pb_cy - inner_d / 2.0 - cradle_wall, floor_t)
+    guide_wall = 1.8
+    guide_lip_h = 2.0  # Extends from Z=8.5 to Z=10.5 mm (0.4 mm above 1.6 mm PCB)
+    guide_outer = Part.makeBox(
+        inner_w + 2.0 * guide_wall,
+        inner_d + 2.0 * guide_wall,
+        standoff_h + guide_lip_h,
+        App.Vector(pb_cx - inner_w / 2.0 - guide_wall, pb_cy - inner_d / 2.0 - guide_wall, floor_t)
     )
-    cradle_inner = Part.makeBox(
+    guide_inner = Part.makeBox(
         inner_w,
         inner_d,
-        standoff_h + cradle_lip_h + 1.0,
+        standoff_h + guide_lip_h + 1.0,
         App.Vector(pb_cx - inner_w / 2.0, pb_cy - inner_d / 2.0, floor_t)
     )
-    # Cut side/front openings in cradle walls so only 4 sturdy 14mm corner L-brackets remain (unobstructed wire access)
-    cut_front_back = Part.makeBox(
-        inner_w - 24.0,
-        inner_d + 2.0 * cradle_wall + 2.0,
-        standoff_h + cradle_lip_h + 2.0,
-        App.Vector(pb_cx - (inner_w - 24.0) / 2.0, pb_cy - inner_d / 2.0 - cradle_wall - 1.0, floor_t - 0.5)
+    cut_fb = Part.makeBox(
+        inner_w - 20.0,
+        inner_d + 2.0 * guide_wall + 2.0,
+        standoff_h + guide_lip_h + 2.0,
+        App.Vector(pb_cx - (inner_w - 20.0) / 2.0, pb_cy - inner_d / 2.0 - guide_wall - 1.0, floor_t - 0.5)
     )
-    cut_left_right = Part.makeBox(
-        inner_w + 2.0 * cradle_wall + 2.0,
-        inner_d - 24.0,
-        standoff_h + cradle_lip_h + 2.0,
-        App.Vector(pb_cx - inner_w / 2.0 - cradle_wall - 1.0, pb_cy - (inner_d - 24.0) / 2.0, floor_t - 0.5)
+    cut_lr = Part.makeBox(
+        inner_w + 2.0 * guide_wall + 2.0,
+        inner_d - 20.0,
+        standoff_h + guide_lip_h + 2.0,
+        App.Vector(pb_cx - inner_w / 2.0 - guide_wall - 1.0, pb_cy - (inner_d - 20.0) / 2.0, floor_t - 0.5)
     )
-    pb_cradle = cradle_outer.cut(Part.makeCompound([cradle_inner, cut_front_back, cut_left_right])).removeSplitter()
+    corner_guides = guide_outer.cut(Part.makeCompound([guide_inner, cut_fb, cut_lr])).removeSplitter()
+    pb_mounts.append(corner_guides)
 
-    elec_mounts = pb_bosses + [pb_cradle]
-    case_body = case_body.fuse(Part.makeCompound(elec_mounts)).removeSplitter()
-    
-    # 4. Integrated External Male Dovetail Key on Left End of Rear Wall (@ X = 25.0mm / behind PDB):
-    dt_clearance = params.DOVETAIL_CLEARANCE  # 0.20mm
-    gap = params.MODULE_GAP  # 20.0mm
-    neck_w = params.DOVETAIL_NECK_WIDTH - (2.0 * dt_clearance)  # 11.60mm
-    flare_w = params.DOVETAIL_FLARE_WIDTH - (2.0 * dt_clearance)  # 17.60mm
-    dt_depth = params.DOVETAIL_DEPTH - dt_clearance  # 11.80mm
-    dt_height = params.DOVETAIL_HEIGHT  # 12.0mm (Z in [3.0, 15.0mm])
-    bridge_w = params.DOVETAIL_FLARE_WIDTH  # 18.0mm
-    
-    dt_x = 25.0  # Left end of rear wall, behind PDB where no motor wire holes exist
-    y_seam = d  # 120.0mm
-    y_frame_face = y_seam + gap  # 140.0mm
-    y_tip = y_frame_face + dt_depth  # 151.80mm
-    
+    case_body = case_body.fuse(Part.makeCompound(pb_mounts)).removeSplitter()
+
+    # 4. Integrated External Male Sliding Dovetail Key on Rear Left (@ X = 25.0 mm):
+    dt_clearance = params.DOVETAIL_CLEARANCE
+    gap = params.MODULE_GAP
+    neck_w = params.DOVETAIL_NECK_WIDTH - (2.0 * dt_clearance)
+    flare_w = params.DOVETAIL_FLARE_WIDTH - (2.0 * dt_clearance)
+    dt_depth = params.DOVETAIL_DEPTH - dt_clearance
+    dt_height = params.DOVETAIL_HEIGHT
+    bridge_w = params.DOVETAIL_FLARE_WIDTH
+
+    dt_x = 25.0
+    y_seam = d
+    y_frame_face = y_seam + gap
+    y_tip = y_frame_face + dt_depth
+
     dt_pts = [
-        App.Vector(dt_x - bridge_w / 2.0, y_seam - 1.0, 0),
+        App.Vector(dt_x - bridge_w / 2.0, y_seam - 1.5, 0),
         App.Vector(dt_x - bridge_w / 2.0, y_frame_face - 2.0, 0),
         App.Vector(dt_x - neck_w / 2.0, y_frame_face, 0),
         App.Vector(dt_x - flare_w / 2.0, y_tip, 0),
         App.Vector(dt_x + flare_w / 2.0, y_tip, 0),
         App.Vector(dt_x + neck_w / 2.0, y_frame_face, 0),
         App.Vector(dt_x + bridge_w / 2.0, y_frame_face - 2.0, 0),
-        App.Vector(dt_x + bridge_w / 2.0, y_seam - 1.0, 0),
-        App.Vector(dt_x - bridge_w / 2.0, y_seam - 1.0, 0),
+        App.Vector(dt_x + bridge_w / 2.0, y_seam - 1.5, 0),
+        App.Vector(dt_x - bridge_w / 2.0, y_seam - 1.5, 0),
     ]
-    dt_face = Part.Face(Part.makePolygon(dt_pts))
-    dt_male_solid = dt_face.extrude(App.Vector(0, 0, dt_height))
+    dt_male_solid = Part.Face(Part.makePolygon(dt_pts)).extrude(App.Vector(0, 0, dt_height))
     dt_male_solid.translate(App.Vector(0, 0, params.DOVETAIL_FLOOR_THICKNESS))
-    
-    # 45 deg Lead-in entry chamfers at male tip:
-    c_cutter1 = Part.makeBox(flare_w + 4.0, 3.0, 3.0, App.Vector(dt_x - flare_w / 2.0 - 2.0, y_tip - 1.5, params.DOVETAIL_FLOOR_THICKNESS - 1.5))
-    c_cutter1.rotate(App.Vector(dt_x, y_tip, params.DOVETAIL_FLOOR_THICKNESS), App.Vector(1, 0, 0), 45)
-    
-    c_cutter2 = Part.makeBox(flare_w + 4.0, 3.0, 3.0, App.Vector(dt_x - flare_w / 2.0 - 2.0, y_tip - 1.5, params.DOVETAIL_FLOOR_THICKNESS + dt_height - 1.5))
-    c_cutter2.rotate(App.Vector(dt_x, y_tip, params.DOVETAIL_FLOOR_THICKNESS + dt_height), App.Vector(1, 0, 0), -45)
-    
-    dt_male_solid = dt_male_solid.cut(Part.makeCompound([c_cutter1, c_cutter2])).removeSplitter()
+
+    # 45 deg lead-in chamfers at male dovetail tip
+    c1 = Part.makeBox(flare_w + 4.0, 3.0, 3.0, App.Vector(dt_x - flare_w / 2.0 - 2.0, y_tip - 1.5, params.DOVETAIL_FLOOR_THICKNESS - 1.5))
+    c1.rotate(App.Vector(dt_x, y_tip, params.DOVETAIL_FLOOR_THICKNESS), App.Vector(1, 0, 0), 45)
+    c2 = Part.makeBox(flare_w + 4.0, 3.0, 3.0, App.Vector(dt_x - flare_w / 2.0 - 2.0, y_tip - 1.5, params.DOVETAIL_FLOOR_THICKNESS + dt_height - 1.5))
+    c2.rotate(App.Vector(dt_x, y_tip, params.DOVETAIL_FLOOR_THICKNESS + dt_height), App.Vector(1, 0, 0), -45)
+    dt_male_solid = dt_male_solid.cut(Part.makeCompound([c1, c2])).removeSplitter()
     case_body = case_body.fuse(dt_male_solid).removeSplitter()
-    
-    # High-Capacity Internal Wire Raceway Conduit (6.8mm x 8.6mm with 1.0mm Fillets) matching frame_joiner:
+
+    # Internal wire raceway conduit through dovetail key
     raceway_w = 6.8
     raceway_h = 8.6
     center_z = params.DOVETAIL_FLOOR_THICKNESS + (dt_height / 2.0)
@@ -204,85 +294,88 @@ def construct_interface_case():
             raceway_box = raceway_box.makeFillet(1.0, y_edges)
     except Exception:
         pass
-        
-    # 5. External Port & Wall Cutouts:
-    # A) Direct Wall Snap Retention Holes (4x: 2 on Front Wall, 2 on Rear Wall @ X=35, 105mm):
-    snap_hole_w = 12.0
-    snap_hole_h = 3.5
-    snap_z = h - 7.0  # 38.0mm to 41.5mm
-    
-    wall_snap_holes = []
+
+    # 5. Hidden Internal Snap-Fit Catch Pockets (4x: 2 Front, 2 Rear @ X = 35, 105 mm):
+    # Completely concealed inside the 3.5 mm perimeter walls (zero holes visible on outside!)
+    snap_pockets = []
     for sx in [35.0, 105.0]:
-        f_hole = Part.makeBox(snap_hole_w, wall_t + 2.0, snap_hole_h, App.Vector(sx - snap_hole_w / 2.0, -1.0, snap_z))
-        r_hole = Part.makeBox(snap_hole_w, wall_t + 2.0, snap_hole_h, App.Vector(sx - snap_hole_w / 2.0, d - wall_t - 1.0, snap_z))
-        wall_snap_holes.extend([f_hole, r_hole])
-        
-    # B) Ports:
-    # XT30 / JST-VH Rectangular Power Input Slot (14.0 x 8.5mm) on Left Wall (X=0):
-    pwr_w = params.POWER_PORT_WIDTH   # 14.0mm along Y
-    pwr_h = params.POWER_PORT_HEIGHT  # 8.5mm along Z
-    pwr_y = 38.0                      # Near bottom-left power section of the 90 x 70 mm perfboard
-    pwr_z = 10.0
-    pwr_cut = Part.makeBox(wall_t + 2.0, pwr_w, pwr_h, App.Vector(-1.0, pwr_y - pwr_w / 2.0, pwr_z))
+        snap_pockets.append(make_internal_snap_pocket(sx, wall_t, 36.2, 12.0, 1.2, 3.6, direction=-1))
+        snap_pockets.append(make_internal_snap_pocket(sx, d - wall_t, 36.2, 12.0, 1.2, 3.6, direction=+1))
 
-    # ESP32-S3-DevKitC-1 Wide Dual USB-C Port Cutout on Front Wall (Y=0) aligned to left half of perfboard:
-    esp_usb_cx = 48.0  # Left half of 90 x 70 mm perfboard (X in [25, 115])
-    usb_w = 30.0       # Wide enough for both UART & USB-C ports on ESP32-S3-DevKitC-1
-    usb_h = 10.0
-    usb_z = floor_t + standoff_h + 1.0  # Z = 9.0 to 19.0mm
-    usb_cut = Part.makeBox(usb_w, wall_t + 2.0, usb_h, App.Vector(esp_usb_cx - usb_w / 2.0, -1.0, usb_z))
+    # Discreet Rear Thumbnail Pry Notch (centered on rear top seam @ X = 70.0 mm)
+    pry_notch = Part.makeBox(12.0, 1.8, 1.4, App.Vector(w / 2.0 - 6.0, d - 1.6, h - 1.2))
 
-    # C) Passive Convection Cooling Slots directly below the 90 x 70 mm perfboard:
-    cooling_slots = []
-    for i in [-2, -1, 0, 1, 2]:
-        cooling_slots.append(Part.makeBox(60.0, 2.5, floor_t + 2.0, App.Vector(pb_cx - 30.0, pb_cy + i * 9.0 - 1.25, -1.0)))
+    # 6. Clean Consumer External Ports:
+    # Front Wall (Y = 0) stays 100% solid & seamless (ESP32-S3 USB-C safely enclosed; access via toolless lid).
 
-    # D) Standardized 16 Discrete Motor Wire Slots (1 Slot Per Servo Motor on Right Half of Rear Wall):
-    slot_w = 4.0
-    slot_h = 16.0
-    slot_pitch = 6.0
-    slot_z_start = 8.0
-    slot_start_x = 88.0 - (15 * slot_pitch + slot_w) / 2.0  # 41.0mm
-    
+    # A) Left Wall Compact Chamfered Ø7.0 mm 5V Power-Cord Entry (@ Y = 32.0 mm):
+    pwr_cy = 32.0
+    pwr_cz = board_seat_z + 5.5  # Z = 14.0 mm
+    pwr_r = params.POWER_CABLE_HOLE_DIA / 2.0  # 3.5 mm
+    pwr_cut = Part.makeCylinder(pwr_r, wall_t + 2.0, App.Vector(-1.0, pwr_cy, pwr_cz), App.Vector(1, 0, 0))
+    pwr_bezel = Part.makeCone(pwr_r + 1.0, pwr_r, 1.0, App.Vector(0.0, pwr_cy, pwr_cz), App.Vector(1, 0, 0))
+
+    # B) Rear Wall 16 Pill-Shaped Servo Motor Wire Slots (3.6 x 15.0 mm, 5.4 mm pitch, X = 40.0..124.6 mm):
+    slot_w = 3.6
+    slot_h = 15.0
+    slot_pitch = 5.4
+    slot_cz = 16.0  # spans Z = 8.5..23.5 mm
+    slot_start_cx = 41.8  # left edge at 40.0 mm, 16th right edge at 124.6 mm (clears R=12 corner @ 128 mm)
     motor_slots = []
     for i in range(16):
-        sx = slot_start_x + i * slot_pitch
-        slot_cut = Part.makeBox(slot_w, wall_t + 4.0, slot_h, App.Vector(sx, d - wall_t - 2.0, slot_z_start))
-        motor_slots.append(slot_cut)
-        
-    # E) 0.4mm Elephant's Foot Bed Relief Chamfer on bottom outer perimeter:
-    ef_cutter = Part.makeBox(w + 10.0, d + 10.0, params.ELEPHANTS_FOOT_CHAMFER + 0.1, App.Vector(-5.0, -5.0, -0.05))
-    ef_inner = make_rounded_box(w - 2 * params.ELEPHANTS_FOOT_CHAMFER, d - 2 * params.ELEPHANTS_FOOT_CHAMFER, params.ELEPHANTS_FOOT_CHAMFER + 0.2, max(0.5, corner_r - params.ELEPHANTS_FOOT_CHAMFER))
-    ef_inner.translate(App.Vector(params.ELEPHANTS_FOOT_CHAMFER, params.ELEPHANTS_FOOT_CHAMFER, -0.1))
-    ef_ring = ef_cutter.cut(ef_inner)
-    
-    all_cuts = [usb_cut, pwr_cut, ef_ring, raceway_box] + wall_snap_holes + motor_slots + cooling_slots
+        scx = slot_start_cx + i * slot_pitch
+        slot = make_stadium_prism_y(slot_w, slot_h, wall_t + 2.0, r=slot_w / 2.0 - 0.02)
+        slot.translate(App.Vector(scx, d - wall_t - 1.0, slot_cz))
+        motor_slots.append(slot)
+
+    # C) Bottom Floor 5x Pill-Shaped Convection Vent Slots (strictly between M2 hex bosses):
+    cooling_slots = []
+    for dy in [-18.0, -9.0, 0.0, 9.0, 18.0]:
+        vent = make_rounded_box(54.0, 2.8, floor_t + 2.0, 1.35)
+        vent.translate(App.Vector(pb_cx - 27.0, pb_cy + dy - 1.4, -1.0))
+        cooling_slots.append(vent)
+
+    all_cuts = (
+        m2_cuts
+        + snap_pockets
+        + [pry_notch, raceway_box, pwr_cut, pwr_bezel]
+        + motor_slots
+        + cooling_slots
+    )
     case_body = case_body.cut(Part.makeCompound(all_cuts)).removeSplitter()
-    
-    return case_body
 
-construct_controller_case = construct_interface_case  # Backward compatibility alias
-
-def main():
-    doc = App.newDocument("InterfaceCaseDoc")
-    shape = construct_interface_case()
-    
+    # Export inside construct_* per freecad-project convention
     out_dir = params.EXPORT_DIR
     os.makedirs(out_dir, exist_ok=True)
     step_path = os.path.join(out_dir, "interface_case.step")
     stl_path = os.path.join(out_dir, "interface_case.stl")
-    shape.exportStep(step_path)
-    shape.exportStl(stl_path)
+    for p in (step_path, stl_path):
+        if os.path.exists(p):
+            os.remove(p)
+    case_body.exportStep(step_path)
+    case_body.exportStl(stl_path)
+
+    return case_body
+
+
+construct_controller_case = construct_interface_case
+
+
+def main():
+    doc = App.newDocument("InterfaceCaseDoc")
+    shape = construct_interface_case()
+
     print("=== Interface Case Exported Successfully ===")
-    print("STEP:", step_path)
-    print("STL:", stl_path)
+    print("STEP:", os.path.join(params.EXPORT_DIR, "interface_case.step"))
+    print("STL:", os.path.join(params.EXPORT_DIR, "interface_case.stl"))
     print("BoundBox:", shape.BoundBox)
     print(f"Volume: {shape.Volume:.2f} mm3")
-    
+
     feature = doc.addObject("Part::Feature", "InterfaceCase")
     feature.Shape = shape
     if hasattr(feature, "ViewObject") and feature.ViewObject:
-        feature.ViewObject.ShapeColor = (0.2, 0.65, 0.35)
+        feature.ViewObject.ShapeColor = (0.18, 0.22, 0.26)  # Matte Charcoal Slate
     return feature
+
 
 main()
