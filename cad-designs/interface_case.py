@@ -23,7 +23,12 @@ Features:
    - Left Wall (X = 0): Compact chamfered Ø7.0 mm 5V power-cord entry port (@ Y = 32.0 mm).
    - Rear Wall (Y = 120): 16x pill-shaped vertical servo wire slots (3.6 x 15.0 mm, 5.4 mm pitch, X = 40.0..124.6 mm).
    - Bottom Floor: 5x pill-shaped passive convection vent slots centered below the perfboard.
-5. Integrated External Male Sliding Dovetail Key + Wire Raceway on Rear Left (@ X = 25.0 mm):
+5. Integrated Cable-Management Bay & Strain Relief (Zero Supports):
+   - Rear Cable Divider Wall (@ Y = 91.0..93.0 mm, 14.0 mm tall): isolates a dedicated 23.5 mm rear
+     wire trough for excess servo slack, with 4x zip-tie / Velcro pass-through slots (6.0 x 3.2 mm).
+   - Left 5V Power-Cord Strain-Relief Anchor Pillar (@ X = 13.0 mm, Y = 32.0 mm) with zip-tie slot
+     directly inside the Ø7.0 mm power entry hole.
+6. Integrated External Male Sliding Dovetail Key + Wire Raceway on Rear Left (@ X = 25.0 mm):
    - 100% compatible with Fabrica frame_joiner dovetail sockets.
 """
 
@@ -237,6 +242,36 @@ def construct_interface_case():
     corner_guides = guide_outer.cut(Part.makeCompound([guide_inner, cut_fb, cut_lr])).removeSplitter()
     pb_mounts.append(corner_guides)
 
+    # 3b. Rear Cable-Management Divider Wall & Left 5V Power-Cord Strain-Relief Anchor:
+    # Divider wall at Y = 91.0..93.0 mm (14.0 mm tall above floor -> Z = 3.0..17.0 mm)
+    # Separates electronics bay from dedicated 23.5 mm rear servo wire slack trough.
+    div_y = 91.0
+    div_t = 2.0
+    div_h = 14.0
+    divider_wall = Part.makeBox(
+        w - 2.0 * wall_t + 1.0,
+        div_t,
+        div_h,
+        App.Vector(wall_t - 0.5, div_y, floor_t)
+    )
+    try:
+        top_div_edges = [e for e in divider_wall.Edges if abs(e.BoundBox.ZMin - (floor_t + div_h)) < 0.01]
+        if top_div_edges:
+            divider_wall = divider_wall.makeChamfer(0.6, top_div_edges)
+    except Exception:
+        pass
+    pb_mounts.append(divider_wall)
+
+    # Left 5V power-cord strain-relief zip-tie anchor pillar (@ X = 11.5..14.5 mm, Y = 26.0..38.0 mm)
+    pwr_anchor = Part.makeBox(3.0, 12.0, 14.0, App.Vector(11.5, 26.0, floor_t))
+    try:
+        top_pa_edges = [e for e in pwr_anchor.Edges if abs(e.BoundBox.ZMin - (floor_t + 14.0)) < 0.01]
+        if top_pa_edges:
+            pwr_anchor = pwr_anchor.makeChamfer(0.5, top_pa_edges)
+    except Exception:
+        pass
+    pb_mounts.append(pwr_anchor)
+
     case_body = case_body.fuse(Part.makeCompound(pb_mounts)).removeSplitter()
 
     # 4. Integrated External Male Sliding Dovetail Key on Rear Left (@ X = 25.0 mm):
@@ -335,9 +370,16 @@ def construct_interface_case():
         vent.translate(App.Vector(pb_cx - 27.0, pb_cy + dy - 1.4, -1.0))
         cooling_slots.append(vent)
 
+    # D) Zip-Tie / Velcro Strain-Relief Slots through Rear Divider Wall (4x) & Left Power Anchor (1x):
+    ziptie_slots = []
+    for zx in [32.0, 58.0, 84.0, 110.0]:
+        ziptie_slots.append(Part.makeBox(6.0, div_t + 2.0, 3.2, App.Vector(zx - 3.0, div_y - 1.0, floor_t + 4.5)))
+    ziptie_slots.append(Part.makeBox(5.0, 5.5, 3.5, App.Vector(10.5, 32.0 - 2.75, floor_t + 4.5)))
+
     all_cuts = (
         m2_cuts
         + snap_pockets
+        + ziptie_slots
         + [pry_notch, raceway_box, pwr_cut, pwr_bezel]
         + motor_slots
         + cooling_slots
