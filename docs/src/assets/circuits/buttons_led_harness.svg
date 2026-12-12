@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+  <defs>
+    <style>
+      .t { font-family: Inter, Arial, sans-serif; }
+      .b { font-weight: 800; }
+      .sb { font-weight: 700; }
+      .m { font-weight: 600; }
+      .r { font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1600" height="940" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1600" height="94" fill="#0f172a"/>
+  <text x="36" y="44" class="t b" font-size="28" fill="#ffffff">Lid Controls Wiring: 4 × Push Buttons + Status LED (6-Pin JST-XH Harness)</text>
+  <text x="36" y="72" class="t r" font-size="15" fill="#94a3b8">Mounted inside interface_panel (P12) · Single removable 6-pin JST-XH plug (~200 mm slack) · 220 Ω resistor in lid</text>
+
+  <!-- ==================== LEFT: INTERFACE PANEL (P12) UNDERSIDE ==================== -->
+  <rect x="44" y="135" width="960" height="585" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
+  <rect x="68" y="155" width="380" height="36" rx="8" fill="#0284c7"/>
+  <text x="258" y="179" text-anchor="middle" class="t b" font-size="15.5" fill="#ffffff">interface_panel (P12) — Lid Interior</text>
+
+  <!-- Common GND Bus (Daisy-chained black rail along bottom of lid) -->
+  <line x1="165" y1="635" x2="1080" y2="635" stroke="#0f172a" stroke-width="5"/>
+  <rect x="330" y="650" width="420" height="30" rx="6" fill="#0f172a"/>
+  <text x="540" y="670" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Daisy-Chained Common GND Bus (24 AWG Black) → Pin 1</text>
+
+  <!-- 5 mm Status LED + 220 Ω Resistor (Top Center of Lid) -->
+  <rect x="355" y="215" width="445" height="122" rx="14" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/>
+  <text x="577" y="242" text-anchor="middle" class="t b" font-size="15" fill="#0e7490">5 mm Status LED + 220 Ω Series Resistor (in lid)</text>
+
+  <!-- LED Circle Symbol -->
+  <circle cx="445" cy="296" r="24" fill="#cffafe" stroke="#0891b2" stroke-width="3"/>
+  <!-- Flat cathode notch on left -->
+  <line x1="421" y1="282" x2="421" y2="310" stroke="#0f172a" stroke-width="4.5"/>
+  <text x="445" y="302" text-anchor="middle" class="t b" font-size="14" fill="#0e7490">LED</text>
+  <text x="410" y="266" text-anchor="end" class="t b" font-size="12" fill="#0f172a">− Short</text>
+  <text x="410" y="281" text-anchor="end" class="t r" font-size="11" fill="#475569">(Flat edge)</text>
+  <text x="480" y="266" class="t b" font-size="12" fill="#059669">+ Long</text>
+  <text x="480" y="281" class="t r" font-size="11" fill="#475569">(Anode)</text>
+
+  <!-- LED Cathode (-) to Common GND -->
+  <polyline points="421,296 308,296 308,635" fill="none" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="308" cy="635" r="6" fill="#0f172a"/>
+
+  <!-- LED Anode (+) -> 220 Ω Resistor -> Pin 6 -->
+  <line x1="469" y1="296" x2="575" y2="296" stroke="#16a34a" stroke-width="4"/>
+  <rect x="575" y="276" width="128" height="40" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+  <text x="639" y="302" text-anchor="middle" class="t b" font-size="16" fill="#713f12">220 Ω</text>
+  <text x="639" y="331" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">Cover with heat-shrink</text>
+  <line x1="703" y1="296" x2="1080" y2="296" stroke="#16a34a" stroke-width="4"/>
+
+  <!-- ==================== 4 × 16 mm PUSH BUTTONS ==================== -->
+  <!-- B1 (Blue) -->
+  <circle cx="195" cy="485" r="46" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+  <text x="195" y="482" text-anchor="middle" class="t b" font-size="22" fill="#1e3a8a">B1</text>
+  <text x="195" y="504" text-anchor="middle" class="t m" font-size="12" fill="#1d4ed8">Preset 1</text>
+  <line x1="165" y1="531" x2="165" y2="635" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="165" cy="635" r="6" fill="#0f172a"/>
+  <polyline points="225,442 225,382 1080,382" fill="none" stroke="#7c3aed" stroke-width="4"/>
+
+  <!-- B2 (Green) -->
+  <circle cx="425" cy="485" r="46" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+  <text x="425" y="482" text-anchor="middle" class="t b" font-size="22" fill="#14532d">B2</text>
+  <text x="425" y="504" text-anchor="middle" class="t m" font-size="12" fill="#15803d">Preset 2</text>
+  <line x1="395" y1="531" x2="395" y2="635" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="395" cy="635" r="6" fill="#0f172a"/>
+  <polyline points="455,442 455,425 1080,425" fill="none" stroke="#9333ea" stroke-width="4"/>
+
+  <!-- B3 (Amber) — routes cleanly BELOW B4 (y=560) so zero circles are crossed! -->
+  <circle cx="655" cy="485" r="46" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+  <text x="655" y="482" text-anchor="middle" class="t b" font-size="22" fill="#78350f">B3</text>
+  <text x="655" y="504" text-anchor="middle" class="t m" font-size="12" fill="#b45309">Preset 3</text>
+  <line x1="625" y1="531" x2="625" y2="635" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="625" cy="635" r="6" fill="#0f172a"/>
+  <polyline points="685,525 685,560 1080,560" fill="none" stroke="#2563eb" stroke-width="4"/>
+
+  <!-- B4 (Red) — routes straight right at y=495 -->
+  <circle cx="885" cy="485" r="46" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
+  <text x="885" y="482" text-anchor="middle" class="t b" font-size="22" fill="#7f1d1d">B4</text>
+  <text x="885" y="504" text-anchor="middle" class="t m" font-size="12" fill="#b91c1c">Preset 4</text>
+  <line x1="855" y1="531" x2="855" y2="635" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="855" cy="635" r="6" fill="#0f172a"/>
+  <line x1="931" y1="495" x2="1080" y2="495" stroke="#0284c7" stroke-width="4"/>
+
+  <!-- ==================== RIGHT: 6-PIN JST-XH HARNESS PLUG ==================== -->
+  <rect x="1080" y="210" width="476" height="485" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+  <rect x="1080" y="210" width="476" height="58" rx="14" fill="#6d28d9"/>
+  <rect x="1080" y="246" width="476" height="22" fill="#6d28d9"/>
+  <text x="1318" y="247" text-anchor="middle" class="t b" font-size="19" fill="#ffffff">6-Pin JST-XH Lid Harness → Perfboard</text>
+
+  <!-- Pin 6: LED -->
+  <circle cx="1080" cy="296" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="280" width="66" height="32" rx="6" fill="#16a34a"/>
+  <text x="1139" y="301" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 6</text>
+  <text x="1188" y="301" class="t b" font-size="15.5" fill="#0f172a">LED → GPIO 15 (J1 Pin 8)</text>
+
+  <!-- Pin 2: B1 -->
+  <circle cx="1080" cy="382" r="9" fill="#7c3aed" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="366" width="66" height="32" rx="6" fill="#7c3aed"/>
+  <text x="1139" y="387" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 2</text>
+  <text x="1188" y="387" class="t b" font-size="15.5" fill="#0f172a">B1 → GPIO 4 (J1 Pin 4)</text>
+
+  <!-- Pin 3: B2 -->
+  <circle cx="1080" cy="425" r="9" fill="#9333ea" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="409" width="66" height="32" rx="6" fill="#9333ea"/>
+  <text x="1139" y="430" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 3</text>
+  <text x="1188" y="430" class="t b" font-size="15.5" fill="#0f172a">B2 → GPIO 5 (J1 Pin 5)</text>
+
+  <!-- Pin 5: B4 -->
+  <circle cx="1080" cy="495" r="9" fill="#0284c7" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="479" width="66" height="32" rx="6" fill="#0284c7"/>
+  <text x="1139" y="500" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 5</text>
+  <text x="1188" y="500" class="t b" font-size="15.5" fill="#0f172a">B4 → GPIO 7 (J1 Pin 7)</text>
+
+  <!-- Pin 4: B3 -->
+  <circle cx="1080" cy="560" r="9" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="544" width="66" height="32" rx="6" fill="#2563eb"/>
+  <text x="1139" y="565" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 4</text>
+  <text x="1188" y="565" class="t b" font-size="15.5" fill="#0f172a">B3 → GPIO 6 (J1 Pin 6)</text>
+
+  <!-- Pin 1: GND -->
+  <circle cx="1080" cy="635" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="1106" y="619" width="66" height="32" rx="6" fill="#0f172a"/>
+  <text x="1139" y="640" text-anchor="middle" class="t b" font-size="13.5" fill="#ffffff">Pin 1</text>
+  <text x="1188" y="640" class="t b" font-size="15.5" fill="#0f172a">Common GND → Star GND</text>
+
+  <!-- ==================== BOTTOM TIPS BAR ==================== -->
+  <rect x="44" y="760" width="1512" height="145" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+  <rect x="68" y="782" width="710" height="100" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="90" y="812" class="t b" font-size="15" fill="#92400e">Using 4-Pin Illuminated Buttons?</text>
+  <text x="90" y="838" class="t m" font-size="13.5" fill="#78350f">Wire ONLY the 2 unlabelled switch terminals (verify with multimeter: beeps only while pressed).</text>
+  <text x="90" y="862" class="t m" font-size="13.5" fill="#78350f">Leave the 2 built-in LED terminals (+ / −) completely unused.</text>
+
+  <rect x="815" y="782" width="718" height="100" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="837" y="812" class="t b" font-size="15" fill="#166534">Quick Multimeter Test (Harness Unplugged from Board):</text>
+  <text x="837" y="838" class="t m" font-size="13.5" fill="#14532d">• Probe Pin 1 (GND) ↔ Pins 2–5: open at rest, beeps ONLY when pressing B1–B4.</text>
+  <text x="837" y="862" class="t m" font-size="13.5" fill="#14532d">• Active-Low internal pull-ups enabled in firmware — no external pull-up resistors needed.</text>
+</svg>

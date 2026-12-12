@@ -5,10 +5,13 @@ sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 ## Channel mapping
 
 Plug each motorized module's servo into the PCA9685 channel matching its role on your grid:
+
+<Img src="circuits/servo_channels_and_polarity.png" caption="3 × 4 grid servo channel map (Ch 0–5), row-matched extension lengths (300 / 600 / 1000 mm), and PCA9685 3-pin header polarity guide (Yellow/Orange = PWM, Red = V+, Brown/Black = GND)." />
 
 | PCA9685 Channel | Flap Role | Standard `3 × 4` Position | `3 × 2` Starter |
 |---|---|---|---|

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+  <defs>
+    <style>
+      .t { font-family: Inter, Arial, sans-serif; }
+      .b { font-weight: 800; }
+      .sb { font-weight: 700; }
+      .m { font-weight: 600; }
+      .r { font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1600" height="960" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1600" height="94" fill="#0f172a"/>
+  <text x="36" y="44" class="t b" font-size="28" fill="#ffffff">Servo Channel Map (3 × 4 Grid), Extension Lengths &amp; Header Polarity</text>
+  <text x="36" y="72" class="t r" font-size="15" fill="#94a3b8">PCA9685 Channels Ch 0–5 (expandable up to Ch 0–15) · Row-matched extensions · Verify Yellow/Red/Brown polarity before power-on</text>
+
+  <!-- ==================== LEFT CARD: 3x4 GRID CHANNEL & EXTENSION MAP ==================== -->
+  <rect x="44" y="130" width="760" height="790" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="424" y="170" text-anchor="middle" class="t b" font-size="20" fill="#0f172a">Standard 3 × 4 Grid — Channel &amp; Cable Length Map</text>
+  <text x="424" y="194" text-anchor="middle" class="t r" font-size="13.5" fill="#475569">Colors match our P1–P12 CAD diagrams · All flaps fold inwards onto Center Base (P7)</text>
+
+  <!-- Row 3 (Top Row: 1000 mm extension) -->
+  <!-- Col 0: Follower (coupled to Ch 0) -->
+  <rect x="115" y="225" width="160" height="122" rx="12" fill="#fff7ed" stroke="#d46210" stroke-width="3"/>
+  <text x="195" y="274" text-anchor="middle" class="t b" font-size="16" fill="#9a3412">Follower (P6)</text>
+  <text x="195" y="298" text-anchor="middle" class="t m" font-size="13" fill="#c2410c">Coupled to Ch 0</text>
+  <text x="195" y="320" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Right →</text>
+
+  <!-- Col 1: Ch 3 Top-Center Motorized -->
+  <rect x="295" y="225" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="335" y="238" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="375" y="257" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 3</text>
+  <text x="375" y="289" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Top Flap</text>
+  <text x="375" y="310" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 1000 mm</text>
+  <text x="375" y="330" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Down ↓</text>
+
+  <!-- Col 2: Ch 1 Right-Top Motorized -->
+  <rect x="475" y="225" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="515" y="238" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="555" y="257" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 1</text>
+  <text x="555" y="289" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Right Flap</text>
+  <text x="555" y="310" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 1000 mm</text>
+  <text x="555" y="330" text-anchor="middle" class="t r" font-size="12" fill="#64748b">← Folds Left</text>
+
+  <!-- Row 2 (Upper-Mid Row) -->
+  <!-- Col 0: Ch 0 Left-Top Motorized -->
+  <rect x="115" y="365" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="155" y="378" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="195" y="397" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 0</text>
+  <text x="195" y="429" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Left Flap</text>
+  <text x="195" y="450" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 1000 mm</text>
+  <text x="195" y="470" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Right →</text>
+
+  <!-- Col 1: Base Top (P7) -->
+  <rect x="295" y="365" width="160" height="122" rx="12" fill="#e2e8f0" stroke="#466075" stroke-width="3"/>
+  <text x="375" y="420" text-anchor="middle" class="t b" font-size="16" fill="#1e293b">Base (P7)</text>
+  <text x="375" y="444" text-anchor="middle" class="t r" font-size="12.5" fill="#475569">Stationary Spine</text>
+
+  <!-- Col 2: Follower (coupled to Ch 1) -->
+  <rect x="475" y="365" width="160" height="122" rx="12" fill="#fff7ed" stroke="#d46210" stroke-width="3"/>
+  <text x="555" y="414" text-anchor="middle" class="t b" font-size="16" fill="#9a3412">Follower (P6)</text>
+  <text x="555" y="438" text-anchor="middle" class="t m" font-size="13" fill="#c2410c">Coupled to Ch 1</text>
+  <text x="555" y="460" text-anchor="middle" class="t r" font-size="12" fill="#64748b">← Folds Left</text>
+
+  <!-- Row 1 (Lower-Mid Row: 600 mm extension) -->
+  <!-- Col 0: Follower (coupled to Ch 4) -->
+  <rect x="115" y="505" width="160" height="122" rx="12" fill="#fff7ed" stroke="#d46210" stroke-width="3"/>
+  <text x="195" y="554" text-anchor="middle" class="t b" font-size="16" fill="#9a3412">Follower (P6)</text>
+  <text x="195" y="578" text-anchor="middle" class="t m" font-size="13" fill="#c2410c">Coupled to Ch 4</text>
+  <text x="195" y="600" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Right →</text>
+
+  <!-- Col 1: Base Bottom (P7) -->
+  <rect x="295" y="505" width="160" height="122" rx="12" fill="#e2e8f0" stroke="#466075" stroke-width="3"/>
+  <text x="375" y="560" text-anchor="middle" class="t b" font-size="16" fill="#1e293b">Base (P7)</text>
+  <text x="375" y="584" text-anchor="middle" class="t r" font-size="12.5" fill="#475569">Stationary Spine</text>
+
+  <!-- Col 2: Ch 5 Right-Bottom Motorized -->
+  <rect x="475" y="505" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="515" y="518" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="555" y="537" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 5</text>
+  <text x="555" y="569" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Right-Bot</text>
+  <text x="555" y="590" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 600 mm</text>
+  <text x="555" y="610" text-anchor="middle" class="t r" font-size="12" fill="#64748b">← Folds Left</text>
+
+  <!-- Row 0 (Bottom Row: 300–600 mm extension) -->
+  <!-- Col 0: Ch 4 Left-Bottom Motorized -->
+  <rect x="115" y="645" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="155" y="658" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="195" y="677" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 4</text>
+  <text x="195" y="709" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Left-Bot</text>
+  <text x="195" y="730" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 600 mm</text>
+  <text x="195" y="750" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Right →</text>
+
+  <!-- Col 1: Ch 2 Bottom-Center Motorized -->
+  <rect x="295" y="645" width="160" height="122" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <rect x="335" y="658" width="80" height="28" rx="14" fill="#dc2626"/>
+  <text x="375" y="677" text-anchor="middle" class="t b" font-size="14" fill="#ffffff">Ch 2</text>
+  <text x="375" y="709" text-anchor="middle" class="t b" font-size="15" fill="#7f1d1d">Bottom Flap</text>
+  <text x="375" y="730" text-anchor="middle" class="t m" font-size="12.5" fill="#991b1b">Ext: 300 mm</text>
+  <text x="375" y="750" text-anchor="middle" class="t r" font-size="12" fill="#64748b">Folds Up ↑</text>
+
+  <!-- Col 2: Follower (coupled to Ch 5) -->
+  <rect x="475" y="645" width="160" height="122" rx="12" fill="#fff7ed" stroke="#d46210" stroke-width="3"/>
+  <text x="555" y="694" text-anchor="middle" class="t b" font-size="16" fill="#9a3412">Follower (P6)</text>
+  <text x="555" y="718" text-anchor="middle" class="t m" font-size="13" fill="#c2410c">Coupled to Ch 5</text>
+  <text x="555" y="740" text-anchor="middle" class="t r" font-size="12" fill="#64748b">← Folds Left</text>
+
+  <!-- Front Interface Module (P11 + P12) -->
+  <rect x="295" y="795" width="160" height="92" rx="14" fill="#e0f2fe" stroke="#1e82bd" stroke-width="3"/>
+  <text x="375" y="832" text-anchor="middle" class="t b" font-size="15" fill="#0c4a6e">Interface Module</text>
+  <text x="375" y="854" text-anchor="middle" class="t m" font-size="12.5" fill="#0369a1">P11 + P12 (Front)</text>
+  <text x="375" y="874" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">All cables route here</text>
+
+  <!-- Right-side Row Distance Bracket Labels -->
+  <rect x="655" y="255" width="128" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="719" y="282" text-anchor="middle" class="t b" font-size="13.5" fill="#1d4ed8">Top Row</text>
+  <text x="719" y="303" text-anchor="middle" class="t sb" font-size="13" fill="#0f172a">1000 mm ext</text>
+
+  <rect x="655" y="535" width="128" height="62" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="719" y="562" text-anchor="middle" class="t b" font-size="13.5" fill="#15803d">Mid Rows</text>
+  <text x="719" y="583" text-anchor="middle" class="t sb" font-size="13" fill="#0f172a">600 mm ext</text>
+
+  <rect x="655" y="675" width="128" height="62" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="719" y="702" text-anchor="middle" class="t b" font-size="13.5" fill="#a16207">Front Row</text>
+  <text x="719" y="723" text-anchor="middle" class="t sb" font-size="13" fill="#0f172a">300 mm ext</text>
+
+  <!-- ==================== RIGHT CARD: PCA9685 3-PIN POLARITY GUIDE ==================== -->
+  <rect x="836" y="130" width="720" height="790" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="1196" y="170" text-anchor="middle" class="t b" font-size="20" fill="#0f172a">PCA9685 3-Pin Servo Header Polarity</text>
+  <text x="1196" y="194" text-anchor="middle" class="t r" font-size="13.5" fill="#475569">Match wire colours carefully with power UNPLUGGED</text>
+
+  <!-- Zoomed PCA9685 Header Block -->
+  <rect x="886" y="235" width="235" height="310" rx="14" fill="#1e3a8a" stroke="#172554" stroke-width="3"/>
+  <text x="1003" y="270" text-anchor="middle" class="t b" font-size="16" fill="#ffffff">PCA9685 Bank</text>
+  <text x="1003" y="292" text-anchor="middle" class="t r" font-size="12.5" fill="#bfdbfe">Ch 0 · Ch 1 · Ch 2 · Ch 3</text>
+
+  <!-- Row 1: Yellow PWM -->
+  <rect x="910" y="315" width="188" height="60" rx="8" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+  <circle cx="945" cy="345" r="9" fill="#0f172a"/>
+  <circle cx="984" cy="345" r="9" fill="#0f172a"/>
+  <circle cx="1023" cy="345" r="9" fill="#0f172a"/>
+  <circle cx="1062" cy="345" r="9" fill="#0f172a"/>
+  <text x="1003" y="330" text-anchor="middle" class="t b" font-size="11.5" fill="#713f12">TOP ROW: PWM</text>
+
+  <!-- Row 2: Red V+ -->
+  <rect x="910" y="390" width="188" height="60" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+  <circle cx="945" cy="420" r="9" fill="#ffffff"/>
+  <circle cx="984" cy="420" r="9" fill="#ffffff"/>
+  <circle cx="1023" cy="420" r="9" fill="#ffffff"/>
+  <circle cx="1062" cy="420" r="9" fill="#ffffff"/>
+  <text x="1003" y="405" text-anchor="middle" class="t b" font-size="11.5" fill="#ffffff">MIDDLE ROW: V+ (5 V)</text>
+
+  <!-- Row 3: Black GND -->
+  <rect x="910" y="465" width="188" height="60" rx="8" fill="#1e293b" stroke="#020617" stroke-width="2"/>
+  <circle cx="945" cy="495" r="9" fill="#cbd5e1"/>
+  <circle cx="984" cy="495" r="9" fill="#cbd5e1"/>
+  <circle cx="1023" cy="495" r="9" fill="#cbd5e1"/>
+  <circle cx="1062" cy="495" r="9" fill="#cbd5e1"/>
+  <text x="1003" y="480" text-anchor="middle" class="t b" font-size="11.5" fill="#e2e8f0">BOTTOM ROW: GND</text>
+
+  <!-- Wire lines from Header to Callouts -->
+  <line x1="1098" y1="345" x2="1175" y2="345" stroke="#eab308" stroke-width="7"/>
+  <line x1="1098" y1="420" x2="1175" y2="420" stroke="#dc2626" stroke-width="7"/>
+  <line x1="1098" y1="495" x2="1175" y2="495" stroke="#451a03" stroke-width="7"/>
+
+  <!-- Wire Labels -->
+  <rect x="1175" y="317" width="335" height="56" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1195" y="341" class="t b" font-size="15.5" fill="#713f12">Yellow / Orange → PWM</text>
+  <text x="1195" y="361" class="t r" font-size="12.5" fill="#854d0e">50 Hz control signal (top pin)</text>
+
+  <rect x="1175" y="392" width="335" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1195" y="416" class="t b" font-size="15.5" fill="#991b1b">Red → V+ (5 V Servo Rail)</text>
+  <text x="1195" y="436" class="t r" font-size="12.5" fill="#7f1d1d">High-current power (middle pin)</text>
+
+  <rect x="1175" y="467" width="335" height="56" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="1195" y="491" class="t b" font-size="15.5" fill="#0f172a">Brown / Black → GND</text>
+  <text x="1195" y="511" class="t r" font-size="12.5" fill="#475569">Common Star GND (bottom pin)</text>
+
+  <!-- Danger Warning Box -->
+  <rect x="886" y="580" width="624" height="122" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="912" y="614" class="t b" font-size="17" fill="#b91c1c">NEVER Plug a Servo Connector in Backwards!</text>
+  <text x="912" y="642" class="t m" font-size="14" fill="#7f1d1d">• Reversing the plug feeds 5 V into the PWM signal pin and can damage the servo.</text>
+  <text x="912" y="666" class="t m" font-size="14" fill="#7f1d1d">• Wrap heat-shrink or tape around mid-cable extension joints so they stay locked.</text>
+  <text x="912" y="690" class="t m" font-size="14" fill="#7f1d1d">• Tape-label every plug (CH 0 LEFT, CH 1 RIGHT, CH 2 BOT, CH 3 TOP, CH 4, CH 5).</text>
+
+  <!-- Bench-Zero Reminder Box -->
+  <rect x="886" y="730" width="624" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="912" y="764" class="t b" font-size="17" fill="#166534">Pre-Power Sign-Off Before Flashing Firmware</text>
+  <text x="912" y="794" class="t m" font-size="14" fill="#14532d">1. Power-OFF continuity passed (no +5V↔GND or 3V3↔GND short).</text>
+  <text x="912" y="819" class="t m" font-size="14" fill="#14532d">2. Unloaded voltages verified: Branch A = 4.90–5.20 V · Branch B = 4.50–4.85 V.</text>
+  <text x="912" y="844" class="t m" font-size="14" fill="#14532d">3. Keep ALL servo horns OFF until bare splines are zeroed to 0° in Stage 4!</text>
+  <text x="912" y="869" class="t r" font-size="13" fill="#475569">Factory presets drive Ch 0–3; Ch 4–15 home to 0° until programmed in the app.</text>
+</svg>

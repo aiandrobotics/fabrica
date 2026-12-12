@@ -7,7 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
 import Img from '@components/Img.astro';
-import ModelViewer from '@components/ModelViewer.astro';
+import Video from '@components/Video.astro';
 import View3DButton from '@components/View3DButton.astro';
 
 Stationary units that provide **structural support and a flat landing surface** — anchoring the center spine of the grid where the garment rests throughout every folding sequence.
@@ -24,22 +24,17 @@ Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printa
 
 ## Individual Parts
 
-| ID | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
-|---|---|---|---|---|---|
-| **P7** | **Base Module** (`base_module`) | Stationary center frame + flat top deck with 4-sided dovetail pockets, `6.8 × 8.6 mm` under-deck cable raceways, `Ø20.1 mm` rubber-foot recesses, and corner mounting countersinks. **Print deck face down.** | <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" /> | <Dl file="cad-designs/exports/P7_base_module_256mm.stl" /> <Dl file="cad-designs/exports/P7_base_module_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.step" /> |
-| **P8** | **Frame Joiner** (`frame_joiner`) | Universal drop-in dovetail bridge clips used across all module types (Base, Motorized, Follower, and Interface) to lock adjacent frames rigidly together (`1` per shared edge). **Print standing vertically.** | <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" /> | <Dl file="cad-designs/exports/P8_frame_joiner.stl" /> <Dl file="cad-designs/exports/P8_frame_joiner.step" /> | *Same (universal)* |
-
-<ModelViewer src="/models/P7_base_module_256mm.stl" title="Base Module (P7)" height="320px" />
+| Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
+|---|---|---|---|---|
+| **P7 — Base Module** | Stationary center frame + flat top deck with 4-sided dovetail pockets, `6.8 × 8.6 mm` under-deck cable raceways, `Ø20.1 mm` rubber-foot recesses, and corner mounting countersinks. **Print deck face down.** | <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" /> | <Dl file="cad-designs/exports/P7_base_module_256mm.stl" /> <Dl file="cad-designs/exports/P7_base_module_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.step" /> |
+| **P8 — Frame Joiner** | Universal drop-in dovetail bridge clips used across all module types (Base, Motorized, Follower, and Interface) to lock adjacent frames rigidly together (`1` per shared edge). **Print standing vertically.** | <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" /> | <Dl file="cad-designs/exports/P8_frame_joiner.stl" /> <Dl file="cad-designs/exports/P8_frame_joiner.step" /> | *Same (universal)* |
 
 ## Printing & Fit-Check Notes
 
-1. **Print a test joiner first:** Before printing a batch of `frame_joiner` (P8) bridges, print **1 × `frame_joiner` (P8)** standing vertically and test-fit it into a frame's dovetail pocket. It should drop in with firm hand pressure.
-2. **Keep `0 mm` XY compensation:** Use the standard `0.20 mm` profile with `0 mm` XY contour compensation (see [Print Settings & Slicing](../settings-and-slicing/)). `0 mm` keeps the dovetails at their designed size — sand tight flanks lightly instead of altering slicer XY compensation.
-3. **Print the base modules:** Print `base_module` (P7) **deck face down** on a clean PEI sheet for a flat, snag-free garment surface (`15%` infill, `2` walls).
-
-## Module Preparation
-
-1. **Clean dovetail pockets:** Scrape off any brim or corner blobs inside the dovetail sockets with a hobby knife or needle file.
-2. **Add optional rubber feet:** Press **4 × Ø20 mm, 2 mm tall adhesive rubber feet** into the underside recesses (`Ø20.1 mm`) of each `base_module` (P7), or use the corner countersinks if anchoring to a workbench.
+<Video
+  youtube="https://youtu.be/jjMvdum4-vw"
+  title="Fabrica 3D Print | Base Module (P7)"
+  caption="3D printing the Base Module (P7) deck face down on a Bambu Lab P2S."
+/>
 
 You will drop the `frame_joiner` (P8) bridges in to lock your layout together in **[5 · Assemble → Base & Full Grid](../../assemble/base-and-grid/)**.

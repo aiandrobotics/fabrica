@@ -11,12 +11,15 @@ next:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import StepFlow from '@components/StepFlow.astro';
+import Video from '@components/Video.astro';
 
 **Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels interlock with sliding dovetails and are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
 
 <Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (motorized modules, follower modules, center base modules, and front Interface & Control). Every module interlocks with sliding dovetails so you can build any grid size." />
 
 ## How a fold works
+
+<Video src="fabrica-folding-demo.mp4" autoplay caption="4-step inward folding sequence on a 3 × 4 Fabrica grid: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Bottom Flap (Ch 2) → Top Flap (Ch 3)." />
 
 1. **Lay the garment flat:** Place a shirt or garment flat on the board with its body over the stationary center panels and its sleeves or sides resting on the outer flaps.
 2. **Start a routine:** Press one of the **4 physical buttons** on the front enclosure or tap a saved routine in the [**AIR Robotics mobile app**](./app/download/).

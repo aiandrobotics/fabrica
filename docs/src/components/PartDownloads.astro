@@ -25,6 +25,7 @@ const { items } = Astro.props;
     <thead>
       <tr>
         <th scope="col">Part</th>
+        <th scope="col">Preview</th>
         <th scope="col">256 mm Bed (Large)</th>
         <th scope="col">180 mm Bed (Small)</th>
         <th scope="col">Used in</th>
@@ -34,18 +35,18 @@ const { items } = Astro.props;
       {items.map((item) => (
         <tr>
           <th scope="row">
-            <div class="fab-part-cell">
-              <div class="fab-part-heading">
-                <span class="fab-part-id">{item.id}</span>
-                <span class="fab-part-name">{item.name}</span>
-              </div>
-              <View3DButton
-                model={`/models/${item.bed256Stl.split('/').pop()}`}
-                title={`${item.name} (${item.id})`}
-                label="Preview 3D"
-              />
+            <div class="fab-part-heading">
+              <span class="fab-part-id">{item.id}</span>
+              <span class="fab-part-name">{item.name}</span>
             </div>
           </th>
+          <td>
+            <View3DButton
+              model={`/models/${item.bed256Stl.split('/').pop()}`}
+              title={`${item.name} (${item.id})`}
+              label="Preview 3D"
+            />
+          </td>
           <td>
             <div class="fab-dl-group">
               <Dl file={item.bed256Stl} />
@@ -81,75 +82,67 @@ const { items } = Astro.props;
 
 <style>
   .fab-parts-wrap {
-    container-type: inline-size;
     margin: 1.25rem 0 1.75rem;
   }
 
   .fab-parts-table {
+    display: block;
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    border-radius: 0.75rem;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    --label-2: 'Preview';
+    --label-3: '256 mm Bed';
+    --label-4: '180 mm Bed';
+    --label-5: 'Used in';
+  }
+
+  .fab-parts-table thead {
+    display: none;
+  }
+
+  .fab-parts-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .fab-parts-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.95rem 1.05rem;
+    border-radius: 0.85rem;
     border: 1px solid var(--fab-subtle-border);
     background: var(--fab-surface);
-    overflow: hidden;
-    --label-2: '256 mm Bed';
-    --label-3: '180 mm Bed';
-    --label-4: 'Used in';
+    min-width: 0;
+    transition: background-color 140ms ease, border-color 140ms ease;
   }
 
-  .fab-parts-table thead th {
-    text-align: start;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--sl-color-gray-2);
-    background: var(--fab-surface);
-    padding: 0.7rem 0.9rem;
-    border-bottom: 1px solid var(--fab-subtle-border);
-    white-space: nowrap;
-  }
-
-  .fab-parts-table tbody th,
-  .fab-parts-table tbody td {
-    padding: 0.65rem 0.9rem;
-    border-bottom: 1px solid var(--fab-subtle-border);
-    vertical-align: middle;
-    text-align: start;
-    font-size: 0.9rem;
-  }
-
-  .fab-parts-table tbody tr:last-child th,
-  .fab-parts-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .fab-parts-table tbody tr:hover th,
-  .fab-parts-table tbody tr:hover td {
+  .fab-parts-table tbody tr:hover {
     background: var(--fab-surface-hover);
   }
 
   .fab-parts-table tbody th {
-    display: table-cell;
-    white-space: nowrap;
+    display: block;
+    padding: 0 0 0.65rem;
+    margin-block-end: 0.45rem;
+    border-bottom: 1px solid var(--fab-subtle-border);
+    white-space: normal;
+    font-size: 0.98rem;
     font-weight: 600;
     color: var(--sl-color-white);
-  }
-
-  .fab-part-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
+    text-align: start;
   }
 
   .fab-part-heading {
     display: flex;
     align-items: center;
+    min-width: 0;
   }
 
-  .fab-part-cell :global(.fab-3d-btn) {
+  .fab-parts-table tbody td :global(.fab-3d-btn) {
     margin: 0;
   }
 
@@ -166,6 +159,48 @@ const { items } = Astro.props;
     color: var(--sl-color-text-accent);
     background: var(--sl-color-accent-low);
     border: 1px solid color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+    flex-shrink: 0;
+  }
+
+  .fab-parts-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--fab-subtle-border);
+    text-align: start;
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+
+  .fab-parts-table tbody td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .fab-parts-table tbody td::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-gray-3);
+  }
+
+  .fab-parts-table tbody td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+
+  .fab-parts-table tbody td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+
+  .fab-parts-table tbody td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+
+  .fab-parts-table tbody td:nth-child(5)::before {
+    content: var(--label-5);
   }
 
   .fab-dl-group {
@@ -173,6 +208,7 @@ const { items } = Astro.props;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.35rem;
+    max-width: 100%;
   }
 
   .fab-dl-group :global(.fab-dl) {
@@ -204,84 +240,5 @@ const { items } = Astro.props;
 
   .fab-used-note {
     color: var(--sl-color-gray-3);
-  }
-
-  /* Responsive stacked cards on narrow containers / mobile */
-  @container (width < 56rem) {
-    .fab-parts-table,
-    .fab-parts-table tbody {
-      display: block;
-      border: none;
-      background: transparent;
-      overflow: visible;
-    }
-
-    .fab-parts-table thead {
-      display: none;
-    }
-
-    .fab-parts-table tbody tr {
-      display: block;
-      margin-block-end: 0.85rem;
-      padding: 0.85rem 1rem;
-      border-radius: 0.85rem;
-      border: 1px solid var(--fab-subtle-border);
-      background: var(--fab-surface);
-    }
-
-    .fab-parts-table tbody tr:last-child {
-      margin-block-end: 0;
-    }
-
-    .fab-parts-table tbody tr:hover th,
-    .fab-parts-table tbody tr:hover td {
-      background: transparent;
-    }
-
-    .fab-parts-table tbody th {
-      display: block;
-      padding: 0 0 0.65rem;
-      margin-block-end: 0.55rem;
-      border-bottom: 1px solid var(--fab-subtle-border);
-      white-space: normal;
-      font-size: 0.98rem;
-    }
-
-    .fab-part-cell {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .fab-parts-table tbody td {
-      display: grid;
-      grid-template-columns: 6.5rem minmax(0, 1fr);
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0;
-      border-bottom: none;
-    }
-
-    .fab-parts-table tbody td::before {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--sl-color-gray-3);
-    }
-
-    .fab-parts-table tbody td:nth-child(2)::before {
-      content: var(--label-2);
-    }
-
-    .fab-parts-table tbody td:nth-child(3)::before {
-      content: var(--label-3);
-    }
-
-    .fab-parts-table tbody td:nth-child(4)::before {
-      content: var(--label-4);
-    }
   }
 </style>

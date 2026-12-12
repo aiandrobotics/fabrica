@@ -5,6 +5,7 @@ interface Platform {
   href: string;
   image: string;
   cta: string;
+  accent: string;
 }
 
 const platforms: Platform[] = [
@@ -14,6 +15,7 @@ const platforms: Platform[] = [
     href: 'https://makerworld.com/', // TODO: replace with published Fabrica MakerWorld URL
     image: '/platforms/bambu-makerworld.svg',
     cta: 'Open on MakerWorld →',
+    accent: '#00AE42',
   },
   {
     name: 'Creality Cloud',
@@ -21,6 +23,7 @@ const platforms: Platform[] = [
     href: 'https://www.crealitycloud.com/', // TODO: replace with published Fabrica Creality Cloud URL
     image: '/platforms/creality-cloud.svg',
     cta: 'Open on Creality Cloud →',
+    accent: '#10B981',
   },
   {
     name: 'Prusa Printables',
@@ -28,6 +31,7 @@ const platforms: Platform[] = [
     href: 'https://www.printables.com/', // TODO: replace with published Fabrica Printables URL
     image: '/platforms/prusa-printables.svg',
     cta: 'Open on Printables →',
+    accent: '#FA6831',
   },
 ];
 ---
@@ -35,7 +39,13 @@ const platforms: Platform[] = [
 <div class="print-platforms-grid not-content">
   {
     platforms.map((p) => (
-      <a class="print-platform-card" href={p.href} target="_blank" rel="noopener noreferrer">
+      <a
+        class="print-platform-card"
+        style={`--platform-accent: ${p.accent};`}
+        href={p.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <img class="print-platform-logo" src={p.image} alt={p.name} width="220" height="56" loading="lazy" />
         <p class="print-platform-desc">{p.subtitle}</p>
         <span class="print-platform-cta">{p.cta}</span>
@@ -47,46 +57,75 @@ const platforms: Platform[] = [
 <style>
   .print-platforms-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 0.9rem;
-    margin: 1rem 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.1rem;
+    margin: 1.25rem 0 1.75rem;
   }
 
   .print-platform-card {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.95rem 1rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.65rem;
-    background: var(--sl-color-bg-nav);
+    gap: 0.8rem;
+    padding: 1.15rem 1.2rem;
+    border: 1.5px solid color-mix(in srgb, var(--platform-accent) 42%, var(--sl-color-gray-5));
+    border-top: 4px solid var(--platform-accent);
+    border-radius: 0.85rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--platform-accent) 12%, var(--sl-color-bg-nav)) 0%,
+      var(--sl-color-bg-nav) 55%
+    );
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
     text-decoration: none;
     color: var(--sl-color-text);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition:
+      border-color 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
   }
 
   .print-platform-card:hover {
-    border-color: var(--sl-color-accent);
-    transform: translateY(-2px);
+    border-color: var(--platform-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--platform-accent) 26%, rgba(0, 0, 0, 0.18));
+  }
+
+  .print-platform-card:focus-visible {
+    outline: 2px solid var(--platform-accent);
+    outline-offset: 2px;
   }
 
   .print-platform-logo {
-    width: 190px;
+    width: 205px;
+    max-width: 100%;
     height: auto;
     display: block;
   }
 
   .print-platform-desc {
     margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: var(--sl-color-gray-2);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--sl-color-text);
     flex: 1;
   }
 
   .print-platform-cta {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--sl-color-text-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.55rem;
+    background: var(--platform-accent);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+
+  .print-platform-card:hover .print-platform-cta {
+    filter: brightness(1.08);
   }
 </style>

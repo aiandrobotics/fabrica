@@ -1,31 +1,73 @@
 ---
 /**
- * <Video src="assembly/02-servo-install.mp4" caption="…" />
- * `src` is relative to src/assets/videos/. Until the file exists a clean
- * placeholder card is shown; drop the .mp4 in with the same name to enable it.
+ * Embeds either a YouTube video (`youtube="https://youtu.be/..."` or video ID)
+ * or a local video under `src/assets/videos/` (`src="assembly/02-servo-install.mp4"`).
  */
 interface Props {
-  src: string;
+  src?: string;
+  youtube?: string;
+  title?: string;
   caption?: string;
+  autoplay?: boolean;
 }
-const { src, caption } = Astro.props;
+const { src, youtube, title, caption, autoplay = false } = Astro.props;
+
+function extractYouTubeId(input: string): string | null {
+  const trimmed = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  try {
+    const u = new URL(trimmed);
+    if (u.hostname.includes('youtu.be')) {
+      return u.pathname.replace(/^\//, '').split('/')[0] || null;
+    }
+    if (u.hostname.includes('youtube.com')) {
+      if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2] || null;
+      if (u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2] || null;
+      return u.searchParams.get('v');
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+const youtubeId = youtube ? extractYouTubeId(youtube) : null;
 
 const all = import.meta.glob<string>('/src/assets/videos/**/*.{mp4,webm}', {
   eager: true,
   query: '?url',
   import: 'default',
 });
-const url = all[`/src/assets/videos/${src}`];
+const localUrl = src ? all[`/src/assets/videos/${src}`] : undefined;
 ---
 
 <figure class="fab-video">
   {
-    url ? (
-      <video controls preload="metadata" playsinline src={url} />
+    youtubeId ? (
+      <div class="yt-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+          title={title ?? caption ?? 'YouTube video player'}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        />
+      </div>
+    ) : localUrl ? (
+      <video
+        controls
+        autoplay={autoplay}
+        loop={autoplay}
+        muted={autoplay}
+        preload={autoplay ? 'auto' : 'metadata'}
+        playsinline
+        src={localUrl}
+      />
     ) : (
       <div class="ph">
         <span class="badge">Video coming soon</span>
-        <code>src/assets/videos/{src}</code>
+        {src && <code>src/assets/videos/{src}</code>}
       </div>
     )
   }
@@ -33,7 +75,26 @@ const url = all[`/src/assets/videos/${src}`];
 </figure>
 
 <style>
-  .fab-video { margin: 1.5rem 0; }
+  .fab-video {
+    margin: 1.5rem 0;
+    max-width: min(100%, 60rem);
+  }
+  .yt-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    background: #000;
+  }
+  .yt-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
   video {
     width: 100%;
     border-radius: 0.85rem;

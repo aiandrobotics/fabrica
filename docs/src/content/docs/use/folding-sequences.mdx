@@ -5,8 +5,11 @@ sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Video from '@components/Video.astro';
 
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
+
+<Video src="fabrica-folding-demo.mp4" autoplay caption="Standard 4-step inward folding sequence: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Bottom Flap (Ch 2) → Top Flap (Ch 3)." />
 
 <Aside type="note" title="Factory defaults vs. custom 16-channel routines">
 Out of the box, the factory presets drive **Left (`Ch 0`)**, **Right (`Ch 1`)**, **Bottom (`Ch 2`)**, and **Top (`Ch 3`)**. Any unpopulated channel passes silently, and extra channels such as **`Ch 4–5`** stay flat under the factory defaults until you program them onto Buttons 1–4 in the [**AIR Robotics mobile app**](../../app/download/) (all **16 channels `Ch 0–15`** are supported).

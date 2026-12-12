@@ -1,6 +1,6 @@
 ---
 title: 3D Print Settings & Slicing
-description: PLA vs. PETG material selection, verified slicer settings, exact print orientations, support blockers, tolerances, and 6-plate layout for Fabrica parts.
+description: 6-plate slicer layout (256 × 256 mm bed), PLA vs. PETG material selection, verified slicer settings, and tolerances for Fabrica parts.
 sidebar:
   order: 3
 ---
@@ -8,6 +8,25 @@ import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
 These settings come from the verified reference slicer project (Bambu Lab P2S, `256 mm` bed). Any well-tuned FDM printer (minimum `180 × 180 mm` bed) works with the same profile.
+
+## 6-plate slicer layout (`256 × 256 mm` bed)
+
+For **`256 × 256 mm` print beds** (such as Bambu Lab P2S / P1 / X1 / A1), arrange all 12 unique parts cleanly across **6 build plates**, then repeat plates as needed for your layout (see [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for exact counts and filament/time estimates). *(Using a `180 × 180 mm` bed? See [Smaller printers (`180 mm` bed)](#smaller-printers-180-mm-bed) below.)*
+
+<Img src="photos/print/slicer-6-plates.jpg" alt="6-plate slicer layout for a 256 × 256 mm print bed" caption="6-plate slicer layout (256 × 256 mm bed): 01 Motorized frame, 02 Motorized flap, 03 Follower frame, 04 Follower flap, 05 Base module, and 06 Interface." />
+
+| Plate | Parts on plate |
+|---|---|
+| **01 — Motorized frame** | Motorized Frame (P1), Servo Drive Adapter (P3), Servo Cover (P4), End Pivot Pin (P10), Frame Joiner (P8) |
+| **02 — Motorized flap** | Motorized Flap (P2) |
+| **03 — Follower frame** | Follower Frame (P5), Frame Joiner (P8) (×2), End Pivot Pin (P10), Drive Coupler Pin (P9) |
+| **04 — Follower flap** | Follower Flap (P6) |
+| **05 — Base module** | Base Module (P7) |
+| **06 — Interface** | Interface Case (P11), Interface Panel (P12) |
+
+## Smaller printers (`180 mm` bed)
+
+Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as well as direct **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — are ready on **[Parts & 3D Downloads](../parts-and-downloads/)**. Fixed hardware cutouts (`MG996R` bay, screws, and Interface Case (P11)) stay full size so off-the-shelf electronics still fit cleanly. *(For custom sizes, see [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 
 ## Material selection: PLA vs. PETG
 
@@ -20,64 +39,11 @@ These settings come from the verified reference slicer project (Bambu Lab P2S, `
 
 ## Verified slicer settings
 
-| Setting | Value |
+| Group | Settings |
 |---|---|
-| Printer / nozzle | `0.4 mm` nozzle (`256 mm` bed recommended; `180 mm` for small panels) |
-| Profile | `0.20 mm` Standard |
-| Material | **PLA** (Bambu PLA Basic used); PLA+ or PETG also fine |
-| Nozzle temperature (PLA) | **200–220 °C** |
-| Bed temperature (PLA) | **55–60 °C** |
-| Layer height | `0.20 mm` (first layer `0.20 mm`) |
-| Walls | `2` perimeters |
-| Top / bottom layers | `5` / `3` |
-| Infill | `15%`, grid |
-| Supports | **Auto (tree/normal)** on overhang bays (e.g. `motorized_frame` (P1) servo bay & wall cutouts); **add support blockers inside dovetail pockets and M3 nut traps** so supports never clog tight tolerances |
-| Brim | **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
-| Elephant-foot compensation | `0.15 mm` |
-| XY contour compensation | **`0.00 mm`** (keeps dovetails and sockets at exact designed clearance) |
-| Seam | Aligned |
-| Bed | Textured PEI (clean with IPA before tall flap prints) |
-| Ironing | Off |
-
-## 6-plate slicer layout
-
-Arrange all 12 unique parts cleanly across **6 build plates** on a `256 × 256 mm` bed, then repeat plates as needed for your layout (see [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for exact counts and filament/time estimates):
-
-<Img src="photos/print/slicer-6-plates.jpg" caption="6-plate slicer layout: 01 Motorized frame, 02 Motorized flap, 03 Follower frame, 04 Follower flap, 05 Base module, and 06 Interface." />
-
-| Plate | Name | Parts on plate |
-|---|---|---|
-| **01** | Motorized frame | `motorized_frame` (P1), `motorized_servo_adapter` (P3), `motorized_servo_cover` (P4), `end_pivot_pin` (P10), `frame_joiner` (P8) |
-| **02** | Motorized flap | `motorized_flap` (P2) |
-| **03** | Follower frame | `follower_frame` (P5), `frame_joiner` (P8) (×2), `end_pivot_pin` (P10), `drive_coupler` (P9) |
-| **04** | Follower flap | `follower_flap` (P6) |
-| **05** | Base module | `base_module` (P7) |
-| **06** | Interface | `interface_case` (P11), `interface_panel` (P12) |
-
-## Orientation rules
-
-| Part | Orientation on Build Plate | Why |
-|---|---|---|
-| **Frames** (`motorized_frame` (P1), `follower_frame` (P5)) | Flat on the bed, bottom plane down | Strong perimeter rails, flat base plane |
-| **Base module** (`base_module` (P7)) | **Deck face down**, open cavity up | Smooth snag-free top garment deck, zero bridging |
-| **Flaps** (`motorized_flap` (P2), `follower_flap` (P6)) | **Standing vertically on edge** — axle horizontal along the build plate, flat blade pointing straight up (`+Z`), with a **`5 mm` brim** | Matches Plates 02 & 04; keeps the 45° diamond socket self-supporting and prevents layer delamination along the hinge |
-| **Drive coupler (P9), end pivot pin (P10), servo adapter (P3)** | Long axis **vertical** | Crisp diamond pegs and snap barb geometry |
-| **Frame joiners** (`frame_joiner` (P8)) | Standing on end, long axis vertical | Clean dovetail flares along vertical layers |
-| **Interface case** (`interface_case` (P11)) | Floor down, open top up | Clean internal `90 × 70 mm` perfboard cradle & rear slots |
-| **Interface panel** (`interface_panel` (P12)) | **Button face (textured top) down** | Cleanest cosmetic finish on the control surface |
-| **Servo cover** (`motorized_servo_cover` (P4)) | Largest flat face down | Minimal overhang; inspect sliced preview |
-
-<Img src="photos/print/plate-flap-on-bed.jpg" caption="Flap standing vertically on edge on a 256 mm build plate (axle horizontal along the bed, blade pointing straight up — enable a 5 mm outer brim in your slicer)." />
-
-## Tips for tall flaps
-
-- Flaps stand `220 mm` tall and only `2.4 mm` thick. Always keep the **`5 mm` brim** on, wash the build plate with warm soapy water, avoid drafts, and keep cooling fans off for the first 2 layers.
-- If your printer bed moves along Y (bed-slinger), align the flap's long axis **parallel to the Y-axis** so rapid bed acceleration does not wobble the tall blade, and slow outer walls to `60–100 mm/s`.
-- Inspect every layer of the first flap in the slicer preview to confirm zero missing thin walls around the lightening holes.
-
-## Smaller printers (`180 mm` bed)
-
-Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as well as direct **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — are ready on **[Parts & 3D Downloads](../parts-and-downloads/)**. Fixed hardware cutouts (`MG996R` bay, screws, and `interface_case` (P11)) stay full size so off-the-shelf electronics still fit cleanly. *(For custom sizes, see [Core Developers → CAD Designs](../../developers/cad-designs/).)*
+| **Printer & Quality** | **Nozzle:** `0.4 mm` (`256 mm` bed recommended; `180 mm` for small panels) · **Profile:** `0.20 mm` Standard (`0.20 mm` first layer) · **Walls:** `2` perimeters · **Top / bottom:** `5` / `3` layers · **Infill:** `15%`, grid · **Seam:** Aligned · **Ironing:** Off |
+| **Filament & Temperatures** | **Material:** **PLA** (Bambu PLA Basic used; PLA+ or PETG also fine) · **Nozzle:** `200–220 °C` · **Bed:** `55–60 °C` textured PEI (clean with IPA before tall flaps) · **Elephant-foot comp:** `0.15 mm` · **XY contour comp:** **`0.00 mm`** (keeps dovetails & sockets exact) |
+| **Supports & Brim** | **Supports:** **Auto (tree/normal)** on overhang bays (e.g. Motorized Frame (P1) servo bay & wall cutouts); **add support blockers inside dovetail pockets and M3 nut traps** so supports never clog tight tolerances · **Brim:** **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
 
 ## Quick quality check per print
 

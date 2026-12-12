@@ -66,11 +66,35 @@ import Default from '@astrojs/starlight/components/Header.astro';
     });
   }
 
+  function initTableCards() {
+    document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((table) => {
+      if (table.dataset.fabCards === '1') return;
+      table.dataset.fabCards = '1';
+      const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+        (th.textContent ?? '').trim(),
+      );
+      table.querySelectorAll('tbody tr').forEach((tr) => {
+        Array.from(tr.children).forEach((cell, idx) => {
+          const label = headers[idx];
+          if (
+            cell instanceof HTMLElement &&
+            label &&
+            label.toLowerCase() !== 'role & print orientation'
+          ) {
+            cell.dataset.label = label;
+          }
+        });
+      });
+    });
+  }
+
   initSidebarToggle();
   enforceExternalLinksNewTab();
+  initTableCards();
   document.addEventListener('astro:after-swap', () => {
     initSidebarToggle();
     enforceExternalLinksNewTab();
+    initTableCards();
   });
 </script>
 

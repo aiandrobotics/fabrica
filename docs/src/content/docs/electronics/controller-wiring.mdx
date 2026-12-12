@@ -5,8 +5,11 @@ sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 The `ESP32-S3-DevKitC-1` and `PCA9685` sit side-by-side in female headers on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power protection section along the bottom edge (see the physical layout diagram on [Power Distribution Board](../power-board/)).
+
+<Img src="circuits/controller_pca9685_wiring.png" caption="Zero-crossover ESP32-S3 ↔ PCA9685 wiring: 3V3 → VCC, GND (+ OE bridged) → GND, GPIO 1 → SCL, GPIO 2 → SDA, A0–A5 open (0x40), Branch B (~4.75 V) to ESP32 5V, and Branch A (18 AWG + 470 µF cap) to PCA9685 V+/GND." />
 
 ## Pin-to-pin wiring table
 

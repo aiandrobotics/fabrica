@@ -25,7 +25,9 @@ const name = downloadName ?? file.split('/').pop();
     font-size: 0.78rem;
     font-weight: 500;
     text-decoration: none;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   }
   .fab-dl:hover {

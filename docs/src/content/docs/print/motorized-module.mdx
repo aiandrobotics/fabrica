@@ -7,7 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Dl from '@components/Dl.astro';
 import Img from '@components/Img.astro';
-import ModelViewer from '@components/ModelViewer.astro';
+import Video from '@components/Video.astro';
 import View3DButton from '@components/View3DButton.astro';
 
 The **drive mechanics of Fabrica** — houses one **MG996R** servo, drive adapter, hinged flap (`0° → 165°`), and structural chassis. This unit actively lifts and folds garments.
@@ -24,21 +24,33 @@ Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printa
 
 ## Individual Parts
 
-| ID | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
-|---|---|---|---|---|---|
-| **P1** | **Motorized Frame** (`motorized_frame`) | Main structural border housing the rear MG996R servo bay, 3 dovetail pockets, and 4 × M3 captive nut traps. **Print flat on bed.** | <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" /> | <Dl file="cad-designs/exports/P1_motorized_frame_256mm.stl" /> <Dl file="cad-designs/exports/P1_motorized_frame_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P1_motorized_frame_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P1_motorized_frame_180mm.step" /> |
-| **P2** | **Motorized Flap** (`motorized_flap`) | Large perforated folding panel with integrated `Ø12.80 mm` drive axle and dual `6.50 mm` diamond sockets. **Print standing vertically on edge (`5 mm` brim).** | <View3DButton model="/models/P2_motorized_flap_256mm.stl" title="Motorized Flap (P2)" /> | <Dl file="cad-designs/exports/P2_motorized_flap_256mm.stl" /> <Dl file="cad-designs/exports/P2_motorized_flap_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P2_motorized_flap_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P2_motorized_flap_180mm.step" /> |
-| **P3** | **Servo Drive Adapter** (`motorized_servo_adapter`) | Connects the MG996R round horn (`4 × M2` screws) to the flap's top diamond socket, transferring servo torque cleanly. **Print vertically.** | <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" /> | <Dl file="cad-designs/exports/P3_motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/P3_motorized_servo_adapter.step" /> | *Same (universal)* |
-| **P4** | **Servo Housing Cover** (`motorized_servo_cover`) | Lid enclosing the rear servo compartment with a strain-relief notch for the servo lead. **Print flat.** | <View3DButton model="/models/P4_motorized_servo_cover.stl" title="Servo Cover (P4)" /> | <Dl file="cad-designs/exports/P4_motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/P4_motorized_servo_cover.step" /> | *Same (universal)* |
-| **P10** | **End Pivot Pin** (`end_pivot_pin`) | Snap-lock pin supporting the non-coupled end of the flap *(standalone motorized modules only)*. **Print vertically.** | <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" /> | <Dl file="cad-designs/exports/P10_end_pivot_pin.stl" /> <Dl file="cad-designs/exports/P10_end_pivot_pin.step" /> | *Same (universal)* |
+| Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
+|---|---|---|---|---|
+| **P1 — Motorized Frame** | Main structural border housing the rear MG996R servo bay, 3 dovetail pockets, and 4 × M3 captive nut traps. **Print flat on bed.** | <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" /> | <Dl file="cad-designs/exports/P1_motorized_frame_256mm.stl" /> <Dl file="cad-designs/exports/P1_motorized_frame_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P1_motorized_frame_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P1_motorized_frame_180mm.step" /> |
+| **P2 — Motorized Flap** | Large perforated folding panel with integrated `Ø12.80 mm` drive axle and dual `6.50 mm` diamond sockets. **Print standing vertically on edge (`5 mm` brim).** | <View3DButton model="/models/P2_motorized_flap_256mm.stl" title="Motorized Flap (P2)" /> | <Dl file="cad-designs/exports/P2_motorized_flap_256mm.stl" /> <Dl file="cad-designs/exports/P2_motorized_flap_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P2_motorized_flap_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P2_motorized_flap_180mm.step" /> |
+| **P3 — Servo Drive Adapter** | Connects the MG996R round horn (`4 × M2` screws) to the flap's top diamond socket, transferring servo torque cleanly. **Print vertically.** | <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" /> | <Dl file="cad-designs/exports/P3_motorized_servo_adapter.stl" /> <Dl file="cad-designs/exports/P3_motorized_servo_adapter.step" /> | *Same (universal)* |
+| **P4 — Servo Cover** | Lid enclosing the rear servo compartment with a strain-relief notch for the servo lead. **Print flat.** | <View3DButton model="/models/P4_motorized_servo_cover.stl" title="Servo Cover (P4)" /> | <Dl file="cad-designs/exports/P4_motorized_servo_cover.stl" /> <Dl file="cad-designs/exports/P4_motorized_servo_cover.step" /> | *Same (universal)* |
+| **P9 — Drive Coupler Pin** | Double-male tapered diamond peg (`12 mm`) used **when hinging to an adjacent Follower Module** — couples Motorized Flap (P2) to Follower Flap (P6) in lockstep. **Print vertically.** | <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" /> | <Dl file="cad-designs/exports/P9_drive_coupler.stl" /> <Dl file="cad-designs/exports/P9_drive_coupler.step" /> | *Same (universal)* |
+| **P10 — End Pivot Pin** | Snap-lock pin used **when the module is an end/standalone unit** (not coupled to a Follower Module) — supports the free end of the flap. **Print vertically.** | <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" /> | <Dl file="cad-designs/exports/P10_end_pivot_pin.stl" /> <Dl file="cad-designs/exports/P10_end_pivot_pin.step" /> | *Same (universal)* |
 
-<ModelViewer src="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" height="320px" />
+<Aside type="note" title="P9 vs. P10 — which pin do I need?">
+Use **End Pivot Pin (P10)** if this Motorized Module is an **end / standalone** unit. If it **hinges to a neighboring Follower Module**, skip P10 on this side and use **Drive Coupler Pin (P9)** instead to link the two flaps together.
+</Aside>
 
 ## Printing & Fit-Check Notes
 
-1. **Print orientation:** Follow [3D Print Settings & Slicing](../settings-and-slicing/) — block supports out of the 3 dovetail pockets and M3 nut traps on `motorized_frame` (P1), and use a `5 mm` brim on `motorized_flap` (P2).
-2. **Clean mating features:** Trim the brim cleanly off the flap's axle, clear the top & bottom diamond sockets, and check that `4 × M3` hex nuts seat fully inside the frame's captive pockets without spinning.
-3. **Dry-test flap freedom (no servo yet):** Lay `motorized_flap` (P2) into `motorized_frame` (P1)'s bearing cradles and swing it smoothly by hand through `0° → 180°` — it must rotate freely with zero binding. Test-fit `motorized_servo_adapter` (P3)'s diamond peg into the flap's top socket (snug slide fit by hand).
+<div class="fab-video-grid">
+  <Video
+    youtube="https://youtu.be/sZnq_XbKXd8"
+    title="Fabrica 3D Print | Motorized Frame & Hardware Parts (P1, P3, P4, P9 & P10)"
+    caption="3D printing the Motorized Frame (P1) and supporting drive hardware (P3, P4, P9 & P10) on a Bambu Lab P2S."
+  />
+  <Video
+    youtube="https://youtu.be/Lgek2XqYu34"
+    title="Fabrica 3D Print | Motorized Flap (P2)"
+    caption="3D printing the Motorized Flap (P2) standing vertically on edge with a 5 mm outer brim on a Bambu Lab P2S."
+  />
+</div>
 
 <Aside type="tip" title="Wait to bolt in servos until Stage 5">
 Keep the printed parts loose until you finish **[3 · Build Electronics](../../electronics/overview/)** and bench-zero every bare servo spline to `0°` in **[4 · Firmware](../../firmware/bench-test/)**. Step-by-step mechanical assembly lives in **[5 · Assemble → Motorized Modules](../../assemble/motorized-modules/)**.
