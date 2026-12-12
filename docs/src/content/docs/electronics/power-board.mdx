@@ -13,7 +13,7 @@ The power circuit is **not a separate board** — it sits along the **bottom edg
 Power the board from **one source at a time** — USB-C *or* external 5 V, never both.
 </Aside>
 
-<Img src="circuits/power_circuit.jpg" caption="Dual-branch power schematic with IRF4905 TO-220 front-view pinout: XT30/JST-VH input → MF-R500 PTC → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → C1 2200 µF bulk → Star split into Branch A (18 AWG + 470 µF at PCA9685 V+) and Branch B (1N5819 + C3 2200 µF + C4 100 nF → ~4.75 V ESP32-S3)." />
+<Img src="circuits/power_circuit.png" caption="Dual-branch power schematic with IRF4905 TO-220 front-view pinout: XT30/JST-VH input → MF-R500 PTC → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → C1 2200 µF bulk → Star split into Branch A (18 AWG + 470 µF at PCA9685 V+) and Branch B (1N5819 + C3 2200 µF + C4 100 nF → ~4.75 V ESP32-S3)." />
 
 ## Parts needed
 
@@ -30,9 +30,11 @@ Power the board from **one source at a time** — USB-C *or* external 5 V, never
 
 ## Physical layout on the 90 × 70 mm perfboard
 
-Before heating your iron, dry-fit the female headers, `ESP32-S3`, `PCA9685`, `6-pin JST-XH` header, and power components following the map below so nothing collides when seated in `interface_case`:
+Before heating your iron, dry-fit the female headers, `ESP32-S3`, `PCA9685`, `6-pin JST-XH` header, and power components following the map below so nothing collides when seated in `interface_case` (P11):
 
-<Img src="circuits/perfboard_assembly.jpg" caption="Top-view 90 × 70 mm perfboard layout: power protection along bottom edge, ESP32-S3 on the left (dual USB-C ports facing front), PCA9685 on the right (16 servo headers facing rear), and 6-pin JST-XH lid header on the left edge." />
+<Img src="circuits/perfboard_90x70_front.png" caption="Front (Component Side) 90 × 70 mm perfboard layout (30 × 24 grid): 6-pin JST-XH lid header on the left edge, power protection along bottom-left, ESP32-S3-DevKitC-1 in the center-left (dual USB-C facing front), and PCA9685 on the right." />
+
+<Img src="circuits/perfboard_90x70_back.png" caption="Back (Solder Side, mirrored horizontally — Cols 30 → 1, top stays top): solder directly as shown with zero wire crossings, 18 AWG Star GND bus along Row 22, and 18 AWG +5.0 V Servo bus along Row 24." />
 
 ## Wiring your external 5 V power supply to XT30 / JST-VH
 

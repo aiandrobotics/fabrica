@@ -19,15 +19,15 @@ Fifteen minutes here prevents hours of rework. Run every check below **before** 
 | Test | Pass criteria | If it fails |
 |---|---|---|
 | **Axle in bore:** lay a flap axle into a frame knuckle | Spins freely `0° → 180°` with zero wobble | Lightly ream the bore by hand, or reprint |
-| **Coupler in socket:** push both ends of `drive_coupler` into flap sockets | Slides in fully (`12 mm`) by hand with light resistance, no rocking | Clean socket; lightly file peg corners; reprint if cracked |
-| **Joiner in socket:** drop `frame_joiner` into a frame/base dovetail | Drops in by hand and sits flush with the deck | Sand dovetail flanks very lightly; never hammer bare PLA |
-| **Servo fit:** dry-fit an MG996R in `motorized_frame`'s bay | Sits flat on bay floor; 4 ear holes line up cleanly | Clear burrs inside servo tower holes |
+| **Coupler in socket:** push both ends of `drive_coupler` (P9) into flap sockets | Slides in fully (`12 mm`) by hand with light resistance, no rocking | Clean socket; lightly file peg corners; reprint if cracked |
+| **Joiner in socket:** drop `frame_joiner` (P8) into a frame/base dovetail | Drops in by hand and sits flush with the deck | Sand dovetail flanks very lightly; never hammer bare PLA |
+| **Servo fit:** dry-fit an MG996R in `motorized_frame` (P1)'s bay | Sits flat on bay floor; 4 ear holes line up cleanly | Clear burrs inside servo tower holes |
 | **Nut pockets:** drop an `M3` hex nut into each front captive pocket | Seats fully below surface and does not spin | Clean pocket corners; press nut home with a hex key |
-| **Perfboard fit:** drop your `90 × 70 mm` perfboard into `interface_case` | Drops flat onto the 5 mm corner standoffs inside the 4 L-cradles; front USB-C & left power slots unobstructed | Trim any corner blobs on the perfboard or cradle |
-| **Button & LED fit:** drop one `16 mm` button and `5 mm` LED into `interface_panel` | Seats cleanly without forcing | Lightly chamfer hole rim with a hobby knife |
+| **Perfboard fit:** drop your `90 × 70 mm` perfboard into `interface_case` (P11) | Drops flat onto the 5 mm corner standoffs inside the 4 L-cradles; front USB-C & left power slots unobstructed | Trim any corner blobs on the perfboard or cradle |
+| **Button & LED fit:** drop one `16 mm` button and `5 mm` LED into `interface_panel` (P12) | Seats cleanly without forcing | Lightly chamfer hole rim with a hobby knife |
 
 ## Flatness check
 
-Place every `motorized_frame`, `follower_frame`, and `base_module` on a flat table (glass or tile) and press opposite corners: **zero rocking**. Warped frames will bind hinges and misalign dovetails — reprint with better bed adhesion (`55–60 °C` PEI + clean plate).
+Place every `motorized_frame` (P1), `follower_frame` (P5), and `base_module` (P7) on a flat table (glass or tile) and press opposite corners: **zero rocking**. Warped frames will bind hinges and misalign dovetails — reprint with better bed adhesion (`55–60 °C` PEI + clean plate).
 
 Next up: **[3 · Build Electronics](../../electronics/overview/)** (and **[4 · Firmware](../../firmware/setup/)** to bench-zero your servos). Once those are ready, you'll assemble the Motorized and Follower modules in **[5 · Assemble](../../assemble/prepare/)** (**[Motorized Modules](../../assemble/motorized-modules/)** → **[Follower Modules](../../assemble/follower-modules/)**).

@@ -43,20 +43,20 @@ Every Fabrica board — regardless of grid size — is assembled from these modu
 | **Base module** | Stationary center deck and structural spine where the garment body rests. |
 | **Interface module** | Front control enclosure housing the ESP32-S3, PCA9685, power board, 4 buttons, and status LED. |
 
-Drop-in dovetail **frame joiners** lock the modules together into a rigid board, while **drive coupler pins** and **end pivot pins** link and support the flaps. See [Parts & Free 3D Downloads](../../print/parts-and-downloads/) for the full CAD part list and interactive 3D previews.
+Drop-in dovetail **frame joiners (P8)** lock the modules together into a rigid board, while **drive coupler pins (P9)** and **end pivot pins (P10)** link and support the flaps. See [Parts & 3D Downloads](../../print/parts-and-downloads/) for the full CAD part list and interactive 3D previews.
 
 <Img src="cad/motorized-exploded.png" caption="Inside a motorized module: frame, flap, servo drive adapter, MG996R servo, cover, pivot pin, and dovetail joiners." />
 
 ## Custom grid arrangement & routines
 
-Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the controller supports **up to 16 motorized panels**, so you can build any layout that fits your clothes — snap Base, Motorized, and Follower modules together in any `rows × columns` arrangement with frame joiners (one per shared edge) and plug each servo into any channel (`0–15`). Routines for **all 16 channels (`Ch 0–15`)** can be programmed in the [AIR Robotics mobile app](../../app/download/) without touching code:
+Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the controller supports **up to 16 motorized panels**, so you can build any layout that fits your clothes — snap Base, Motorized, and Follower modules together in any `rows × columns` arrangement with frame joiners (P8) (one per shared edge) and plug each servo into any channel (`0–15`). Routines for **all 16 channels (`Ch 0–15`)** can be programmed in the [AIR Robotics mobile app](../../app/download/) without touching code:
 
 1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (such as `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into its channel (`0–15`).
 2. **Create folding routines in the Sequencer tab:** Each **Preset (Button Slot 1–4)** holds a **Routine** made of up to **16 Steps**, and each step can drive **up to 2 Motors** simultaneously — mapped to any of the **16 servo channels (`Ch 0–15`)**. Test your routine live over BLE.
 3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in onboard flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
-Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or print directly from **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & Free 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
+Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or print directly from **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 </Aside>
 
 ## Build order (and two rules that save rework)

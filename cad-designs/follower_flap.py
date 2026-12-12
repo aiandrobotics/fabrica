@@ -22,6 +22,7 @@ from params import (
     TEXTURE_HEIGHT,
     HOLE_CHAMFER,
     EXPORT_DIR,
+    export_stem,
 )
 
 def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
@@ -219,8 +220,9 @@ def construct_follower_flap():
     flap = flap.cut(tex_compound).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "follower_flap.step")
-    stl_path  = os.path.join(EXPORT_DIR, "follower_flap.stl")
+    stem = export_stem("follower_flap")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     for path in (step_path, stl_path):
         if os.path.exists(path):

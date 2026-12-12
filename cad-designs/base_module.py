@@ -22,6 +22,7 @@ from params import (
     DOVETAIL_FLARE_WIDTH,
     DOVETAIL_DEPTH,
     EXPORT_DIR,
+    export_stem,
 )
 
 TOP_PLATE_THICKNESS = 2.4
@@ -242,8 +243,9 @@ def construct_base_module():
         print(f"Warning: Elephant foot chamfer skipped on base module: {e}")
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "base_module.step")
-    stl_path  = os.path.join(EXPORT_DIR, "base_module.stl")
+    stem = export_stem("base_module")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     main_shell.exportStep(step_path)
     main_shell.exportStl(stl_path)

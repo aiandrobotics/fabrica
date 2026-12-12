@@ -17,19 +17,19 @@ Before bolting on any servo horn, adapter, or flap, every MG996R must have its b
 
 ## What you need on the workbench
 
-- **Cleaned & fit-checked 3D-printed parts** ([Clean-up & Fit Check](../../print/post-processing/)) — frames, flaps, adapters, covers, couplers, end pivot pins, joiners, and `interface_case` + `interface_panel`
+- **Cleaned & fit-checked 3D-printed parts** ([Clean-up & Fit Check](../../print/post-processing/)) — frames (P1, P5), flaps (P2, P6), servo drive adapters (P3), servo covers (P4), base modules (P7), frame joiners (P8), drive coupler pins (P9), end pivot pins (P10), and `interface_case` (P11) + `interface_panel` (P12)
 - **Bench-zeroed & channel-labeled MG996R servos** (`CH 0 — ZEROED`, `CH 1 — ZEROED`, …) with row-matched extension cables fitted and taped
-- **Tested unified `90 × 70 mm` perfboard** (power protection + `ESP32-S3` + `PCA9685`) and wired **`interface_panel`** lid (4 buttons + status LED on the 6-pin JST-XH harness)
+- **Tested unified `90 × 70 mm` perfboard** (power protection + `ESP32-S3` + `PCA9685`) and wired **`interface_panel` (P12)** lid (4 buttons + status LED on the 6-pin JST-XH harness)
 - **Fasteners & tools:** `M3 × 16 mm` socket-head screws (`2.5 mm` hex key), `M3` hex nuts, `M2 × 8 mm` horn screws (+ Phillips driver), `100 mm` nylon cable ties
 
 ## Assembly sequence
 
-1. **[Motorized modules](../motorized-modules/)** — bolt horns to adapters, mount zeroed servos into frames, seat flaps, and snap covers on. *(Leave the bottom socket open on any motorized module that will couple to a follower!)*
-2. **[Follower modules](../follower-modules/)** — seat follower flaps, click outer `end_pivot_pin`s home, and couple each follower flat (`0°`) to its matching motorized module with `drive_coupler` + `frame_joiner`.
-3. **[Base & full grid](../base-and-grid/)** — lock the center `base_module` spine and all folding wings together with drop-in `frame_joiner` dovetails.
-4. **[Interface enclosure](../interface-enclosure/)** — drop the unified `90 × 70 mm` perfboard into `interface_case` and position/dock the enclosure at the front center of the grid.
-5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route servo cables cleanly underneath the grid to the `PCA9685`, snap `interface_panel` shut, and run your first powered dry test + E-Stop check.
+1. **[Motorized modules](../motorized-modules/)** — bolt horns to servo drive adapters (P3), mount zeroed servos into motorized frames (P1), seat motorized flaps (P2), and snap servo covers (P4) on. *(Leave the bottom socket open on any motorized module that will couple to a follower!)*
+2. **[Follower modules](../follower-modules/)** — seat follower flaps (P6), click outer `end_pivot_pin`s (P10) home, and couple each follower flat (`0°`) to its matching motorized module with `drive_coupler` (P9) + `frame_joiner` (P8).
+3. **[Base & full grid](../base-and-grid/)** — lock the center `base_module` (P7) spine and all folding wings together with drop-in `frame_joiner` (P8) dovetails.
+4. **[Interface enclosure](../interface-enclosure/)** — drop the unified `90 × 70 mm` perfboard into `interface_case` (P11) and position/dock the enclosure at the front center of the grid.
+5. **[Final wiring & power-on](../final-wiring-and-poweron/)** — route servo cables cleanly underneath the grid to the `PCA9685`, snap `interface_panel` (P12) shut, and run your first powered dry test + E-Stop check.
 
 <Aside type="tip" title="Left wing vs. right wing orientation (no mirrored STLs required)">
-All frames and flaps print from the **same non-mirrored STL files**. When you rotate an identical `Motorized + Follower` pair **180° around Z** to form the right wing so its hinge axis sits on the outer right edge and folds inward to the left, the motorized servo bay naturally sits at the **bottom** of that right-wing pair (with the follower above it) — both halves still move in exact lockstep through `drive_coupler`.
+All frames and flaps print from the **same non-mirrored STL files**. When you rotate an identical `Motorized + Follower` pair **180° around Z** to form the right wing so its hinge axis sits on the outer right edge and folds inward to the left, the motorized servo bay naturally sits at the **bottom** of that right-wing pair (with the follower above it) — both halves still move in exact lockstep through `drive_coupler` (P9).
 </Aside>

@@ -24,21 +24,21 @@ if (!hit) {
 ---
 
 <figure class="fab-figure">
-  <Image src={hit.default} alt={alt ?? caption ?? src} widths={[480, 800, 1200]} sizes="(min-width: 50rem) 800px, 100vw" loading="lazy" />
+  <Image src={hit.default} alt={alt ?? caption ?? src} widths={[480, 800, 1200, 1600]} sizes="(min-width: 50rem) 1088px, 100vw" loading="lazy" />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
   .fab-figure {
     margin: 1.5rem 0;
-    max-width: min(100%, 50rem);
+    max-width: min(100%, 68rem);
   }
   .fab-figure :global(img) {
     display: block;
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: clamp(16rem, 58vh, 34rem);
+    max-height: clamp(20rem, 75vh, 48rem);
     margin-inline: auto;
     object-fit: contain;
     border-radius: 0.85rem;

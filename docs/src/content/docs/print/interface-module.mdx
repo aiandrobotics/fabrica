@@ -20,25 +20,25 @@ The **command center for Fabrica** — houses the **single `90 × 70 mm` unified
 
 ## Print Plates
 
-Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download the individual `.stl` / `.step` files below.
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download the individual `.stl` / `.step` files below.
 
 ## Individual Parts
 
-| # | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
+| ID | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
 |---|---|---|---|---|---|
-| 1 | **Buttons & LED Panel** (`interface_panel`) | Front/top snap-lock faceplate with `4 × Ø16 mm` button holes, `Ø6.0 mm` status LED window, and 4 cantilever snap legs. **Print button face down.** | <View3DButton model="/models/interface_panel.stl" title="Interface Panel" /> | <Dl file="cad-designs/exports/interface_panel.stl" /> <Dl file="cad-designs/exports/interface_panel.step" /> | *Same (universal)* |
-| 2 | **Interface Case / Board Mount** (`interface_case`) | Rounded chassis (`140 × 120 × 45 mm`) with drop-in `90 × 70 mm` perfboard cradle, `30 × 10 mm` front dual USB-C cutout, `14 × 8.5 mm` XT30/JST-VH power slot, and 16 rear servo cable slots. **Print floor flat on bed.** | <View3DButton model="/models/interface_case.stl" title="Interface Case" /> | <Dl file="cad-designs/exports/interface_case.stl" /> <Dl file="cad-designs/exports/interface_case.step" /> | *Same (universal)* |
+| **P12** | **Buttons & LED Panel** (`interface_panel`) | Front/top snap-lock faceplate with `4 × Ø16 mm` button holes, `Ø6.0 mm` status LED window, and 4 cantilever snap legs. **Print button face down.** | <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" /> | <Dl file="cad-designs/exports/P12_interface_panel.stl" /> <Dl file="cad-designs/exports/P12_interface_panel.step" /> | *Same (universal)* |
+| **P11** | **Interface Case / Board Mount** (`interface_case`) | Rounded chassis (`140 × 120 × 45 mm`) with drop-in `90 × 70 mm` perfboard cradle, `30 × 10 mm` front dual USB-C cutout, `14 × 8.5 mm` XT30/JST-VH power slot, and 16 rear servo cable slots. **Print floor flat on bed.** | <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" /> | <Dl file="cad-designs/exports/P11_interface_case.stl" /> <Dl file="cad-designs/exports/P11_interface_case.step" /> | *Same (universal)* |
 
-<ModelViewer src="/models/interface_case.stl" title="Interface Case" height="320px" />
+<ModelViewer src="/models/P11_interface_case.stl" title="Interface Case (P11)" height="320px" />
 
 ## Printing & Fit-Check Notes
 
-1. **Print `interface_case`:** Floor flat on the build plate, open top facing up (`0.20 mm` layers, `2` walls, `15%` infill). Clear any stray bridging inside the `30 × 10 mm` front dual USB-C cutout, the `14 × 8.5 mm` left-wall XT30/JST-VH power slot, and the 16 rear servo wire slots.
-2. **Print `interface_panel`:** **Button face (textured top) down** for a clean cosmetic surface. Keep supports off the 4 cantilever snap legs.
+1. **Print `interface_case` (P11):** Floor flat on the build plate, open top facing up (`0.20 mm` layers, `2` walls, `15%` infill). Clear any stray bridging inside the `30 × 10 mm` front dual USB-C cutout, the `14 × 8.5 mm` left-wall XT30/JST-VH power slot, and the 16 rear servo wire slots.
+2. **Print `interface_panel` (P12):** **Button face (textured top) down** for a clean cosmetic surface. Keep supports off the 4 cantilever snap legs.
 3. **Dry-fit checks (before wiring):**
-   - Drop your blank **`90 × 70 mm` perfboard** into the 4 corner L-cradles inside `interface_case` — it should rest flat on the `5 mm` corner standoffs with zero drilling required.
-   - Test-fit one `16 mm` push button into `interface_panel` and confirm the `5 mm` LED seats cleanly in its `Ø6.0 mm` diffuser window.
-   - Do **not** snap `interface_panel` shut tightly until final servo wiring is finished in **[5 · Assemble → Final Wiring & Power-On](../../assemble/final-wiring-and-poweron/)**.
+   - Drop your blank **`90 × 70 mm` perfboard** into the 4 corner L-cradles inside `interface_case` (P11) — it should rest flat on the `5 mm` corner standoffs with zero drilling required.
+   - Test-fit one `16 mm` push button into `interface_panel` (P12) and confirm the `5 mm` LED seats cleanly in its `Ø6.0 mm` diffuser window.
+   - Do **not** snap `interface_panel` (P12) shut tightly until final servo wiring is finished in **[5 · Assemble → Final Wiring & Power-On](../../assemble/final-wiring-and-poweron/)**.
 
 <Aside type="tip" title="Next step">
 Proceed to **[Clean-up & Fit Check](../post-processing/)**, then build your electronics on the `90 × 70 mm` perfboard in **[3 · Build Electronics](../../electronics/overview/)**.

@@ -22,6 +22,7 @@ from params import (
     BEARING_ROTATING_CLEARANCE,
     TPU_BUMPER_DEPTH,
     EXPORT_DIR,
+    export_stem,
 )
 
 def construct_motorized_frame():
@@ -325,8 +326,9 @@ def construct_motorized_frame():
     frame = frame.cut(trim_bot_flat).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "motorized_frame.step")
-    stl_path  = os.path.join(EXPORT_DIR, "motorized_frame.stl")
+    stem = export_stem("motorized_frame")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     frame.exportStep(step_path)
     frame.exportStl(stl_path)

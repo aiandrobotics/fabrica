@@ -14,7 +14,7 @@ Power on the robot with **no garment** on the table:
 - Every motorized flap (and coupled follower) must lie **100% flat** on its frame rails (`0°`) with no lifted edge and no downward binding.
 - **If a flap sits crooked at `0°`:** The servo horn is off by one or more spline teeth (**1 MG996R spline tooth = `360° ÷ 25 = 14.4°`** — the firmware has no per-channel software trim offset, so fix it mechanically):
   1. **Unplug the 5 V supply.**
-  2. Pop off `motorized_servo_cover`, release `end_pivot_pin` (or slide `drive_coupler` out), lift the flap off the adapter peg, and unscrew the horn's center spline screw.
+  2. Pop off `motorized_servo_cover` (P4), release `end_pivot_pin` (P10) (or slide `drive_coupler` (P9) out), lift the flap off the servo drive adapter (P3) peg, and unscrew the horn's center spline screw.
   3. Lift the horn+adapter straight off the spline, rotate it **one tooth (`14.4°`)** in the needed direction, press it straight back on, re-seat the flap, and power on to verify it sits dead flat.
 
 ## 2. Optional: live-jog check with the AIR Robotics Mobile App

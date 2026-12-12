@@ -46,11 +46,11 @@ Buy **Complete Kits**, **3D Parts Kits**, and **Electronics Kits** from the **AI
 |---|---|---|---|---|---|
 | `FAB-H01` | **M3 × 16 mm socket-head screw** ★ | ISO 4762, stainless/steel — servo mounting (`2.5 mm` hex) | **24** *(4 per servo)* | \$3 | [Amazon](https://www.amazon.com/s?k=M3+16mm+socket+head+cap+screw) · [McMaster](https://www.mcmaster.com/products/m3-socket-head-screws/) |
 | `FAB-H02` | **M3 hex nut** ★ | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed captive pockets) | **24** *(4 per servo)* | \$2 | [Amazon](https://www.amazon.com/s?k=M3+hex+nut+assortment) |
-| `FAB-H03` | **M2 × 8 mm pan-head screw** ★ | 4 per servo — bolts `motorized_servo_adapter` to MG996R round horn | **24** *(4 per servo)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
+| `FAB-H03` | **M2 × 8 mm pan-head screw** ★ | 4 per servo — bolts `motorized_servo_adapter` (P3) to MG996R round horn | **24** *(4 per servo)* | \$2 | [Amazon](https://www.amazon.com/s?k=M2+8mm+pan+head+screw) |
 | `FAB-H04` | **M3 × 8 mm self-tapping screw** *(optional)* | Optional corner retention screws for the `90 × 70 mm` perfboard standoffs (`84 × 64 mm` pitch; cradle holds the board without screws) | 4 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+8mm+self+tapping+screws) |
 | `FAB-H06` | **Nylon cable ties** | 100 mm — secures under-grid servo cabling clear of hinges | 20 | \$2 | [Amazon](https://www.amazon.com/s?k=100mm+nylon+cable+ties) |
-| `FAB-H07` | **Adhesive rubber feet** *(optional)* | Ø20 mm, 2 mm tall (`base_module` has Ø20.1 mm recesses) | **8** *(4 per base module)* | \$3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
-| `FAB-H08` | **Flat-head M3 screws** *(optional)* | Fix `base_module` to a table via the Ø3.5 mm corner countersinks | 4–8 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+countersunk+screws) |
+| `FAB-H07` | **Adhesive rubber feet** *(optional)* | Ø20 mm, 2 mm tall (`base_module` (P7) has Ø20.1 mm recesses) | **8** *(4 per base module)* | \$3 | [Amazon](https://www.amazon.com/s?k=adhesive+rubber+feet+20mm) |
+| `FAB-H08` | **Flat-head M3 screws** *(optional)* | Fix `base_module` (P7) to a table via the Ø3.5 mm corner countersinks | 4–8 | \$2 | [Amazon](https://www.amazon.com/s?k=M3+countersunk+screws) |
 | `FAB-H09` | **TPU filament** *(optional)* | ~20 g, 95A TPU — DIY silent landing pads (`5 × 14 × 1.5 mm`, cut & glued into frame pockets; no STL required) | 1 small spool | \$8 | [Amazon](https://www.amazon.com/s?k=TPU+filament+1.75mm+95A) |
 
 ## C · 3D-printing filament
@@ -74,8 +74,8 @@ Module counts below are for the **`3 × 4` grid** (`63` printed parts total). Yo
 | **Base modules** | **2** (center spine) | Stationary center deck |
 | **Interface module** | **1** (`case` + `panel`) | Front control enclosure |
 | **Frame joiners** | **17** | 1 per shared edge between adjacent frames |
-| **Drive couplers** | **4** | 1 per follower coupled to a motorized flap |
-| **End pivot pins** | **6** | 1 per follower + 1 per uncoupled motorized flap (`Ch 2/3`) |
+| **Drive couplers (P9)** | **4** | 1 per follower coupled to a motorized flap (P2) |
+| **End pivot pins (P10)** | **6** | 1 per follower + 1 per uncoupled motorized flap (P2) (`Ch 2/3`) |
 | **Total 3D-printed parts** | **63 parts** | ~30–45 h print time on a modern CoreXY |
 
 ### Per-module 3D print budget
@@ -84,11 +84,11 @@ Reference estimates (`0.20 mm` layers, `2` walls, `15%` grid infill, PLA on a `2
 
 | Module | Unique Parts Included | Est. PLA Weight | Est. Print Time |
 |---|---|---|---|
-| **1 × Motorized Module** | `motorized_frame`, `motorized_flap`, `motorized_servo_adapter`, `motorized_servo_cover` (+ `end_pivot_pin` if standalone) | ~135 g | ~3.0 – 4.0 h |
-| **1 × Follower Module** | `follower_frame`, `follower_flap`, `drive_coupler`, `end_pivot_pin` | ~115 g | ~2.5 – 3.5 h |
-| **1 × Base Module** | `base_module` | ~125 g | ~2.0 – 2.5 h |
-| **1 × Interface Module** | `interface_case`, `interface_panel` | ~130 g | ~2.5 – 3.0 h |
-| **Frame Joiner (each)** | `frame_joiner` | ~5 g | ~12 min |
+| **1 × Motorized Module** | `motorized_frame` (P1), `motorized_flap` (P2), `motorized_servo_adapter` (P3), `motorized_servo_cover` (P4) (+ `end_pivot_pin` (P10) if standalone) | ~135 g | ~3.0 – 4.0 h |
+| **1 × Follower Module** | `follower_frame` (P5), `follower_flap` (P6), `drive_coupler` (P9), `end_pivot_pin` (P10) | ~115 g | ~2.5 – 3.5 h |
+| **1 × Base Module** | `base_module` (P7) | ~125 g | ~2.0 – 2.5 h |
+| **1 × Interface Module** | `interface_case` (P11), `interface_panel` (P12) | ~130 g | ~2.5 – 3.0 h |
+| **Frame Joiner (P8) (each)** | `frame_joiner` (P8) | ~5 g | ~12 min |
 
 ## Servo extension cable lengths (do not buy all 300 mm!)
 

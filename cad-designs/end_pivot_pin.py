@@ -32,6 +32,7 @@ from params import (
     SQUARE_DRIVE_PEG_DEPTH,
     SQUARE_DRIVE_CORNER_CLIP,
     EXPORT_DIR,
+    export_stem,
 )
 
 def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
@@ -153,8 +154,9 @@ def construct_end_pivot_pin():
     pin = pin.cut(Part.makeCompound([inner_slot, slit_top, slit_bot, align_tick])).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "end_pivot_pin.step")
-    stl_path  = os.path.join(EXPORT_DIR, "end_pivot_pin.stl")
+    stem = export_stem("end_pivot_pin")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     for path in (step_path, stl_path):
         if os.path.exists(path):

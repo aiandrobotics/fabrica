@@ -21,6 +21,7 @@ from params import (
     DOVETAIL_HEIGHT,
     ELEPHANTS_FOOT_CHAMFER,
     EXPORT_DIR,
+    export_stem,
 )
 
 def construct_frame_joiner():
@@ -138,8 +139,9 @@ def construct_frame_joiner():
         pass
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "frame_joiner.step")
-    stl_path  = os.path.join(EXPORT_DIR, "frame_joiner.stl")
+    stem = export_stem("frame_joiner")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     for path in (step_path, stl_path):
         if os.path.exists(path):

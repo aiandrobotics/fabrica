@@ -10,9 +10,9 @@ import Img from '@components/Img.astro';
 ## 1. Route the servo cables cleanly underneath the grid
 
 1. Flip or prop up the assembled grid carefully so you can access the underside conduits (keep hands off flaps so you don't back-drive servos).
-2. Route each motorized module's labeled servo extension cable (**`1000 mm`** top row, **`600 mm`** mid row, **`300 mm`** front row) through the **wire pass-through channels** inside `frame_joiner` bridges and the **under-deck conduits** of the center `base_module` panels toward the front center.
-3. Feed every servo cable into `interface_case` through the **16 vertical motor wire slots** along the rear wall (one cable per slot keeps the bundle flat and tangle-free).
-4. Bundle slack underneath the stationary `base_module` panels using **`100 mm` nylon cable ties**. Double-check that **zero wires cross a moving hinge line or flap cutout**.
+2. Route each motorized module's labeled servo extension cable (**`1000 mm`** top row, **`600 mm`** mid row, **`300 mm`** front row) through the **wire pass-through channels** inside `frame_joiner` (P8) bridges and the **under-deck conduits** of the center `base_module` (P7) panels toward the front center.
+3. Feed every servo cable into `interface_case` (P11) through the **16 vertical motor wire slots** along the rear wall (one cable per slot keeps the bundle flat and tangle-free).
+4. Bundle slack underneath the stationary `base_module` (P7) panels using **`100 mm` nylon cable ties**. Double-check that **zero wires cross a moving hinge line or flap cutout**.
 
 ## 2. Connect servos to the PCA9685 (power UNPLUGGED)
 
@@ -34,7 +34,7 @@ Out of the box, the factory presets (`B1–B4`) drive **Ch 0–3**. Any extra se
 
 1. Verify the **6-pin JST-XH lid harness** is plugged firmly into the perfboard header (Pin 1 `GND` aligned) and tuck slack neatly clear of the 16 mm button bodies.
 2. Confirm all I²C wires (`GPIO 1/2`), `3V3`, `OE→GND`, and `18 AWG` power leads are seated firmly with no stray wire strands.
-3. Align the 4 cantilever snap legs on **`interface_panel`** with the front/rear wall snap windows on `interface_case` and press straight down until all 4 tabs **click** flush.
+3. Align the 4 cantilever snap legs on **`interface_panel` (P12)** with the front/rear wall snap windows on `interface_case` (P11) and press straight down until all 4 tabs **click** flush.
 
 <Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica folding grid (route all servo cables underneath the frames into the front interface enclosure)." />
 

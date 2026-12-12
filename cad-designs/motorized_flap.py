@@ -22,6 +22,7 @@ from params import (
     HOLE_CHAMFER,
     ACCENT_BEVEL_DEPTH,
     EXPORT_DIR,
+    export_stem,
 )
 
 def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
@@ -229,8 +230,9 @@ def construct_motorized_flap():
     flap = flap.cut(tex_compound).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "motorized_flap.step")
-    stl_path  = os.path.join(EXPORT_DIR, "motorized_flap.stl")
+    stem = export_stem("motorized_flap")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     flap.exportStep(step_path)
     flap.exportStl(stl_path)

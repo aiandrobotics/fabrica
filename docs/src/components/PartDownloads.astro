@@ -1,0 +1,287 @@
+---
+import Dl from './Dl.astro';
+import View3DButton from './View3DButton.astro';
+
+export interface PartDownloadItem {
+  id: string;
+  name: string;
+  bed256Stl: string;
+  bed256Step: string;
+  bed180Stl?: string;
+  bed180Step?: string;
+  usedIn: { label: string; href: string }[];
+  usedInNote: string;
+}
+
+interface Props {
+  items: PartDownloadItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="fab-parts-wrap not-content" role="region" aria-label="Direct STL and STEP downloads">
+  <table class="fab-parts-table">
+    <thead>
+      <tr>
+        <th scope="col">Part</th>
+        <th scope="col">256 mm Bed (Large)</th>
+        <th scope="col">180 mm Bed (Small)</th>
+        <th scope="col">Used in</th>
+      </tr>
+    </thead>
+    <tbody>
+      {items.map((item) => (
+        <tr>
+          <th scope="row">
+            <div class="fab-part-cell">
+              <div class="fab-part-heading">
+                <span class="fab-part-id">{item.id}</span>
+                <span class="fab-part-name">{item.name}</span>
+              </div>
+              <View3DButton
+                model={`/models/${item.bed256Stl.split('/').pop()}`}
+                title={`${item.name} (${item.id})`}
+                label="Preview 3D"
+              />
+            </div>
+          </th>
+          <td>
+            <div class="fab-dl-group">
+              <Dl file={item.bed256Stl} />
+              <Dl file={item.bed256Step} />
+            </div>
+          </td>
+          <td>
+            {item.bed180Stl && item.bed180Step ? (
+              <div class="fab-dl-group">
+                <Dl file={item.bed180Stl} />
+                <Dl file={item.bed180Step} />
+              </div>
+            ) : (
+              <span class="fab-universal">Same (universal)</span>
+            )}
+          </td>
+          <td>
+            <span class="fab-used-in">
+              {item.usedIn.map((link, idx) => (
+                <>
+                  {idx > 0 && ' & '}
+                  <a href={link.href}>{link.label}</a>
+                </>
+              ))}
+              {item.usedInNote && <span class="fab-used-note"> {item.usedInNote}</span>}
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .fab-parts-wrap {
+    container-type: inline-size;
+    margin: 1.25rem 0 1.75rem;
+  }
+
+  .fab-parts-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.75rem;
+    border: 1px solid var(--fab-subtle-border);
+    background: var(--fab-surface);
+    overflow: hidden;
+    --label-2: '256 mm Bed';
+    --label-3: '180 mm Bed';
+    --label-4: 'Used in';
+  }
+
+  .fab-parts-table thead th {
+    text-align: start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-gray-2);
+    background: var(--fab-surface);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--fab-subtle-border);
+    white-space: nowrap;
+  }
+
+  .fab-parts-table tbody th,
+  .fab-parts-table tbody td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--fab-subtle-border);
+    vertical-align: middle;
+    text-align: start;
+    font-size: 0.9rem;
+  }
+
+  .fab-parts-table tbody tr:last-child th,
+  .fab-parts-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .fab-parts-table tbody tr:hover th,
+  .fab-parts-table tbody tr:hover td {
+    background: var(--fab-surface-hover);
+  }
+
+  .fab-parts-table tbody th {
+    display: table-cell;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .fab-part-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .fab-part-heading {
+    display: flex;
+    align-items: center;
+  }
+
+  .fab-part-cell :global(.fab-3d-btn) {
+    margin: 0;
+  }
+
+  .fab-part-id {
+    display: inline-block;
+    min-width: 2.35rem;
+    text-align: center;
+    padding: 0.12rem 0.45rem;
+    margin-inline-end: 0.55rem;
+    border-radius: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: var(--sl-font-mono);
+    color: var(--sl-color-text-accent);
+    background: var(--sl-color-accent-low);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+  }
+
+  .fab-dl-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .fab-dl-group :global(.fab-dl) {
+    margin: 0;
+  }
+
+  .fab-universal {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .fab-used-in {
+    font-size: 0.86rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+  }
+
+  .fab-used-in a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .fab-used-in a:hover {
+    text-decoration: underline;
+  }
+
+  .fab-used-note {
+    color: var(--sl-color-gray-3);
+  }
+
+  /* Responsive stacked cards on narrow containers / mobile */
+  @container (width < 56rem) {
+    .fab-parts-table,
+    .fab-parts-table tbody {
+      display: block;
+      border: none;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .fab-parts-table thead {
+      display: none;
+    }
+
+    .fab-parts-table tbody tr {
+      display: block;
+      margin-block-end: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--fab-subtle-border);
+      background: var(--fab-surface);
+    }
+
+    .fab-parts-table tbody tr:last-child {
+      margin-block-end: 0;
+    }
+
+    .fab-parts-table tbody tr:hover th,
+    .fab-parts-table tbody tr:hover td {
+      background: transparent;
+    }
+
+    .fab-parts-table tbody th {
+      display: block;
+      padding: 0 0 0.65rem;
+      margin-block-end: 0.55rem;
+      border-bottom: 1px solid var(--fab-subtle-border);
+      white-space: normal;
+      font-size: 0.98rem;
+    }
+
+    .fab-part-cell {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .fab-parts-table tbody td {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      border-bottom: none;
+    }
+
+    .fab-parts-table tbody td::before {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sl-color-gray-3);
+    }
+
+    .fab-parts-table tbody td:nth-child(2)::before {
+      content: var(--label-2);
+    }
+
+    .fab-parts-table tbody td:nth-child(3)::before {
+      content: var(--label-3);
+    }
+
+    .fab-parts-table tbody td:nth-child(4)::before {
+      content: var(--label-4);
+    }
+  }
+</style>

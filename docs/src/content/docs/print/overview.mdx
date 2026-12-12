@@ -1,59 +1,71 @@
 ---
 title: 3D Printing Overview
-description: The 12 unique 3D-printable part designs, 4 modular units, PLA vs. PETG, and the print & fit-check workflow for any custom grid layout.
+description: The 12 unique 3D-printable part designs, 4 modular units, full assembly overview, and print & fit-check workflow for any custom grid layout.
 sidebar:
   order: 1
 ---
-import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import ModuleGrid from '@components/ModuleGrid.astro';
 
 Fabrica is built from **12 unique 3D-printable part designs** organized into **four modular units**. Every part prints on a standard FDM printer (`256 × 256 mm` recommended; smaller panel files are also available for `180 × 180 mm` beds).
 
-Print the exact number of Motorized, Follower, and Base modules needed for your layout (plus **1 Interface Module**) — see [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for exact counts, filament weight, and print times. **Do not bolt servos or electronics into the printed parts yet** — this stage covers printing, clean-up, and fit checks; mechanical assembly comes in **[5 · Assemble](../../assemble/prepare/)** after you wire the electronics and bench-zero every servo.
+Print as many **Motorized**, **Follower**, and **Base** modules as your layout requires, along with **1 Interface & Control Module** — see the [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for module counts, filament weight, and print times.
 
-<Img src="cad/3d-overview.png" caption="Example 3 × 4 layout: motorized modules (red), follower modules (orange), base modules (green), and the front interface module." />
+**Do not install servos or electronics yet:** this stage covers printing, clean-up, and fit checks. Mechanical assembly starts in **[5 · Assemble](../../assemble/prepare/)** after you wire the electronics and bench-zero every servo.
 
-## The 4 modules (parts, 3D previews & print notes)
+## The 4 Modules
 
-<CardGrid>
-  <LinkCard
-    title="1. Motorized Module"
-    description="Servo-driven folding flap: 5 unique parts, 3D preview & print notes."
-    href="../motorized-module/"
-  />
-  <LinkCard
-    title="2. Follower Module"
-    description="Passive coupled flap: 4 unique parts, 3D preview & print notes."
-    href="../follower-module/"
-  />
-  <LinkCard
-    title="3. Base Module & Joiners"
-    description="Stationary center panels plus dovetail joiners: parts & fit checks."
-    href="../base-module/"
-  />
-  <LinkCard
-    title="4. Interface Module"
-    description="Front control enclosure for the 90 × 70 mm perfboard: parts & print notes."
-    href="../interface-module/"
-  />
-</CardGrid>
+<ModuleGrid
+  items={[
+    {
+      title: '1. Motorized Module',
+      description: 'Servo-driven active folding flap (5 unique parts) — 3D preview & print notes.',
+      href: '../motorized-module/',
+      src: 'cad/motorized-module-callout.png',
+      alt: 'Motorized Module labeled part breakdown',
+    },
+    {
+      title: '2. Follower Module',
+      description: 'Passive coupled folding flap (4 unique parts) — 3D preview & print notes.',
+      href: '../follower-module/',
+      src: 'cad/follower-module-callout.png',
+      alt: 'Follower Module labeled part breakdown',
+    },
+    {
+      title: '3. Base Module & Joiners',
+      description: 'Stationary center deck & universal dovetail joiners (2 unique parts) — parts & fit checks.',
+      href: '../base-module/',
+      src: 'cad/base-module-callout.png',
+      alt: 'Base Module and Frame Joiners labeled breakdown',
+    },
+    {
+      title: '4. Interface & Control Module',
+      description: 'Front control enclosure for the 90 × 70 mm perfboard (2 unique parts) — parts & print notes.',
+      href: '../interface-module/',
+      src: 'cad/interface-module-callout.png',
+      alt: 'Interface and Control Module labeled part breakdown',
+    },
+  ]}
+/>
 
-## Material selection: PLA vs. PETG
+## Full Assembly
 
-| Feature | PLA *(Recommended)* | PETG *(Alternative)* |
-|---|---|---|
-| **Printability** | Easy to print, minimal warping | Moderate; higher bed/nozzle temps (`230–250 °C`) |
-| **Fit & accuracy** | Crisp dovetails, bores, and diamond sockets | Slightly more stringing around small sockets |
-| **Strength & heat** | Plenty strong for room-temperature folding | Higher impact resistance and heat tolerance |
-| **Typical cost** | ~\$15–\$25 / kg | ~\$20–\$30 / kg |
+Every module clicks together to form any grid layout (such as the `3 × 4` example below):
+
+- **Frames:** Adjacent module frames lock together with drop-in **frame joiners (P8)**.
+- **Motorized to Follower flaps:** Each **motorized flap (P2)** is driven by its servo via a **servo drive adapter (P3)**, then connects inline to a **follower flap (P6)** with a **drive coupler pin (P9)** so both flaps fold together as one.
+- **Outer end:** An **end pivot pin (P10)** snaps into the outer hinge knuckle to hold the free end of the flap in place.
+
+<Img src="cad/fabrica-overview.png" caption="Full 3 × 4 inward-folding Fabrica assembly: motorized modules (red), follower modules (orange), stationary base modules (slate), and the front interface module (sky blue)." />
 
 ## Workflow
 
-1. **[Parts & Free 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for all 12 unique parts, or print directly from ready-to-print profiles on **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables**.
+1. **[Parts & 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for all 12 unique parts, or print directly from ready-to-print profiles on **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables**.
 2. **[3D Print Settings & Slicing](../settings-and-slicing/)** — Slice with `0.20 mm` layers, `2` walls, `15%` infill, auto supports for overhangs (blocked out of dovetails/nut pockets), and a `5 mm` brim on tall flaps.
 3. **[Clean-up & Fit Check](../post-processing/)** — Trim brims and pass every go/no-go fit test *before* starting electronics and assembly.
 4. **Move to [3 · Build Electronics](../../electronics/overview/)** *(you can solder the perfboard in parallel while your printer runs!)*
 
 <Aside type="tip" title="No 3D printer?">
-Upload the free [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.20 mm layers, 15% infill, 2 walls**), or buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)).
+Buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)), or upload the free [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.20 mm layers, 15% infill, 2 walls**).
 </Aside>

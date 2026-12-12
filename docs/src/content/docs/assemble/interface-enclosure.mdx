@@ -7,29 +7,29 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-The **Interface Enclosure** (`interface_case` + `interface_panel`) houses the **single 90 × 70 mm unified electronics perfboard**, the **4 push buttons**, and the **5 mm status LED**.
+The **Interface Enclosure** (`interface_case` (P11) + `interface_panel` (P12)) houses the **single 90 × 70 mm unified electronics perfboard**, the **4 push buttons**, and the **5 mm status LED**.
 
-<Img src="cad/interface-exploded.png" caption="Interface module exploded stack-up: 4 buttons & 5 mm LED, snap-lock interface_panel, unified 90 × 70 mm perfboard, and interface_case with corner drop-in cradle, dual USB-C cutout, and XT30/JST-VH power slot." />
+<Img src="cad/interface-exploded.png" caption="Interface module exploded stack-up: 4 buttons & 5 mm LED, snap-lock interface_panel (P12), unified 90 × 70 mm perfboard, and interface_case (P11) with corner drop-in cradle, dual USB-C cutout, and XT30/JST-VH power slot." />
 
 ## 1. Seat the unified `90 × 70 mm` perfboard
 
 1. Hold your tested **`90 × 70 mm` perfboard** with the **ESP32-S3 dual USB-C ports facing the front wall** (`30 × 10 mm` cutout) and the **PCA9685 servo banks facing the rear wall** (16 vertical motor wire slots).
-2. Drop the board flat into the **4 corner L-shaped retention cradles** inside `interface_case`. It rests on the `5 mm` corner standoffs with ample underside room for solder joints and `18 AWG` bus wires — **no drilling required**. *(Optional `M3 × 8 mm` screws can be used if your perfboard corner holes match the `84 × 64 mm` pilot bosses; otherwise the corner cradles + closed lid hold the board securely.)*
+2. Drop the board flat into the **4 corner L-shaped retention cradles** inside `interface_case` (P11). It rests on the `5 mm` corner standoffs with ample underside room for solder joints and `18 AWG` bus wires — **no drilling required**. *(Optional `M3 × 8 mm` screws can be used if your perfboard corner holes match the `84 × 64 mm` pilot bosses; otherwise the corner cradles + closed lid hold the board securely.)*
 3. Check port alignment:
    - **Front wall (`30 × 10 mm` cutout):** Both `USB` and `UART` USB-C ports on the ESP32-S3 are cleanly accessible without forcing a cable.
    - **Left wall (`14 × 8.5 mm` slot):** Your **XT30 or JST-VH** power-in connector exits cleanly without pinching wire insulation.
    - **Rear channel (`27 mm` space):** Clear space behind the PCA9685 for servo extension plugs entering through the 16 vertical wire slots.
 
-<Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view of the unified 90 × 70 mm perfboard seated inside interface_case (lid off) with port alignment checks." />
+<Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view of the unified 90 × 70 mm perfboard seated inside interface_case (P11) (lid off) with port alignment checks." />
 
-<Aside type="caution" title="Leave interface_panel open until Final Wiring">
-Do **not** snap `interface_panel` shut yet — you need the lid open to plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**. Keep the 6-pin JST-XH lid harness plugged in (or ready nearby) with ~150–200 mm of slack.
+<Aside type="caution" title="Leave interface_panel (P12) open until Final Wiring">
+Do **not** snap `interface_panel` (P12) shut yet — you need the lid open to plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**. Keep the 6-pin JST-XH lid harness plugged in (or ready nearby) with ~150–200 mm of slack.
 </Aside>
 
-## 2. Position or dock `interface_case` at the front of the grid
+## 2. Position or dock `interface_case` (P11) at the front of the grid
 
-How `interface_case` attaches depends on which module sits at your front-center edge:
-- **When a `base_module` sits at the front center** *(e.g. **`3 × 2` starter grid** or custom layouts with a front base panel)*: slide the **integrated rear male dovetail key** on `interface_case` straight down into the open front dovetail socket of that `base_module`.
-- **When Bottom Motorized (`Ch 2`) sits at the front center** *(e.g. **standard `3 × 4` grid**, where the front edge of `Ch 2` is its hinge axle rather than a dovetail socket)*: place `interface_case` freestanding right in front of the center column (leaving ~20 mm clearance so `Ch 2`'s flap swings cleanly without touching the enclosure), and feed the under-grid servo cables straight into the 16 rear wire slots. *(You can also add 4 adhesive rubber feet underneath `interface_case` so it stays planted on the table.)*
+How `interface_case` (P11) attaches depends on which module sits at your front-center edge:
+- **When a `base_module` (P7) sits at the front center** *(e.g. **`3 × 2` starter grid** or custom layouts with a front base panel)*: slide the **integrated rear male dovetail key** on `interface_case` (P11) straight down into the open front dovetail socket of that `base_module` (P7).
+- **When Bottom Motorized (`Ch 2`) sits at the front center** *(e.g. **standard `3 × 4` grid**, where the front edge of `Ch 2` is its hinge axle rather than a dovetail socket)*: place `interface_case` (P11) freestanding right in front of the center column (leaving ~20 mm clearance so `Ch 2`'s flap swings cleanly without touching the enclosure), and feed the under-grid servo cables straight into the 16 rear wire slots. *(You can also add 4 adhesive rubber feet underneath `interface_case` (P11) so it stays planted on the table.)*
 
 Next, route and plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**.

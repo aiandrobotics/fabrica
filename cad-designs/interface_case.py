@@ -389,8 +389,9 @@ def construct_interface_case():
     # Export inside construct_* per freecad-project convention
     out_dir = params.EXPORT_DIR
     os.makedirs(out_dir, exist_ok=True)
-    step_path = os.path.join(out_dir, "interface_case.step")
-    stl_path = os.path.join(out_dir, "interface_case.stl")
+    stem = params.export_stem("interface_case")
+    step_path = os.path.join(out_dir, f"{stem}.step")
+    stl_path = os.path.join(out_dir, f"{stem}.stl")
     for p in (step_path, stl_path):
         if os.path.exists(p):
             os.remove(p)
@@ -408,8 +409,9 @@ def main():
     shape = construct_interface_case()
 
     print("=== Interface Case Exported Successfully ===")
-    print("STEP:", os.path.join(params.EXPORT_DIR, "interface_case.step"))
-    print("STL:", os.path.join(params.EXPORT_DIR, "interface_case.stl"))
+    stem = params.export_stem("interface_case")
+    print("STEP:", os.path.join(params.EXPORT_DIR, f"{stem}.step"))
+    print("STL:", os.path.join(params.EXPORT_DIR, f"{stem}.stl"))
     print("BoundBox:", shape.BoundBox)
     print(f"Volume: {shape.Volume:.2f} mm3")
 

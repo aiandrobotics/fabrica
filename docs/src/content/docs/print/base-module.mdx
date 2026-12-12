@@ -15,31 +15,31 @@ Stationary units that provide **structural support and a flat landing surface** 
 <Img src="cad/base-module-callout.png" caption="Base Module (Stationary Unit) and Frame Joiners labeled breakdown." />
 
 <Aside type="tip" title="Scalable by design">
-Print additional Base Modules and **Frame Joiners** (`1` joiner per shared edge) to arrange any grid layout — `3 × 2`, `3 × 4`, or custom `rows × cols` — wherever stationary center anchor points are needed.
+Print additional Base Modules (P7) and **Frame Joiners (P8)** (`1` joiner per shared edge) to arrange any grid layout — `3 × 2`, `3 × 4`, or custom `rows × cols` — wherever stationary center anchor points are needed.
 </Aside>
 
 ## Print Plates
 
-Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & Free 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download individual `.stl` / `.step` files for both **`256 mm`** and **`180 mm`** print beds below.
+Simply launch via **Bambu Studio (MakerWorld)**, **Creality Cloud**, or **Printables** from **[Parts & 3D Downloads](../parts-and-downloads/)** to start printing immediately with verified orientations and material profiles — or download individual `.stl` / `.step` files for both **`256 mm`** and **`180 mm`** print beds below.
 
 ## Individual Parts
 
-| # | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
+| ID | Part | Role & Print Orientation | Preview | `256 mm` | `180 mm` |
 |---|---|---|---|---|---|
-| 1 | **Base Module** (`base_module`) | Stationary center frame + flat top deck with 4-sided dovetail pockets, `6.8 × 8.6 mm` under-deck cable raceways, `Ø20.1 mm` rubber-foot recesses, and corner mounting countersinks. **Print deck face down.** | <View3DButton model="/models/base_module.stl" title="Base Module" /> | <Dl file="cad-designs/exports/base_module.stl" downloadName="base_module_256mm.stl" /> <Dl file="cad-designs/exports/base_module.step" downloadName="base_module_256mm.step" /> | <Dl file="cad-designs/exports/180mm/base_module.stl" downloadName="base_module_180mm.stl" /> <Dl file="cad-designs/exports/180mm/base_module.step" downloadName="base_module_180mm.step" /> |
-| 2 | **Frame Joiner** (`frame_joiner`) | Universal drop-in dovetail bridge clips used across all module types (Base, Motorized, Follower, and Interface) to lock adjacent frames rigidly together (`1` per shared edge). **Print standing vertically.** | <View3DButton model="/models/frame_joiner.stl" title="Frame Joiner" /> | <Dl file="cad-designs/exports/frame_joiner.stl" /> <Dl file="cad-designs/exports/frame_joiner.step" /> | *Same (universal)* |
+| **P7** | **Base Module** (`base_module`) | Stationary center frame + flat top deck with 4-sided dovetail pockets, `6.8 × 8.6 mm` under-deck cable raceways, `Ø20.1 mm` rubber-foot recesses, and corner mounting countersinks. **Print deck face down.** | <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" /> | <Dl file="cad-designs/exports/P7_base_module_256mm.stl" /> <Dl file="cad-designs/exports/P7_base_module_256mm.step" /> | <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.stl" /> <Dl file="cad-designs/exports/180mm/P7_base_module_180mm.step" /> |
+| **P8** | **Frame Joiner** (`frame_joiner`) | Universal drop-in dovetail bridge clips used across all module types (Base, Motorized, Follower, and Interface) to lock adjacent frames rigidly together (`1` per shared edge). **Print standing vertically.** | <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" /> | <Dl file="cad-designs/exports/P8_frame_joiner.stl" /> <Dl file="cad-designs/exports/P8_frame_joiner.step" /> | *Same (universal)* |
 
-<ModelViewer src="/models/base_module.stl" title="Base Module" height="320px" />
+<ModelViewer src="/models/P7_base_module_256mm.stl" title="Base Module (P7)" height="320px" />
 
 ## Printing & Fit-Check Notes
 
-1. **Print a test joiner first:** Before printing a batch of `frame_joiner` bridges, print **1 × `frame_joiner`** standing vertically and test-fit it into a frame's dovetail pocket. It should drop in with firm hand pressure.
+1. **Print a test joiner first:** Before printing a batch of `frame_joiner` (P8) bridges, print **1 × `frame_joiner` (P8)** standing vertically and test-fit it into a frame's dovetail pocket. It should drop in with firm hand pressure.
 2. **Keep `0 mm` XY compensation:** Use the standard `0.20 mm` profile with `0 mm` XY contour compensation (see [Print Settings & Slicing](../settings-and-slicing/)). `0 mm` keeps the dovetails at their designed size — sand tight flanks lightly instead of altering slicer XY compensation.
-3. **Print the base modules:** Print `base_module` **deck face down** on a clean PEI sheet for a flat, snag-free garment surface (`15%` infill, `2` walls).
+3. **Print the base modules:** Print `base_module` (P7) **deck face down** on a clean PEI sheet for a flat, snag-free garment surface (`15%` infill, `2` walls).
 
 ## Module Preparation
 
 1. **Clean dovetail pockets:** Scrape off any brim or corner blobs inside the dovetail sockets with a hobby knife or needle file.
-2. **Add optional rubber feet:** Press **4 × Ø20 mm, 2 mm tall adhesive rubber feet** into the underside recesses (`Ø20.1 mm`) of each `base_module`, or use the corner countersinks if anchoring to a workbench.
+2. **Add optional rubber feet:** Press **4 × Ø20 mm, 2 mm tall adhesive rubber feet** into the underside recesses (`Ø20.1 mm`) of each `base_module` (P7), or use the corner countersinks if anchoring to a workbench.
 
-You will drop the `frame_joiner` bridges in to lock your layout together in **[5 · Assemble → Base & Full Grid](../../assemble/base-and-grid/)**.
+You will drop the `frame_joiner` (P8) bridges in to lock your layout together in **[5 · Assemble → Base & Full Grid](../../assemble/base-and-grid/)**.

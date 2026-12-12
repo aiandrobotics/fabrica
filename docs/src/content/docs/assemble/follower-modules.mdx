@@ -7,32 +7,32 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Each **Follower Module** sits inline with a Motorized Module and moves in exact lockstep via a double-male **`drive_coupler`** pin — extending folding length without a second servo. Repeat the steps below for every follower in your grid (`4` followers below `Ch 0, 1, 4, 5` for `3 × 4`; `2` followers below `Ch 0, 1` for `3 × 2`).
+Each **Follower Module** sits inline with a Motorized Module and moves in exact lockstep via a double-male **`drive_coupler` (P9)** pin — extending folding length without a second servo. Repeat the steps below for every follower in your grid (`4` followers below `Ch 0, 1, 4, 5` for `3 × 4`; `2` followers below `Ch 0, 1` for `3 × 2`).
 
-<Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame, follower_flap, end_pivot_pin, drive_coupler, and frame_joiners." />
+<Img src="cad/follower-exploded.png" caption="Follower module exploded: follower_frame (P5), follower_flap (P6), end_pivot_pin (P10), drive_coupler (P9), and frame_joiners (P8)." />
 
-## 1. Seat `follower_flap` in `follower_frame`
+## 1. Seat `follower_flap` (P6) in `follower_frame` (P5)
 
-1. Lay **`follower_frame`** flat on your workbench.
-2. Drop **`follower_flap`** flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
+1. Lay **`follower_frame` (P5)** flat on your workbench.
+2. Drop **`follower_flap` (P6)** flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
 
-## 2. Lock the outer `end_pivot_pin`
+## 2. Lock the outer `end_pivot_pin` (P10)
 
-1. Push **`end_pivot_pin`** through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
+1. Push **`end_pivot_pin` (P10)** through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
 2. **Hand-swing test (before coupling):** Swing the uncoupled follower flap smoothly by hand from **`0° → 180°`**. It must rotate effortlessly with zero binding. *(Once coupled to the motorized flap, powered folds stop at `165°`.)*
 
-<Img src="photos/assemble/follower-pivot-pin.jpg" caption="End pivot pin clicked flush into the follower flap's outer knuckle." />
+<Img src="photos/assemble/follower-pivot-pin.jpg" caption="End pivot pin (P10) clicked flush into the follower flap (P6)'s outer knuckle." />
 
-## 3. Couple to the Motorized Module with `drive_coupler`
+## 3. Couple to the Motorized Module with `drive_coupler` (P9)
 
-The `drive_coupler` has a **`12 mm` tapered diamond peg on each end**. Push each end **fully home (`12 mm`)** — never halfway:
+The `drive_coupler` (P9) has a **`12 mm` tapered diamond peg on each end**. Push each end **fully home (`12 mm`)** — never halfway:
 
-1. Push one `12 mm` peg fully into the **inner diamond socket** of `follower_flap` until the coupler's round journal shoulder seats against the follower knuckle.
-2. Bring your matching **Motorized Module** (whose inner/bottom diamond socket you left open — no `end_pivot_pin`!) inline with the Follower Module and guide the **other `12 mm` peg** fully into the motorized flap's open diamond socket. The coupler journal bridges the `10 mm` gap between the two frames.
-3. Drop **`1 × frame_joiner`** from the top into the dovetail pocket bridging the motorized frame and follower frame until flush.
+1. Push one `12 mm` peg fully into the **inner diamond socket** of `follower_flap` (P6) until the coupler's round journal shoulder seats against the follower knuckle.
+2. Bring your matching **Motorized Module** (whose inner/bottom diamond socket you left open — no `end_pivot_pin` (P10)!) inline with the Follower Module and guide the **other `12 mm` peg** fully into the motorized flap (P2)'s open diamond socket. The coupler journal bridges the `10 mm` gap between the two frames.
+3. Drop **`1 × frame_joiner` (P8)** from the top into the dovetail pocket bridging the motorized frame (P1) and follower frame (P5) until flush.
 
 <Aside type="caution" title="Keep BOTH flaps 100% flat (0°) while coupling">
-Both the motorized flap (zeroed at `0°`) and the follower flap must lie **dead flat at `0°`** as you slide `drive_coupler` home. If one flap is lifted while coupling, the two panels will be permanently out of phase!
+Both the motorized flap (P2) (zeroed at `0°`) and the follower flap (P6) must lie **dead flat at `0°`** as you slide `drive_coupler` (P9) home. If one flap is lifted while coupling, the two panels will be permanently out of phase!
 </Aside>
 
 ## 4. Visual phase check (do NOT push coupled flaps by hand)

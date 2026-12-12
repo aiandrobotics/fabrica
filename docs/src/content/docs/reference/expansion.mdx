@@ -6,7 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, and FreeRTOS firmware let you scale beyond a single fixed table size. Every `motorized_frame` and `follower_frame` has 3 outer dovetail pockets, and `base_module` has 4 — snap together the **3 × 2 starter grid (`680 × 450 mm`)**, the **3 × 4 standard grid (`680 × 910 mm`)**, or any custom rows × columns layout up to **16 motorized channels** (see [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for exact counts and cable lengths).
+Fabrica's sliding dovetail frames, 16-channel PCA9685 driver, and FreeRTOS firmware let you scale beyond a single fixed table size. Every `motorized_frame` (P1) and `follower_frame` (P5) has 3 outer dovetail pockets, and `base_module` (P7) has 4 — snap together the **3 × 2 starter grid (`680 × 450 mm`)**, the **3 × 4 standard grid (`680 × 910 mm`)**, or any custom rows × columns layout up to **16 motorized channels** (see [Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget) for exact counts and cable lengths).
 
 ## Servo channel map
 
@@ -38,7 +38,7 @@ Fabrica actuates at most **2 motors simultaneously**, so **every grid size** (`3
 - **Non-slip garment grip:** Add thin strips of silicone tape or non-slip drawer liner to flap faces if slick athletic fabrics slide during folds.
 - **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on base modules to bolt or clamp the grid flat to a laundry table.
 - **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or increase flap thickness in CAD — see [Core Developers → CAD Designs](../../developers/cad-designs/)).
-- **Custom button faceplates:** Modify the `interface_panel.step` model to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.
+- **Custom button faceplates:** Modify the `P12_interface_panel.step` (P12) model to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.
 
 <Aside type="tip" title="Share your mods">
 Built a custom grid, wall-mounted folder, or new garment routine? See [Contributing & PR Workflow](../../developers/contributing/) to share your build with the community.

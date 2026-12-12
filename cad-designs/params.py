@@ -93,6 +93,38 @@ TOTAL_GRID_HEIGHT = (PANEL_HEIGHT * GRID_ROWS) + (MODULE_GAP * (GRID_ROWS - 1))
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 EXPORT_DIR  = os.environ.get("FABRICA_EXPORT_DIR") or os.path.join(PROJECT_DIR, "exports")
 
+# Canonical P1–P12 export naming
+BED_SIZE_TAG = f"{round(BUILD_PLATE_X)}mm"
+PART_IDS = {
+    "motorized_frame":         "P1",
+    "motorized_flap":          "P2",
+    "motorized_servo_adapter": "P3",
+    "motorized_servo_cover":   "P4",
+    "follower_frame":          "P5",
+    "follower_flap":           "P6",
+    "base_module":             "P7",
+    "frame_joiner":            "P8",
+    "drive_coupler":           "P9",
+    "end_pivot_pin":           "P10",
+    "interface_case":          "P11",
+    "interface_panel":         "P12",
+}
+SCALED_PARTS = {
+    "motorized_frame",
+    "motorized_flap",
+    "follower_frame",
+    "follower_flap",
+    "base_module",
+}
+
+def export_stem(part_name: str) -> str:
+    """Return canonical export filename stem, e.g. 'P1_motorized_frame_256mm' or 'P8_frame_joiner'."""
+    prefix = PART_IDS.get(part_name)
+    stem = f"{prefix}_{part_name}" if prefix else part_name
+    if part_name in SCALED_PARTS:
+        stem = f"{stem}_{BED_SIZE_TAG}"
+    return stem
+
 if __name__ == "__main__":
     print("=== Fabrica CAD Parameters loaded successfully ===")
     print(f"SCALE: {SCALE}")

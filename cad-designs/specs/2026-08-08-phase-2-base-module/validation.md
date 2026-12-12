@@ -7,7 +7,7 @@
 
 ### 2. Headless FreeCAD CAD Export Build
 - Execute FreeCAD Python API scripts for `base_module.py` and `frame_joiner.py` using `freecadcmd`.
-- Verify STEP (`.step`) and binary STL (`.stl`) files generate in `exports/`.
+- Verify `P7_base_module_256mm.{step,stl}` and `P8_frame_joiner.{step,stl}` generate in `exports/`.
 - Verify manifold solid geometry pass across all exported STL files (zero non-manifold edges, zero unclosed shells).
 
 ### 3. FreeCAD MCP Visual Validation

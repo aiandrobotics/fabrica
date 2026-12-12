@@ -23,6 +23,7 @@ from params import (
     SQUARE_DRIVE_PEG_DEPTH,
     SQUARE_DRIVE_CORNER_CLIP,
     EXPORT_DIR,
+    export_stem,
 )
 
 def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
@@ -119,8 +120,9 @@ def construct_motorized_servo_adapter():
     adapter = adapter.cut(Part.makeCompound(screw_holes + [center_relief])).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "motorized_servo_adapter.step")
-    stl_path  = os.path.join(EXPORT_DIR, "motorized_servo_adapter.stl")
+    stem = export_stem("motorized_servo_adapter")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     adapter.exportStep(step_path)
     adapter.exportStl(stl_path)

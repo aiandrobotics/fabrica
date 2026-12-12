@@ -7,11 +7,11 @@ Validation specification and acceptance criteria for the Passive Follower Module
 ## Required Checks
 
 ### 1. Headless Build Verification (`export_all.py` / `run.sh`)
-- Execute `./run.sh follower_frame.py` -> exit code `0`, valid `.step` and `.stl` generated in `exports/`.
-- Execute `./run.sh follower_flap.py` -> exit code `0`, valid `.step` and `.stl` generated in `exports/`.
-- Execute `./run.sh frame_joiner.py` -> exit code `0`, valid `.step` and `.stl` generated in `exports/`.
-- Execute `./run.sh drive_coupler.py` -> exit code `0`, valid `.step` and `.stl` generated in `exports/`.
-- Execute `./run.sh assembly.py` -> exit code `0`, valid `assembly.step` and `.stl` generated in `exports/`.
+- Execute `./run.sh follower_frame.py` -> exit code `0`, valid `P5_follower_frame_256mm.{step,stl}` generated in `exports/`.
+- Execute `./run.sh follower_flap.py` -> exit code `0`, valid `P6_follower_flap_256mm.{step,stl}` generated in `exports/`.
+- Execute `./run.sh frame_joiner.py` -> exit code `0`, valid `P8_frame_joiner.{step,stl}` generated in `exports/`.
+- Execute `./run.sh drive_coupler.py` -> exit code `0`, valid `P9_drive_coupler.{step,stl}` generated in `exports/`.
+- Execute `./run.sh assembly.py` -> exit code `0`, valid `assembly.step` and `assembly.stl` generated in `exports/`.
 - Run `./run.sh export_all` -> all 6 scripts build without warnings or boolean topology errors.
 
 ### 2. Kinematic & Interference Check (`check_interference`)

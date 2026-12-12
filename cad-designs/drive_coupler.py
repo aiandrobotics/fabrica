@@ -21,6 +21,7 @@ from params import (
     SQUARE_DRIVE_PEG_DEPTH,
     SQUARE_DRIVE_CORNER_CLIP,
     EXPORT_DIR,
+    export_stem,
 )
 
 def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
@@ -94,8 +95,9 @@ def construct_drive_coupler():
     coupler = main_shaft.fuse([pos_cone, sq_pos_peg, neg_cone, sq_neg_peg]).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "drive_coupler.step")
-    stl_path  = os.path.join(EXPORT_DIR, "drive_coupler.stl")
+    stem = export_stem("drive_coupler")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     for path in (step_path, stl_path):
         if os.path.exists(path):

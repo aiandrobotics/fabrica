@@ -23,6 +23,7 @@ from params import (
     DRIVE_SHAFT_DIAMETER,
     BEARING_ROTATING_CLEARANCE,
     EXPORT_DIR,
+    export_stem,
 )
 
 def construct_follower_frame():
@@ -230,8 +231,9 @@ def construct_follower_frame():
         pass
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "follower_frame.step")
-    stl_path  = os.path.join(EXPORT_DIR, "follower_frame.stl")
+    stem = export_stem("follower_frame")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     for path in (step_path, stl_path):
         if os.path.exists(path):

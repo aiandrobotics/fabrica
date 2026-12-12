@@ -14,6 +14,7 @@ if SCRIPT_DIR not in sys.path:
 
 from params import (
     EXPORT_DIR,
+    export_stem,
 )
 
 def construct_motorized_servo_cover():
@@ -95,8 +96,9 @@ def construct_motorized_servo_cover():
     lid = lid.cut(notch).removeSplitter()
 
     # Export STEP and STL
-    step_path = os.path.join(EXPORT_DIR, "motorized_servo_cover.step")
-    stl_path  = os.path.join(EXPORT_DIR, "motorized_servo_cover.stl")
+    stem = export_stem("motorized_servo_cover")
+    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
     os.makedirs(EXPORT_DIR, exist_ok=True)
     lid.exportStep(step_path)
     lid.exportStl(stl_path)

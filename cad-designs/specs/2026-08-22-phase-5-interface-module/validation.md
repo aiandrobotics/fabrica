@@ -16,8 +16,8 @@
 
 ### 3. Multi-Body Assembly & Interference Checks
 - [ ] Multi-body assembly in `interface_assembly.py` builds cleanly with:
-  - `interface_case`
-  - `interface_panel`
+  - `interface_case` (`P11_interface_case.{step,stl}`)
+  - `interface_panel` (`P12_interface_panel.{step,stl}`)
   - Power Distribution Board (PDB) reference solid
   - PCA9685 reference solid
   - ESP32 reference solid

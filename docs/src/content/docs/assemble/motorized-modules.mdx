@@ -13,47 +13,47 @@ Build your first Motorized Module (`Ch 0`) completely using the steps below, the
 Verify every servo spline was commanded to **`0°`** in **[Bench Test & Zero Servos](../../firmware/bench-test/)** and powered off at `0°` before starting. **Never turn an MG996R spline by hand** — back-driving metal gears can strip the gearbox and ruins your `0°` reference.
 </Aside>
 
-<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame, motorized_flap, motorized_servo_adapter, MG996R servo, motorized_servo_cover, end_pivot_pin (standalone only), and frame_joiners." />
+<Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame (P1), motorized_flap (P2), motorized_servo_adapter (P3), MG996R servo, motorized_servo_cover (P4), end_pivot_pin (P10, standalone only), and frame_joiners (P8)." />
 
-## 1. Bolt the drive adapter to the round servo horn
+## 1. Bolt the servo drive adapter (P3) to the round servo horn
 
-1. Take one **round MG996R servo horn** and one **`motorized_servo_adapter`**.
+1. Take one **round MG996R servo horn** and one **`motorized_servo_adapter` (P3)**.
    - *Tip:* Many MG996R plastic round horns have `Ø1.5 mm` holes. If your `M2 × 8 mm` screws feel very tight, lightly ream the 4 horn holes with a `2.0 mm` drill bit by hand so the plastic horn doesn't crack.
 2. Align the 4 holes on the round horn inside the adapter's recessed pocket and fasten with **4 × `M2 × 8 mm` pan-head screws** (snug, do not strip the PLA).
 3. Press this horn+adapter assembly straight onto the **zeroed MG996R spline** so the **45° diamond square peg** sits square to the hinge line (viewed end-on, the square peg points like a diamond `◆` matching the flap's diamond socket when the flap lies flat at `0°`), then tighten the servo's **center spline screw**.
 
-## 2. Mount the MG996R servo into `motorized_frame`
+## 2. Mount the MG996R servo into `motorized_frame` (P1)
 
-1. Drop **4 × `M3` hex nuts** into the 4 front captive hex pockets on `motorized_frame`'s servo bay.
+1. Drop **4 × `M3` hex nuts** into the 4 front captive hex pockets on `motorized_frame` (P1)'s servo bay.
 2. Slide the **zeroed MG996R servo** (with horn+adapter attached) into the rear slide-in bay until its mounting ears sit flat against the front towers and the **diamond peg protrudes into the top hinge knuckle**.
 3. Route the servo cable cleanly out through the side wire exit conduit.
 4. Insert **4 × `M3 × 16 mm` socket-head screws** from the rear through the servo ears into the captive `M3` nuts and tighten evenly with a `2.5 mm` hex key.
 
-<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in motorized_frame with motorized_servo_adapter aligned to the hinge knuckle." />
+<Img src="photos/assemble/motorized-servo-mounted.jpg" caption="MG996R servo seated in motorized_frame (P1) with motorized_servo_adapter (P3) aligned to the hinge knuckle." />
 
-## 3. Seat `motorized_flap` (and check whether to install `end_pivot_pin`!)
+## 3. Seat `motorized_flap` (P2) (and check whether to install `end_pivot_pin` (P10)!)
 
-1. Lay **`motorized_flap`** completely **flat (`0°`)** onto the frame rails so its axle rests inside the semi-circular bearing cradle and its **top `6.50 mm` diamond socket** slides fully onto the servo adapter peg.
+1. Lay **`motorized_flap` (P2)** completely **flat (`0°`)** onto the frame rails so its axle rests inside the semi-circular bearing cradle and its **top `6.50 mm` diamond socket** slides fully onto the servo drive adapter (P3) peg.
    - *Flatness check:* The flap must rest **100% flat** on the frame rails at `0°` — no raised outer edge and no pressure pushing down into the frame. If it sits tilted, your horn is **1 spline tooth (`14.4°`) off**: lift the flap off, remove the center horn screw, lift the horn off the spline, rotate it **1 tooth (`14.4°`)**, re-seat, and check again.
-2. **CRITICAL — Check whether this module couples to a Follower before inserting `end_pivot_pin`:**
-   - **If this module drives a Follower** *(e.g. `Ch 0, 1, 4, 5` on `3 × 4`, or `Ch 0, 1` on `3 × 2`)*: **DO NOT install `end_pivot_pin`!** Leave the bottom knuckle and bottom diamond socket **open** — the `drive_coupler` will lock into this socket on the very next page ([Follower Modules](../follower-modules/)).
-   - **If this is a standalone Motorized Module with NO follower** *(e.g. Top-Center `Ch 3` and Bottom-Center `Ch 2` on `3 × 4`)*: push **`end_pivot_pin`** through the bottom knuckle into the flap's bottom socket until the cantilever snap barb **clicks** flush.
+2. **CRITICAL — Check whether this module couples to a Follower before inserting `end_pivot_pin` (P10):**
+   - **If this module drives a Follower** *(e.g. `Ch 0, 1, 4, 5` on `3 × 4`, or `Ch 0, 1` on `3 × 2`)*: **DO NOT install `end_pivot_pin` (P10)!** Leave the bottom knuckle and bottom diamond socket **open** — the `drive_coupler` (P9) will lock into this socket on the very next page ([Follower Modules](../follower-modules/)).
+   - **If this is a standalone Motorized Module with NO follower** *(e.g. Top-Center `Ch 3` and Bottom-Center `Ch 2` on `3 × 4`)*: push **`end_pivot_pin` (P10)** through the bottom knuckle into the flap's bottom socket until the cantilever snap barb **clicks** flush.
 
-<Aside type="caution" title="Do NOT click end_pivot_pin into coupled modules!">
-`end_pivot_pin` has a locking snap barb. If you click it into a motorized flap that needs to couple to a follower, you will have to pry it back out to insert `drive_coupler` — which can break the barb.
+<Aside type="caution" title="Do NOT click end_pivot_pin (P10) into coupled modules!">
+`end_pivot_pin` (P10) has a locking snap barb. If you click it into a motorized flap (P2) that needs to couple to a follower, you will have to pry it back out to insert `drive_coupler` (P9) — which can break the barb.
 </Aside>
 
-## 4. Snap on `motorized_servo_cover`
+## 4. Snap on `motorized_servo_cover` (P4)
 
 1. Tuck the servo lead neatly through the wire relief slot.
-2. Slide **`motorized_servo_cover`** over the servo bay until both side retention tongues **click** flush.
+2. Slide **`motorized_servo_cover` (P4)** over the servo bay until both side retention tongues **click** flush.
 
 ## 5. Visual check (no hand-turning!)
 
 Confirm without forcing the flap by hand (back-driving strips gears):
 - Flap rests **dead flat at `0°`** on the frame rails.
-- Top diamond socket is fully seated on the servo adapter peg with zero gap.
-- Bottom knuckle has `end_pivot_pin` clicked flush (**standalone modules only**) OR is left open (**coupled modules**).
-- Servo cover is clicked flush and servo cable exits cleanly with its channel tape label (`CH 0`, `CH 1`, …).
+- Top diamond socket is fully seated on the servo drive adapter (P3) peg with zero gap.
+- Bottom knuckle has `end_pivot_pin` (P10) clicked flush (**standalone modules only**) OR is left open (**coupled modules**).
+- Servo cover (P4) is clicked flush and servo cable exits cleanly with its channel tape label (`CH 0`, `CH 1`, …).
 
 Repeat Steps 1–5 for every remaining motorized module in your grid, then proceed to **[Follower Modules](../follower-modules/)**.
