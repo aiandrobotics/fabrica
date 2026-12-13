@@ -18,13 +18,17 @@ import Img from '@components/Img.astro';
 
 With the **5 V power supply UNPLUGGED** and **USB-C UNPLUGGED**, plug each labeled cable into its matching PCA9685 channel — checking plug orientation on every single plug (**Yellow/Orange = PWM top**, **Red = V+ middle**, **Brown/Black = GND bottom**):
 
-| PCA9685 Channel | Flap Role | Notes |
-|---|---|---|
-| **Ch 0** | **Left** | Primary left folding wing (top-left on `3 × 4`) |
-| **Ch 1** | **Right** | Primary right folding wing (top-right on `3 × 4`) |
-| **Ch 2** | **Bottom** | Bottom / hem flap *(leave empty if not installed)* |
-| **Ch 3** | **Top** | Top / collar flap *(leave empty if not installed)* |
-| **Ch 4–15** | **Extra / Custom** | Additional motorized panels (e.g. `Ch 4–6` on the 7-motor `3 × 4` build) |
+<div class="fab-plain-table">
+
+| PCA9685 channel | Flap role & notes |
+|---|---|
+| **`Ch 0`** | **Left** — Primary left folding wing (top-left on `3 × 4`) |
+| **`Ch 1`** | **Right** — Primary right folding wing (top-right on `3 × 4`) |
+| **`Ch 2`** | **Bottom** — Bottom / hem flap *(leave empty if not installed)* |
+| **`Ch 3`** | **Top** — Top / collar flap *(leave empty if not installed)* |
+| **`Ch 4–15`** | **Extra / Custom** — Additional motorized panels (e.g. `Ch 4–6` on the 7-motor `3 × 4` build) |
+
+</div>
 
 <Aside type="note" title="Factory defaults drive Ch 0–3; program Ch 0–15 in the app">
 Out of the box, the factory presets (`B1–B4`) drive **Ch 0–3**. Any extra servos on **Ch 4–15** home to `0°` on boot and stay flat under the factory defaults until you program custom routines for them in the [**AIR Robotics mobile app**](../../app/download/) (supports **all 16 channels `Ch 0–15`**, up to 16 steps per routine, max 2 motors per step).
@@ -55,11 +59,15 @@ Power the board from **one source only** — external 5 V via XT30/JST-VH for op
 
 ## Assembly go / no-go sign-off
 
+<div class="fab-plain-table">
+
 | Check | Pass Criteria |
 |---|---|
 | **Resting flatness (`0°`)** | Every motorized and coupled follower flap lies 100% flat on its frame rails at power-on. |
 | **Dry-run sweep (`B1`)** | `Ch 0 → Ch 1 → Ch 2 → Ch 3` sweep `0° → 165° → 30° → 0°` cleanly with zero panel collision or cable snag. |
 | **Emergency Stop** | Tapping any button mid-sweep aborts and returns flaps to `0°` in `< 50 ms` with 5 rapid LED flashes. |
 | **Enclosure lid & cables** | `interface_panel` (P12) is clicked flush on all 4 snap legs; zero wires cross moving hinge lines. |
+
+</div>
 
 **Congratulations — your Fabrica robot is alive!** Proceed to **[6 · Mobile App](../../app/download/)** *(optional)* or jump straight to **[7 · Calibrate & Fold](../../use/overview/)** to fine-tune angles and fold your first shirt.

@@ -20,11 +20,15 @@ import Img from '@components/Img.astro';
 
 ### Pairing troubleshooting
 
-| Symptom | Likely Cause | Fix |
-|---|---|---|
-| **`Fabrica-XXXX` never appears** | Permissions off or robot not in pairing mode | Enable Bluetooth & Nearby Devices/Location permissions, stand within `1–2 m`, and verify the Status LED shows a **fast double-blink** (hold any button `3 s` if it shows the slow idle heartbeat). |
-| **Already bonded to another phone** | Max 1 active connection (up to 4 stored bonds) | Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
-| **Bonding fails or drops immediately** | Stale OS Bluetooth cache | Open your phone's Bluetooth settings, **Forget** `Fabrica-XXXX`, and pair fresh inside a 120-second window. |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **`Fabrica-XXXX` never appears** | **Cause:** Permissions off or robot not in pairing mode. **Fix:** Enable Bluetooth & Nearby Devices/Location permissions, stand within `1–2 m`, and verify the Status LED shows a **fast double-blink** (hold any button `3 s` if it shows the slow idle heartbeat). |
+| **Already bonded to another phone** | **Cause:** Max 1 active connection (up to 4 stored bonds). **Fix:** Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
+| **Bonding fails or drops immediately** | **Cause:** Stale OS Bluetooth cache. **Fix:** Open your phone's Bluetooth settings, **Forget** `Fabrica-XXXX`, and pair fresh inside a 120-second window. |
+
+</div>
 
 ## Control tab
 

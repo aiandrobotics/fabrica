@@ -21,12 +21,16 @@ Fabrica is powered by an **ESP32-S3-DevKitC-1** development board running custom
 
 Because you flash the bare ESP32-S3 *before* wiring anything in Stage 4, here is what the firmware is built to control and which pins it expects on the ESP32-S3:
 
-| Hardware interface | What it does | ESP32-S3 pins / bus |
-|---|---|---|
-| **PCA9685 servo driver → MG996R servos** | Sends `50 Hz` PWM signals to up to `16` folding-flap servos (`Ch 0–15`) over I²C (`0x40`, `100 kHz`) | `GPIO 1` (`SCL`), `GPIO 2` (`SDA`) |
-| **4 Physical Buttons (`B1–B4`)** | Trigger saved folding presets `1–4`, `< 50 ms` Emergency Stop during motion, and `3 s` hold for BLE pairing *(internal pull-ups, active low)* | `GPIO 4, 5, 6, 7` |
-| **External Status LED** | Front-panel indicator for idle heartbeat, folding, BLE pairing, and E-Stop patterns *(active high; not the DevKit's onboard RGB LED)* | `GPIO 15` |
-| **Bluetooth LE (`Fabrica-XXXX`)** | Connects to the [AIR Robotics mobile app](../../app/download/) for calibration, live control, and custom 16-channel routines | Built-in `2.4 GHz` radio *(no GPIO pins)* |
+<div class="fab-plain-table">
+
+| Hardware interface & ESP32-S3 pins | What it does |
+|---|---|
+| **PCA9685 servo driver → MG996R servos**<br/>`GPIO 1` (`SCL`), `GPIO 2` (`SDA`) | Sends `50 Hz` PWM signals to up to `16` folding-flap servos (`Ch 0–15`) over I²C (`0x40`, `100 kHz`) |
+| **4 Physical Buttons (`B1–B4`)**<br/>`GPIO 4, 5, 6, 7` | Trigger saved folding presets `1–4`, `< 50 ms` Emergency Stop during motion, and `3 s` hold for BLE pairing *(internal pull-ups, active low)* |
+| **External Status LED**<br/>`GPIO 15` | Front-panel indicator for idle heartbeat, folding, BLE pairing, and E-Stop patterns *(active high; not the DevKit's onboard RGB LED)* |
+| **Bluetooth LE (`Fabrica-XXXX`)**<br/>Built-in `2.4 GHz` radio *(no GPIO pins)* | Connects to the [AIR Robotics mobile app](../../app/download/) for calibration, live control, and custom 16-channel routines |
+
+</div>
 
 You don't need any of these connected during **3 · Firmware** — you will wire and test each one step by step in **[4 · Build Electronics](../../electronics/overview/)**.
 

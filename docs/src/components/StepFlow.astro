@@ -6,13 +6,13 @@ interface Props {
 const { steps, base = '.' } = Astro.props;
 
 const meta: Record<number, { label: string; path: string }> = {
-  1: { label: 'Plan', path: 'plan/overview/' },
-  2: { label: '3D Print', path: 'print/parts-and-downloads/' },
-  3: { label: 'Electronics', path: 'electronics/overview/' },
-  4: { label: 'Firmware', path: 'firmware/setup/' },
+  1: { label: 'Plan', path: 'plan/what-you-are-building/' },
+  2: { label: '3D Print', path: 'print/overview/' },
+  3: { label: 'Firmware', path: 'firmware/overview/' },
+  4: { label: 'Electronics', path: 'electronics/overview/' },
   5: { label: 'Assemble', path: 'assemble/prepare/' },
-  6: { label: 'App', path: 'app/install/' },
-  7: { label: 'Fold', path: 'use/calibration/' },
+  6: { label: 'App', path: 'app/download/' },
+  7: { label: 'Fold', path: 'use/overview/' },
 };
 ---
 

@@ -178,9 +178,11 @@ header.header {
 /* Opt-in real HTML table (e.g., printable 2-column parts checklists on desktop & mobile) */
 .sl-markdown-content .fab-plain-table {
   margin: 1rem 0 1.25rem;
+  max-inline-size: 100%;
   border: 1px solid var(--fab-subtle-border);
   border-radius: 0.75rem;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--fab-surface);
 }
 
@@ -263,6 +265,26 @@ header.header {
   padding-inline-end: 1.25rem !important;
 }
 
+.sl-markdown-content .fab-plain-table.fab-spec-table thead {
+  display: none !important;
+}
+
+.sl-markdown-content .fab-plain-table.fab-spec-table tbody td:first-child {
+  font-weight: 700;
+  color: var(--sl-color-white);
+  width: 30% !important;
+  max-width: 12rem;
+  padding-inline-end: 1.25rem !important;
+}
+
+@media (min-width: 36rem) {
+  .sl-markdown-content .fab-plain-table.fab-spec-table tbody td:first-child {
+    white-space: nowrap;
+    width: 1% !important;
+    max-width: none;
+  }
+}
+
 .sl-markdown-content .fab-plain-table tbody tr:has(> td:last-child:empty) {
   background: var(--fab-surface-hover);
 }
@@ -272,6 +294,39 @@ header.header {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--sl-color-white);
+}
+
+.sl-markdown-content .fab-plain-table th,
+.sl-markdown-content .fab-plain-table td,
+.sl-markdown-content .fab-plain-table code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 40rem) {
+  .sl-markdown-content .fab-plain-table thead th {
+    padding: 0.5rem 0.65rem !important;
+    font-size: 0.72rem;
+  }
+
+  .sl-markdown-content .fab-plain-table tbody td,
+  .sl-markdown-content .fab-plain-table tbody td:first-child,
+  .sl-markdown-content .fab-plain-table tbody td:last-child {
+    padding: 0.5rem 0.65rem !important;
+    font-size: 0.85rem;
+  }
+
+  .sl-markdown-content .fab-plain-table:not(.fab-qty-table):not(.fab-pin-table):not(.fab-spec-table) thead th:first-child,
+  .sl-markdown-content .fab-plain-table:not(.fab-qty-table):not(.fab-pin-table):not(.fab-spec-table) tbody td:first-child {
+    width: 38% !important;
+  }
+
+  .sl-markdown-content .fab-plain-table.fab-pin-table thead th:first-child,
+  .sl-markdown-content .fab-plain-table.fab-pin-table tbody td:first-child {
+    white-space: normal;
+    width: 36% !important;
+    padding-inline-end: 0.65rem !important;
+  }
 }
 
 /* Modern code blocks & inline code */
@@ -367,6 +422,13 @@ header.header {
   .fab-grid-3col .card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 1rem !important;
+  }
+}
+
+/* Balanced 2-column card grid for 4-item markdown tables (e.g., Choose your path) */
+@media (min-width: 48rem) {
+  .sl-markdown-content .fab-table-2col tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

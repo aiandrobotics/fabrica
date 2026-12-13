@@ -9,17 +9,15 @@ import Img from '@components/Img.astro';
 
 Fabrica is a **modular, open-source cloth folding robot** built from **3D-printed parts** (print your own, use a print service, or start from a kit) and off-the-shelf electronics. Lay a garment flat across the panels, press one of **4 physical buttons** (or tap a routine in the [**AIR Robotics mobile app**](../../app/download/)), and hinged flaps swing `0° → 165°` and back in sequence to fold it neatly in seconds.
 
-## Modular by design (pick your grid size)
+## The standard `3 × 4` build
 
-Every Fabrica panel snaps together with the same sliding dovetails, so you can build the exact folding board that fits your space and clothes:
+These guides default to the **`3 × 4` standard shirt-folding grid** (`712 × 958 mm` footprint on a `256 mm` bed) — `7` motorized modules (`Ch 0–6`), `4` follower modules, `1` stationary center base module, and `1` front interface enclosure. It handles adult and kids' shirts, pants, and bath towels (~2 spools / `~1.7 kg` PLA, ~\$110–\$170 DIY).
 
-| Layout | Footprint (`256 mm` bed) | Best for | Servos | Filament & Est. DIY Cost |
-|---|---|---|---|---|
-| **Starter (`3 × 2`)** | `680 × 450 mm` | Compact table, basic shirt side-folding | **2** (`Ch 0–1`) | ~1 spool (`~0.8 kg`), ~\$65–\$105 |
-| **Full Shirt (`3 × 4`)** | `712 × 958 mm` | Adult & kids' shirts, pants, towels | **7** (`Ch 0–6`) | ~2 spools (`~1.7 kg`), ~\$110–\$170 |
-| **Custom Grid** | Any `rows × cols` | Larger garments or custom tables | Up to **16** | Scales with modules |
+<Aside type="note" title="Modular by design">
+Every panel uses the same sliding dovetails and the controller supports up to **16 servo channels**, so you can also build a smaller or larger custom `rows × columns` grid — see [Custom grid arrangement & routines](#custom-grid-arrangement--routines) below and [Other Grid Layouts](../../folding-demos/#other-grid-layouts).
+</Aside>
 
-See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact part quantities, servo cable lengths, and hardware links before you print or order.
+See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact `3 × 4` part quantities, servo cable lengths, and per-module print budgets before you print or order.
 
 <Img src="cad/assembly-exploded.png" caption="Exploded view of an example 3 × 4 Fabrica grid: modular frames, hinged flaps, dovetail joiners, and servos." />
 
@@ -31,7 +29,7 @@ See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact part
 - **Controller & power** — an **ESP32-S3-DevKitC-1** running dual-core FreeRTOS C firmware, a **PCA9685** 16-channel I²C PWM driver, and a dedicated **5 V, 3 A** protected power board.
 - **4 Physical Push Buttons (`B1–B4`)** — mounted on the front enclosure lid for one-tap offline folding (Presets 1–4). Pressing any button during a fold triggers an instant `< 50 ms` Emergency Stop, and holding any button for `3 s` enters Bluetooth pairing mode.
 - **1 External Status LED** — mounted beside the buttons on the front enclosure to show robot status at a glance: slow heartbeat (idle), solid ON (folding), fast double-blink (BLE pairing), and rapid flashes (E-Stop or error).
-- **MG996R Servos (`2` to `16` channels)** — high-torque `180°` metal-gear servos mounted inside each motorized module (`2` for `3 × 2`, `6` for `3 × 4`, expandable up to `16`) and driven by the PCA9685 to swing each hinged flap `0° → 165°` and return flat to `0°`.
+- **MG996R Servos (`7` on `3 × 4`, up to `16` channels)** — high-torque `180°` metal-gear servos mounted inside each motorized module and driven by the PCA9685 to swing each hinged flap `0° → 165°` and return flat to `0°`.
 - **Mobile app** — connects to the ESP32-S3 over Bluetooth LE for servo endpoint calibration and a visual routine sequencer covering all `16` servo channels (`Ch 0–15`).
 
 ## Physical modules

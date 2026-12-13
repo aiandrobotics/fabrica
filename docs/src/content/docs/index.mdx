@@ -12,18 +12,18 @@ import Video from '@components/Video.astro';
 
 **Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels interlock with sliding dovetails and are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
 
-<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (7 motorized modules, 4 follower modules, 1 stationary center base module, and front Interface & Control). Every module interlocks with sliding dovetails so you can build any grid size." />
-
-## How a fold works
-
 <Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Top Hem (Ch 6) → Center Flap (Ch 3) → Front Collar Flap (Ch 2) for a compact 220 × 220 mm collar-up finish." />
 
 Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Folding Demos & Video Gallery](./folding-demos/)** page.
+
+## How a fold works
 
 1. **Lay the garment flat:** Place a shirt or garment flat on the board with its body over the stationary center panels and its sleeves or sides resting on the outer flaps.
 2. **Start a routine:** Press one of the **4 physical buttons** on the front enclosure or tap a saved routine in the [**AIR Robotics mobile app**](./app/download/).
 3. **Flaps fold in sequence:** Each motorized flap swings up (`0° → 165°`) to crease and fold its side inward, then returns flat before the next step fires — linked follower flaps move in lockstep so long garments fold cleanly as one piece.
 4. **Customize anytime:** Edit the fold order and timing in the [AIR Robotics mobile app](./app/download/), then save your favorite routines to the front buttons for one-tap offline use.
+
+<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (7 motorized modules, 4 follower modules, 1 stationary center base module, and front Interface & Control). Every module interlocks with sliding dovetails so you can build any grid size." />
 
 ## Build steps
 
@@ -45,6 +45,8 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 
 **You don't need every step** — if you bought pre-3D-printed parts, an electronics kit pre-flashed with Fabrica firmware, or a complete kit (see [Store, Kits & Support](./reference/store-and-support/)), follow only the steps for your path:
 
+<div class="fab-table-2col">
+
 | Build path | What you have | Steps to follow |
 |---|---|---|
 | **Complete DIY** | Sourcing & 3D printing everything yourself | <StepFlow steps={[1,2,3,4,5,6,7]} /> |
@@ -52,7 +54,11 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 | **Electronics Kit** | Pre-wired electronics, pre-flashed with Fabrica firmware; 3D printing parts yourself | <StepFlow steps={[1,2,5,6,7]} /> |
 | **Complete Kit (Builder)** | All parts 3D printed, electronics pre-wired & pre-flashed with Fabrica firmware | <StepFlow steps={[1,5,6,7]} /> |
 
+</div>
+
 ## At a glance
+
+<div class="fab-plain-table fab-spec-table">
 
 | | |
 |---|---|
@@ -64,3 +70,5 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 | **Controller** | ESP32-S3-DevKitC-1, PCA9685 (up to 16 servos), ESP-IDF firmware |
 | **Control** | 4 programmable physical buttons + Bluetooth LE [AIR Robotics mobile app](./app/download/) |
 | **License** | MIT — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |
+
+</div>

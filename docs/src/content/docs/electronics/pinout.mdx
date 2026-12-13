@@ -14,15 +14,19 @@ An older firmware revision used `SCL = GPIO 22`. If your board or firmware preda
 
 All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h):
 
-| Signal | GPIO | Header | Direction / Pull | Active | Connected to |
-|---|---|---|---|---|---|
-| **Button 1 (`B1`)** | `GPIO 4` | Left `J1` Pin 4 | Input, Internal Pull-Up | Low (`0`) | Button 1 (`B1`) |
-| **Button 2 (`B2`)** | `GPIO 5` | Left `J1` Pin 5 | Input, Internal Pull-Up | Low (`0`) | Button 2 (`B2`) |
-| **Button 3 (`B3`)** | `GPIO 6` | Left `J1` Pin 6 | Input, Internal Pull-Up | Low (`0`) | Button 3 (`B3`) |
-| **Button 4 (`B4`)** | `GPIO 7` | Left `J1` Pin 7 | Input, Internal Pull-Up | Low (`0`) | Button 4 (`B4`) |
-| **Status LED** | `GPIO 15` | Left `J1` Pin 8 | Output, Push-Pull | High (`1`) | Status LED via `220 Ω` |
-| **I²C SCL** | `GPIO 1` | Right `J3` Pin 4 | Open-Drain + Pull-Up | — | PCA9685 `SCL` (`0x40`, `100 kHz`) |
-| **I²C SDA** | `GPIO 2` | Right `J3` Pin 5 | Open-Drain + Pull-Up | — | PCA9685 `SDA` (`0x40`, `100 kHz`) |
+<div class="fab-plain-table">
+
+| Signal & GPIO | Header, mode & connection |
+|---|---|
+| **Button 1 (`B1`)**<br/>`GPIO 4` | Left `J1` Pin 4 · Input, Internal Pull-Up, Active Low (`0`) → Button 1 (`B1`) |
+| **Button 2 (`B2`)**<br/>`GPIO 5` | Left `J1` Pin 5 · Input, Internal Pull-Up, Active Low (`0`) → Button 2 (`B2`) |
+| **Button 3 (`B3`)**<br/>`GPIO 6` | Left `J1` Pin 6 · Input, Internal Pull-Up, Active Low (`0`) → Button 3 (`B3`) |
+| **Button 4 (`B4`)**<br/>`GPIO 7` | Left `J1` Pin 7 · Input, Internal Pull-Up, Active Low (`0`) → Button 4 (`B4`) |
+| **Status LED**<br/>`GPIO 15` | Left `J1` Pin 8 · Output, Push-Pull, Active High (`1`) → Status LED via `220 Ω` |
+| **I²C SCL**<br/>`GPIO 1` | Right `J3` Pin 4 · Open-Drain + Pull-Up → PCA9685 `SCL` (`0x40`, `100 kHz`) |
+| **I²C SDA**<br/>`GPIO 2` | Right `J3` Pin 5 · Open-Drain + Pull-Up → PCA9685 `SDA` (`0x40`, `100 kHz`) |
+
+</div>
 
 - **PCA9685 logic pins:** `3V3` → `VCC`, `GND` → `GND`, leave `OE` and logic-header `V+` unconnected (NC).
 - **PCA9685 3-pin servo headers:** **Yellow (`PWM`)** → Signal, **Red (`V+`)** → `5 V` Servo Power, **Black (`GND`)** → Star GND.
@@ -31,25 +35,33 @@ All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandr
 
 Any motorized panel can plug into **any PCA9685 channel (`Ch 0–15`)** and be mapped in the **[AIR Robotics mobile app](../../app/arrangement-and-sequencer/)**. Out of the box, the **factory default presets** reference `Ch 0–3` as follows:
 
-| Channel | Factory Preset Role | Standard `3 × 4` (`7` servos) | Starter `3 × 2` (`3` servos) |
-|---|---|---|---|
-| `Ch 0` | Left (top) | Populated | Populated |
-| `Ch 1` | Right (top) | Populated | Populated |
-| `Ch 2` | Bottom (hem) | Populated | Populated *(or unused)* |
-| `Ch 3` | Top (collar) | Populated | Unpopulated *(steps pass silently)* |
-| `Ch 4–6` | Extra panels (bottom sides & center) | Populated *(home to `0°` until assigned in app)* | Free |
-| `Ch 7–15` | Custom / Expansion | Free for larger grids (up to 16 channels) | Free |
+<div class="fab-plain-table">
+
+| Channel & factory role | Grid status (`3 × 4` vs. `3 × 2`) |
+|---|---|
+| **`Ch 0`** · Left (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
+| **`Ch 1`** · Right (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
+| **`Ch 2`** · Bottom (hem) | **`3 × 4`:** Populated · **`3 × 2`:** Populated *(or unused)* |
+| **`Ch 3`** · Top (collar) | **`3 × 4`:** Populated · **`3 × 2`:** Unpopulated *(steps pass silently)* |
+| **`Ch 4–6`** · Extra panels (bottom sides & center) | **`3 × 4`:** Populated *(home to `0°` until assigned in app)* · **`3 × 2`:** Free |
+| **`Ch 7–15`** · Custom / Expansion | Free for larger grids (up to 16 channels) |
+
+</div>
 
 To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/).
 
 ## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
 
-| Angle | Pulse width | 12-bit counts | Meaning |
-|---|---|---|---|
-| `0.0°` | `500 µs` | `102` | Flat home rest |
-| `30.0°` | `833 µs` | `171` | Mid-air brake / soft-landing start (`30° → 0°` linear ramp over `500 ms`) |
-| `165.0°` | `2333 µs` | `478` | Standard fold target (`900 ms` sweep) |
-| `180.0°` | `2500 µs` | `512` | Max mechanical range |
+<div class="fab-plain-table">
+
+| Angle & PWM pulse | Meaning |
+|---|---|
+| **`0.0°`** · `500 µs` (`102` counts) | Flat home rest |
+| **`30.0°`** · `833 µs` (`171` counts) | Mid-air brake / soft-landing start (`30° → 0°` linear ramp over `500 ms`) |
+| **`165.0°`** · `2333 µs` (`478` counts) | Standard fold target (`900 ms` sweep) |
+| **`180.0°`** · `2500 µs` (`512` counts) | Max mechanical range |
+
+</div>
 
 ## Operational limits & timings
 
