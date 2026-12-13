@@ -1,0 +1,30 @@
+---
+title: Calibrator & Diagnostics
+description: Use the Debug Panel's Calibrator sliders to live-jog all 16 servo channels (0°–180°) and inspect 10 Hz robot telemetry in Diagnostics.
+sidebar:
+  order: 4
+---
+import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
+
+Tap the top-right **`⋮`** menu → **Debug Panel** whenever you want to live-jog individual servos or inspect real-time robot telemetry.
+
+## Calibrator tab
+
+<Img src="app/app-calibrator.png" caption="Debug Panel → Calibrator: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16) and Home All." />
+
+- Lists all **16 servo channels (`Channel 1`–`Channel 16`)** in order regardless of Arrangement, with commanded vs. actual angle readouts and a **HOME ALL** button at the top.
+- Drag any channel's slider to verify **`0°` flat rest** and **`165°` full fold clearance** with zero frame or panel collision.
+- Firmware has no stored per-channel trim offsets — if a flap sits tilted at `0°`, adjust its servo horn mechanically by 1 spline tooth (`14.4°`) as described in **[Calibration & First Fold](../../use/calibration/)**.
+
+<Aside type="note" title="Calibration safety timeouts">
+- **10-second thermal cutoff:** If a servo stays stationary in Calibration mode for `10 s`, firmware sleeps the PCA9685 so coils don't overheat (moving any slider wakes it immediately).
+- **15-second inactivity auto-home:** After `15 s` with no jog input, firmware automatically homes all flaps to `0°` and exits Calibration mode.
+</Aside>
+
+## Diagnostics tab
+
+- **Live `10 Hz` telemetry:** Displays real-time channel angles, telemetry packet rate, ESP32-S3 free heap, BLE RSSI signal strength, and active hardware/I²C fault flags.
+- **Device profile:** Shows firmware build info, device ID (`Fabrica-XXXX`), and current system state (`IDLE`, `RUNNING`, `CALIBRATING`, `ESTOP`).
+
+Ready to verify your angles and fold your first garment? Head to **[7 · Calibrate & Fold](../../use/overview/)**.

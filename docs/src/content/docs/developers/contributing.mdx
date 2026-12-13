@@ -15,27 +15,32 @@ Always branch from **`main`** and open your Pull Request **into `main`** for bot
 ## Creating a PR to `main` (fix or feature)
 
 1. **Fork & clone** [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) (or clone `origin` if you have repo access).
-2. **Sync `main` and create a typed branch:**
+2. **Sync `main`:**
    ```bash
    git checkout main
    git pull origin main
+   ```
+3. **Create a typed branch** (for a bug fix or a new feature):
 
-   # For a bug fix:
+   **Bug fix**
+   ```bash
    git checkout -b fix/short-description
+   ```
 
-   # For a new feature:
+   **New feature**
+   ```bash
    git checkout -b feature/short-description
    ```
-3. **Make focused, atomic commits** using clear prefixes (`fix:`, `feat:`, `cad:`, `firmware:`, `docs:`):
+4. **Make focused, atomic commits** using clear prefixes (`fix:`, `feat:`, `cad:`, `firmware:`, `docs:`):
    ```bash
    git add -A
    git commit -m "fix: prevent servo overshoot on rapid E-Stop"
    ```
-4. **Run all checks for the area you touched** (see checklist below), then push your branch:
+5. **Run all checks for the area you touched** (see commands below), then push your branch:
    ```bash
    git push -u origin fix/short-description
    ```
-5. **Open a Pull Request on GitHub** with:
+6. **Open a Pull Request on GitHub** with:
    - **Base branch:** `main`
    - **Compare branch:** your `fix/...` or `feature/...` branch
    - A clear description of **what** changed, **why**, and **how you tested it** (unit tests, build output, or hardware test notes).
@@ -44,13 +49,25 @@ Always branch from **`main`** and open your Pull Request **into `main`** for bot
 
 - **Scope & cleanliness:** Keep PRs focused on a single fix or feature. Do not mix unrelated formatting or refactoring changes.
 - **No generated build artifacts or secrets:** Never commit `firmware/build/`, `docs/dist/`, `node_modules/`, `__pycache__/`, `.env` files, or credentials.
-- **CAD (`cad-designs/`):**
-  - Keep dimensions and tolerances parameterized in `params.py` rather than hardcoding magic numbers in part scripts.
-  - Regenerate exports with `./run.sh export_all` and verify `./run.sh assembly` runs cleanly.
-- **Firmware (`firmware/`):**
-  - Keep all code warning-free under `-Wall -Wextra -Werror`.
-  - Never weaken the `< 50 ms` Emergency Stop path, servo angle bounds (`0°–180°`), or NVS CRC32 checks.
-  - Both `make test` and `idf.py build` must pass.
-- **Documentation (`docs/`):**
-  - Keep instructions consistent across sections and verify links/types with `pnpm --dir docs check && pnpm --dir docs build`.
 - **External BLE protocol sync:** If your PR changes BLE opcodes or payloads, update `mobile-app/README.md`, [BLE Protocol](../ble-protocol/), and coordinate a matching PR in `air-robotics-app`.
+
+### Pre-PR verification commands
+
+**CAD (`cad-designs/`)** — keep dimensions parameterized in `params.py`, regenerate exports, and verify the assembly:
+```bash
+cd cad-designs
+./run.sh export_all
+./run.sh assembly
+```
+
+**Firmware (`firmware/`)** — must stay warning-free under `-Wall -Wextra -Werror` and preserve `< 50 ms` E-Stop, `0°–180°` bounds, and NVS CRC32 checks:
+```bash
+cd firmware
+make test
+idf.py build
+```
+
+**Documentation (`docs/`)** — verify links, types, and production build:
+```bash
+pnpm --dir docs check && pnpm --dir docs build
+```

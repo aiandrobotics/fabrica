@@ -43,19 +43,29 @@ Set `SCALE = 180.0 / 256.0` at line 1 of `cad-designs/params.py` and run `./run.
 
 ## Local developer workflow
 
+All commands run from `cad-designs/`:
+
+**1. Regenerate a single modified part headlessly**
 ```bash
 cd cad-designs
+./run.sh interface_case.py
+```
 
-# 1. Regenerate a single modified part headlessly
-./run.sh interface_case.py        # or: freecad -c interface_case.py < /dev/null
-
-# 2. Batch-export all 12 unique parts + assemblies
+**2. Batch-export all 12 unique parts + assemblies**
+```bash
+cd cad-designs
 ./run.sh export_all
+```
 
-# 3. Inspect fit and clearances in the FreeCAD GUI
+**3. Inspect fit and clearances in the FreeCAD GUI**
+```bash
+cd cad-designs
 ./run.sh open interface_assembly
+```
 
-# 4. Sync updated individual part STL meshes (P1–P12) to the Docs interactive 3D viewers
+**4. Sync updated individual part STL meshes (`P1–P12`) to the Docs interactive 3D viewers**
+```bash
+cd cad-designs
 cp exports/P*.stl ../docs/public/models/
 ```
 

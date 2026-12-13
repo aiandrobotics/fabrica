@@ -1,56 +1,98 @@
 ---
-title: Controller & PCA9685 Wiring
-description: Connect the ESP32-S3-DevKitC-1 to the PCA9685 16-channel PWM driver over I²C with zero-crossover routing.
+title: ESP32-S3, Buttons & LED
+description: Wire the ESP32-S3-DevKitC-1 lid-harness traces on the left half of the perfboard, mount and wire the 4 push buttons and snap-in 5 mm Status LED in interface_panel (P12), and verify continuity.
 sidebar:
-  order: 3
+  order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-The `ESP32-S3-DevKitC-1` and `PCA9685` sit side-by-side in female headers on the **single 90 × 70 mm perfboard** (DevKit on the left, PCA9685 on the right), above the power protection section along the bottom edge (see the physical layout diagram on [Power Distribution Board](../power-board/)).
+The **ESP32-S3, Buttons & LED** module covers the **left half of the `90 × 70 mm` perfboard** (`Cols 2–17`) and the top snap-fit lid **`interface_panel` (P12)**. Everything connects through **one removable 6-pin JST-XH harness** (`J_LID`) so you can pop the lid open anytime for USB-C flashing or maintenance.
 
-<Img src="circuits/controller_pca9685_wiring.png" caption="Zero-crossover ESP32-S3 ↔ PCA9685 wiring: 3V3 → VCC, GND (+ OE bridged) → GND, GPIO 1 → SCL, GPIO 2 → SDA, A0–A5 open (0x40), Branch B (~4.75 V) to ESP32 5V, and Branch A (18 AWG + 470 µF cap) to PCA9685 V+/GND." />
+Keep **[Parts & Perfboard Layout](../parts-and-layout/)** open for the mirrored Back diagram (`Cols 30 → 1`) while soldering the perfboard jumpers.
 
-## Pin-to-pin wiring table
+<Img src="circuits/buttons_led_harness.png" caption="Lid interior wiring for interface_panel (P12): 4 × 16 mm momentary buttons (B1–B4), 5 mm Status LED with 220 Ω series resistor in the lid, daisy-chained Common GND bus, and the single 6-pin JST-XH harness to the perfboard." />
 
-| ESP32-S3-DevKitC-1 Pin | Header | PCA9685 Pin | Purpose |
-|---|---|---|---|
-| `3V3` (Pin 1 or 2) | Left (`J1`) | `VCC` | `3.3 V` logic supply for PCA9685 chip |
-| `GND` (Pin 1) | Right (`J3`) | `GND` + `OE` | Common logic ground & Output Enable (active low) |
-| `GPIO 1` (Pin 4) | Right (`J3`) | `SCL` | I²C Clock (`100 kHz`) |
-| `GPIO 2` (Pin 5) | Right (`J3`) | `SDA` | I²C Data |
-| `5V` (Pin 21) | Left (`J1`) | — | Clean `~4.75 V` logic power from Branch B |
-| `GND` (Pin 22) | Left (`J1`) | — | Star GND from the power section |
-| — | — | `V+` / `GND` screw terminal | High-current `5 V` servo power from Branch A (**18 AWG**) + `470 µF` cap at terminal |
+## Parts for this module
 
-<Aside type="tip" title="Bridge OE to GND on the PCA9685">
-The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` directly to the adjacent `GND` pin on the PCA9685 6-pin header enables PWM outputs automatically without using an extra GPIO wire.
+- `ESP32-S3-DevKitC-1-N16R8` (`FAB-E01`) + `interface_panel` (P12) 3D-printed lid
+- `4 × 16 mm` 2-pin non-illuminated normally-open (NO) momentary push buttons (`FAB-E05`)
+- `1 × 5 mm` LED (`FAB-E06`) + `1 × 220 Ω` 1/4 W axial resistor (`FAB-E07`)
+- `1 ×` pre-crimped **6-pin JST-XH** female pigtail (`~200 mm`, `FAB-E23`)
+- `24 AWG` hook-up wire (`FAB-E15`) + `2–4 mm` heat-shrink tubing (`FAB-E16`)
+
+## ESP32-S3 & 6-pin JST-XH (`J_LID`) pin map
+
+Every pin matches [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h) (`BTN1..4 = GPIO 4..7`, `STATUS_LED_GPIO = 15`):
+
+| `J_LID` Pin | Perfboard Hole | Signal | ESP32-S3 Pin | Perfboard Hole | Firmware Config & Function |
+|---|---|---|---|---|---|
+| **1** | `(2, 3)` | `GND` | Star GND (`Row 22`) | `(1, 22)` | Common ground for all 4 buttons & LED cathode (`−`) |
+| **2** | `(2, 4)` | `B1` | `GPIO 4` (`J1` Pin 4) | `(7, 4)` | Internal Pull-Up, Active Low — Preset 1 (Adult T-Shirt) / E-Stop |
+| **3** | `(2, 5)` | `B2` | `GPIO 5` (`J1` Pin 5) | `(7, 5)` | Internal Pull-Up, Active Low — Preset 2 (Long-Sleeve) / E-Stop |
+| **4** | `(2, 6)` | `B3` | `GPIO 6` (`J1` Pin 6) | `(7, 6)` | Internal Pull-Up, Active Low — Preset 3 (Trousers) / E-Stop |
+| **5** | `(2, 7)` | `B4` | `GPIO 7` (`J1` Pin 7) | `(7, 7)` | Internal Pull-Up, Active Low — Preset 4 (Towel) / E-Stop |
+| **6** | `(2, 8)` | `LED` | `GPIO 15` (`J1` Pin 8) | `(7, 8)` | Active High output — wired through **`220 Ω` resistor in lid** |
+
+<Img src="circuits/esp32-s3.png" caption="Official ESP32-S3-DevKitC-1 pinout reference (verify J1 left-side Pins 1, 4–8, 21–22 and J3 right-side Pins 1, 4–5, 22)." />
+
+<Aside type="note" title="Button gestures built into firmware">
+No external pull-up resistors are needed — [`firmware/main/buttons.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/buttons.c) enables internal pull-ups on `GPIO 4–7` with `50 ms` debounce:
+- **Short tap (`< 500 ms`):** Runs Preset `1–4` when idle, or triggers **`< 50 ms` Emergency Stop** if tapped while any flap is moving.
+- **Hold any button `≥ 3 s`:** Enters `120 s` BLE pairing mode (fast double-blink on LED).
+- **Hold `B1 + B4` for `5 s`:** Clears stored BLE phone bonds.
+- **Hold `B1 + B3 + B4` for `10 s`:** Factory resets all presets and BLE bonds.
 </Aside>
 
-## Step-by-step wiring (power UNPLUGGED)
+## 1. Wire `J_LID` on the perfboard & seat the ESP32-S3 (power UNPLUGGED)
 
-1. **Confirm the Power Board passed both multimeter tests** (no short on continuity, `~5.0 V` on Branch A, `~4.75 V` on Branch B) and **unplug 5 V power**.
-2. **Bridge `OE` → `GND`** on the PCA9685 6-pin logic header.
-3. **Wire the 4 logic connections** between the ESP32-S3 and PCA9685 sockets using short `24 AWG` soldered wires (zero crossovers between `J3` and the PCA9685):
-   - `ESP32 3V3 (J1 Pin 1)` → `PCA9685 VCC`
-   - `ESP32 GND (J3 Pin 1)` → `PCA9685 GND`
-   - `ESP32 GPIO 1 (J3 Pin 4)` → `PCA9685 SCL`
-   - `ESP32 GPIO 2 (J3 Pin 5)` → `PCA9685 SDA`
-4. **Verify PCA9685 address jumpers:** Leave all 6 solder jumpers (`A0–A5`) **open** — the firmware expects the default I²C address **`0x40`**. *(Standard PCA9685 breakouts already include `10 kΩ` pull-up resistors to `VCC` on `SDA`/`SCL`.)*
-5. **Confirm `V+` / `GND` screw terminal:** Check that your `18 AWG` Branch A wires and `470 µF` capacitor are secure in the green screw terminal, with no stray wire whiskers touching adjacent pads.
-6. **Seat the ESP32-S3-DevKitC-1 and PCA9685** gently into their female headers, double-checking that **every pin aligns cleanly** (no shifted row!) and the ESP32 USB-C ports face the front edge.
+1. **Confirm [Power Distribution](../power-board/) passed both multimeter tests** and **unplug 5 V power**.
+2. **Solder the 5 straight horizontal jumpers** on the back (solder) side across `Rows 4–8` from `J_LID` (`Col 2`) to `ESP32 J1` (`Col 7`) using `24 AWG` wire:
+   - `(2, 4)` → `(7, 4)` (`B1` / `GPIO 4`)
+   - `(2, 5)` → `(7, 5)` (`B2` / `GPIO 5`)
+   - `(2, 6)` → `(7, 6)` (`B3` / `GPIO 6`)
+   - `(2, 7)` → `(7, 7)` (`B4` / `GPIO 7`)
+   - `(2, 8)` → `(7, 8)` (`LED` / `GPIO 15`)
+   *(Pin 1 `GND` at `(2, 3)` is already tied to Star GND from Power Distribution.)*
+3. **Seat the `ESP32-S3-DevKitC-1`** gently into its 2 × 22-pin female headers (`Cols 7 & 17`):
+   - **PCB antenna** at the **top (`Row 1`)**, **dual USB-C ports** at the **bottom/front (`Row 22`)**.
+   - Check both sides at eye level to confirm **zero shifted pins**.
 
-<Aside type="caution" title="Never connect USB-C and external 5 V at the same time">
-Power the board from **one source at a time** — USB-C *or* the external 5 V supply, never both.
+## 2. Mount & wire the 4 buttons and Status LED inside `interface_panel` (P12)
+
+<Aside type="caution" title="Using 4-pin illuminated buttons instead of 2-pin buttons?">
+Buy **2-pin non-illuminated normally-open (NO)** `16 mm` momentary buttons (`FAB-E05`). If your buttons have 4 terminals (2 for the switch + 2 for a built-in LED marked `+`/`−`), wire **only the 2 unlabelled switch terminals** (test in continuity mode: they beep *only while pressed*) and leave the built-in LED terminals unused.
 </Aside>
 
-## Quick continuity verification (power OFF)
+1. **Mount the 4 × `16 mm` push buttons into `interface_panel` (P12):**
+   - Looking at the **top** of `interface_panel` (P12) (centered LED hole at top/rear, 4 button holes at bottom/front): insert the 4 buttons left-to-right as **`B1`, `B2`, `B3`, `B4`** and snug their rear retaining nuts.
+   - **Flip the lid upside down to solder:** When flipped left-to-right, **`B1` is now on your RIGHT** and **`B4` is on your LEFT**! Mark `B1`, `B2`, `B3`, `B4` on the underside beside each switch with a permanent marker so you don't reverse the preset order.
+2. **Snap the `5 mm` Status LED into its built-in collet:**
+   - `interface_panel` (P12) (`cad-designs/interface_panel.py`) has a precision **`Ø5.3 mm` dome pass-through** and an underside **4-petal flexible snap-in collet** sized for a standard `5 mm` LED (`Ø5.9 mm` bottom flange).
+   - Push the `5 mm` LED straight up into the collet from underneath until its flange **clicks** past the 4 retention barbs — **no hot glue needed** *(add a tiny dab only if your LED has a narrower flange)*.
+   - Check polarity before bending legs: **longer leg = Anode (`+`)**, **shorter leg / flat side = Cathode (`−`)**.
+3. **Daisy-chain Common GND (`Pin 1`):**
+   - Solder a `24 AWG` black wire linking **one terminal of every button (`B1–B4`)** together.
+   - Connect the **LED Cathode (`−`)** to this same Common GND bus, and join it to **Pin 1 (`GND`)** of your pre-crimped 6-pin JST-XH pigtail.
+4. **Wire the 4 button signals (`Pins 2–5`):**
+   - Solder the remaining terminal of each button to its matching pigtail wire: **Pin 2 → `B1`**, **Pin 3 → `B2`**, **Pin 4 → `B3`**, **Pin 5 → `B4`**. Insulate every joint with heat-shrink tubing.
+5. **Solder the `220 Ω` resistor in series with the LED Anode (`Pin 6`):**
+   - Trim the **LED Anode (`+`)** to `~10 mm`, solder the **`220 Ω` resistor** in series with it (`~6–7 mA` from `3.3 V` GPIO 15), and solder the free resistor leg to **Pin 6 (`LED`)** of the pigtail.
+   - Cover the resistor body and both exposed leads completely with **heat-shrink tubing**.
+6. **Keep `~150–200 mm` of harness slack** so `interface_panel` (P12) opens comfortably beside `interface_case` (P11) without straining any joints.
 
-Before plugging in USB-C or 5 V, use your multimeter in **Continuity mode** to confirm:
-- `ESP32 J3 Pin 4 (GPIO 1)` beeps to `PCA9685 SCL` (and does **not** beep to `SDA` or `GND`).
-- `ESP32 J3 Pin 5 (GPIO 2)` beeps to `PCA9685 SDA`.
-- `ESP32 J1 Pin 1 (3V3)` beeps to `PCA9685 VCC`.
-- `PCA9685 OE` beeps to `PCA9685 GND` and `Star GND`.
-- `V+` ↔ `GND` and `3V3` ↔ `GND` are **not shorted**.
+## 3. Module gate test (power OFF, harness UNPLUGGED from perfboard!)
 
-*(See [Pinout & System Limits](../../reference/pinout/) for the full GPIO reference.)*
+1. **Board traces (Continuity mode):** Probe `J_LID` header Pins `1–6` on the perfboard — confirm they beep **only** to `Star GND`, `GPIO 4`, `GPIO 5`, `GPIO 6`, `GPIO 7`, and `GPIO 15` respectively (no adjacent shorts).
+2. **Lid buttons (Continuity mode):** On the unplugged JST-XH pigtail, probe **Pin 1 (`GND`)** ↔ **Pin 2 (`B1`)**. Confirm open (`OL`) at rest and **beep ONLY while pressing `B1`** (leftmost button from top). Repeat for `B2` (`Pin 3`), `B3` (`Pin 4`), and `B4` (`Pin 5`).
+3. **Status LED (Diode mode `→|`):** Touch **red probe to Pin 6 (`LED`)** and **black probe to Pin 1 (`GND`)** — expect a faint glow and `~1.6–2.8 V` forward drop (`OL` when reversed).
+4. **Plug the 6-pin JST-XH harness into `J_LID`** on the perfboard, verifying **Pin 1 (`GND`)** aligns with **`(2, 3)` (`GND`)**.
+
+## 4. Live bench test (with your flashed ESP32-S3!)
+
+Because you already flashed your ESP32-S3 in **[3 · Firmware](../../firmware/flash/)**, you can verify your Status LED and all 4 buttons live right now:
+
+1. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 3 A` DC supply** via XT30 / JST-VH.
+2. **Status LED check:** Within 1 second, the `5 mm` Status LED must start a **fast double-blink** (zero-bond BLE pairing mode).
+3. **Button check:** Short-tap **`B1`** — the Status LED turns **Solid ON** while the firmware steps through the preset, then returns to its blink pattern (tap any button mid-run to see **5 rapid flashes** for Emergency Stop, then tap once more to clear).
+4. **Unplug the 5 V supply** and wait 5 seconds before wiring the PCA9685 in **[PCA9685 & Servo Motors](../servo-wiring/)**.

@@ -16,15 +16,17 @@ The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3`
 
 If `idf.py: command not found` appears, activate ESP-IDF in your current shell (or add the line to `~/.bashrc` / `~/.zshrc` so `idf.py` is available in every new terminal):
 
+**Standard ESP-IDF installation**
 ```bash
-# Standard ESP-IDF installation:
 . "$HOME/esp/esp-idf/export.sh"
+```
 
-# Or, if installed via ESP-IDF Installation Manager (EIM):
+**ESP-IDF Installation Manager (EIM)**
+```bash
 . "$HOME/.espressif/tools/activate_idf_v6.1.sh"
 ```
 
-> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Pinout & System Limits](../../reference/pinout/). The pin definitions live in `firmware/main/config.h`; check that file if wiring and firmware ever disagree.
+> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Pinout & System Limits](../../reference/pinout/). The pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h); check that file if wiring and firmware ever disagree.
 
 ## Source layout (`firmware/main/`)
 
@@ -44,25 +46,36 @@ First, check which serial port your ESP32-S3 is attached to (on Linux, `/dev/tty
 ls /dev/ttyUSB* /dev/ttyACM*
 ```
 
-Then build, flash, and open the serial monitor from `firmware/`:
+Then build, flash, and open the serial monitor from `firmware/` (replace `/dev/ttyUSB0` with your port):
 
+**First-time target setup**
 ```bash
 cd firmware
-
-# First-time target setup (if not already configured)
 idf.py set-target esp32s3
+```
 
-# Build firmware
-idf.py build                    # or: make build
-
-# Flash and monitor in one command (replace /dev/ttyUSB0 with your port)
-idf.py -p /dev/ttyUSB0 flash monitor
-
-# Or build, flash, and monitor together
+**Build, flash, and monitor**
+```bash
+cd firmware
 idf.py -p /dev/ttyUSB0 build flash monitor
+```
 
-# Clean build artifacts
-idf.py fullclean                # or: make clean
+**Build only** *(without flashing)*
+```bash
+cd firmware
+idf.py build
+```
+
+**Monitor only** *(re-open serial logs)*
+```bash
+cd firmware
+idf.py -p /dev/ttyUSB0 monitor
+```
+
+**Clean build artifacts**
+```bash
+cd firmware
+idf.py fullclean
 ```
 
 Press **`Ctrl + ]`** to exit the serial monitor.
@@ -88,7 +101,7 @@ You can also build, flash, and monitor from VS Code using the official **ESP-IDF
 
 ## Run host-side unit tests
 
-`firmware/Makefile` includes a `test` target that compiles and runs 11 host-side C tests in `firmware/test/` with `-Wall -Wextra -Werror`:
+`firmware/Makefile` includes a `test` target that compiles and runs the host-side C test suite in `firmware/test/` with `-Wall -Wextra -Werror`:
 
 ```bash
 cd firmware
@@ -97,7 +110,7 @@ make test
 
 ## Enabling extra servo channels (`Ch 4–15`) in factory presets
 
-The motion engine supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets in `firmware/main/storage.c` reference only `Ch 0–3`. To drive `Ch 4` and `Ch 5` (e.g. bottom side wings on a `3 × 4` grid) alongside `Ch 0` and `Ch 1`, update `storage_get_default_routine()` in `firmware/main/storage.c`, reflash, and run **Restore Factory Presets**:
+The motion engine supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c) reference only `Ch 0–3`. To drive `Ch 4` and `Ch 5` (e.g. bottom side wings on a `3 × 4` grid) alongside `Ch 0` and `Ch 1`, update `storage_get_default_routine()` in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c), reflash, and run **Restore Factory Presets**:
 
 ```c
 /* Example: fold full Left column (Ch 0 + Ch 4) together, then full Right column (Ch 1 + Ch 5) */

@@ -1,15 +1,64 @@
 ---
-title: Servo Wiring & Channels
-description: Row-matched servo extension lengths, PCA9685 header polarity, channel mapping, and pre-power sign-off checklist.
+title: PCA9685 & Servo Motors
+description: Mount and wire the PCA9685 16-channel PWM driver over I²C, verify 3-pin servo header polarity, and prepare row-matched 300 / 600 / 1000 mm servo extension cables.
 sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-## Channel mapping
+The **PCA9685 & Servo Motors** module covers the **right half of the `90 × 70 mm` perfboard** (`Cols 22–30`) and all **MG996R servo extension cables** (`Ch 0–15`). Keep **[Parts & Perfboard Layout](../parts-and-layout/)** open for the mirrored Back diagram so all 4 I²C/logic wires run with **zero crossings**.
 
-Plug each motorized module's servo into the PCA9685 channel matching its role on your grid:
+<Aside type="caution" title="Do NOT plug servos into the PCA9685 or attach horns yet">
+Keep all servos **unplugged** while you run **[Pre-Power Verification](../verification/)**, and keep **all servo horns OFF** until you bench-zero every bare spline to `0°` in **[Bench Test & Zero Servos](../bench-test/)**.
+</Aside>
+
+## Parts for this module
+
+- `PCA9685` 16-channel PWM driver (`FAB-E02`) + `1 × 6-pin` female header (`FAB-E24`)
+- `3–5 mm` nylon spacers + Kapton or electrical tape (underside insulation for PCA9685)
+- `24 AWG` hook-up wire (`FAB-E15`) for I²C & logic power
+- `MG996R` `180°` metal-gear servos (`FAB-E03`, qty matches your motorized modules — `6` for `3 × 4`)
+- Row-matched **3-pin servo extension cables** (`FAB-E13`, `22 AWG` F–M: `3 × 1000 mm`, `2 × 600 mm`, `1 × 300 mm` for `3 × 4`)
+- Heat-shrink tubing (`FAB-E16`) or electrical tape, masking tape, and permanent marker
+
+## 1. Mount & wire the PCA9685 on the perfboard (power UNPLUGGED)
+
+<Img src="circuits/controller_pca9685_wiring.png" caption="Zero-crossover ESP32-S3 ↔ PCA9685 wiring: 3V3 → VCC, GND (+ OE bridged) → GND, GPIO 1 → SCL, GPIO 2 → SDA, A0–A5 open (0x40), Branch B (~4.75 V) to ESP32 5V, and Branch A (18 AWG + 470 µF cap) to PCA9685 V+/GND." />
+
+Every logic connection matches [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h) (`I2C_SCL_GPIO = 1`, `I2C_SDA_GPIO = 2`, `PCA9685_I2C_ADDR = 0x40`, `100 kHz` I²C):
+
+| ESP32-S3 Pin | Perfboard Hole | PCA9685 Pin | Perfboard Hole | Purpose |
+|---|---|---|---|---|
+| `3V3` (`J1` Pin 1) | `(7, 1)` | `VCC` | `(27, 1)` | `3.3 V` logic supply for PCA9685 chip |
+| `GND` (`J3` Pin 1) | `(17, 1)` | `GND` + `OE` | `(23, 1)` + `(24, 1)` | Common logic ground & Output Enable (active low) |
+| `GPIO 1` (`J3` Pin 4) | `(17, 4)` | `SCL` | `(25, 1)` | I²C Clock (`100 kHz`) |
+| `GPIO 2` (`J3` Pin 5) | `(17, 5)` | `SDA` | `(26, 1)` | I²C Data |
+| — | — | `V+ / GND` screw terminal | `Col 22, Rows 12–14` | `18 AWG` Branch A (`+5.0 V`) servo power + `C2 470 µF` |
+
+<Aside type="tip" title="Bridge OE to GND on the PCA9685">
+The PCA9685 `OE` (Output Enable) pin is active-low. Bridging `OE` (`(24, 1)`) directly to `GND` (`(23, 1)`) on the top 6-pin logic header enables all 16 PWM outputs automatically without using an extra GPIO wire.
+</Aside>
+
+1. **Mount and insulate the PCA9685 (`Cols 22–30`):**
+   - Orient the PCA9685 vertically so its **input 6-pin logic header** sits at the **top (`Row 1, Cols 23–28`)**, its **green `V+ / GND` screw terminal** faces **left (`Rows 12–14`)**, and its **16 vertical servo headers** (`Ch 0–15`) run down the **right edge**. *(Leave the bottom 6-pin cascade header unconnected, and leave `V+` at `(28, 1)` on the top logic header disconnected.)*
+   - **Insulate the underside** of the PCA9685 PCB with **Kapton or electrical tape** and mount it on **`3–5 mm` nylon spacers** so its solder pins cannot short against perfboard pads underneath.
+   - **Check address jumpers (`A0–A5`):** Leave all 6 solder pads **open** (`0x40`). *(Standard PCA9685 breakouts include `10 kΩ` pull-ups to `VCC`, and [`firmware/main/pca9685.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/pca9685.c) also enables internal pull-ups.)*
+2. **Bridge `OE` → `GND`** on the PCA9685 top 6-pin logic header (`(24, 1)` → `(23, 1)`).
+3. **Wire the 4 I²C & logic power connections** on the solder side using `24 AWG` wire:
+   - `ESP32 3V3 (7, 1)` → route cleanly along the top edge above `Row 1` → `PCA9685 VCC (27, 1)`
+   - `ESP32 GND (17, 1)` → `PCA9685 GND (23, 1)` *(bridged to `OE`)*
+   - `ESP32 GPIO 1 (17, 4)` → `PCA9685 SCL (25, 1)`
+   - `ESP32 GPIO 2 (17, 5)` → `PCA9685 SDA (26, 1)`
+4. **Connect Branch A (`18 AWG`) to the PCA9685 green `V+ / GND` screw terminal:**
+   - Insert `18 AWG` red (`+5V` from `C2+`) into **`V+`** and `18 AWG` black (`Star GND` from `C2−`) into **`GND`**. Tighten both screws, tug-test each wire, and confirm no stray copper whiskers touch adjacent pads.
+5. **Quick continuity check (power OFF):**
+   - `GPIO 1` beeps to `SCL` *(and NOT to `SDA` or `GND`)*.
+   - `GPIO 2` beeps to `SDA` *(and NOT to `SCL` or `GND`)*.
+   - `3V3` beeps to `VCC`; `OE` beeps to `GND` and `Star GND`.
+   - `V+` ↔ `GND` and `3V3` ↔ `GND` are **not shorted**.
+
+## 2. Servo channel map (`Ch 0–15`) & 3-pin polarity
 
 <Img src="circuits/servo_channels_and_polarity.png" caption="3 × 4 grid servo channel map (Ch 0–5), row-matched extension lengths (300 / 600 / 1000 mm), and PCA9685 3-pin header polarity guide (Yellow/Orange = PWM, Red = V+, Brown/Black = GND)." />
 
@@ -24,26 +73,24 @@ Plug each motorized module's servo into the PCA9685 channel matching its role on
 | **Channels 6–15** | **Custom / Expansion** | Free for larger custom grids | Free |
 
 <Aside type="note" title="Ch 4 and Ch 5 stay flat under factory defaults">
-Out of the box, the factory presets (`B1–B4`) drive **Ch 0–3**. On a `3 × 4` build, **Ch 4** and **Ch 5** home to `0°` on boot and stay flat during the default routines until you program them in the [**AIR Robotics mobile app**](../../app/download/) (all **16 channels `Ch 0–15`** can be assigned to Buttons 1–4).
+Out of the box, factory presets (`B1–B4`) drive **Ch 0–3**. On a `3 × 4` build, **Ch 4** and **Ch 5** home to `0°` on boot and stay flat until you program them in the [**AIR Robotics mobile app**](../../app/arrangement-and-sequencer/) (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and max 2 motors per step).
 </Aside>
 
-## Servo header pin order (check polarity!)
+### PCA9685 3-pin header polarity
 
-Looking at the PCA9685 board with the 16 servo channels along the top/outer edge:
-
-| Header Pin | Wire Colour | Signal |
+| Header Row | Wire Colour | Signal |
 |---|---|---|
-| **Top pin** (marked `PWM` / yellow row) | Yellow or Orange | **Signal (`PWM`)** |
-| **Middle pin** (marked `V+` / red row) | Red | **`V+` (5 V Servo Power)** |
-| **Bottom pin** (marked `GND` / black row) | Brown or Black | **`GND`** |
+| **Yellow row** (`PWM`) | Yellow or Orange | **Signal (`PWM`, `50 Hz`)** |
+| **Red row** (`V+`) | Red | **`V+` (`5 V` Servo Power)** |
+| **Black row** (`GND`) | Brown or Black | **`GND` (Star GND)** |
 
 <Aside type="danger" title="Never plug a servo connector in backwards">
-Reversing a servo plug feeds `5 V` into the signal line and can damage the MG996R or PCA9685. Always match **Yellow/Orange → PWM**, **Red → V+**, and **Brown/Black → GND** with power **unplugged**.
+Reversing a 3-pin servo plug feeds `5 V` into the PWM signal pin and can damage the MG996R or PCA9685. Always match **Yellow/Orange → PWM**, **Red → V+**, and **Brown/Black → GND** with power **unplugged**.
 </Aside>
 
-## Preparing row-matched extension cables
+## 3. Prepare & label row-matched servo extension cables
 
-An MG996R's built-in lead is only **~300 mm**. Choose extension lengths based on how far each motorized module sits from the front-center `interface_case` (P11) so cables reach cleanly through the under-grid raceways:
+An MG996R's built-in lead is only **~300 mm**. Match extension lengths to each module's row so cables route cleanly into the **16 vertical rear wire slots** (`3.6 × 15.0 mm`) on `interface_case` (P11):
 
 | Module Distance from Interface Case | Recommended Extension (`FAB-E13`) | Total Length |
 |---|---|---|
@@ -51,16 +98,8 @@ An MG996R's built-in lead is only **~300 mm**. Choose extension lengths based on
 | **Middle rows** (`Ch 4`, `Ch 5` on `3 × 4`; or `Ch 0`, `Ch 1` on `3 × 2`) | **600 mm** *(or 2 × 300 mm)* | ~900 mm |
 | **Top row** (`Ch 0`, `Ch 1`, `Ch 3` on `3 × 4`) | **1000 mm** *(or 600 + 300 mm)* | ~1200–1300 mm |
 
-1. Plug the row-matched **3-pin servo extension cable** onto each MG996R lead (match wire colours across the joint!).
-2. Wrap **heat-shrink tubing or electrical tape** tightly around every mid-cable plug-and-socket joint so folding vibrations cannot pull them apart.
-3. Label the PCA9685 end of each cable with masking tape: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, **`CH 4`**, **`CH 5`** (matching your grid).
+1. **Join extensions:** Plug the row-matched 3-pin extension cable onto each MG996R lead, matching wire colours across the joint (**Yellow/Orange ↔ Yellow/Orange**, **Red ↔ Red**, **Brown/Black ↔ Brown/Black**).
+2. **Lock every mid-cable joint:** Wrap **heat-shrink tubing or electrical tape** tightly around each plug-and-socket joint so folding vibrations cannot pull them apart under the grid.
+3. **Label every PCA9685 end:** Fold a masking-tape flag near the female plug and label it clearly: **`CH 0 (LEFT)`**, **`CH 1 (RIGHT)`**, **`CH 2 (BOTTOM)`**, **`CH 3 (TOP)`**, **`CH 4`**, **`CH 5`** (matching your grid).
 
-## Pre-power electronics sign-off checklist
-
-Confirm every box before moving to **[4 · Firmware](../../firmware/setup/)**:
-
-- [ ] **Power-OFF continuity passed:** No short between `+5V` and `GND` on Branch A or Branch B, and no short between `3V3` and `GND`.
-- [ ] **Unloaded voltages passed:** Branch A (`PCA9685 V+`) = `4.90–5.20 V`; Branch B (`ESP32 5V`) = `4.50–4.85 V`.
-- [ ] **I²C & `OE` verified:** `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, `GND → GND`, and `OE` bridged to `GND` (`A0–A5` open).
-- [ ] **6-pin lid harness verified:** Pressing `B1–B4` shorts only that button's pin to `GND`, and the `220 Ω` resistor is in series with the LED anode (`+`).
-- [ ] **All servo horns are OFF:** Do **not** attach any horns, adapters, or flaps yet — first flash firmware and bench-zero every bare spline to `0°` in **[4 · Firmware](../../firmware/setup/)**.
+*(See [Pinout & System Limits](../../reference/pinout/) for the full GPIO reference.)* Next, run the final go/no-go gate in **[Pre-Power Verification](../verification/)**.

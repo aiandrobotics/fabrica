@@ -2,7 +2,7 @@
 title: Build & Flash Firmware
 description: Compile and flash the Fabrica firmware to the ESP32-S3-DevKitC-1 over USB-C and verify boot logs.
 sidebar:
-  order: 2
+  order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 
@@ -20,11 +20,25 @@ Make sure your USB-C cable carries **data**, not charging power only.
 
 ## 2. Find your serial port
 
-Run the listing below *before* and *after* plugging the board in — the newly added device is your ESP32-S3:
+Run the command below *before* and *after* plugging the board in — the newly added device is your ESP32-S3:
 
-- **Linux:** `/dev/ttyUSB0` (`UART` port) or `/dev/ttyACM0` (`USB` port) — check with `ls /dev/ttyUSB* /dev/ttyACM*`
-- **macOS:** `/dev/cu.usbserial-*` (`UART`) or `/dev/cu.usbmodem*` (`USB`) — check with `ls /dev/cu.*`
-- **Windows:** Device Manager → **Ports (COM & LPT)** (`COM3`, `COM4`, etc.)
+**Linux**
+```bash
+ls /dev/ttyUSB* /dev/ttyACM*
+```
+Expect `/dev/ttyUSB0` (`UART` port) or `/dev/ttyACM0` (`USB` port).
+
+**macOS**
+```bash
+ls /dev/cu.*
+```
+Expect `/dev/cu.usbserial-*` (`UART` port) or `/dev/cu.usbmodem*` (`USB` port).
+
+**Windows**
+```bat
+mode
+```
+*(Or open **Device Manager → Ports (COM & LPT)**.)* Expect a new `COM` port such as `COM3` or `COM4`.
 
 <Aside type="tip" title="Linux permission denied on /dev/ttyUSB0?">
 Add your user to the `dialout` group once, then log out and back in:
@@ -33,7 +47,7 @@ sudo usermod -a -G dialout $USER
 ```
 </Aside>
 
-## 3. Build, flash & verify boot logs
+## 3. Build & flash
 
 From `fabrica/firmware/` (with ESP-IDF active in your terminal):
 
@@ -46,42 +60,114 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 *(Replace `/dev/ttyUSB0` with your actual port — e.g. `/dev/ttyACM0`, `/dev/cu.usbserial-...`, or `COM3`.)*
 
-When flashing completes, the serial monitor opens automatically. Confirm these key boot lines appear:
+If you flashed without `monitor` (or want to inspect logs again later), open the serial monitor on its own at any time:
+
+```bash
+idf.py -p /dev/ttyUSB0 monitor
+```
+
+Tap the **`RST`** button on the ESP32-S3 while the monitor is open to reboot the board and replay the full startup log from the top. Press **`Ctrl + ]`** to exit the monitor.
+
+## 4. Verify the flash
+
+Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage 4) rather than the DevKit's onboard RGB LED, **the bare board will not blink an LED after flashing — that is normal.** Use any of the methods below to confirm your ESP32-S3 flashed and booted cleanly.
+
+### Method A: Serial monitor boot logs (recommended)
+
+Right after `idf.py -p <port> flash monitor` finishes flashing, the ESP32-S3 boots and prints its startup diagnostics. On a **bare ESP32-S3** (no electronics wired yet), expect logs like this:
 
 ```text
-I (xxx) FABRICA_MAIN: Fabrica Cloth Folding Robot - ESP32-S3 Firmware
-I (xxx) FABRICA_MAIN: Build: <date> <time> | Profile: 0->165(900ms) -> 30(600ms) -> 0(500ms)
+I (xxx) FABRICA_MAIN: ============================================================
+I (xxx) FABRICA_MAIN:  Fabrica Cloth Folding Robot - ESP32-S3 Firmware
+I (xxx) FABRICA_MAIN:  Build: <date> <time> | Profile: 0->165(900ms) -> 30(600ms) -> 0(500ms)
+I (xxx) FABRICA_MAIN: ============================================================
 I (xxx) FABRICA_MAIN: Chip Model       : ESP32-S3
 I (xxx) FABRICA_MAIN: CPU Cores        : 2 @ 240 MHz
 I (xxx) FABRICA_MAIN: GPIO Configuration: LED=15, B1=4, B2=5, B3=6, B4=7, SDA=2, SCL=1
 I (xxx) FABRICA_MAIN: PCA9685 Driver: Addr=0x40, PWM Freq=50 Hz, Channels=16
-I (xxx) FABRICA_MAIN: PCA9685 driver ready. All 16 channels initialized to home position (0 deg).
+E (xxx) FABRICA_PCA9685: PCA9685 not detected at I2C address 0x40! Check wiring.
+W (xxx) FABRICA_MAIN: PCA9685 initialization returned: ESP_ERR_NOT_FOUND (Check I2C bus wiring/pullups)
 I (xxx) FABRICA_MAIN: NVS Storage Manager initialized successfully. Loading presets...
 I (xxx) FABRICA_MAIN:   [Preset 1] Loaded: 4 steps, Checksum: 0x........
 I (xxx) FABRICA_MAIN:   [Preset 2] Loaded: 5 steps, Checksum: 0x........
 I (xxx) FABRICA_MAIN:   [Preset 3] Loaded: 3 steps, Checksum: 0x........
 I (xxx) FABRICA_MAIN:   [Preset 4] Loaded: 4 steps, Checksum: 0x........
 I (xxx) FABRICA_MAIN: Real-Time Motion Engine initialized on Core 0.
+I (xxx) FABRICA_MAIN: System State Machine initialized.
 I (xxx) FABRICA_MAIN: BLE GATT Server ready (Fabrica-XXXX). Free Heap: ... bytes
 I (xxx) FABRICA_MAIN: Adaptive Telemetry Subsystem ready on Core 1 (10 Hz in motion, 1 Hz idle).
-I (xxx) FABRICA_MAIN: Zero bonded devices in NVS (new/wiped device). Auto-starting indefinite BLE pairing mode.
+I (xxx) FABRICA_SM: Zero bonded devices in NVS (new/wiped device). Auto-starting indefinite BLE pairing mode.
 I (xxx) FABRICA_MAIN: System initialization complete. Awaiting button, BLE & motion commands...
 ```
 
-### What to verify before moving on
-- **`PCA9685 driver ready. All 16 channels initialized to home position (0 deg).`** — confirms the I²C bus (`GPIO 1 / 2`) found your PCA9685 at `0x40`. If you see `PCA9685 not detected`, check `3V3 → VCC`, `GND → GND`, `SCL`, and `SDA`.
-- **4 presets loaded** — factory presets were seeded into NVS flash.
-- **BLE GATT Server ready (`Fabrica-XXXX`)** — note your unique 4-character hex suffix (`XXXX`) for pairing later.
-- **Status LED fast double-blink** — indicates zero-bond pairing mode is active.
+<Aside type="note" title="The PCA9685 I²C error is expected on a bare board">
+On a bare ESP32-S3, nothing is wired to `GPIO 1` / `GPIO 2` yet, so seeing:
+- `E (...) FABRICA_PCA9685: PCA9685 not detected at I2C address 0x40! Check wiring.`
+- `W (...) FABRICA_MAIN: PCA9685 initialization returned: ESP_ERR_NOT_FOUND (Check I2C bus wiring/pullups)`
 
-Press **`Ctrl + ]`** to exit the serial monitor, then **unplug the USB-C cable** and proceed to **[Bench Test & Zero Servos](../bench-test/)**.
+is **completely normal**. The firmware handles a missing PCA9685 gracefully and keeps booting NVS, LED, buttons, and BLE. Once you wire the PCA9685 in **[4 · Build Electronics](../../electronics/servo-wiring/)**, those two lines are replaced by:
+`I (...) FABRICA_MAIN: PCA9685 driver ready. All 16 channels initialized to home position (0 deg).`
+</Aside>
 
-## 4. Flash troubleshooting
+**Checklist — confirm these 5 things in the log:**
+1. **`Chip Model : ESP32-S3`** and **`CPU Cores : 2 @ 240 MHz`** — right board and target config.
+2. **`GPIO Configuration: LED=15, B1=4, B2=5, B3=6, B4=7, SDA=2, SCL=1`** — matches the Stage 4 wiring pinout.
+3. **All 4 presets loaded** (`[Preset 1]` through `[Preset 4]`) — NVS flash seeded properly.
+4. **`BLE GATT Server ready (Fabrica-XXXX)`** — note your unique 4-character hex suffix (`XXXX`) for pairing.
+5. **`Zero bonded devices in NVS ... Auto-starting indefinite BLE pairing mode`** followed by **`System initialization complete`** — firmware is up and advertising.
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| **No serial port appears** | Charge-only USB-C cable or missing UART driver | Swap to a known **data** cable; install the Silicon Labs **CP210x** driver on Windows/macOS for the `UART` port, or try the `USB` port. |
-| **`Failed to connect to ESP32-S3` / timeout** | Board not in bootloader mode or wrong port | Hold **BOOT** on the DevKit, tap **RST**, release **BOOT**, then re-run `idf.py -p <port> flash`. |
-| **`Permission denied` (Linux)** | User not in `dialout` group | Run `sudo usermod -a -G dialout $USER`, then log out and back in. |
-| **Monitor prints garbage or stays blank** | Wrong baud rate or wrong port | `idf.py monitor` uses `115200` baud automatically; verify you are monitoring the same port you flashed. |
-| **`PCA9685 not detected at I2C address 0x40!`** | I²C or `3.3 V` logic wiring | Re-check `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, `GND → GND`, and `A0–A5` open ([Controller Wiring](../../electronics/controller-wiring/)). |
+### Method B: Discover in the AIR Robotics mobile app
+
+A freshly flashed ESP32-S3 has zero bonded devices, so it automatically starts advertising over Bluetooth LE as **`Fabrica-XXXX`** as soon as it has USB-C power. This lets you verify both the firmware and the ESP32-S3's 2.4 GHz BLE radio before soldering anything:
+
+1. Keep the ESP32-S3 plugged into USB-C (you do not need the serial monitor open).
+2. Open the **[AIR Robotics mobile app](../../app/download/)** on your phone with Bluetooth enabled and scan for robots.
+3. Confirm **`Fabrica-XXXX`** appears in the discovered device list (matching the `XXXX` suffix from your serial log).
+
+<Aside type="tip" title="No need to pair yet">
+Just seeing **`Fabrica-XXXX`** in the scan list is enough to verify your flash. Leaving it unpaired for now keeps automatic pairing active for Stage 6 — or, if you do pair now to test the connection, your phone will stay bonded in NVS and reconnect automatically later.
+</Aside>
+
+### Method C: Quick check with any BLE scanner app
+
+If you haven't installed the AIR Robotics mobile app yet, you can still confirm BLE advertising with any generic BLE scanner (**nRF Connect** on Android/iOS, or **LightBlue**):
+- Scan for nearby peripherals and look for **`Fabrica-XXXX`**.
+- Seeing it advertise confirms the firmware booted, initialized NimBLE on Core 1, and is broadcasting cleanly.
+
+---
+
+When you're done verifying, press **`Ctrl + ]`** to exit the serial monitor (if open), **unplug the USB-C cable**, and proceed to **[4 · Build Electronics](../../electronics/overview/)**.
+
+## 5. Flash troubleshooting
+
+### No serial port appears when I plug in the ESP32-S3?
+
+You likely have a charge-only USB-C cable or a missing USB-to-UART driver. Swap to a known **data-capable** USB-C cable, install the Silicon Labs **CP210x** driver on Windows/macOS for the `UART` port, or try the board's native `USB` port instead.
+
+### `Failed to connect to ESP32-S3` or flash timeout?
+
+The board isn't entering bootloader mode or the wrong port is selected. Hold the **`BOOT`** button on the DevKit, tap **`RST`**, release **`BOOT`**, then re-run:
+
+```bash
+idf.py -p /dev/ttyUSB0 flash
+```
+
+### `Permission denied` on `/dev/ttyUSB0` or `/dev/ttyACM0` (Linux)?
+
+Your user isn't in the `dialout` group yet. Run this once, then log out and back in:
+
+```bash
+sudo usermod -a -G dialout $USER
+```
+
+### Serial monitor prints garbage or stays blank?
+
+Check that you are monitoring the same port you flashed (`idf.py monitor` sets `115200` baud automatically). If the board already finished booting before the monitor opened, tap **`RST`** on the ESP32-S3 to replay the startup log.
+
+### No LED is blinking on the ESP32-S3 after flashing — did it fail?
+
+No — that is expected. Fabrica drives an external Status LED on **`GPIO 15`** (wired in Stage 4), not the DevKit's onboard RGB LED. Confirm the flash succeeded using the serial monitor log or BLE discovery (`Fabrica-XXXX`) in Section 4 above.
+
+### I see `PCA9685 not detected at I2C address 0x40!` in the log — is that a problem?
+
+On a **bare ESP32-S3** (before Stage 4), this error is completely normal because no PCA9685 is wired yet. Once you wire the PCA9685 in **[4 · Build Electronics](../../electronics/servo-wiring/)**, if you still see it, re-check `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, `GND → GND`, and confirm `A0–A5` address pads are open.

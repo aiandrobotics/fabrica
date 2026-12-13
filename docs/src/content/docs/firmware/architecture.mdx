@@ -25,7 +25,7 @@ Each fold step runs the same 2000 ms, three-phase profile:
 2. **Return & brake: 165° → 30° in 600 ms.** One command for 30°, then a 600 ms wait so the panel's momentum dies down before the final approach.
 3. **Landing ramp: 30° → 0° in 500 ms.** The firmware steps the angle down in 25 frames of 20 ms, −1.2° per frame (a constant 60°/s). The ramp is **linear, not eased**: the speed is constant and stops abruptly at 0°. It is gentler than a single jump from 30°, but it is not a true soft landing — the panel can still hit hard, especially the follower panel, if a hinge binds. Easing (ramping the speed down near 0°) is a planned improvement, not current behaviour.
 4. **Sequencing:** steps run one at a time (or in synchronized groups defined by the routine, at most 2 motors per step) so peak current stays within the 5 V supply budget, and every step ends back at 0° home before the next flap starts, preventing colliding panels.
-5. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../bench-test/)): you verify each servo sits flat at 0° and reaches 165° without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = 14.4°).
+5. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../../electronics/bench-test/)): you verify each servo sits flat at 0° and reaches 165° without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = 14.4°).
 
 ## Persistent storage (NVS)
 

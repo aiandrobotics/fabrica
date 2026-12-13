@@ -2,14 +2,35 @@
 title: Folding Sequences & Garment Guide
 description: Standard folding routines for T-shirts, long sleeves, pants, and towels, plus how to record and tune custom sequences.
 sidebar:
-  order: 3
+  order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Video from '@components/Video.astro';
 
 Once your servos are calibrated, you can run built-in routines or build custom sequences for any garment type and grid layout.
 
-<Video src="fabrica-folding-demo.mp4" autoplay caption="Standard 4-step inward folding sequence: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Bottom Flap (Ch 2) → Top Flap (Ch 3)." />
+<div class="fab-video-grid">
+  <Video
+    src="fabrica-folding-demo.mp4"
+    autoplay
+    caption="T-Shirt (5 steps): Left Wing → Right Wing → Top Hem → Center Flap → Front Collar Flap for a compact 220 × 220 mm collar-up retail fold."
+  />
+  <Video
+    src="fabrica-dress-shirt-3x4.mp4"
+    autoplay
+    caption="Dress Shirt (5 steps): Tucked long sleeves fold inward with Left & Right Wings, then tail & collar fold onto the Row 1 Base with collar & buttons face-up."
+  />
+  <Video
+    src="fabrica-pants-3x4.mp4"
+    autoplay
+    caption="Denim Jeans (4 steps): Left Wing folds leg-on-leg → Row 3 ankles → Row 2 knees → Row 0 waistband last for a compact 220 × 220 mm stack."
+  />
+  <Video
+    src="fabrica-towel-3x4.mp4"
+    autoplay
+    caption="Bath Towel (5 steps): Left & Right Wings fold into thirds → Top, Center, and Front flaps fold into a shelf-ready 220 × 220 mm spa stack."
+  />
+</div>
 
 <Aside type="note" title="Factory defaults vs. custom 16-channel routines">
 Out of the box, the factory presets drive **Left (`Ch 0`)**, **Right (`Ch 1`)**, **Bottom (`Ch 2`)**, and **Top (`Ch 3`)**. Any unpopulated channel passes silently, and extra channels such as **`Ch 4–5`** stay flat under the factory defaults until you program them onto Buttons 1–4 in the [**AIR Robotics mobile app**](../../app/download/) (all **16 channels `Ch 0–15`** are supported).
@@ -46,7 +67,7 @@ Each moving step sweeps its flap(s) **0° → 165° → 30° → 0°** (900 ms o
 
 ## Creating & saving custom sequences
 
-You can program each of the **4 physical buttons** independently from the [AIR Robotics mobile app](../../app/download/) — see the illustrated walkthrough in [Pair & Control](../../app/pair-and-control/):
+You can program each of the **4 physical buttons** independently from the [AIR Robotics mobile app](../../app/download/) — see the illustrated walkthrough in [Arrangement & Sequencer](../../app/arrangement-and-sequencer/):
 
 1. Confirm your grid layout and servo channels in the **Arrangement** tab.
 2. Open the **Sequencer** tab and select Button **1, 2, 3, or 4** at the top (use **Edit Button N** or long-press a tile to rename/recolor it).

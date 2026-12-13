@@ -10,10 +10,16 @@ import Img from '@components/Img.astro';
 Build your first Motorized Module (`Ch 0`) completely using the steps below, then repeat identically for every motorized panel in your grid (`6` modules `Ch 0–5` for `3 × 4`; `2` modules `Ch 0–1` for `3 × 2`).
 
 <Aside type="danger" title="Stop — are your servos zeroed at 0°?">
-Verify every servo spline was commanded to **`0°`** in **[Bench Test & Zero Servos](../../firmware/bench-test/)** and powered off at `0°` before starting. **Never turn an MG996R spline by hand** — back-driving metal gears can strip the gearbox and ruins your `0°` reference.
+Verify every servo spline was commanded to **`0°`** in **[Bench Test & Zero Servos](../../electronics/bench-test/)** and powered off at `0°` before starting. **Never turn an MG996R spline by hand** — back-driving metal gears can strip the gearbox and ruins your `0°` reference.
 </Aside>
 
 <Img src="cad/motorized-exploded.png" caption="Motorized module exploded: motorized_frame (P1), motorized_flap (P2), motorized_servo_adapter (P3), MG996R servo, motorized_servo_cover (P4), end_pivot_pin (P10, standalone only), and frame_joiners (P8)." />
+
+## Parts per motorized module
+
+- `1 × motorized_frame` (P1), `1 × motorized_flap` (P2), `1 × motorized_servo_adapter` (P3), `1 × motorized_servo_cover` (P4) *(+ `1 × end_pivot_pin` (P10) if standalone)*
+- `1 ×` bench-zeroed **MG996R servo** (`0°`, labeled `CH 0`–`CH 5`) + its round servo horn & center spline screw
+- `4 × M3 × 16 mm` socket-head screws (`FAB-H01`), `4 × M3` hex nuts (`FAB-H02`), `4 × M2 × 8 mm` pan-head screws (`FAB-H03`)
 
 ## 1. Bolt the servo drive adapter (P3) to the round servo horn
 

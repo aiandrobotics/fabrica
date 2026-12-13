@@ -1,0 +1,38 @@
+---
+title: Calibrate & Fold Overview
+description: Verify 0° resting flat and 165° fold clearance, master daily button gestures and LED patterns, and fold every garment type cleanly.
+sidebar:
+  order: 1
+---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Video from '@components/Video.astro';
+
+Your Fabrica robot is built, flashed, and powered — this final stage walks through **mechanical angle verification**, **everyday operation** (standalone or via the mobile app), and **garment folding recipes**.
+
+<Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Top Hem (Ch 6) → Center Flap (Ch 3) → Front Collar Flap (Ch 2) for a compact 220 × 220 mm collar-up finish." />
+
+## Calibrate & Fold guides
+
+<CardGrid>
+  <LinkCard
+    title="Calibration & First Fold"
+    description="Check 0° flat rest and 165° fold clearance (mechanically or via the app Calibrator), then run your first T-shirt fold."
+    href="../calibration/"
+  />
+  <LinkCard
+    title="Daily Operation & Gestures"
+    description="Run routines from physical buttons or the mobile app, plus the complete button gesture and Status LED reference."
+    href="../daily-operation/"
+  />
+  <LinkCard
+    title="Folding Sequences & Garment Guide"
+    description="Step-by-step garment placement for T-shirts, long sleeves, pants, and towels, plus custom 16-channel routines."
+    href="../folding-sequences/"
+  />
+</CardGrid>
+
+## Workflow
+
+1. **[Calibration & First Fold](../calibration/)** — Confirm every flap lies flat at `0°` and sweeps cleanly to `165°` with no collision, then fold your first short-sleeve T-shirt.
+2. **[Daily Operation & Gestures](../daily-operation/)** — Learn all physical button gestures (`< 50 ms` E-Stop, `3 s` BLE pair, `5 s` bond reset, `10 s` factory reset) and Status LED patterns.
+3. **[Folding Sequences & Garment Guide](../folding-sequences/)** — Dial in garment placement and save custom routines across `Ch 0–15` using the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/).

@@ -2,21 +2,27 @@
 title: Firmware Setup
 description: Install ESP-IDF v6.0.2 and clone the Fabrica repository on Linux, macOS, or Windows.
 sidebar:
-  order: 1
+  order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="tip" title="Pre-flashed ESP32-S3?">
-If your ESP32-S3 came pre-flashed from a kit, skip straight to [Bench Test & Zero Servos](../bench-test/) (or [5 · Assemble](../../assemble/prepare/) if your servos are already zeroed).
+<Aside type="tip" title="ESP32-S3 pre-flashed with Fabrica firmware?">
+If your ESP32-S3 came **pre-flashed with Fabrica firmware** from a kit, skip straight to **[4 · Build Electronics](../../electronics/overview/)** (or [5 · Assemble](../../assemble/prepare/) if your electronics are pre-wired and servos are already zeroed).
 </Aside>
 
-Fabrica runs custom dual-core **C / FreeRTOS** firmware built on **ESP-IDF** (`firmware/main/`) — Core 0 handles real-time servo motion, I²C PWM, and `< 50 ms` Emergency Stop, while Core 1 handles the 4 physical buttons, status LED, BLE GATT server, and telemetry (see [Firmware Architecture](../architecture/) for deep-dive internals).
+Fabrica runs custom dual-core **C / FreeRTOS** firmware built on **ESP-IDF** ([`firmware/main/`](https://github.com/aiandrobotics/fabrica/tree/main/firmware/main)) — Core 0 handles real-time servo motion, I²C PWM, and `< 50 ms` Emergency Stop, while Core 1 handles the 4 physical buttons, status LED, BLE GATT server, and telemetry (see [Firmware Architecture](../architecture/) for deep-dive internals).
 
 You compile and flash this firmware once from your computer over a **data-capable USB-C cable**.
 
 ## 1. Clone the repository
 
-Install **git** first (`git --version` should print a version number; otherwise install it from [git-scm.com](https://git-scm.com/downloads)), then clone Fabrica:
+First confirm **git** is installed *(otherwise install it from [git-scm.com](https://git-scm.com/downloads))*:
+
+```bash
+git --version
+```
+
+Then clone Fabrica:
 
 ```bash
 git clone https://github.com/aiandrobotics/fabrica.git
@@ -48,26 +54,17 @@ Verify the toolchain:
 idf.py --version
 ```
 
-Expect output starting with **`ESP-IDF v6.0.2`**.
+Expect output starting with **`ESP-IDF v6.0.2`**. *(The compiled firmware uses the default GPIO pinout summarized in [Firmware Overview](../overview/#what-the-esp32-s3-interfaces-with) and [Pinout Reference](../../reference/pinout/); to customize pin assignments in C, see [Core Developers → Firmware](../../developers/firmware/).)*
 
-## 3. Confirm your wiring matches the pinout
+## 3. Optional: run the host unit test suite
 
-Confirm the GPIO pin numbers you wired in **[3 · Build Electronics](../../electronics/controller-wiring/)** match the default pinout:
+**This step is completely optional — you can skip straight to [Build & Flash Firmware](../flash/) if you just want to flash your ESP32-S3.**
 
-- **I²C Bus:** `SCL` = GPIO **`1`**, `SDA` = GPIO **`2`**
-- **Buttons (`B1–B4`):** GPIO **`4, 5, 6, 7`**
-- **Status LED:** GPIO **`15`**
-- **PCA9685 defaults:** I²C address **`0x40`**, `100 kHz` bus, **`50 Hz`** servo PWM
-
-If your wiring differs, fix the wire to match the pinout. *(To customize pin assignments in firmware, see [Core Developers → Firmware](../../developers/firmware/).)*
-
-## 4. Optional: run the host unit test suite
-
-You can verify the firmware logic on your computer without plugging in an ESP32 (`gcc` or `clang` required):
+If you are developing firmware changes or want to sanity-check the C logic on your computer without plugging in an ESP32 (`gcc` or `clang` required), run the host unit test suite:
 
 ```bash
 cd firmware
 make test
 ```
 
-All 11 host test suites should pass in under 2 seconds. Next, head to **[Build & Flash Firmware](../flash/)**.
+All host unit tests should pass (100% success) in a couple of seconds. When you're ready, head to **[Build & Flash Firmware](../flash/)**.

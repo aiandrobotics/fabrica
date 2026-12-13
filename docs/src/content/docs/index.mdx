@@ -19,7 +19,28 @@ import Video from '@components/Video.astro';
 
 ## How a fold works
 
-<Video src="fabrica-folding-demo.mp4" autoplay caption="4-step inward folding sequence on a 3 × 4 Fabrica grid: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Bottom Flap (Ch 2) → Top Flap (Ch 3)." />
+<div class="fab-video-grid">
+  <Video
+    src="fabrica-folding-demo.mp4"
+    autoplay
+    caption="T-Shirt (5 steps): Left Wing → Right Wing → Top Hem → Center Flap → Front Collar Flap for a compact 220 × 220 mm collar-up retail fold."
+  />
+  <Video
+    src="fabrica-dress-shirt-3x4.mp4"
+    autoplay
+    caption="Dress Shirt (5 steps): Tucked long sleeves fold inward with Left & Right Wings, then tail & collar fold onto the center Base with collar & buttons face-up."
+  />
+  <Video
+    src="fabrica-pants-3x4.mp4"
+    autoplay
+    caption="Denim Jeans (4 steps): Left Wing folds leg-on-leg → Top ankles → Center knees → Front waistband last for a compact 220 × 220 mm stack."
+  />
+  <Video
+    src="fabrica-towel-3x4.mp4"
+    autoplay
+    caption="Bath Towel (5 steps): Left & Right Wings fold into thirds → Top, Center, and Front flaps fold into a shelf-ready 220 × 220 mm spa stack."
+  />
+</div>
 
 1. **Lay the garment flat:** Place a shirt or garment flat on the board with its body over the stationary center panels and its sleeves or sides resting on the outer flaps.
 2. **Start a routine:** Press one of the **4 physical buttons** on the front enclosure or tap a saved routine in the [**AIR Robotics mobile app**](./app/download/).
@@ -33,25 +54,25 @@ import Video from '@components/Video.astro';
 <div class="fab-grid-3col">
 <CardGrid>
   <LinkCard title="1 · Plan" description="Understand the robot, gather tools, and order parts." href="./plan/what-you-are-building/" />
-  <LinkCard title="2 · 3D Print" description="3D print the parts with verified settings and fit checks." href="./print/parts-and-downloads/" />
-  <LinkCard title="3 · Build Electronics" description="Power board, ESP32-S3 + PCA9685 wiring, buttons and LED." href="./electronics/overview/" />
-  <LinkCard title="4 · Firmware" description="Dual-core FreeRTOS C firmware — flash the ESP32-S3 and bench-zero your servos." href="./firmware/setup/" />
+  <LinkCard title="2 · 3D Print" description="3D print the parts with verified settings and fit checks." href="./print/overview/" />
+  <LinkCard title="3 · Firmware" description="Flash the dual-core FreeRTOS C firmware onto your bare ESP32-S3 over USB-C first." href="./firmware/overview/" />
+  <LinkCard title="4 · Build Electronics" description="Power board, ESP32-S3, buttons/LED, PCA9685, live bench tests, and 0° servo zeroing." href="./electronics/overview/" />
   <LinkCard title="5 · Assemble" description="Build wings, lock your custom grid, dock the interface case." href="./assemble/prepare/" />
   <LinkCard title="6 · AIR Robotics Mobile App" description="Install the AIR Robotics mobile app, pair your Fabrica over BLE, and program routines." href="./app/download/" />
-  <LinkCard title="7 · Calibrate & Fold" description="Verify 0°/165° angles and run your first garment fold." href="./use/calibration/" />
+  <LinkCard title="7 · Calibrate & Fold" description="Verify 0°/165° angles and run your first garment fold." href="./use/overview/" />
 </CardGrid>
 </div>
 
 ## Choose your path
 
-**You don't need every step** — if you bought pre-3D-printed parts, a pre-flashed electronics kit, or a complete kit (see [Store, Kits & Support](./reference/store-and-support/)), follow only the steps for your path:
+**You don't need every step** — if you bought pre-3D-printed parts, an electronics kit pre-flashed with Fabrica firmware, or a complete kit (see [Store, Kits & Support](./reference/store-and-support/)), follow only the steps for your path:
 
 | Build path | What you have | Steps to follow |
 |---|---|---|
 | **Complete DIY** | Sourcing & 3D printing everything yourself | <StepFlow steps={[1,2,3,4,5,6,7]} /> |
 | **3D Parts Kit** | Pre-3D-printed parts; sourcing electronics yourself | <StepFlow steps={[1,3,4,5,6,7]} /> |
-| **Electronics Kit** | Pre-wired/flashed electronics; 3D printing parts yourself | <StepFlow steps={[1,2,5,6,7]} /> |
-| **Complete Kit (Builder)** | All parts 3D printed, electronics wired & flashed | <StepFlow steps={[1,5,6,7]} /> |
+| **Electronics Kit** | Pre-wired electronics, pre-flashed with Fabrica firmware; 3D printing parts yourself | <StepFlow steps={[1,2,5,6,7]} /> |
+| **Complete Kit (Builder)** | All parts 3D printed, electronics pre-wired & pre-flashed with Fabrica firmware | <StepFlow steps={[1,5,6,7]} /> |
 
 ## At a glance
 

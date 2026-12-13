@@ -1,18 +1,58 @@
 ---
-title: Download AIR Robotics Mobile App
-description: Download links for the AIR Robotics mobile app on Android (Google Play) and iOS (App Store).
+title: App Overview & Download
+description: Overview of the AIR Robotics mobile app screens, Android/iOS download links, and BLE pairing & programming workflow.
 sidebar:
   order: 1
 ---
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ModuleGrid from '@components/ModuleGrid.astro';
 
-Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, configure your grid in **Arrangement**, program custom routines onto Buttons 1–4 with the **Sequencer**, live-jog servos in the **Debug Panel → Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
+Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, match your physical grid in **Arrangement**, program custom routines onto Buttons 1–4 with the **Sequencer**, live-jog all 16 servos in **Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
+
+<Aside type="tip" title="No phone required for daily folding">
+Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — see **[Daily Operation & Gestures](../../use/daily-operation/)**. You only need the app when you want wireless control, custom routines on `Ch 0–15`, or live servo jogging.
+</Aside>
+
+## The 4 App Screens
+
+<ModuleGrid
+  items={[
+    {
+      title: 'Control',
+      description: 'Live BLE status, Identify & Home All actions, 4 customizable Preset Buttons, and instant Emergency Stop.',
+      href: '../pair-and-control/#control-tab',
+      src: 'app/app-control.png',
+      alt: 'AIR Robotics mobile app Control tab',
+    },
+    {
+      title: 'Arrangement',
+      description: 'Set Cols/Rows and assign each panel as Motorized (Channel 1–16), Follower, or Base to match your grid.',
+      href: '../arrangement-and-sequencer/#arrangement-tab',
+      src: 'app/app-arrangement.png',
+      alt: 'AIR Robotics mobile app Arrangement tab',
+    },
+    {
+      title: 'Sequencer',
+      description: 'Build up to 16-step folding routines (max 2 motors/step), Preview on Robot, and save to Buttons 1–4 in flash.',
+      href: '../arrangement-and-sequencer/#sequencer-tab',
+      src: 'app/app-sequencer.png',
+      alt: 'AIR Robotics mobile app Sequencer tab',
+    },
+    {
+      title: 'Calibrator & Diagnostics',
+      description: 'Live 0°–180° manual jog sliders for all 16 channels plus 10 Hz telemetry, heap, RSSI, and fault flags.',
+      href: '../debug-and-calibrator/',
+      src: 'app/app-calibrator.png',
+      alt: 'AIR Robotics mobile app Debug Panel Calibrator tab',
+    },
+  ]}
+/>
+
+## Download for Android & iOS
 
 <Aside type="note" title="Store listings coming soon (placeholder links below)">
 The **Google Play** and **Apple App Store** links below are **placeholder links** while store review is finalized. Want to build and run the app from source locally? See **[Core Developers → AIR Robotics Mobile App](../../developers/mobile-app/)**.
 </Aside>
-
-## Download for Android & iOS
 
 <CardGrid>
   <LinkCard
@@ -27,8 +67,9 @@ The **Google Play** and **Apple App Store** links below are **placeholder links*
   />
 </CardGrid>
 
-<Aside type="tip" title="No phone required for daily folding">
-Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — see **[Daily Operation & Gestures](../../use/daily-operation/)**.
-</Aside>
+## Workflow
 
-Once installed, head to **[Pair & Control](../pair-and-control/)** to bond your phone to `Fabrica-XXXX` and set up your grid.
+1. **[Pair & Control](../pair-and-control/)** — Bond your phone to `Fabrica-XXXX` over BLE and run presets or Emergency Stop from the **Control** tab.
+2. **[Arrangement & Sequencer](../arrangement-and-sequencer/)** — Configure your exact grid layout (`3 × 4`, `3 × 2`, or custom), build custom folding routines across `Ch 0–15`, preview live, and save to Buttons 1–4.
+3. **[Calibrator & Diagnostics](../debug-and-calibrator/)** — Live-jog any channel (`0°–180°`) and inspect `10 Hz` robot telemetry.
+4. **Move to [7 · Calibrate & Fold](../../use/overview/)** to verify angles and fold your first garment.

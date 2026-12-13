@@ -1,17 +1,17 @@
 ---
 title: Pair & Control
-description: Pair your phone over BLE, configure your grid in Arrangement, run presets in Control, program routines in Sequencer, and calibrate servos in the Debug Panel.
+description: Bond your phone to Fabrica-XXXX over Bluetooth LE and run folding presets, Identify, Home All, and Emergency Stop from the Control tab.
 sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-## 1. Pair your phone
+## Pair your phone over BLE
 
 1. **First-time pairing (`0` bonded phones):** Out of the box (or after a full factory reset), Fabrica automatically enters BLE pairing mode and **stays open indefinitely until the first phone bonds** — the Status LED shows a **fast double-blink**.
 2. **Adding another phone later:** Hold **any physical button (`B1–B4`) for `3 seconds`** to open a **120-second pairing window**.
-3. Open the [**AIR Robotics mobile app**](../download/) → tap **Add New Robot** → select **`Fabrica-XXXX`** → accept the OS Bluetooth pairing/bonding prompt.
+3. Open the **AIR Robotics mobile app** → tap **Add New Robot** → select **`Fabrica-XXXX`** → accept the OS Bluetooth pairing/bonding prompt.
 4. The Status LED glows **Solid ON for `1.0 s`** to confirm the bond. Future connections reconnect automatically!
 
 ### What is `Fabrica-XXXX`?
@@ -20,69 +20,20 @@ import Img from '@components/Img.astro';
 
 ### Pairing troubleshooting
 
-- **`Fabrica-XXXX` never appears:** Confirm Bluetooth & Nearby Devices/Location permissions are on, stand within `1–2 m`, and verify the Status LED is doing a **fast double-blink**. If it shows the slow idle heartbeat instead, hold any button for **`3 seconds`** to open a 120-second pairing window.
-- **Already bonded to another phone:** Fabrica holds up to **4 bonds** (1 active connection at a time). Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds, then re-pair.
-- **Bonding fails or drops immediately:** Open your phone's Bluetooth settings, **Forget** any stale `Fabrica-XXXX` entry, and pair fresh inside a 120-second window.
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| **`Fabrica-XXXX` never appears** | Permissions off or robot not in pairing mode | Enable Bluetooth & Nearby Devices/Location permissions, stand within `1–2 m`, and verify the Status LED shows a **fast double-blink** (hold any button `3 s` if it shows the slow idle heartbeat). |
+| **Already bonded to another phone** | Max 1 active connection (up to 4 stored bonds) | Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
+| **Bonding fails or drops immediately** | Stale OS Bluetooth cache | Open your phone's Bluetooth settings, **Forget** `Fabrica-XXXX`, and pair fresh inside a 120-second window. |
 
----
+## Control tab
 
-## 2. Control tab (run presets & emergency stop)
-
-The **Control** tab is your everyday remote control for Fabrica:
+The **Control** tab is your everyday wireless remote for Fabrica:
 
 <Img src="app/app-control.png" caption="Control tab: live BLE status, Identify & Home All quick actions, 4 customizable Preset Buttons, and Emergency Stop." />
 
-- **Status banner:** Shows connection state (`IDLE` / `RUNNING`), LED state, signal strength, **IDENTIFY** (blinks the robot's LED so you know which unit is connected), and **HOME ALL** (returns all flaps flat to `0°`).
-- **Preset Buttons (`1–4`):** Tap any card to run that physical button's stored folding routine with live step progress (`Step X/Y (Z%)`). Custom names and button colors you set in the **Sequencer** appear here automatically.
+- **Status banner:** Shows live connection state (`IDLE` / `RUNNING`), LED state, BLE signal strength, **IDENTIFY** (blinks the robot's LED for `3 s` so you know which unit is connected), and **HOME ALL** (returns all flaps flat to `0°`).
+- **Preset Buttons (`1–4`):** Tap any card to run that physical button's stored folding routine with live step progress (`Step X/Y (Z%)`). Custom names and button colors set in the **Sequencer** appear here automatically.
 - **EMERGENCY STOP:** Aborts motion in `< 50 ms` and homes all flaps to `0°`.
 
----
-
-## 3. Arrangement tab (match your physical grid)
-
-Before programming custom sequences, set up the **Arrangement** tab so the app's virtual grid matches the exact modules and servo channels you built and wired:
-
-<Img src="app/app-arrangement.png" caption="Arrangement tab: configure Cols/Rows, set each panel as Motorized (with its PCA9685 channel), Follower, or Base." />
-
-1. Open the **Arrangement** tab at the bottom right.
-2. Set **Cols** and **Rows** (`3 × 4` for the standard build, `3 × 2` for compact, or any custom layout up to `6 × 6`).
-3. Tap **+ ADD PANEL** if you need extra panels, or tap any panel tile on the grid to edit its **type** and **servo channel**:
-   - **Motorized (`Channel 1–16`):** Active folding panel connected to a `PCA9685` channel (`Channel 1` = firmware `Ch 0`, `Channel 2` = `Ch 1`, …, `Channel 16` = `Ch 15`).
-   - **Follower:** Passive panel mechanically coupled to an adjacent Motorized panel.
-   - **Base:** Stationary center spine panel.
-4. Once your Arrangement matches your hardware, switch to the **Sequencer** tab — the compact flap map there updates automatically.
-
----
-
-## 4. Sequencer tab (program Buttons 1–4)
-
-<Aside type="caution" title="Set routines for your grid size — default routines may not match">
-The built-in factory default presets only target **`Ch 0–3`** (`Channel 1–4`), so extra channels (like `Ch 4–5` on a `3 × 4` build) stay flat until you program them in the **Sequencer**.
-</Aside>
-
-Use the **Sequencer** tab to build custom folding routines and save them directly to NVS flash on Buttons 1–4 (so they work offline without your phone):
-
-<Img src="app/app-sequencer.png" caption="Sequencer tab: 1×4 button selector with Edit Button N pill, interactive compact flap map, step list, Preview on Robot, and 1-tap Save to Button N." />
-
-1. **Select a button (`1–4`):** Tap one of the 4 button tiles at the top to load its current routine.
-   - **Rename or recolor a button:** Tap **Edit Button N** in the top-right header (or **long-press** any of the 4 button tiles) to set a custom subtitle (e.g. *Quick Shirts*) and button color. Changes sync to the **Control** tab.
-   - **Starter templates:** Tap the `⋮` menu next to **Edit Button N** to load a starter template (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) onto the selected button.
-2. **Edit or add steps (up to `16` steps):**
-   - Tap any step in the list to select it, then **tap `1` or `2` Motorized panels** on the compact flap map above to assign which servo(s) move in that step (2 panels = simultaneous dual motion).
-   - Tap **+ ADD STEP (n/16)** to append another step, or tap `×` on a step to remove it.
-   - Step timing is fixed in firmware (`0° → 165°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
-3. **Preview safely:** Tap **PREVIEW ON ROBOT** to run your sequence live on the hardware *without* overwriting the button's saved routine yet.
-4. **Save to robot flash:** Tap **SAVE TO BUTTON N** to write the sequence to NVS flash (Status LED glows **Solid ON for `2.0 s`** to confirm). You can now trigger it anytime from that physical button with no phone needed.
-
-*(To wipe custom routines and restore factory defaults, open `⋮ → Erase Saved Presets` or hold **`B1 + B3 + B4` for `10 seconds`** on the robot.)*
-
----
-
-## 5. Debug Panel (Calibrator & Diagnostics)
-
-Tap the top-right **`⋮`** menu → **Debug Panel** whenever you want to test individual servos or inspect live telemetry:
-
-<Img src="app/app-calibrator.png" caption="Debug Panel → Calibrator: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16) and Home All." />
-
-- **Calibrator tab:** Shows all **16 channels (`Channel 1`–`Channel 16`)** in order regardless of Arrangement, with commanded vs. actual angle readouts and **HOME ALL** at the top. Drag any slider to verify `0°` flat rest and `165°` full fold clearance.
-- **Diagnostics tab:** Shows live `10 Hz` telemetry (channel angles, packet rate, free heap, BLE RSSI, and fault flags) plus active device profile info.
+Next, match your physical grid and program custom routines in **[Arrangement & Sequencer](../arrangement-and-sequencer/)**.

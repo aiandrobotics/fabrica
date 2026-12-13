@@ -1,0 +1,57 @@
+---
+title: Firmware Overview
+description: Flash the dual-core FreeRTOS C firmware onto your bare ESP32-S3 over USB-C first so you can live-test LEDs, buttons, and servos as you build the electronics.
+sidebar:
+  order: 1
+---
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside type="tip" title="ESP32-S3 pre-flashed with Fabrica firmware?">
+If your ESP32-S3 came **pre-flashed with Fabrica firmware** from a kit, skip **3 · Firmware** and go straight to **[4 · Build Electronics](../../electronics/overview/)** *(or [5 · Assemble](../../assemble/prepare/) if your electronics are pre-wired and servos are already zeroed)*.
+</Aside>
+
+Fabrica is powered by an **ESP32-S3-DevKitC-1** development board running custom dual-core **C / FreeRTOS** firmware built on **ESP-IDF v6.0.2** ([`firmware/main/`](https://github.com/aiandrobotics/fabrica/tree/main/firmware/main)). **Core 0** executes deterministic servo motion, PCA9685 I²C PWM (`50 Hz`), and `< 50 ms` Emergency Stop; **Core 1** handles the 4 physical buttons, status LED sequencer, NimBLE Bluetooth LE GATT server, and `10 Hz` telemetry.
+
+**Why flash BEFORE building electronics?**
+1. **Zero double-power risk:** Flashing your **bare `ESP32-S3-DevKitC-1`** straight out of the bag over USB-C means no external 5 V supply is attached yet.
+2. **Instant DOA check:** Confirm your ESP32-S3 boots, loads the 4 NVS presets, and advertises BLE (`Fabrica-XXXX`) before soldering anything.
+3. **Test as you build:** Once flashed, you can live-test your Status LED, buttons, PCA9685, and servos as you complete each module in **[4 · Build Electronics](../../electronics/overview/)**.
+
+## What the ESP32-S3 interfaces with
+
+Because you flash the bare ESP32-S3 *before* wiring anything in Stage 4, here is what the firmware is built to control and which pins it expects on the ESP32-S3:
+
+| Hardware interface | What it does | ESP32-S3 pins / bus |
+|---|---|---|
+| **PCA9685 servo driver → MG996R servos** | Sends `50 Hz` PWM signals to up to `16` folding-flap servos (`Ch 0–15`) over I²C (`0x40`, `100 kHz`) | `GPIO 1` (`SCL`), `GPIO 2` (`SDA`) |
+| **4 Physical Buttons (`B1–B4`)** | Trigger saved folding presets `1–4`, `< 50 ms` Emergency Stop during motion, and `3 s` hold for BLE pairing *(internal pull-ups, active low)* | `GPIO 4, 5, 6, 7` |
+| **External Status LED** | Front-panel indicator for idle heartbeat, folding, BLE pairing, and E-Stop patterns *(active high; not the DevKit's onboard RGB LED)* | `GPIO 15` |
+| **Bluetooth LE (`Fabrica-XXXX`)** | Connects to the [AIR Robotics mobile app](../../app/download/) for calibration, live control, and custom 16-channel routines | Built-in `2.4 GHz` radio *(no GPIO pins)* |
+
+You don't need any of these connected during **3 · Firmware** — you will wire and test each one step by step in **[4 · Build Electronics](../../electronics/overview/)**.
+
+## Firmware guides
+
+<CardGrid>
+  <LinkCard
+    title="Firmware Setup"
+    description="Clone the repository, install ESP-IDF v6.0.2, and optionally run the host unit test suite."
+    href="../setup/"
+  />
+  <LinkCard
+    title="Build & Flash"
+    description="Compile and flash your bare ESP32-S3-DevKitC-1 over USB-C and verify via serial monitor logs or BLE discovery."
+    href="../flash/"
+  />
+  <LinkCard
+    title="Firmware Architecture"
+    description="Deep dive into the dual-core FreeRTOS layout, 3-phase motion profile, NVS CRC32 storage, and customization."
+    href="../architecture/"
+  />
+</CardGrid>
+
+## Workflow
+
+1. **[Firmware Setup](../setup/)** — Install `ESP-IDF v6.0.2`, clone `fabrica`, and verify `idf.py --version`.
+2. **[Build & Flash](../flash/)** — Plug your bare `ESP32-S3-DevKitC-1` into USB-C (`UART` port recommended), flash, and verify via `idf.py monitor` boot logs or BLE discovery (`Fabrica-XXXX`) in the mobile app.
+3. **Move to [4 · Build Electronics](../../electronics/overview/)** — Build the perfboard, live-test your LED & buttons, wire the PCA9685, and bench-zero every servo to `0°`.
