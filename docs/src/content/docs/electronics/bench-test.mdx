@@ -49,15 +49,20 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 2. **Do not twist any spline by hand.** Remove the tape flags and label each servo's cable: **`CH 0 — ZEROED`**, **`CH 1 — ZEROED`**, **`CH 2 — ZEROED`**, **`CH 3 — ZEROED`**, etc.
 3. Unplug the servos from the PCA9685 temporarily so you can bolt them cleanly into your frames in **[5 · Assemble](../../assemble/prepare/)**.
 
-<Aside type="note" title="When do I calibrate 0° and 165° with the AIR Robotics mobile app?">
-Fine mechanical verification with the [AIR Robotics mobile app](../../app/debug-and-calibrator/)'s **Calibrator** tab happens *after* the flaps are mounted on the assembled grid — see **[7 · Calibrate & Fold](../../use/calibration/)**.
+<Aside type="note" title="Optional: jog individual channels (Ch 4–15) with the AIR Robotics mobile app">
+On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`, while factory `B1` sweeps `Ch 0–3`. If you want to test any extra channel (`Ch 4–15`) individually on the bench before assembly, you can optionally pair the [**AIR Robotics mobile app**](../../app/download/) and jog each channel in **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**. Fine angle calibration (`0°` flat / `165°` fold) happens *after* the flaps are mounted in **[7 · Calibrate & Fold](../../use/calibration/)**.
 </Aside>
 
 ## Bench test troubleshooting
 
-| Symptom | Likely Cause | Fix |
-|---|---|---|
-| **LED turns Solid ON when tapping `B1`, but NO servos move** | Missing `5 V` on PCA9685 `V+`, `OE` not bridged to `GND`, `SCL`/`SDA` swapped (`GPIO 1`/`2`), missing `3.3 V` on `VCC`, or `A0–A5` bridged | Measure `4.90–5.20 V` directly across the PCA9685 green `V+ / GND` screw terminals and `3.3 V` on `VCC`. To verify I²C detection (`0x40`), **unplug external 5 V**, plug in **USB-C alone**, and check `idf.py monitor` for `PCA9685 driver ready` (not `ESP_ERR_TIMEOUT`). |
-| **Servos twitch once and the ESP32-S3 immediately reboots** | `D2` (`1N5819`) bypassed, `C3` (`2200 µF`) missing/reversed, or power supply under-spec (`< 3 A`) | Verify Branch B drops `~0.25 V` across `D2` (`4.50–4.85 V`), confirm `C3` polarity (`−` on Star GND), and use a regulated **`5 V, 3 A`** supply. |
-| **One servo buzzes, gets warm, or fails to move** | 3-pin plug inserted backwards or into the wrong channel (`Ch 4–15` stay flat under factory `B1`) | **Unplug 5 V immediately.** Verify **Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**, and test on `Ch 0`. |
-| **E-Stop does not trigger mid-sweep** | Button `GND` return loose or button wired to NC terminal | Re-check [Pre-Power Verification](../verification/) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed). |
+**LED turns Solid ON when tapping `B1`, but NO servos move?**  
+Check for missing `5 V` on PCA9685 `V+`, missing `3.3 V` on `VCC`, swapped `SCL`/`SDA` (`GPIO 1`/`2`), or bridged `A0–A5` address pads. Measure `4.90–5.20 V` directly across the PCA9685 green `V+ / GND` screw terminals and `3.3 V` on `VCC`. To verify I²C detection (`0x40`), **unplug external 5 V**, plug in **USB-C alone**, and check `idf.py monitor` for `PCA9685 driver ready` (not `ESP_ERR_TIMEOUT`).
+
+**Servos twitch once and the ESP32-S3 immediately reboots?**  
+`D2` (`1N5819`) may be bypassed, `C3` (`2200 µF`) missing/reversed, or the power supply under-spec (`< 3 A`). Verify Branch B drops `~0.25 V` across `D2` (`4.50–4.85 V`), confirm `C3` polarity (`−` on Star GND), and use a regulated **`5 V, 3 A`** supply.
+
+**One servo buzzes, gets warm, or fails to move?**  
+**Unplug 5 V immediately.** The 3-pin plug is likely inserted backwards or into a channel that stays idle under factory `B1` (`Ch 4–15`). Verify **Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**, and test on `Ch 0`.
+
+**E-Stop does not trigger mid-sweep?**  
+Check for a loose button `GND` return or a button wired to a normally-closed (NC) terminal — re-check [Pre-Power Verification](../verification/) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed).

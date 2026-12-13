@@ -1,6 +1,6 @@
 ---
 title: Parts & Perfboard Layout
-description: Every electronics component mapped by module, bench tools, and the unified 90 × 70 mm perfboard Front/Back diagrams with exact (Col, Row) hole coordinates.
+description: Every electronics component mapped by module, bench tools, and our example 90 × 70 mm perfboard Front/Back reference layouts.
 sidebar:
   order: 2
 ---
@@ -8,33 +8,41 @@ import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-All of Fabrica's board-level electronics share **one `90 × 70 mm` perfboard** (`30 × 24` holes, `2.54 mm` pitch). Lay out every part below on your bench before heating your soldering iron — full supplier links and pricing live in the [Bill of Materials](../../plan/bill-of-materials/#a--electronics).
+All of Fabrica's board-level electronics fit on **one `90 × 70 mm` perfboard** (`2.54 mm` pitch). Lay out every part below on your bench before heating your soldering iron — full supplier links and pricing live in the [Bill of Materials](../../plan/bill-of-materials/#a--electronics).
 
 ## Electronics parts by module
 
-| Part # | Component | Must match | Qty (`3 × 4`) | Used in |
-|---|---|---|---|---|
-| `FAB-E11` | **Perfboard** | **`90 × 70 mm`**, `30 × 24` holes (`2.54 mm` pitch, `84 × 64 mm` M2 corner holes) | 1 | [Power](../power-board/) · [ESP32-S3](../controller-wiring/) · [PCA9685](../servo-wiring/) |
-| `FAB-E24` | **`2.54 mm` female pin headers** | `2 × 22-pin` (ESP32-S3) + `1 × 6-pin` (PCA9685) | 1 pack | [Power](../power-board/) · [ESP32-S3](../controller-wiring/) · [PCA9685](../servo-wiring/) |
-| `FAB-E04` | **5 V DC regulated power supply** | **`5 V, 3 A`** regulated DC, UL/CE-listed | 1 | [Power](../power-board/) |
-| `FAB-E22` | **XT30 or JST-VH connector pair** | Male + female pair (`30 A` / `10 A` rated — **no barrel jack or JST-XH**) | 1 pair | [Power](../power-board/) |
-| `FAB-E18` | **PTC resettable fuse `MF-R500`** | `5 A` hold / `10 A` trip, radial, non-polarized (`F1`) | 1 | [Power](../power-board/) |
-| `FAB-E19` | **P-channel MOSFET `IRF4905`** | TO-220, reverse-polarity protection (`Q1`) | 1 | [Power](../power-board/) |
-| `FAB-E20` | **TVS diode `P6KE6.8A`** | `6.8 V` unidirectional transient clamp (`D1`) | 1 | [Power](../power-board/) |
-| `FAB-E08` | **Schottky diode `1N5819`** | `1 A, 40 V`, DO-41, logic rail isolator (`D2`) | 1 | [Power](../power-board/) |
-| `FAB-E09` | **Electrolytic cap `2200 µF`** | `≥ 10 V` (`16 V` ideal), low-ESR radial (`C1` servo + `C3` logic) | 2 | [Power](../power-board/) |
-| `FAB-E21` | **Electrolytic cap `470 µF`** | `≥ 10 V` (`16 V` ideal), radial (`C2` at PCA9685 `V+ / GND`) | 1 | [Power](../power-board/) |
-| `FAB-E10` | **Ceramic cap `100 nF`** | `50 V`, `2.54 mm` pitch (`C4` high-frequency decoupling) | 1 | [Power](../power-board/) |
-| `FAB-E01` | **ESP32-S3-DevKitC-1-N16R8** | Espressif **`N16R8`** variant (`16 MB` flash, `8 MB` PSRAM, dual USB-C) | 1 | [ESP32-S3, Buttons & LED](../controller-wiring/) |
-| `FAB-E05` | **16 mm momentary push button** | `Ø16 mm` panel hole, **2-pin non-illuminated**, normally-open (NO) | 4 | [ESP32-S3, Buttons & LED](../controller-wiring/) |
-| `FAB-E06` | **5 mm LED** | Standard T-1 3/4 (`Ø5.0 mm` dome, `Ø5.9 mm` flange), any colour | 1 | [ESP32-S3, Buttons & LED](../controller-wiring/) |
-| `FAB-E07` | **`220 Ω` resistor** | `1/4 W` axial through-hole (wired in series with LED in lid) | 1 | [ESP32-S3, Buttons & LED](../controller-wiring/) |
-| `FAB-E23` | **6-pin JST-XH header + pigtail** | `1 × 6-pin` vertical PCB header + `1 ×` pre-crimped female pigtail (`~200 mm`) | 1 set | [Power](../power-board/) · [ESP32-S3, Buttons & LED](../controller-wiring/) |
-| `FAB-E02` | **PCA9685 16-ch PWM driver** | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+ / GND` screw terminal | 1 | [PCA9685 & Servo Motors](../servo-wiring/) |
-| `FAB-E03` | **MG996R metal-gear servo** | **`180°`** (not `360°` continuous), metal gear, with round horn + spline screw | **7** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
-| `FAB-E13` | **3-pin servo extension cables** | `22 AWG` F–M, row-matched (`3 × 1000 mm`, `3 × 600 mm`, `1 × 300 mm` for `3 × 4`) | **7** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
-| `FAB-E15` | **Silicone hook-up wire** | **`18 AWG`** red + black (power/GND buses) + **`24 AWG`** assorted (signals) | `1 m / 3 m` | All modules |
-| `FAB-E16` | **Heat-shrink tubing** | Assorted `2–6 mm` *(plus Kapton/electrical tape & `3–5 mm` spacers for PCA9685)* | 1 kit | All modules |
+<div class="fab-plain-table fab-qty-table">
+
+| Component | Qty |
+|---|---|
+| **Shared Board & Wiring** | |
+| **Perfboard `90 × 70 mm`** (`FAB-E11`) — `2.54 mm` pitch, `84 × 64 mm` M2 corner holes | 1 |
+| **`2.54 mm` female pin headers** (`FAB-E24`) — `2 × 22-pin` (ESP32-S3) + `1 × 6-pin` (PCA9685) | 1 pack |
+| **Silicone hook-up wire** (`FAB-E15`) — `18 AWG` red/black (power) + `24 AWG` assorted (signals) | `1 m / 3 m` |
+| **Heat-shrink tubing** (`FAB-E16`) — `2–6 mm` *(plus Kapton/electrical tape & `3–5 mm` spacers)* | 1 kit |
+| **Module 1 — [Power Distribution](../power-board/)** | |
+| **5 V DC regulated power supply** (`FAB-E04`) — `5 V, 3 A`, UL/CE-listed | 1 |
+| **XT30 or JST-VH connector pair** (`FAB-E22`) — male + female *(optional if direct-soldered; no barrel jack or JST-XH)* | 1 pair |
+| **PTC resettable fuse `MF-R500`** (`FAB-E18`) — `5 A` hold / `10 A` trip (`F1`) | 1 |
+| **P-channel MOSFET `IRF4905`** (`FAB-E19`) — TO-220 reverse-polarity protection (`Q1`) | 1 |
+| **TVS diode `P6KE6.8A`** (`FAB-E20`) — `6.8 V` unidirectional clamp (`D1`) | 1 |
+| **Schottky diode `1N5819`** (`FAB-E08`) — `1 A, 40 V` logic rail isolator (`D2`) | 1 |
+| **Electrolytic cap `2200 µF ≥ 10 V`** (`FAB-E09`) — low-ESR radial (`C1` servo + `C3` logic) | 2 |
+| **Electrolytic cap `470 µF ≥ 10 V`** (`FAB-E21`) — radial (`C2` at PCA9685 `V+ / GND`) | 1 |
+| **Ceramic cap `100 nF`** (`FAB-E10`) — `50 V` decoupling (`C4`) | 1 |
+| **Module 2 — [ESP32-S3, Buttons & LED](../controller-wiring/)** | |
+| **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) — `16 MB` flash, `8 MB` PSRAM, dual USB-C | 1 |
+| **16 mm momentary push button** (`FAB-E05`) — 2-pin non-illuminated, normally-open (NO) | 4 |
+| **5 mm LED** (`FAB-E06`) — standard T-1 3/4 (`Ø5.0 mm` dome), any colour | 1 |
+| **`220 Ω` resistor** (`FAB-E07`) — `1/4 W` axial (in series between `GPIO 15` and Status LED) | 1 |
+| **6-pin JST-XH header + pigtail** (`FAB-E23`) — vertical PCB header + `~200 mm` female pigtail *(optional if direct-soldered)* | 1 set |
+| **Module 3 — [PCA9685 & Servo Motors](../servo-wiring/)** | |
+| **PCA9685 16-ch PWM driver** (`FAB-E02`) — I²C (`0x40`), 6-pin logic header + `V+ / GND` terminal | 1 |
+| **MG996R metal-gear servo** (`FAB-E03`) — `180°` *(not `360°`)*, with round horn + spline screw | **7** *(by grid)* |
+| **3-pin servo extension cables** (`FAB-E13`) — `22 AWG` F–M (`3 × 1000 mm`, `3 × 600 mm`, `1 × 300 mm`) | **7** *(by grid)* |
+
+</div>
 
 ### Bench tools needed
 
@@ -42,48 +50,17 @@ All of Fabrica's board-level electronics share **one `90 × 70 mm` perfboard** (
 - **Multimeter** with **Continuity / Ω**, **DC Volts (`V⎓`)**, and **Diode (`→|`)** modes *(mandatory!)*
 - Wire strippers, flush cutters, heat source for heat-shrink, masking tape, permanent marker, and safety glasses *(see [Tools Required](../../plan/tools/))*
 
-<Aside type="tip" title="Quick multimeter primer (first-time builders)">
-- **Continuity (`🔊` / beep):** Always test with **power OFF**. Beeps when two points are connected (`< ~30 Ω`). `OL` (*Open Loop*) means no connection — that is what you want between `+5V` and `GND`. *(Large capacitors `C1`/`C3` may cause a brief ~0.2 s chirp before climbing to `kΩ / OL` — that is normal.)*
-- **DC Volts (`V⎓`, `20 V` range):** Black probe on `GND`, red probe on the rail you are measuring. A `+` reading confirms correct polarity; a `−` sign means your probes (or power wires) are swapped.
-- **Diode mode (`→|`):** Tests LEDs and diodes with power OFF. Red probe on Anode (`+`), black probe on Cathode (`−`) shows forward voltage (`~1.6–2.8 V` for an LED, `~0.2–0.4 V` for a Schottky diode) and `OL` when reversed.
-</Aside>
+## Example `90 × 70 mm` perfboard layout
 
-## Unified `90 × 70 mm` perfboard maps
-
-Orient your perfboard in **landscape (`30` holes wide × `24` holes tall)** so **Column 1 is on the left**, **Row 1 is at the top (rear of enclosure)**, and **Row 24 is at the bottom (front of enclosure)**.
-
-<Aside type="tip" title="First time using double-sided perfboard?">
-- **Every hole is isolated:** Unlike a solderless breadboard, perfboard pads are **not** internally connected — you create every connection on the back (solder) side with wires or short solder bridges.
-- **Map your board's silkscreen:** Many `90 × 70 mm` boards print **`A–X`** along the short edge (`A = Row 1` … `X = Row 24`) and **`01–30`** along the long edge. Before soldering, mark **`C1`, `C10`, `C20`, `C30`** and **`R1`, `R12`, `R24`** along the board edges with a fine permanent marker (or masking-tape tabs) so you never miscount a hole.
-</Aside>
+Perfboard hole counts and silkscreen numbering vary between vendors, and you may even use a slightly different board size or layout. The diagrams below show **our reference `90 × 70 mm` layout** as a visual guide — you can follow the same component zones or arrange parts to fit your own board as long as every electrical connection matches the schematics and the finished board fits inside **Interface Case (P11)**.
 
 <Aside type="note" title="Enclosure clearance rules — Interface Case (P11)">
 Inside **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, the `90 × 70 mm` perfboard rests on **4 stepped M2 standoffs** (`84 × 64 mm` corner hole pitch) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner M2 holes completely clear**, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush.
 </Aside>
 
-<Img src="circuits/perfboard_90x70_front.png" caption="Front (Component Side) 90 × 70 mm perfboard layout (30 × 24 grid): 6-pin JST-XH lid header on the left edge (Col 2), power protection along bottom-left, ESP32-S3-DevKitC-1 in center-left (Cols 7 & 17, dual USB-C facing front/bottom), and PCA9685 on the right (Cols 22–30)." />
+<Img src="circuits/perfboard_90x70_front.png" caption="Example Front (Component Side) 90 × 70 mm perfboard layout: 6-pin JST-XH lid header on the left edge, power protection along the bottom-left, ESP32-S3-DevKitC-1 in the center-left (dual USB-C facing front/bottom), and PCA9685 on the right." />
 
-<Img src="circuits/perfboard_90x70_back.png" caption="Back (Solder Side, mirrored horizontally — Cols 30 → 1, top stays top): flip the board left-to-right like a book page and solder directly as shown with zero wire crossings, 18 AWG Star GND bus along Row 22, and 18 AWG +5.0 V Servo bus along Row 24." />
-
-## Exact hole-coordinate map (`Col, Row`)
-
-Reference this table across all three build modules so every header and component lands on the exact grid hole with **zero solder-side wire crossings**:
-
-| Component / Header | Hole Coordinates `(Col, Row)` | Module | Orientation / Polarity Notes |
-|---|---|---|---|
-| **6-pin JST-XH (`J_LID`)** | `Col 2, Rows 3–8` | [Power](../power-board/) · [ESP32-S3](../controller-wiring/) | Pin 1 (`GND`) at `(2, 3)` → Pin 6 (`LED`) at `(2, 8)` |
-| **ESP32-S3 Left Header (`J1`)** | `Col 7, Rows 1–22` | [Power](../power-board/) · [ESP32-S3](../controller-wiring/) | 22-pin female header; Pin 1 `3V3 (7,1)`, Pin 21 `5V (7,21)`, Pin 22 `GND (7,22)` |
-| **ESP32-S3 Right Header (`J3`)** | `Col 17, Rows 1–22` | [Power](../power-board/) · [ESP32-S3](../controller-wiring/) | 22-pin female header (**10-hole / 25.4 mm** spacing from `J1`); Pin 1 `GND (17,1)`, Pin 22 `GND (17,22)` |
-| **PCA9685 Logic Header** | `Row 1, Cols 23–28` | [PCA9685 & Servos](../servo-wiring/) | `GND (23,1)`, `OE (24,1)`, `SCL (25,1)`, `SDA (26,1)`, `VCC (27,1)`, `V+ (28,1)` (leave `V+` NC) |
-| **5 V DC Input (`XT30 / JST-VH`)** | `− GND: (1, 22)` · `+5V: (1, 24)` | [Power](../power-board/) | `18 AWG` black to `(1, 22)` (Row 22 Star GND); `18 AWG` red to `(1, 24)` (Row 24) |
-| **`F1` PTC Fuse (`MF-R500`)** | `(2, 24)` – `(4, 24)` | [Power](../power-board/) | Non-polarized; sits inline on Row 24 |
-| **`Q1` MOSFET (`IRF4905`)** | `1:G (5, 22)` · `2:D (5, 23)` · `3:S (5, 24)` | [Power](../power-board/) | **Printed front face pointing LEFT**; metal tab = Pin 2 (`D`) — keep clear of `GND` |
-| **`D2` Schottky (`1N5819`)** | `Anode: (6, 24)` · `Cathode: (6, 20)` | [Power](../power-board/) | Vertical on **top** side; **silver band UP**. **Do NOT bridge Col 6 to Row 22 on back!** |
-| **`C3` `2200 µF` (Logic hold-up)** | `−: (2, 12)` · `+: (4, 12)` | [Power](../power-board/) | White/grey `−` stripe on left `(2, 12)`; longer `+` leg at `(4, 12)` |
-| **`C4` `100 nF` (Decoupling)** | `(2, 16)` – `(4, 16)` | [Power](../power-board/) | Non-polarized ceramic; `(2, 16)` to `GND`, `(4, 16)` to Branch B |
-| **`C1` `2200 µF` (Servo bulk)** | `−: (20, 22)` · `+: (20, 24)` | [Power](../power-board/) | White/grey `−` stripe at `(20, 22)` (Row 22); longer `+` leg at `(20, 24)` (Row 24) |
-| **`D1` TVS (`P6KE6.8A`)** | `Anode: (19, 18)` · `Cathode: (21, 18)` | [Power](../power-board/) | **Silver cathode band RIGHT** at `(21, 18)` (`+5V`); unbanded end at `(19, 18)` (`GND`) |
-| **`C2` `470 µF` (PCA9685 local)** | `−: (19, 14)` · `+: (21, 14)` | [Power](../power-board/) | `−` stripe at `(19, 14)` (`GND`); `+` leg at `(21, 14)` (`+5V`), feeds PCA9685 screw terminal |
+<Img src="circuits/perfboard_90x70_back.png" caption="Example Back (Solder Side, mirrored horizontally — flip the board left-to-right like a book page): shows one clean way to route the 18 AWG Star GND bus, 18 AWG +5.0 V Servo bus, Branch B logic rail, and signal jumpers with zero wire crossings." />
 
 ## Safe part substitutions & enclosure limits
 

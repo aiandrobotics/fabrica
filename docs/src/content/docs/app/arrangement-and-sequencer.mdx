@@ -21,10 +21,14 @@ Before programming custom sequences, set up the **Arrangement** tab so the app's
    - **Base:** Stationary center spine panel.
 4. Once your Arrangement matches your hardware, switch to the **Sequencer** tab — the compact flap map there updates automatically.
 
+<Aside type="caution" title="Carefully match each panel's channel to your physical PCA9685 wiring">
+Because any motorized panel can be plugged into any PCA9685 channel (`Ch 0–15`) during [PCA9685 & Servo Motors](../../electronics/servo-wiring/), **check your servo cable labels carefully** and assign each Motorized panel tile to the exact hardware channel it is connected to (`Channel 1` in the app = PCA9685 `Ch 0`, `Channel 2` = `Ch 1`, …, `Channel 16` = `Ch 15`). Before running a full routine, nudge each channel one by one in **[Calibrator & Diagnostics](../debug-and-calibrator/)** to confirm the right physical flap moves.
+</Aside>
+
 ## Sequencer tab
 
 <Aside type="caution" title="Set routines for your grid size — default routines may not match">
-The built-in factory default presets only target **`Ch 0–3`** (`Channel 1–4`), so extra channels (like `Ch 4–5` on a `3 × 4` build) stay flat until you program them in the **Sequencer**.
+The built-in factory default presets only target **`Ch 0–3`** (`Channel 1–4`), so extra channels (like `Ch 4–6` on a `3 × 4` build) stay flat until you program them in the **Sequencer**.
 </Aside>
 
 Use the **Sequencer** tab to build custom folding routines and save them directly to NVS flash on Buttons 1–4 (so they work offline with no phone needed):

@@ -14,26 +14,41 @@ Ensure **USB-C is UNPLUGGED** before connecting external **`5 V`** in **[Bench T
 
 ## Go / no-go verification tests
 
-| # | Test (Meter Mode) | Pass Criteria | If It Fails |
-|---|---|---|---|
-| **1** | **Branch A short check** *(Continuity / Ω, USB-C & 5 V OFF)* | Probe `PCA9685 V+` ↔ `Star GND`: brief cap-charge chirp, then climbs to **kΩ / `OL`**. | Continuous beep / `< 10 Ω` = dead short. Inspect Row 22/24, `Col 6`, `D1` polarity, and `Q1` metal tab. |
-| **2** | **Branch B & `3V3` short check** *(Continuity / Ω, USB-C & 5 V OFF)* | Probe `ESP32 5V (J1-21)` ↔ `GND` and `3V3 (J1-1)` ↔ `GND`: climbs to **kΩ / `OL`**. | Check `(6, 22)` clearance under `D2`, `C3`/`C4` polarity, and header solder bridges. |
-| **3** | **Power rail voltages** *(DC Volts `V⎓`, 5 V ON, USB-C & servos UNPLUGGED)* | Branch A (`PCA9685 V+`) = **`4.90–5.20 V`**; Branch B (`ESP32 5V` pin `J1-21`) = **`4.50–4.85 V`** *(already verified unloaded in [Power Distribution](../power-board/), now confirmed with boards seated)*. | See troubleshooting table below for `0 V` on Branch A or Branch B. |
-| **4** | **I²C & `3V3` continuity** *(Continuity, power OFF)* | `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, and PCA9685 `GND → Star GND` all beep cleanly with zero cross-shorts; `A0–A5` open; `OE` and logic `V+` NC. | Re-check [PCA9685 & Servo Motors](../servo-wiring/) pin table and mirrored back diagram. |
-| **5** | **PCA9685 underside & seating** *(Visual)* | PCA9685 sits on `3–5 mm` spacers with Kapton/electrical tape insulating underside; ESP32-S3 USB-C ports face front (`Row 22`) with zero shifted header pins. | Re-seat boards cleanly before applying any power. |
-| **6** | **6-pin lid harness** *(Continuity & Diode, unplugged)* | Pressing `B1–B4` (left-to-right from top of lid) beeps *only* `Pins 2–5` to `Pin 1 (GND)`; `220 Ω` resistor is in series with LED Anode (`+`) to `Pin 6`. | Fix reversed button order or LED polarity before plugging into `J_LID`. |
-| **7** | **Enclosure & servo readiness** *(Visual)* | Perfboard sits flat on **Interface Case (P11)** `5.5 mm` standoffs (`4 × M2` corner holes clear); all servo cables labeled (`CH 0–5`) and **all servo horns OFF**. | Trim tall solder joints (< `4 mm`) on underside; remove any attached horns. |
+<div class="fab-plain-table fab-pin-table">
+
+| Test | Pass Criteria & Fix |
+|---|---|
+| **1. Branch A short**<br/>*(Continuity / Ω, power OFF)* | Probe `PCA9685 V+` ↔ `Star GND`: brief cap-charge chirp, then climbs to **kΩ / `OL`**. *(If continuous beep / `< 10 Ω`: inspect `+5V`/`GND` buses, `D1` polarity, `D2` clearance, and `Q1` metal tab.)* |
+| **2. Branch B & `3V3` short**<br/>*(Continuity / Ω, power OFF)* | Probe `ESP32 5V` ↔ `GND` and `ESP32 3V3` ↔ `GND`: climbs to **kΩ / `OL`**. *(If shorted: check `Star GND` clearance under `D2`, `C3`/`C4` polarity, and header solder bridges.)* |
+| **3. Power rail voltages**<br/>*(DC Volts `V⎓`, 5 V ON)* | With USB-C & servos unplugged: Branch A (`PCA9685 V+`) = **`4.90–5.20 V`**; Branch B (`ESP32 5V`) = **`4.50–4.85 V`**. *(If `0 V`, see Troubleshooting below.)* |
+| **4. I²C & `3V3` continuity**<br/>*(Continuity, power OFF)* | `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`, and `PCA9685 GND → Star GND` all beep cleanly with zero cross-shorts; `A0–A5` open; `OE` and logic `V+` unconnected. |
+| **5. Board seating**<br/>*(Visual)* | PCA9685 sits on `3–5 mm` spacers with Kapton/electrical tape insulating its underside; ESP32-S3 USB-C ports face front with zero shifted header pins. |
+| **6. 6-pin lid harness**<br/>*(Continuity & Diode, unplugged)* | Pressing `B1–B4` (left-to-right from top of lid) beeps *only* `Pins 2–5` to `Pin 1 (GND)`; LED Diode test passes (`Pin 6` → `Pin 1`); `~220 Ω` verified between `GPIO 15` and JST `Pin 6`. |
+| **7. Enclosure & servos**<br/>*(Visual)* | Perfboard sits flat on **Interface Case (P11)** `5.5 mm` standoffs (`4 × M2` corner holes clear, solder joints `< 4 mm`); all servo cables labeled and **all servo horns OFF**. |
+
+</div>
 
 ## Electronics troubleshooting
 
-| Symptom | Likely Cause | Fix |
-|---|---|---|
-| **Multimeter beeps continuously (`< 10 Ω`) between `+5V` and `GND`** | Solder bridge on Row 22/24, `Col 6` bridged to Row 22 under `D2`, or `D1` (`P6KE6.8A`) installed backwards | Inspect Row 22/24 and `(6, 22)` closely; confirm `D1` silver band is on `+5V` (`Col 21`) and `Q1` metal tab does not touch `GND`. |
-| **Branch A reads `0 V` with 5 V plugged in** | Reversed `5 V` input polarity (MOSFET blocking!) or `Q1` (`IRF4905`) pins swapped | Check supply polarity (`+` to `(1, 24)`, `−` to `(1, 22)`). Confirm `Q1` printed face points LEFT: `1:G (5,22)`, `2:D (5,23)`, `3:S (5,24)`. |
-| **Branch A = `5.0 V`, but Branch B = `0 V`** | `D2` (`1N5819`) installed backwards | Flip `D2` so its **silver cathode band faces UP** toward `(6, 20)` / ESP32 `5V`. |
-| **Button `B1` triggers Preset 4 (reversed order)** | Lid buttons wired without accounting for flipped lid | Swap `B1–B4` wires on the lid side so the leftmost button viewed from the top connects to `Pin 2` (`GPIO 4`). |
-| **Button stays triggered continuously** | Wired to NC terminal or LED pins on a 4-pin illuminated switch | Use Continuity mode to find the 2 switch terminals that beep *only while pressed*. |
-| **Status LED never lights during diode test or boot** | LED installed backwards, missing `GND` return, or open `220 Ω` joint | Confirm longer leg (Anode `+`) → `220 Ω` → `Pin 6` (`GPIO 15`), and shorter leg / flat side (Cathode `−`) → `Pin 1` (`GND`). |
-| **Perfboard rocks inside Interface Case (P11)** | Underside solder joints or `18 AWG` buses taller than `5.5 mm`, or wire blocking an `84 × 64 mm` M2 corner hole | Trim component leads flush and flatten `18 AWG` buses against the board (`< 4 mm`). |
+**Multimeter beeps continuously (`< 10 Ω`) between `+5V` and `GND`?**  
+Check for a solder bridge between the `+5V` and `Star GND` buses, Branch B / `D2` touching `Star GND`, `Q1`'s exposed metal tab touching ground, or `D1` (`P6KE6.8A`) installed backwards (silver band must face `+5V` on Branch A).
+
+**Branch A reads `0 V` with 5 V plugged in?**  
+The `5 V` input polarity is likely reversed (`IRF4905` is blocking reverse current) or `Q1`'s pins are swapped. Verify supply polarity (`+5V` to `F1`, `−` to `Star GND`), and confirm `Q1` pins with the printed face toward you: `1:G` → `Star GND`, `2:D` → `F1`, `3:S` → Branch A `+5.0 V`.
+
+**Branch A = `5.0 V`, but Branch B = `0 V`?**  
+`D2` (`1N5819`) is installed backwards. Flip `D2` so its **silver cathode band** faces Branch B (`ESP32 5V`).
+
+**Button `B1` triggers Preset 4 (reversed order)?**  
+The lid buttons were wired without accounting for the flipped lid. Swap the `B1–B4` wires on the lid side so the leftmost button (viewed from the top) connects to `Pin 2` (`GPIO 4`).
+
+**A button stays triggered continuously?**  
+It is wired to a normally-closed (NC) terminal or the built-in LED pins on a 4-pin illuminated switch. Use Continuity mode to find the 2 switch terminals that beep *only while pressed*.
+
+**Status LED never lights during diode test or boot?**  
+The LED is backwards, missing its `GND` return, or has an open `220 Ω` joint. Confirm longer leg (Anode `+`) → `Pin 6` → `220 Ω` → `GPIO 15`, and shorter leg / flat side (Cathode `−`) → `Pin 1` (`GND`).
+
+**Perfboard rocks inside Interface Case (P11)?**  
+Underside solder joints or `18 AWG` buses are taller than `5.5 mm`, or a wire is blocking one of the `84 × 64 mm` M2 corner holes. Trim leads flush and flatten `18 AWG` buses against the board (`< 4 mm`).
 
 **All 7 checks passed?** Your electronics are verified and ready — proceed to **[Bench Test & Zero Servos](../bench-test/)** to test the PCA9685, Emergency Stop, and zero every servo spline to `0°`.

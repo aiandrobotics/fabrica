@@ -175,6 +175,105 @@ header.header {
   max-width: 100%;
 }
 
+/* Opt-in real HTML table (e.g., printable 2-column parts checklists on desktop & mobile) */
+.sl-markdown-content .fab-plain-table {
+  margin: 1rem 0 1.25rem;
+  border: 1px solid var(--fab-subtle-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--fab-surface);
+}
+
+.sl-markdown-content .fab-plain-table table {
+  display: table !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.sl-markdown-content .fab-plain-table thead {
+  display: table-header-group !important;
+}
+
+.sl-markdown-content .fab-plain-table thead tr {
+  background: var(--fab-surface-hover);
+}
+
+.sl-markdown-content .fab-plain-table thead th {
+  display: table-cell !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-gray-2);
+  text-align: start;
+  border: none !important;
+  border-bottom: 1px solid var(--fab-subtle-border) !important;
+}
+
+.sl-markdown-content .fab-plain-table tbody {
+  display: table-row-group !important;
+}
+
+.sl-markdown-content .fab-plain-table tbody tr {
+  display: table-row !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+
+.sl-markdown-content .fab-plain-table tbody td,
+.sl-markdown-content .fab-plain-table tbody td:first-child,
+.sl-markdown-content .fab-plain-table tbody td:last-child {
+  display: table-cell !important;
+  width: auto !important;
+  padding: 0.55rem 0.9rem !important;
+  border: none !important;
+  border-bottom: 1px solid var(--fab-subtle-border) !important;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--sl-color-text);
+  vertical-align: top;
+}
+
+.sl-markdown-content .fab-plain-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.sl-markdown-content .fab-plain-table tbody td::before {
+  display: none !important;
+}
+
+.sl-markdown-content .fab-plain-table.fab-qty-table thead th:last-child,
+.sl-markdown-content .fab-plain-table.fab-qty-table tbody td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  width: 1%;
+  padding-inline-start: 1.25rem !important;
+}
+
+.sl-markdown-content .fab-plain-table.fab-pin-table thead th:first-child,
+.sl-markdown-content .fab-plain-table.fab-pin-table tbody td:first-child {
+  white-space: nowrap;
+  width: 1%;
+  padding-inline-end: 1.25rem !important;
+}
+
+.sl-markdown-content .fab-plain-table tbody tr:has(> td:last-child:empty) {
+  background: var(--fab-surface-hover);
+}
+
+.sl-markdown-content .fab-plain-table tbody tr:has(> td:last-child:empty) td {
+  padding-block: 0.5rem !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
 /* Modern code blocks & inline code */
 .sl-markdown-content pre,
 .expressive-code .frame {

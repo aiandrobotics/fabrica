@@ -52,7 +52,7 @@ All three modules connect together into one isolated, noise-tolerant system capa
 
 - **Branch A (`+5.0 V` Servo Rail, `18 AWG`):** Feeds the PCA9685 `V+` screw terminal directly from the protected external `5 V, 3 A` DC supply. Firmware (`MAX_MOTORS_PER_STEP = 2` in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h)) drives at most 2 servos simultaneously on any grid size, while the `MF-R500` PTC (`5 A` hold / `10 A` trip) protects against stalls or shorts.
 - **Branch B (`~4.75 V` Isolated Logic Rail, `22–24 AWG`):** The `1N5819` Schottky diode + `2200 µF` + `100 nF` capacitors isolate the ESP32-S3 `5V` pin so high-current servo startup surges cannot brown out or reset the microcontroller.
-- **Star Ground (`Row 22`, `18 AWG`):** Every ground return (supply `−`, protection ground, capacitors, PCA9685 `GND`, ESP32-S3 `GND`, and lid harness `GND`) meets on one common Star GND bus.
+- **Star Ground (`18 AWG`):** Every ground return (supply `−`, protection ground, capacitors, PCA9685 `GND`, ESP32-S3 `GND`, and lid harness `GND`) meets on one common Star GND bus.
 - **ESP32-S3 ↔ PCA9685 I²C Control (`3.3 V` Logic):** Four wires link the controller to the servo driver (`GND → GND`, `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`) at I²C address `0x40` (`50 Hz` servo PWM). On the PCA9685 6-pin logic header, `OE` and `V+` stay unconnected.
 - **Interface Panel (P12) ↔ ESP32-S3 Lid Controls (`6-Pin JST-XH`):** A single detachable 6-pin harness connects `B1–B4` (`GPIO 4–7`, active-low with internal pull-ups), the status `LED` (`GPIO 15` through a `220 Ω` series resistor), and the lid's common `GND` bus (`Pin 1`).
 - **PCA9685 ↔ MG996R Servos (`Ch 0–6`, expandable to `Ch 15`):** Each servo connects to its 3-pin PCA9685 channel (`Yellow/Orange = PWM`, `Red = V+ 5 V`, `Brown/Black = GND`), driving the 7 motorized panels in the standard `3 × 4` grid with `Ch 7–15` free for expansion.
@@ -69,11 +69,13 @@ Power the ESP32-S3 from **one source at a time** — USB-C *or* the external 5 V
 An MG996R servo draws **1.5–2.5 A** at startup or stall. Always feed servo power to the PCA9685 `V+` screw terminal via **Branch A** (`18 AWG`) using an **XT30 (30 A)** or **JST-VH (10 A)** connector — never a JST-XH (3 A max) or barrel jack.
 </Aside>
 
-- **3. Keep all servo horns OFF until after bench-zeroing:** Do not attach horns, adapters, or flaps during electronics wiring. First complete wiring and bench-zero every bare servo spline to `0°` in **[Bench Test & Zero Servos](../bench-test/)**.
+<Aside type="caution" title="3. Keep all servo horns OFF until after bench-zeroing">
+Do not attach horns, adapters, or flaps during electronics wiring. First complete wiring and bench-zero every bare servo spline to `0°` in **[Bench Test & Zero Servos](../bench-test/)**.
+</Aside>
 
 ## Workflow
 
-1. **[Parts & Perfboard Layout](../parts-and-layout/)** — Gather all electronics parts mapped by module, review the `90 × 70 mm` Front & mirrored Back perfboard maps, and check the exact `(Col, Row)` coordinate table.
+1. **[Parts & Perfboard Layout](../parts-and-layout/)** — Gather all electronics parts mapped by module and review our example `90 × 70 mm` Front & mirrored Back perfboard layouts.
 2. **Build the three modules in order** — **[Power Distribution](../power-board/)** → **[ESP32-S3, Buttons & LED](../controller-wiring/)** → **[PCA9685 & Servo Motors](../servo-wiring/)**, passing each module's quick multimeter check before moving on.
 3. **[Pre-Power Verification](../verification/)** — Run the final power-OFF go/no-go checklist and resolve any faults *before* powering the full board.
 4. **[Bench Test & Zero Servos](../bench-test/)** — Power from 5 V, test `B1` + `< 50 ms` E-Stop, and zero every bare MG996R servo spline to `0°` before moving to **[5 · Assemble](../../assemble/prepare/)**.
