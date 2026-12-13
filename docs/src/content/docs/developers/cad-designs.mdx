@@ -6,40 +6,48 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 
-All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep solids) driven by shared dimensions in `cad-designs/params.py`. For high-level physical dimensions and pre-exported `180 mm` / `256 mm` print downloads, see **[Dimensions & Custom Sizing](../../reference/cad-and-parameters/)** and **[Parts & Downloads](../../print/parts-and-downloads/)**.
+All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep solids) driven by shared dimensions in `cad-designs/params.py`. For pre-exported `180 mm` / `256 mm` print downloads, see **[Parts & Downloads](../../print/parts-and-downloads/)**.
 
 ## Key parameters (`cad-designs/params.py`)
 
-| Parameter | Default | Purpose |
-|---|---|---|
-| `SCALE` | `1.0` | Global scale factor (`180.0 / 256.0` for `180 mm` beds) |
-| `PANEL_WIDTH` / `PANEL_HEIGHT` | `220.0 * SCALE` | Square module footprint (`220 mm` at `SCALE = 1.0`, `~154.7 mm` at `180/256`) |
-| `BASE_PANEL_THICKNESS` | `15.0 mm` | Frame height & `PIVOT_Z` hinge centerline |
-| `PADDLE_THICKNESS` | `2.4 mm` | Folding flap blade thickness |
-| `DRIVE_SHAFT_DIAMETER` | `12.80 mm` | Flap axle diameter (rotates in `Ø13.7 mm` knuckle bore) |
-| `SQUARE_DRIVE_SIZE` | `6.50 mm` | 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
-| `DOVETAIL_CLEARANCE` | `0.20 mm` | Per-side sliding dovetail clearance (`0.40 mm` total) |
-| `MODULE_GAP` | `10.0 * SCALE` | Inter-module fabric relief & joiner bridge gap |
-| `PERFBOARD_WIDTH` / `HEIGHT` | `90.0` / `70.0 mm` | Unified single-perfboard drop-in cradle inside `interface_case` (P11) |
-| `POWER_PORT_WIDTH` / `HEIGHT` | `14.0` / `8.5 mm` | Left-wall XT30 / JST-VH rectangular power slot |
-| `GRID_COLS` / `GRID_ROWS` | `3` / `4` | Documented reference dimensions (`TOTAL_GRID_WIDTH` / `HEIGHT`) |
+<div class="fab-plain-table">
+
+| Parameter | Default & purpose |
+|---|---|
+| `SCALE` | **`1.0`** — Global scale factor (`180.0 / 256.0` for `180 mm` beds) |
+| `PANEL_WIDTH` / `PANEL_HEIGHT` | **`220.0 * SCALE`** — Square module footprint (`220 mm` at `SCALE = 1.0`, `~154.7 mm` at `180/256`) |
+| `BASE_PANEL_THICKNESS` | **`15.0 mm`** — Frame height & `PIVOT_Z` hinge centerline |
+| `PADDLE_THICKNESS` | **`2.4 mm`** — Folding flap blade thickness |
+| `DRIVE_SHAFT_DIAMETER` | **`12.80 mm`** — Flap axle diameter (rotates in `Ø13.7 mm` knuckle bore) |
+| `SQUARE_DRIVE_SIZE` | **`6.50 mm`** — 45° diamond female socket (`6.35 → 5.90 mm` tapered peg) |
+| `DOVETAIL_CLEARANCE` | **`0.20 mm`** — Per-side sliding dovetail clearance (`0.40 mm` total) |
+| `MODULE_GAP` | **`10.0 * SCALE`** — Inter-module fabric relief & joiner bridge gap |
+| `PERFBOARD_WIDTH` / `HEIGHT` | **`90.0` / `70.0 mm`** — Unified single-perfboard drop-in cradle inside `interface_case` (`P11`) |
+| `POWER_CABLE_HOLE_DIA` | **`7.0 mm`** — Left-wall round `18 AWG` 5 V power-cord entry |
+| `GRID_COLS` / `GRID_ROWS` | **`3` / `4`** — Documented reference dimensions (`TOTAL_GRID_WIDTH` / `HEIGHT`) |
+
+</div>
 
 ### Scaling for `180 mm` printers
 
-Set `SCALE = 180.0 / 256.0` at line 1 of `cad-designs/params.py` and run `./run.sh export_all`. Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case` (P11)) stay full size for off-the-shelf electronics.
+Run `FABRICA_SCALE=0.703125 ./run.sh export_all` (i.e. `180.0 / 256.0`, optionally with `FABRICA_EXPORT_DIR=exports-180mm`). Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case` (P11)) stay full size for off-the-shelf electronics.
 
 ## Module & script architecture
 
-| Script | Output (`cad-designs/exports/`) | Key Design Invariants |
-|---|---|---|
-| `params.py` | *(config module)* | Single source of truth for `SCALE`, `PANEL_WIDTH`/`HEIGHT`, `PIVOT_Z = 15.0 mm`, `DOVETAIL_CLEARANCE = 0.20 mm`, `BEARING_ROTATING_CLEARANCE = 0.45 mm`, `PERFBOARD_WIDTH/HEIGHT = 90×70 mm`, and canonical `P1`–`P12` export naming (`export_stem()`) |
-| `motorized_frame.py` | `P1_motorized_frame_<bed>.{stl,step}` | Hinge axis at `(X=0, Z=15.0)`; rear slide-in MG996R bay at `Y in [h-46.8, h]`; **3 female dovetail pockets** (Front `Y=0`, Back `Y=h`, Right `X=w`) with wire pass-through conduits |
-| `follower_frame.py` | `P5_follower_frame_<bed>.{stl,step}` | Matching `(X=0, Z=15.0)` dual 360° bearing knuckles (`Ø13.7 mm` bore) + 3 female dovetail pockets |
-| `motorized_flap.py`, `follower_flap.py` | `P2_motorized_flap_<bed>.{stl,step}`, `P6_follower_flap_<bed>.{stl,step}` | `Ø12.80 mm` axle, `6.50 mm` 45° self-supporting diamond female sockets (`14.0 mm` deep), `2.4 mm` blade |
-| `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `drive_coupler.py`, `end_pivot_pin.py` | `P3_motorized_servo_adapter.{stl,step}`, `P4_motorized_servo_cover.{stl,step}`, `P9_drive_coupler.{stl,step}`, `P10_end_pivot_pin.{stl,step}` | `6.35 → 5.90 mm` tapered diamond pegs (`0.35 mm` corner relief clips) for zero-backlash hand insertion + snap-on servo cover |
-| `base_module.py`, `frame_joiner.py` | `P7_base_module_<bed>.{stl,step}`, `P8_frame_joiner.{stl,step}` | 4-sided dovetail pockets with `3.0 mm` bottom drop stops, `Ø6.0 mm` push-out holes, and `6.8 × 8.6 mm` internal cable raceways |
-| `interface_case.py`, `interface_panel.py` | `P11_interface_case.{stl,step}`, `P12_interface_panel.{stl,step}` | `140 × 120 × 45 mm` rounded chassis (`R=8 mm`), drop-in `90 × 70 mm` perfboard cradle (`5 mm` standoffs), `30 × 10 mm` front dual USB-C cutout, `14 × 8.5 mm` left XT30/JST-VH slot, 16 rear wire slots, 4 snap-lock lid windows |
-| `*_assembly.py`, `assembly.py` | `*assembly.{stl,step}` | Visual reference assemblies (`interface_assembly.py` uses unified `90 × 70 mm` perfboard; `assembly.py` builds the 6-module `3 × 2` reference layout) |
+<div class="fab-plain-table">
+
+| Script & output (`cad-designs/exports/`) | Key design invariants |
+|---|---|
+| `params.py`<br/>*(config module)* | Single source of truth for `SCALE`, `PANEL_WIDTH`/`HEIGHT`, `PIVOT_Z = 15.0 mm`, `DOVETAIL_CLEARANCE = 0.20 mm`, `BEARING_ROTATING_CLEARANCE = 0.45 mm`, `PERFBOARD_WIDTH/HEIGHT = 90×70 mm`, and canonical `P1`–`P12` export naming (`export_stem()`) |
+| `motorized_frame.py`<br/>`P1_motorized_frame_<bed>.{stl,step}` | Hinge axis at `(X=0, Z=15.0)`; rear slide-in MG996R bay at `Y in [h-46.8, h]`; **3 female dovetail pockets** (Front `Y=0`, Back `Y=h`, Right `X=w`) with wire pass-through conduits |
+| `follower_frame.py`<br/>`P5_follower_frame_<bed>.{stl,step}` | Matching `(X=0, Z=15.0)` dual 360° bearing knuckles (`Ø13.7 mm` bore) + 3 female dovetail pockets |
+| `motorized_flap.py`, `follower_flap.py`<br/>`P2_motorized_flap_<bed>.{stl,step}`, `P6_follower_flap_<bed>.{stl,step}` | `Ø12.80 mm` axle, `6.50 mm` 45° self-supporting diamond female sockets (`14.0 mm` deep), `2.4 mm` blade |
+| `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `drive_coupler.py`, `end_pivot_pin.py`<br/>`P3`, `P4`, `P9`, `P10` `.{stl,step}` | `6.35 → 5.90 mm` tapered diamond pegs (`0.35 mm` corner relief clips) for zero-backlash hand insertion + snap-on servo cover |
+| `base_module.py`, `frame_joiner.py`<br/>`P7_base_module_<bed>.{stl,step}`, `P8_frame_joiner.{stl,step}` | 4-sided dovetail pockets with `3.0 mm` bottom drop stops, `Ø6.0 mm` push-out holes, and `6.8 × 8.6 mm` internal cable raceways |
+| `interface_case.py`, `interface_panel.py`<br/>`P11_interface_case.{stl,step}`, `P12_interface_panel.{stl,step}` | `140 × 120 × 44 mm` rounded chassis (`R=12 mm`), drop-in `90 × 70 mm` perfboard cradle (`5.5 mm` standoffs with underside M2 captive hex-nut pockets), front dual USB-C cutout, `Ø7.0 mm` left-wall power-cord entry, 16 rear wire slots, 4 hidden snap-lock lid pockets |
+| `*_assembly.py`, `assembly.py`<br/>`*assembly.{stl,step}` | Visual reference assemblies (`interface_assembly.py` uses unified `90 × 70 mm` perfboard; `assembly.py` builds the 6-module `3 × 2` reference layout) |
+
+</div>
 
 ## Local developer workflow
 

@@ -1,0 +1,64 @@
+---
+title: Pinout & System Limits
+description: Complete ESP32-S3 GPIO allocation, PCA9685 I²C and PWM channel timing, button gestures, and firmware operational limits.
+sidebar:
+  order: 8
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22`. If your board or firmware predates Nov 2026, update the firmware — do not wire `SCL` to GPIO 22. The current zero-crossover pinout uses `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status LED `GPIO 15`.
+</Aside>
+
+## ESP32-S3-DevKitC-1 GPIO map
+
+All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h):
+
+| Signal | GPIO | Header | Direction / Pull | Active | Connected to |
+|---|---|---|---|---|---|
+| **Button 1 (`B1`)** | `GPIO 4` | Left `J1` Pin 4 | Input, Internal Pull-Up | Low (`0`) | Button 1 (`B1`) |
+| **Button 2 (`B2`)** | `GPIO 5` | Left `J1` Pin 5 | Input, Internal Pull-Up | Low (`0`) | Button 2 (`B2`) |
+| **Button 3 (`B3`)** | `GPIO 6` | Left `J1` Pin 6 | Input, Internal Pull-Up | Low (`0`) | Button 3 (`B3`) |
+| **Button 4 (`B4`)** | `GPIO 7` | Left `J1` Pin 7 | Input, Internal Pull-Up | Low (`0`) | Button 4 (`B4`) |
+| **Status LED** | `GPIO 15` | Left `J1` Pin 8 | Output, Push-Pull | High (`1`) | Status LED via `220 Ω` |
+| **I²C SCL** | `GPIO 1` | Right `J3` Pin 4 | Open-Drain + Pull-Up | — | PCA9685 `SCL` (`0x40`, `100 kHz`) |
+| **I²C SDA** | `GPIO 2` | Right `J3` Pin 5 | Open-Drain + Pull-Up | — | PCA9685 `SDA` (`0x40`, `100 kHz`) |
+
+- **PCA9685 logic pins:** `3V3` → `VCC`, `GND` → `GND`, leave `OE` and logic-header `V+` unconnected (NC).
+- **PCA9685 3-pin servo headers:** **Yellow (`PWM`)** → Signal, **Red (`V+`)** → `5 V` Servo Power, **Black (`GND`)** → Star GND.
+
+## Servo channels (`Ch 0–15`)
+
+Any motorized panel can plug into **any PCA9685 channel (`Ch 0–15`)** and be mapped in the **[AIR Robotics mobile app](../../app/arrangement-and-sequencer/)**. Out of the box, the **factory default presets** reference `Ch 0–3` as follows:
+
+| Channel | Factory Preset Role | Standard `3 × 4` (`7` servos) | Starter `3 × 2` (`3` servos) |
+|---|---|---|---|
+| `Ch 0` | Left (top) | Populated | Populated |
+| `Ch 1` | Right (top) | Populated | Populated |
+| `Ch 2` | Bottom (hem) | Populated | Populated *(or unused)* |
+| `Ch 3` | Top (collar) | Populated | Unpopulated *(steps pass silently)* |
+| `Ch 4–6` | Extra panels (bottom sides & center) | Populated *(home to `0°` until assigned in app)* | Free |
+| `Ch 7–15` | Custom / Expansion | Free for larger grids (up to 16 channels) | Free |
+
+To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/).
+
+## Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
+
+| Angle | Pulse width | 12-bit counts | Meaning |
+|---|---|---|---|
+| `0.0°` | `500 µs` | `102` | Flat home rest |
+| `30.0°` | `833 µs` | `171` | Mid-air brake / soft-landing start (`30° → 0°` linear ramp over `500 ms`) |
+| `165.0°` | `2333 µs` | `478` | Standard fold target (`900 ms` sweep) |
+| `180.0°` | `2500 µs` | `512` | Max mechanical range |
+
+## Operational limits & timings
+
+- **Max servo channels:** `16` (`Ch 0–15` on PCA9685 at `0x40`, `100 kHz` I²C)
+- **Max steps per routine:** `16`
+- **Max simultaneous motors per step:** `2` *(keeps every grid size within a single regulated `5 V, 3 A` supply)*
+- **Physical presets:** `4` (NVS flash with IEEE 802.3 CRC32)
+- **Button gestures:** Tap (`< 500 ms`) = run preset / E-Stop · Hold any button `3 s` = `120 s` BLE pairing window · Hold `B1 + B4` for `5 s` = clear BLE bonds · Hold `B1 + B3 + B4` for `10 s` = factory reset
+- **Max bonded BLE phones:** `4`
+- **Button debounce:** `50 ms` | **E-Stop latency:** `< 50 ms`
+- **Calibration timeouts:** `10 s` thermal servo sleep | `15 s` auto-home & exit
+- **Telemetry rate:** `10 Hz` active / `1 Hz` idle

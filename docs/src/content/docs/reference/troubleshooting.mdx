@@ -1,64 +1,92 @@
 ---
 title: Troubleshooting & Diagnostics
-description: Step-by-step diagnostic checklist and fixes for power, Bluetooth, mechanical, firmware, and performance issues.
+description: Step-by-step diagnostic checklist and fixes for power, LED error codes, Bluetooth, mechanical, firmware, and folding issues.
 sidebar:
-  order: 8
+  order: 3
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Use the categories below to isolate and fix issues quickly. For common general questions, see [Frequently Asked Questions (FAQ)](../faq/).
+Use the tables below to isolate and fix issues quickly. For general pre-build questions, see **[Frequently Asked Questions (FAQ)](../faq/)**.
 
-> **GPIO 22 does not exist on ESP32-S3.** An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2` (see [Pinout & System Limits](../pinout/)).
+<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
+An older firmware revision used `SCL = GPIO 22`. If your board or firmware predates Nov 2026, update the firmware — do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status LED `GPIO 15` (see [Pinout & System Limits](../../electronics/pinout/)).
+</Aside>
 
 ## 1 · Power & electronics
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| PCA9685 power LED dark / servos have no power | No power on the servo `V+` rail (supply off, blown fuse, loose terminal) | Check the 5 V supply is on, the fuse is intact, and `V+`/`GND` reach the PCA9685 terminal; check the `2200 µF` / `470 µF` caps on the power rail |
-| ESP32 reboots mid-fold | Brown-out: servos dragging the logic rail down, or weak power supply | Use a regulated **5 V, 3 A** external supply (never a 1 A phone charger); the ESP32 logic rail must be diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins |
-| Servos don't move at all | `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped | Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC` |
-| Status LED stays off | LED reversed or missing `GND` | Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND` |
-| 5 rapid LED flashes | E-Stop latched | Tap any button or send BLE `0x02` |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **PCA9685 power LED dark / servos have no power** | **Cause:** No power on the servo `V+` rail (supply off, tripped/blown fuse, loose terminal). **Fix:** Verify the `5 V` supply is on, the `MF-R500` PTC fuse has cooled/reset, and `V+`/`GND` reach the PCA9685 terminal; check the `2200 µF` / `470 µF` caps on the power rail. |
+| **ESP32 reboots mid-fold** | **Cause:** Brown-out — servos dragging the logic rail down, or weak power supply. **Fix:** Use a regulated **`5 V, 3 A`** external supply (never a 1 A phone charger); keep the ESP32 logic rail diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins. |
+| **Servos don't move at all** | **Cause:** `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped. **Fix:** Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC`. |
+| **Status LED stays off** | **Cause:** LED reversed or missing `GND`. **Fix:** Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND`. |
+| **Status LED flashes 3 times** | **Cause:** Input error — button preset is empty or invalid command. **Fix:** Save a valid routine to that button in the app or run **Restore Factory Presets**. |
+| **Status LED flashes 5 times** | **Cause:** Emergency Stop (`E-Stop`) latched. **Fix:** Tap any physical button once or send BLE `0x02` to clear E-Stop and return to Idle. |
+
+</div>
 
 ## 2 · BLE & communication
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Robot not visible in app | Already bonded to another phone (pairing window closed) | Hold any button **3 seconds** for 120 s pairing mode, or **B1+B4 for 5 s** to clear bonds |
-| `Fabrica-XXXX` never appears when pairing | Not in pairing mode, or phone filtering the scan | Hold any button **3 s** for the 120 s pairing window (fast double-blink); look for a name starting with `Fabrica-` (`XXXX` = last 4 hex digits of the device address); enable Location/Nearby Devices permission |
-| App connects then drops | Stale OS Bluetooth cache after bond reset | Forget `Fabrica-XXXX` in phone Bluetooth settings, then re-pair in the app |
-| Commands lag or fail | Phone out of range or low-power BT interference | Stay within `3–5 m` during calibration; toggle phone Bluetooth off/on |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **Robot not visible in app** | **Cause:** Already bonded to another phone (pairing window closed). **Fix:** Hold any button **3 seconds** for the 120 s pairing window, or hold **B1 + B4 for 5 s** to clear all bonds. |
+| **`Fabrica-XXXX` never appears when pairing** | **Cause:** Not in pairing mode, or phone OS filtering BLE scans. **Fix:** Hold any button **3 s** until the LED fast double-blinks; look for `Fabrica-XXXX` (`XXXX` = last 4 hex digits of the MAC address); enable **Location / Nearby Devices** permission. |
+| **App connects then drops** | **Cause:** Stale OS Bluetooth cache after bond reset. **Fix:** Forget `Fabrica-XXXX` in your phone's Bluetooth settings, then re-pair in the app. |
+| **Commands lag or fail** | **Cause:** Phone out of range or 2.4 GHz interference. **Fix:** Stay within `3–5 m` during calibration; toggle phone Bluetooth off/on. |
+
+</div>
 
 ## 3 · Mechanical & 3D printing
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Flap hits frame at rest (0°) | Servo was not zeroed before fitting adapter | Unplug power, remove adapter/horn, bench-zero at 0°, re-seat flat |
-| Follower flap lags or binds | Drive coupler twisted or axle bore tight | Ensure both flaps are flat at 0° when coupling; ream bore with a Ø13.7 mm drill or a round file |
-| Flap slams hard at 0° or 165° | Hinge binding, or servo horn one tooth off (one MG996R spline tooth = 14.4°) | Power off, check the flap swings freely by hand, then bench-zero at 0° and re-seat the horn |
-| Servo horn on backwards / flap folds the wrong way | Horn seated 180° out after zeroing | Power off, remove the horn, bench-zero at 0° with the flap resting flat, and re-seat the horn the correct way round |
-| Joiners won't drop in | Elephant foot or over-extrusion | Sand dovetail flanks lightly; check printer XY calibration (`0 mm` compensation) |
-| Grinding noise on fold | Garment caught in hinge or horn colliding with stop | Clear fabric from hinge line and re-check `0°` / `165°` endpoints |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **Flap hits frame at rest (`0°`)** | **Cause:** Servo was not zeroed before fitting adapter/horn. **Fix:** Unplug power, remove adapter/horn, bench-zero at `0°`, and re-seat flat. |
+| **Follower flap lags or binds** | **Cause:** Drive coupler (`P9`) twisted or axle bore tight. **Fix:** Ensure both flaps are flat at `0°` when coupling; ream bore lightly with a Ø13.7 mm drill or round file. |
+| **Flap slams hard at `0°` or `165°`** | **Cause:** Hinge binding, or servo horn one tooth off (one MG996R spline tooth = `14.4°`). **Fix:** Power off, verify the flap swings freely by hand, then bench-zero at `0°` and re-seat the horn. |
+| **Servo horn on backwards / flap folds the wrong way** | **Cause:** Horn seated `180°` out after zeroing. **Fix:** Power off, remove the horn, bench-zero at `0°` with the flap resting flat, and re-seat the horn the right way round. |
+| **Frame joiners (`P8`) won't drop in** | **Cause:** Elephant foot or over-extrusion. **Fix:** Sand dovetail flanks lightly; verify printer XY compensation (`0 mm`). |
+| **Grinding noise on fold** | **Cause:** Garment caught in hinge or horn colliding with stop. **Fix:** Clear fabric from the hinge line and re-check `0°` / `165°` endpoints. |
+
+</div>
 
 ## 4 · Firmware & software
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| `idf.py flash` fails to connect | Charge-only USB-C cable, wrong port, or `dialout` permission | Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` |
-| No serial port appears when plugging in the ESP32 | Charge-only cable, driver missing, or wrong port | Try a known data USB-C cable on the **UART** port; install the CP210x USB-to-UART driver for your OS; check the port shows up (`ls /dev/ttyUSB*` on Linux, Device Manager → Ports on Windows) |
-| Saved button routine disappears | Power cut before NVS commit or wrong button slot | Re-save routine in the app's **Sequencer** tab and wait for confirmation |
-| Bottom-left / bottom-right flaps (Ch 4/Ch 5) never move | Factory default presets only reference Ch 0–3 | Program a custom routine using `Ch 4`/`Ch 5` in the [AIR Robotics mobile app](../../app/download/) and save it to any Button (1–4) — all 16 channels (`Ch 0–15`) are supported |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **`idf.py flash` fails to connect** | **Cause:** Charge-only USB-C cable, wrong port, or `dialout` permission. **Fix:** Use a data USB-C cable on the **UART** port; on Linux run `sudo usermod -a -G dialout $USER` and re-login. |
+| **No serial port appears when plugging in ESP32** | **Cause:** Charge-only cable, missing driver, or wrong port. **Fix:** Try a known data USB-C cable on the **UART** port; install the CP210x USB-to-UART driver; check `ls /dev/ttyUSB*` (Linux) or Device Manager → Ports (Windows). |
+| **Saved button routine disappears** | **Cause:** Power cut before NVS commit or saved to wrong button slot. **Fix:** Re-save the routine in the app's **Sequencer** tab and wait for confirmation. |
+| **Extra channels (`Ch 4–6`) never move** | **Cause:** Factory default presets only reference `Ch 0–3`. **Fix:** Program a custom routine using `Ch 4–6` in the [AIR Robotics mobile app](../../app/download/) and save it to any Button (1–4) — all 16 channels (`Ch 0–15`) are supported. |
+
+</div>
 
 ## 5 · Performance & folding quality
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Garment slides off flap | Slick fabric or snap too fast | Add thin silicone grip strips on flaps (the Sequencer has no speed setting) |
-| Heavy hoodies don't crease | Hold time at `165°` too brief | The firmware returns from `165°` immediately and the app has no pause setting — press the crease by hand after the fold |
+<div class="fab-plain-table">
+
+| Symptom | Cause & Fix |
+|---|---|
+| **Garment slides off flap** | **Cause:** Slick fabric or fast flip. **Fix:** Add thin silicone grip strips on flaps (the Sequencer has no speed setting). |
+| **Heavy hoodies don't crease cleanly** | **Cause:** Hold time at `165°` too brief for thick fabric. **Fix:** Firmware returns from `165°` immediately — press the crease lightly by hand after the fold. |
+
+</div>
 
 ## 6 · Quick diagnostic checklist
 
 1. **Power rail:** Measure `5.0 V ± 0.25 V` at the PCA9685 `V+` screw terminal while commanding a flap.
 2. **I²C bus:** Confirm `idf.py monitor` logs PCA9685 initialization at address `0x40` with no NACK errors.
 3. **Buttons & LED:** Tap Buttons 1–4 and verify serial logs show each button event cleanly.
-4. **Servo endpoints:** Run `0°` and `165°` in Calibration before running a full garment sequence.
-5. **Need live help?** [Email to book a 1-Hour Video Call (\$55)](mailto:contact@air-robotics.ai) or open an issue on [GitHub](https://github.com/aiandrobotics/fabrica/issues).
+4. **Servo endpoints:** Run `0°` and `165°` in the app's **Calibrator** tab before running a full garment sequence.
+
+## Still stuck?
+
+- **Live 1-on-1 debugging:** Book a **[1-Hour Video Call Support (\$55)](../video-call-support/)** with the Air Robotics team.
+- **Bug reports & hardware fixes:** Open an issue with your logs and photos via **[Fabrica on GitHub](../github/)**.

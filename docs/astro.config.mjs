@@ -25,7 +25,7 @@ export default defineConfig({
           { label: '3 · Firmware', collapsed: true, items: [{ autogenerate: { directory: 'firmware' } }] },
           { label: '4 · Build Electronics', collapsed: true, items: [{ autogenerate: { directory: 'electronics' } }] },
           { label: '5 · Assemble', collapsed: true, items: [{ autogenerate: { directory: 'assemble' } }] },
-          { label: '6 · AIR Robotics Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
+          { label: '6 · Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
           { label: '7 · Calibrate & Fold', collapsed: true, items: [{ autogenerate: { directory: 'use' } }] },
           {
             label: 'Help & Support',
@@ -33,23 +33,9 @@ export default defineConfig({
             items: [
               { slug: 'reference/store-and-support' },
               { slug: 'reference/faq' },
-              { label: 'Email to book a 1-Hour Video Call ($55)', link: 'mailto:contact@air-robotics.ai' },
               { slug: 'reference/troubleshooting' },
-              {
-                label: 'Fabrica on GitHub',
-                link: 'https://github.com/aiandrobotics/fabrica',
-                attrs: { target: '_blank', rel: 'noopener noreferrer' },
-              },
-            ],
-          },
-          {
-            label: 'Reference',
-            collapsed: true,
-            items: [
-              { slug: 'reference/cad-and-parameters' },
-              { slug: 'reference/expansion' },
-              { slug: 'reference/pinout' },
-              { slug: 'reference/contribute-and-license' },
+              { slug: 'reference/video-call-support' },
+              { slug: 'reference/github' },
             ],
           },
           { label: 'Core Developers', collapsed: true, items: [{ autogenerate: { directory: 'developers' } }] },

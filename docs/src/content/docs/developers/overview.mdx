@@ -4,7 +4,7 @@ description: Architecture, repository layout, and setup entry points for core de
 sidebar:
   order: 1
 ---
-import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="note" title="For core developers & contributors">
 This section is for developers modifying Fabrica's source code, CAD scripts, firmware, or companion app. If you are building and using the robot with the standard releases, you can stop after **7 · Calibrate & Fold**.
@@ -24,33 +24,17 @@ fabrica/
 
 Source: [Fabrica on GitHub](https://github.com/aiandrobotics/fabrica).
 
-<CardGrid>
-  <LinkCard
-    title="CAD Designs (cad-designs/)"
-    description="FreeCAD Python setup, params.py, headless part generation, and assembly exports."
-    href="../cad-designs/"
-  />
-  <LinkCard
-    title="Firmware (firmware/)"
-    description="ESP-IDF setup, module architecture, building, flashing, and host C unit tests."
-    href="../firmware/"
-  />
-  <LinkCard
-    title="AIR Robotics Mobile App (air-robotics-app)"
-    description="External app repository setup, BLE GATT protocol sync, and hardware testing."
-    href="../mobile-app/"
-  />
-  <LinkCard
-    title="BLE Protocol & Hex Reference"
-    description="GATT service UUIDs (FAB0–FAB3), Control Point opcodes, and 31-byte telemetry packet layout."
-    href="../ble-protocol/"
-  />
-  <LinkCard
-    title="Contributing & PR Workflow"
-    description="Branching from main, fix/feature PRs targeting main, and repo coding standards."
-    href="../contributing/"
-  />
-</CardGrid>
+<div class="fab-plain-table">
+
+| Guide | What it covers |
+|---|---|
+| **[CAD Designs (`cad-designs/`)](../cad-designs/)** | FreeCAD Python setup, `params.py`, headless part generation, and assembly exports |
+| **[Firmware (`firmware/`)](../firmware/)** | ESP-IDF setup, module architecture, building, flashing, and host C unit tests |
+| **[AIR Robotics Mobile App (`air-robotics-app`)](../mobile-app/)** | External app repository setup, BLE GATT protocol sync, and hardware testing |
+| **[BLE Protocol & Hex Reference](../ble-protocol/)** | GATT service UUIDs (`FAB0`–`FAB3`), Control Point opcodes, and 31-byte telemetry packet layout |
+| **[Contributing & PR Workflow](../contributing/)** | Branching from `main`, fix/feature PRs targeting `main`, and repo coding standards |
+
+</div>
 
 ## Documentation local dev
 

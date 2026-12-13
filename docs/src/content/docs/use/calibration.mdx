@@ -19,7 +19,7 @@ Power on the robot with **no garment** on the table:
 
 ## 2. Optional: live-jog check with the AIR Robotics Mobile App
 
-If you paired the [**AIR Robotics mobile app**](../../app/download/) in **[6 · AIR Robotics Mobile App](../../app/debug-and-calibrator/)**:
+If you paired the [**AIR Robotics mobile app**](../../app/download/) in **[6 · Mobile App](../../app/debug-and-calibrator/)**:
 1. Tap the top-right **`⋮`** menu → **Debug Panel** (opens on the **Calibrator** tab with all 16 channels `Channel 1`–`Channel 16` in order and live `10 Hz` angle readouts).
 2. Drag **`Channel 1`** (`Ch 0`) to **`0°`** (must sit flat) and slowly up to **`165°`** (must reach full fold with zero frame or panel collision).
 3. Repeat for every populated channel on your grid (`Channel 2`, `Channel 3`, `Channel 4`, and any extra channels on a `3 × 4` or custom build), then tap **HOME ALL** when finished.
@@ -32,7 +32,7 @@ If you paired the [**AIR Robotics mobile app**](../../app/download/) in **[6 · 
 ## 3. Dry-run sweep & landing check (no garment)
 
 Tap **Button 1 (`B1`)** on the front panel:
-- **Sequence:** Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`). *(Any unpopulated channel passes silently with a brief pause; under factory defaults, `Ch 4–5` stay flat until you program them in the [AIR Robotics mobile app](../../app/download/).)*
+- **Sequence:** Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`). *(Any unpopulated channel passes silently with a brief pause; under factory defaults, `Ch 4–6` stay flat until you program them in the [AIR Robotics mobile app](../../app/download/).)*
 - **Motion profile per step:** `0° → 165°` (`900 ms`), return & brake `165° → 30°` (`600 ms`), linear landing ramp `30° → 0°` (`500 ms` at `60°/s`).
 - Confirm all moving flaps sweep cleanly over the center column with no rubbing or collision. Expect a **firm landing** at `0°` — if a flap **slams hard** or shudders, power off and check the hinge bore for binding and re-check horn tooth alignment.
 

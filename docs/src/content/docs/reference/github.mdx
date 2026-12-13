@@ -1,0 +1,47 @@
+---
+title: Fabrica on GitHub
+description: Browse the open-source Fabrica repository, report hardware or firmware bugs, and explore companion repositories.
+sidebar:
+  order: 5
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Fabrica is fully open source under the **MIT License**. Everything — parametric CAD scripts, STL/STEP exports, ESP-IDF firmware, circuit schematics, and these docs — lives on GitHub.
+
+## Repositories & links
+
+<div class="fab-plain-table">
+
+| Resource | What's inside |
+|---|---|
+| **[Fabrica Repository](https://github.com/aiandrobotics/fabrica)** | `github.com/aiandrobotics/fabrica` — CAD, firmware, schematics, and docs |
+| **[GitHub Issues (Bugs & Fixes)](https://github.com/aiandrobotics/fabrica/issues)** | Report firmware bugs, CAD tolerance issues, or documentation errors |
+| **[AIR Robotics Mobile App Repo](https://github.com/aiandrobotics/air-robotics-app)** | `github.com/aiandrobotics/air-robotics-app` — Flutter companion app source |
+| **[Contributing & PR Workflow](../../developers/contributing/)** | MIT license details, ways to contribute, and PR guidelines |
+
+</div>
+
+## What's in the repository
+
+<div class="fab-plain-table">
+
+| Folder | Contents |
+|---|---|
+| `cad-designs/` | Parametric FreeCAD Python scripts, exported `256 mm` and `180 mm` `.stl` / `.step` models, and assembly renders |
+| `firmware/` | Dual-core C / FreeRTOS ESP-IDF firmware for `ESP32-S3` + `PCA9685`, NimBLE GATT server, and NVS routine storage |
+| `docs/` | This Astro + Starlight documentation site (guides, wiring diagrams, BOM, and media) |
+| `LICENSE` | Full MIT License text |
+
+</div>
+
+## Opening a helpful bug report
+
+Before opening a new issue on [GitHub Issues](https://github.com/aiandrobotics/fabrica/issues), check **[Troubleshooting & Diagnostics](../troubleshooting/)** to rule out known wiring or BLE cache issues. When filing an issue, include:
+
+- **Grid size & hardware:** e.g., `3 × 4` or `3 × 2`, `256 mm` or `180 mm` panels, DIY perfboard or AIR Robotics Electronics Kit.
+- **Firmware & app version:** Git commit hash or release tag, plus ESP-IDF version if you built from source.
+- **Logs & photos:** `idf.py monitor` serial output, LED flash pattern, and clear photos of the perfboard or mechanical assembly.
+
+<Aside type="note" title="Want to contribute code or CAD improvements?">
+See **[Core Developers → Contributing & PR Workflow](../../developers/contributing/)** for branching conventions, local checks, and pull request requirements.
+</Aside>

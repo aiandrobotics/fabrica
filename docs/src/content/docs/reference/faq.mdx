@@ -2,9 +2,13 @@
 title: Frequently Asked Questions (FAQ)
 description: Answers to common pre-build, hardware, 3D printing, and daily usage questions about Fabrica.
 sidebar:
-  order: 7
+  order: 2
 ---
-Have a hardware fault, wiring issue, or BLE connection error? Jump straight to the step-by-step diagnostic table in **[Troubleshooting & Diagnostics](../troubleshooting/)**.
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip" title="Debugging a build issue?">
+Have a hardware fault, LED flash error, wiring issue, or BLE connection problem? Jump straight to the diagnostic tables in **[Troubleshooting & Diagnostics](../troubleshooting/)**.
+</Aside>
 
 ## General
 
@@ -12,10 +16,13 @@ Have a hardware fault, wiring issue, or BLE connection error? Jump straight to t
 No. You can 3D-print the parts yourself, upload the free `.stl` / `.step` files from [Parts & Downloads](../../print/parts-and-downloads/) to a local makerspace or online print service, or buy a pre-printed kit from the **AIR Robotics Store** ([Store, Kits & Support](../store-and-support/)).
 
 **How long does a full build take?**  
-Printing all **63 parts** for the standard `3 × 4` build takes roughly **30–45 hours** of unattended printer time (~2–3 days). The smaller `3 × 2` starter build (**27 parts**) takes **14–20 hours**. Soldering the `90 × 70 mm` perfboard, flashing firmware, assembling the grid, and calibrating take about **4–6 hours** of hands-on time.
+Printing all **67 parts** for the standard `3 × 4` build takes roughly **32–48 hours** of unattended printer time (~2–3 days on a modern CoreXY). The smaller `3 × 2` starter build (**27 parts**) takes **14–20 hours**. Soldering the `90 × 70 mm` perfboard, flashing firmware, assembling the grid, and calibrating take about **4–6 hours** of hands-on time.
 
 **What garments can Fabrica fold?**  
-The `3 × 4` grid (`680 × 910 mm`) handles adult T-shirts, polo shirts, tank tops, light sweaters, towels, and folded trousers. The `3 × 2` starter grid (`680 × 450 mm`) folds side panels cleanly with the hem finished by hand. See [Folding Sequences](../../use/folding-sequences/) for placement tips.
+The `3 × 4` grid (`680 × 910 mm`) handles adult T-shirts, polo shirts, tank tops, light sweaters, towels, and folded trousers. The `3 × 2` starter grid (`680 × 450 mm`) folds side panels cleanly with the hem finished by hand. You can also scale to compact `3 × 3` desk setups or larger `4 × 4` hoodie grids — see [Folding Demos](../../folding-demos/) and [Folding Sequences](../../use/folding-sequences/).
+
+**Can I build a different grid size than `3 × 4`?**  
+Yes. Every module interlocks with identical sliding dovetails and the PCA9685 drives up to **16 servos (`Ch 0–15`)**, so you can build any `rows × columns` layout (such as `3 × 2`, `3 × 3`, `3 × 4`, or `4 × 4`) and map it in the app's **Arrangement** tab.
 
 ## Hardware & electronics
 
@@ -29,21 +36,21 @@ No — micro-servos lack the torque and metal gears needed to lift `220 mm` pane
 Yes — cheap plastic-gear clones strip easily. Buy from reputable suppliers listed in the [Bill of Materials](../../plan/bill-of-materials/) and verify each servo has metal gears and a full 180° travel range during bench testing.
 
 **Why is a 5 V, 3 A supply required instead of a 1 A USB charger?**  
-Each MG996R servo draws `~1.5 A` under load, and firmware runs at most **2 motors in parallel**. A regulated **`5 V, 3 A`** external supply handles dual-motor folds cleanly without browning out the ESP32-S3, while the `MF-R500` PTC fuse (`5 A` hold / `10 A` trip) protects against stalled servos and shorts.
+Each MG996R servo draws `~1.5 A` under load, and firmware runs at most **2 motors in parallel** on any grid size. A regulated **`5 V, 3 A`** external supply handles dual-motor folds cleanly without browning out the ESP32-S3, while the `MF-R500` PTC fuse (`5 A` hold / `10 A` trip) protects against stalled servos and shorts.
 
 **Why do I need `600 mm` and `1000 mm` servo extension cables instead of all `300 mm`?**  
-An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center `interface_case` (P11) takes `~1100–1250 mm` of total cable length — see the row-matched cable table in [Bill of Materials](../../plan/bill-of-materials/#servo-extension-cable-lengths-do-not-buy-all-300-mm).
+An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center `interface_case` (`P11`) takes `~1100–1250 mm` of total cable length — see the row-matched cable table in [Bill of Materials](../../plan/bill-of-materials/#servo-extension-cable-lengths-do-not-buy-all-300-mm).
 
 ## Software, app & expansion
 
 **Does Fabrica work without the [AIR Robotics mobile app](../../app/download/)?**  
 Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the [AIR Robotics mobile app](../../app/download/) is completely optional.
 
-**Why don't the bottom-left and bottom-right panels (`Ch 4` / `Ch 5`) move out of the box?**  
-Out of the box, the **factory default presets** only reference the four named channels (`Ch 0–3`), so `Ch 4` and `Ch 5` home to `0°` on boot and stay flat until you program them onto Buttons 1–4 in the **[AIR Robotics mobile app](../../app/download/)** (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets).
+**Why don't the extra motorized channels (`Ch 4–6`) move out of the box?**  
+Out of the box, the **factory default presets** only reference the four base channels (`Ch 0–3`), so `Ch 4`, `Ch 5`, and `Ch 6` home to `0°` on boot and stay flat until you program them onto Buttons 1–4 in the **[AIR Robotics mobile app](../../app/download/)** (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/#enabling-extra-servo-channels-ch-415-in-factory-presets).
 
 **Can I print Fabrica on a `180 mm` bed (like a Prusa MINI or Bambu A1 mini)?**  
-Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files — plus ready-to-print **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & Downloads](../../print/parts-and-downloads/), and you can also generate any custom size using the parametric CAD scripts in [Core Developers → CAD Designs](../../developers/cad-designs/).
+Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files — plus ready-to-print **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & Downloads](../../print/parts-and-downloads/). You can also generate custom sizes using the parametric CAD scripts in [Core Developers → CAD Designs](../../developers/cad-designs/).
 
-**Something isn't working — where do I check?**  
-See **[Troubleshooting & Diagnostics](../troubleshooting/)** for power brown-outs, I²C errors, BLE pairing, flap slams, reversed horns, and flashing errors.
+**Still need help?**  
+Check **[Troubleshooting & Diagnostics](../troubleshooting/)**, book a **[1-Hour Video Call Support (\$55)](../video-call-support/)**, or open an issue on **[Fabrica on GitHub](../github/)**.

@@ -19,7 +19,7 @@ Each module is **`220 × 220 mm`** with a **`10 mm`** inter-module fabric/cable 
 
 ## Parts for this step
 
-- `base_module` (P7) panels (`2` for `3 × 4` or `3 × 2`) + all assembled Motorized and Follower wings
+- `base_module` (P7) panels (`1` for the 7-motor `3 × 4` build; `2` for `3 × 2`) + all assembled Motorized and Follower wings
 - `frame_joiner` (P8) dovetail bridges (`17` total for `3 × 4`; `7` total for `3 × 2`)
 - *(Optional)* `Ø20 mm` adhesive rubber feet (`FAB-H07`) or `M3` flat-head table screws (`FAB-H08`)
 
@@ -32,16 +32,16 @@ Each module is **`220 × 220 mm`** with a **`10 mm`** inter-module fabric/cable 
 
 Drop **`frame_joiner` (P8)** bridges from the top into every shared seam. If a joiner is snug, tap gently with a **rubber mallet over a scrap block of wood** — never hammer bare PLA.
 
-### Standard `3 × 4` layout (`17` joiners total)
+### Standard `3 × 4` layout (`7` Motorized + `4` Follower + `1` Base)
 
 ```text
-[ Left Mot Ch0 ] ──(joiner)── [ Center Top Mot Ch3 ] ──(joiner)── [ Right Wing Ch1 ]
-       │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
-[ Left Foll Ch0 ] ──(joiner)── [ Center Top Base ]   ──(joiner)── [ Right Wing Ch1 ]
-       │ (joiner)                     │ (joiner)                        │ (joiner)
-[ Left Mot Ch4 ] ──(joiner)── [ Center Bot Base ]    ──(joiner)── [ Right Wing Ch5 ]
-       │ (joiner + coupler)           │ (joiner)                        │ (joiner + coupler)
-[ Left Foll Ch4 ] ──(joiner)── [ Center Bot Mot Ch2 ] ──(joiner)── [ Right Wing Ch5 ]
+[ Left Foll (Row 3) ] ──(joiner)── [ Top-Center Mot ]    ──(joiner)── [ Right Mot (Row 3) ]
+        │ (joiner + coupler)               │ (joiner)                          │ (joiner + coupler)
+[ Left Mot  (Row 2) ] ──(joiner)── [ Center Mot (Row 2) ] ──(joiner)── [ Right Foll (Row 2) ]
+        │ (joiner)                         │ (joiner)                          │ (joiner)
+[ Left Foll (Row 1) ] ──(joiner)── [ Center Base (P7) ]  ──(joiner)── [ Right Mot (Row 1) ]
+        │ (joiner + coupler)               │ (joiner)                          │ (joiner + coupler)
+[ Left Mot  (Row 0) ] ──(joiner)── [ Front-Center Mot ]  ──(joiner)── [ Right Foll (Row 0) ]
 ```
 
 *(Note on identical non-mirrored right-wing parts: rotating a Motorized+Follower pair 180° around Z puts the right-wing hinge on the outer right edge and places the right-wing servo bay at the bottom of its pair — both coupled panels still move identically together.)*

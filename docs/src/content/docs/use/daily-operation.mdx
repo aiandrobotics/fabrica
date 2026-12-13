@@ -27,25 +27,35 @@ Out of the box, the four factory presets control **Left (`Ch 0`), Right (`Ch 1`)
 
 The table below matches the factory routines stored in the robot's flash (`Ch 0–3`). Any channel without an attached servo passes silently:
 
-| Button | Garment | Steps | Sequence |
-|---|---|---|---|
-| **Button 1** | Adult T-Shirt | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
-| **Button 2** | Long-Sleeve Shirt | 5 | Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) |
-| **Button 3** | Trousers / Jeans | 3 | Left (`Ch 0`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
-| **Button 4** | Towel / Linen | 4 | Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+<div class="fab-plain-table">
+
+| Button | Garment & sequence |
+|---|---|
+| **Button 1** | **Adult T-Shirt** *(4 steps)* — Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 2** | **Long-Sleeve Shirt** *(5 steps)* — Parallel Left+Right (`Ch 0+1`) → Top (`Ch 3`) → Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) |
+| **Button 3** | **Trousers / Jeans** *(3 steps)* — Left (`Ch 0`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+| **Button 4** | **Towel / Linen** *(4 steps)* — Left (`Ch 0`) → Right (`Ch 1`) → Bottom (`Ch 2`) → Top (`Ch 3`) |
+
+</div>
 
 ## Physical button gestures
 
-| Gesture | Timing | Action |
-|---|---|---|
-| **Short tap `B1–B4`** (when idle) | `< 500 ms` | Run assigned folding preset |
-| **Tap ANY button** (while a fold is running) | Any tap (tap itself must be `< 500 ms`) | **Emergency Stop** — abort motion, home all flaps to 0°, latch E-Stop. The abort itself takes `< 50 ms` from the moment the tap registers. |
-| **Tap ANY button** (in E-Stop) | `< 500 ms` | Clear E-Stop latch and return to Idle |
-| **Hold ANY button** | `3 seconds` | Open **120-second BLE pairing window** |
-| **Hold `B1 + B4` together** | `5 seconds` | Clear all stored BLE phone bonds |
-| **Hold `B1 + B3 + B4` together** | `10 seconds` | **Full Factory Reset** (restores presets, wipes BLE bonds — pairing then reopens indefinitely until the first phone bonds) |
+<div class="fab-plain-table">
+
+| Gesture & timing | Action |
+|---|---|
+| **Short tap `B1–B4`** *(idle, `< 500 ms`)* | Run assigned folding preset |
+| **Tap ANY button** *(while running, `< 500 ms`)* | **Emergency Stop** — abort motion, home all flaps to `0°`, latch E-Stop (`< 50 ms` from tap registration) |
+| **Tap ANY button** *(in E-Stop, `< 500 ms`)* | Clear E-Stop latch and return to Idle |
+| **Hold ANY button** *(`3 seconds`)* | Open **120-second BLE pairing window** |
+| **Hold `B1 + B4` together** *(`5 seconds`)* | Clear all stored BLE phone bonds |
+| **Hold `B1 + B3 + B4` together** *(`10 seconds`)* | **Full Factory Reset** (restores presets, wipes BLE bonds — pairing reopens indefinitely until the first phone bonds) |
+
+</div>
 
 ## Status LED patterns
+
+<div class="fab-plain-table">
 
 | Pattern | Meaning |
 |---|---|
@@ -57,6 +67,8 @@ The table below matches the factory routines stored in the robot's flash (`Ch 0�
 | **Fast Double-Blink (3.0 s)** | Visual Robot Locator (`0x0E`) |
 | **3 Fast Flashes** | Input error (empty preset or invalid command) |
 | **5 Rapid Flashes** | Emergency Stop latched |
+
+</div>
 
 ## If something goes wrong
 

@@ -105,5 +105,13 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
 </div>
 
 <Aside type="tip" title="Build your own custom layout">
-Every layout above uses the exact same `P1`–`P12` parts and the same `5 V, 3 A` power supply (up to 2 servos move at once). See **[Custom Grid Expansion](../reference/expansion/)** and **[Folding Sequences & Garment Guide](../use/folding-sequences/)** for module counts, placement tips, and custom 16-channel routines.
+Every layout above uses the exact same `P1`–`P12` parts and the same `5 V, 3 A` power supply (up to 2 servos move at once). See **[Bill of Materials](../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget)** and **[Folding Sequences & Garment Guide](../use/folding-sequences/)** for per-module print budgets, placement tips, and custom 16-channel routines.
 </Aside>
+
+## Practical hardware mods
+
+- **Silent TPU landing bumpers:** Print or cut `5 × 14 × 1.5 mm` pads from `95A` TPU and glue them into the recessed landing slots on each motorized and follower frame so flaps land quietly.
+- **Non-slip garment grip:** Add thin strips of silicone tape or non-slip drawer liner to flap faces if slick athletic fabrics slide during folds.
+- **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on `base_module` (`P7`) to bolt or clamp the grid flat to a laundry table.
+- **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or adjust `PADDLE_THICKNESS` in [Core Developers → CAD Designs](../developers/cad-designs/)).
+- **Custom button faceplates:** Modify `P12_interface_panel.step` (`P12`) to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.

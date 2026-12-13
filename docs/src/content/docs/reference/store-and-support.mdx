@@ -1,31 +1,56 @@
 ---
 title: Store, Kits & Support
-description: Buy Fabrica hardware kits from the AIR Robotics Store, commercial licensing tiers, and community support channels.
+description: Buy Fabrica hardware kits from the AIR Robotics Store, explore commercial licensing tiers, and find the right support channel.
 sidebar:
-  order: 8
+  order: 1
 ---
+import { Aside } from '@astrojs/starlight/components';
 
 ## Official Store & Kits
 
-Prefer to skip 3D printing or soldering? Buy pre-tested kits and individual parts directly from the **AIR Robotics Store**:
+Prefer to skip 3D printing or soldering? Buy pre-tested kits and individual parts directly from the **[AIR Robotics Store](https://air-robotics.ai/store/)**:
 
-- **AIR Robotics Store:** [air-robotics.ai/store/](https://air-robotics.ai/store/)
+<div class="fab-plain-table">
 
-| Kit | What's included | Where to buy |
-|---|---|---|
-| **3D Parts Kit** | All pre-3D-printed parts for the `3 × 4` build (**63 parts**: `6` motorized + `4` follower + `2` base modules (P7), `17` frame joiners (P8), `4` drive couplers (P9), `6` end pivot pins (P10), plus `interface_case` (P11) and `interface_panel` (P12)) | [AIR Robotics Store](https://air-robotics.ai/store/) |
-| **Electronics Kit** | Pre-wired `90 × 70 mm` perfboard (`ESP32-S3` pre-flashed with Fabrica firmware, `PCA9685`, power protection), 4 buttons, status LED, row-matched extensions, and `6 × MG996R` servos | [AIR Robotics Store](https://air-robotics.ai/store/) |
-| **Complete Kit (Builder)** | All `63` 3D-printed parts plus pre-wired electronics pre-flashed with Fabrica firmware — ready to assemble | [AIR Robotics Store](https://air-robotics.ai/store/) |
+| Kit | Included (`3 × 4` build) & steps skipped |
+|---|---|
+| **[3D Parts Kit](https://air-robotics.ai/store/)** | All **67** pre-3D-printed parts: `7` motorized + `4` follower + `1` base module (`P7`), `17` frame joiners (`P8`), `4` drive couplers (`P9`), `7` end pivot pins (`P10`), plus `interface_case` (`P11`) and `interface_panel` (`P12`). *Skip **2 · 3D Print**.* |
+| **[Electronics Kit](https://air-robotics.ai/store/)** | Pre-wired `90 × 70 mm` perfboard (`ESP32-S3` pre-flashed with Fabrica firmware, `PCA9685`, power protection), 4 buttons, status LED, row-matched extensions, and `7 × MG996R` servos. *Skip **3 · Firmware** & **4 · Build Electronics**.* |
+| **[Complete Kit (Builder)](https://air-robotics.ai/store/)** | All **67** 3D-printed parts plus pre-wired electronics pre-flashed with Fabrica firmware — ready to assemble. *Jump straight to **5 · Assemble**.* |
 
-Sourcing parts yourself? Every part and supplier link is listed in the **[Bill of Materials](../../plan/bill-of-materials/)**.
+</div>
 
-## Commercial licence
+<Aside type="tip" title="Sourcing parts yourself?">
+Every electronic component, fastener, cable length, and supplier link is listed in the **[Bill of Materials](../../plan/bill-of-materials/)**, and all `.stl` / `.step` files are free to download in **[Parts & Downloads](../../print/parts-and-downloads/)**.
+</Aside>
 
-- **Commercial licence** — build and sell Fabrica-based products: **\$99/yr** (up to 25 units/yr), **\$299/yr** (up to 100 units/yr), **\$999/yr** (unlimited). Email [contact@air-robotics.ai](mailto:contact@air-robotics.ai).
+## Commercial licensing
 
-## Help & Support
+Fabrica's source code, CAD scripts, firmware, and documentation are open source under the **MIT License** for personal, educational, and community use (see [Contributing & PR Workflow](../../developers/contributing/)). If you want to build and sell Fabrica-based kits or commercial products with Air Robotics branding/support, commercial tiers are available via **[contact@air-robotics.ai](mailto:contact@air-robotics.ai)**:
 
-- **Troubleshooting first:** Check [Troubleshooting & Diagnostics](../troubleshooting/) for quick fixes on power, servo alignment, flashing, and Bluetooth pairing.
-- **GitHub Issues (bugs & hardware fixes):** [github.com/aiandrobotics/fabrica/issues](https://github.com/aiandrobotics/fabrica/issues)
-- **Email:** [contact@air-robotics.ai](mailto:contact@air-robotics.ai)
-- **1-Hour Video Call (\$55):** Email [contact@air-robotics.ai](mailto:contact@air-robotics.ai) to arrange a live build/debug session.
+<div class="fab-plain-table">
+
+| Tier | Volume & annual price |
+|---|---|
+| **Starter Commercial** | Up to 25 units/yr — **\$99/yr** |
+| **Growth Commercial** | Up to 100 units/yr — **\$299/yr** |
+| **Enterprise / Unlimited** | Unlimited units/yr — **\$999/yr** |
+
+</div>
+
+## Get help & support
+
+Pick the fastest option for your question or build stage:
+
+<div class="fab-plain-table">
+
+| Channel | When to use |
+|---|---|
+| **[Frequently Asked Questions (FAQ)](../faq/)** | Pre-build questions, 3D printing time, garment sizing, power supply, and app basics |
+| **[Troubleshooting & Diagnostics](../troubleshooting/)** | Step-by-step fixes for power brown-outs, LED error flashes, BLE pairing, and servo alignment |
+| **[1-Hour Video Call Support (\$55)](../video-call-support/)** | Book a live 1-on-1 video session with Air Robotics for wiring, flashing, or calibration help |
+| **[Fabrica on GitHub](../github/)** | Browse source code, open a bug report, or contribute CAD, firmware, and docs improvements |
+
+</div>
+
+For store inquiries, bulk orders, or licensing questions, email **[contact@air-robotics.ai](mailto:contact@air-robotics.ai)**.
