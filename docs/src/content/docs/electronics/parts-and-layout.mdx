@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 All of Fabrica's board-level electronics share **one `90 × 70 mm` perfboard** (`30 × 24` holes, `2.54 mm` pitch). Lay out every part below on your bench before heating your soldering iron — full supplier links and pricing live in the [Bill of Materials](../../plan/bill-of-materials/#a--electronics).
 
@@ -30,8 +31,8 @@ All of Fabrica's board-level electronics share **one `90 × 70 mm` perfboard** (
 | `FAB-E07` | **`220 Ω` resistor** | `1/4 W` axial through-hole (wired in series with LED in lid) | 1 | [ESP32-S3, Buttons & LED](../controller-wiring/) |
 | `FAB-E23` | **6-pin JST-XH header + pigtail** | `1 × 6-pin` vertical PCB header + `1 ×` pre-crimped female pigtail (`~200 mm`) | 1 set | [Power](../power-board/) · [ESP32-S3, Buttons & LED](../controller-wiring/) |
 | `FAB-E02` | **PCA9685 16-ch PWM driver** | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+ / GND` screw terminal | 1 | [PCA9685 & Servo Motors](../servo-wiring/) |
-| `FAB-E03` | **MG996R metal-gear servo** | **`180°`** (not `360°` continuous), metal gear, with round horn + spline screw | **6** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
-| `FAB-E13` | **3-pin servo extension cables** | `22 AWG` F–M, row-matched (`3 × 1000 mm`, `2 × 600 mm`, `1 × 300 mm` for `3 × 4`) | **6** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
+| `FAB-E03` | **MG996R metal-gear servo** | **`180°`** (not `360°` continuous), metal gear, with round horn + spline screw | **7** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
+| `FAB-E13` | **3-pin servo extension cables** | `22 AWG` F–M, row-matched (`3 × 1000 mm`, `3 × 600 mm`, `1 × 300 mm` for `3 × 4`) | **7** *(by grid)* | [PCA9685 & Servo Motors](../servo-wiring/) |
 | `FAB-E15` | **Silicone hook-up wire** | **`18 AWG`** red + black (power/GND buses) + **`24 AWG`** assorted (signals) | `1 m / 3 m` | All modules |
 | `FAB-E16` | **Heat-shrink tubing** | Assorted `2–6 mm` *(plus Kapton/electrical tape & `3–5 mm` spacers for PCA9685)* | 1 kit | All modules |
 
@@ -41,12 +42,23 @@ All of Fabrica's board-level electronics share **one `90 × 70 mm` perfboard** (
 - **Multimeter** with **Continuity / Ω**, **DC Volts (`V⎓`)**, and **Diode (`→|`)** modes *(mandatory!)*
 - Wire strippers, flush cutters, heat source for heat-shrink, masking tape, permanent marker, and safety glasses *(see [Tools Required](../../plan/tools/))*
 
+<Aside type="tip" title="Quick multimeter primer (first-time builders)">
+- **Continuity (`🔊` / beep):** Always test with **power OFF**. Beeps when two points are connected (`< ~30 Ω`). `OL` (*Open Loop*) means no connection — that is what you want between `+5V` and `GND`. *(Large capacitors `C1`/`C3` may cause a brief ~0.2 s chirp before climbing to `kΩ / OL` — that is normal.)*
+- **DC Volts (`V⎓`, `20 V` range):** Black probe on `GND`, red probe on the rail you are measuring. A `+` reading confirms correct polarity; a `−` sign means your probes (or power wires) are swapped.
+- **Diode mode (`→|`):** Tests LEDs and diodes with power OFF. Red probe on Anode (`+`), black probe on Cathode (`−`) shows forward voltage (`~1.6–2.8 V` for an LED, `~0.2–0.4 V` for a Schottky diode) and `OL` when reversed.
+</Aside>
+
 ## Unified `90 × 70 mm` perfboard maps
 
 Orient your perfboard in **landscape (`30` holes wide × `24` holes tall)** so **Column 1 is on the left**, **Row 1 is at the top (rear of enclosure)**, and **Row 24 is at the bottom (front of enclosure)**.
 
-<Aside type="note" title="Enclosure clearance rules (interface_case P11)">
-In `cad-designs/interface_case.py` (`params.py`), the `90 × 70 mm` perfboard rests on **4 stepped M2 standoffs** (`84 × 64 mm` corner hole pitch) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner M2 holes completely clear**, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush inside `interface_case` (P11).
+<Aside type="tip" title="First time using double-sided perfboard?">
+- **Every hole is isolated:** Unlike a solderless breadboard, perfboard pads are **not** internally connected — you create every connection on the back (solder) side with wires or short solder bridges.
+- **Map your board's silkscreen:** Many `90 × 70 mm` boards print **`A–X`** along the short edge (`A = Row 1` … `X = Row 24`) and **`01–30`** along the long edge. Before soldering, mark **`C1`, `C10`, `C20`, `C30`** and **`R1`, `R12`, `R24`** along the board edges with a fine permanent marker (or masking-tape tabs) so you never miscount a hole.
+</Aside>
+
+<Aside type="note" title="Enclosure clearance rules — Interface Case (P11)">
+Inside **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, the `90 × 70 mm` perfboard rests on **4 stepped M2 standoffs** (`84 × 64 mm` corner hole pitch) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner M2 holes completely clear**, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush.
 </Aside>
 
 <Img src="circuits/perfboard_90x70_front.png" caption="Front (Component Side) 90 × 70 mm perfboard layout (30 × 24 grid): 6-pin JST-XH lid header on the left edge (Col 2), power protection along bottom-left, ESP32-S3-DevKitC-1 in center-left (Cols 7 & 17, dual USB-C facing front/bottom), and PCA9685 on the right (Cols 22–30)." />
@@ -72,5 +84,17 @@ Reference this table across all three build modules so every header and componen
 | **`C1` `2200 µF` (Servo bulk)** | `−: (20, 22)` · `+: (20, 24)` | [Power](../power-board/) | White/grey `−` stripe at `(20, 22)` (Row 22); longer `+` leg at `(20, 24)` (Row 24) |
 | **`D1` TVS (`P6KE6.8A`)** | `Anode: (19, 18)` · `Cathode: (21, 18)` | [Power](../power-board/) | **Silver cathode band RIGHT** at `(21, 18)` (`+5V`); unbanded end at `(19, 18)` (`GND`) |
 | **`C2` `470 µF` (PCA9685 local)** | `−: (19, 14)` · `+: (21, 14)` | [Power](../power-board/) | `−` stripe at `(19, 14)` (`GND`); `+` leg at `(21, 14)` (`+5V`), feeds PCA9685 screw terminal |
+
+## Safe part substitutions & enclosure limits
+
+Building from your own parts bin or designing a custom PCB? These equivalents and mechanical limits keep full compatibility with **Interface Case (P11)** and the firmware:
+
+- **Power supply:** Any regulated **`5 V, 3 A – 5 A`** DC supply works (`MF-R500` still protects the rail at `5 A` hold / `10 A` trip).
+- **PTC fuse (`F1`):** `MF-R500`, `RGEF500`, or any radial `5 A` hold / `10 A` trip resettable PTC.
+- **Reverse-polarity P-FET (`Q1`):** `IRF4905` or any low-`Rds(on)` P-channel MOSFET with `|Vgs(th)| ≤ 3.5 V` and `Id ≥ 10 A` (e.g. `FQP27P06`, `SUP90P06`).
+- **TVS (`D1`) & Schottky (`D2`):** `D1` = `P6KE6.8A` or `1.5KE6.8A` (unidirectional); `D2` = `1N5819`, `1N5817`, `1N5818`, `1N5822`, or `SB140` (`≥ 1 A`, low `Vf` so Branch B stays `≥ 4.5 V`).
+- **Capacitors (`C1–C3`):** `1000–3300 µF` low-ESR radial, `≥ 10 V` (`16 V` or `25 V` fine if height fits).
+- **Wire gauge:** `16–18 AWG` for Branch A & Star GND buses (both fit PCA9685 screw terminals); `22–26 AWG` for I²C and lid signals.
+- **Custom layout / PCB mechanical envelope — Interface Case (P11):** `90 × 70 mm` board outline, `4 × M2` corner holes on `84 × 64 mm` pitch, **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
 
 With your parts sorted and the perfboard map ready, start building **[Power Distribution](../power-board/)**.

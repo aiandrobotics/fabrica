@@ -15,7 +15,10 @@ export default defineConfig({
           {
             label: 'Start Here',
             collapsed: true,
-            items: [{ slug: 'index' }],
+            items: [
+              { slug: 'index' },
+              { slug: 'folding-demos' },
+            ],
           },
           { label: '1 · Plan', collapsed: true, items: [{ autogenerate: { directory: 'plan' } }] },
           { label: '2 · 3D Print', collapsed: true, items: [{ autogenerate: { directory: 'print' } }] },

@@ -14,7 +14,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 
 1. **Unplug the USB-C cable** from the ESP32-S3. (**Never** connect USB-C and external 5 V at the same time.)
 2. Confirm your perfboard passed all 7 checks in **[Pre-Power Verification](../verification/)**.
-3. Plug all servos for your grid into the PCA9685 — **with NO horns or adapters attached** — checking plug orientation (**Yellow/Orange = PWM top**, **Red = V+ middle**, **Brown/Black = GND bottom**):
+3. Plug all servos for your grid into the PCA9685 — **with NO horns or adapters attached** — checking plug orientation (**Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**):
    - **`Ch 0`** (Left), **`Ch 1`** (Right), **`Ch 2`** (Bottom), **`Ch 3`** (Top), plus **`Ch 4`** / **`Ch 5`** (or any extra channels for your grid).
 4. Stick a small **masking-tape flag** onto each bare brass spline so you can clearly see which direction it turns.
 5. Plug in your regulated **`5 V, 3 A` DC power supply** through the XT30 / JST-VH input.
@@ -52,3 +52,12 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 <Aside type="note" title="When do I calibrate 0° and 165° with the AIR Robotics mobile app?">
 Fine mechanical verification with the [AIR Robotics mobile app](../../app/debug-and-calibrator/)'s **Calibrator** tab happens *after* the flaps are mounted on the assembled grid — see **[7 · Calibrate & Fold](../../use/calibration/)**.
 </Aside>
+
+## Bench test troubleshooting
+
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| **LED turns Solid ON when tapping `B1`, but NO servos move** | Missing `5 V` on PCA9685 `V+`, `OE` not bridged to `GND`, `SCL`/`SDA` swapped (`GPIO 1`/`2`), missing `3.3 V` on `VCC`, or `A0–A5` bridged | Measure `4.90–5.20 V` directly across the PCA9685 green `V+ / GND` screw terminals and `3.3 V` on `VCC`. To verify I²C detection (`0x40`), **unplug external 5 V**, plug in **USB-C alone**, and check `idf.py monitor` for `PCA9685 driver ready` (not `ESP_ERR_TIMEOUT`). |
+| **Servos twitch once and the ESP32-S3 immediately reboots** | `D2` (`1N5819`) bypassed, `C3` (`2200 µF`) missing/reversed, or power supply under-spec (`< 3 A`) | Verify Branch B drops `~0.25 V` across `D2` (`4.50–4.85 V`), confirm `C3` polarity (`−` on Star GND), and use a regulated **`5 V, 3 A`** supply. |
+| **One servo buzzes, gets warm, or fails to move** | 3-pin plug inserted backwards or into the wrong channel (`Ch 4–15` stay flat under factory `B1`) | **Unplug 5 V immediately.** Verify **Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**, and test on `Ch 0`. |
+| **E-Stop does not trigger mid-sweep** | Button `GND` return loose or button wired to NC terminal | Re-check [Pre-Power Verification](../verification/) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed). |

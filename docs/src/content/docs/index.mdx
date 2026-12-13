@@ -4,9 +4,6 @@ description: Build the open-source Fabrica cloth folding robot end to end — pa
 sidebar:
   order: 1
 prev: false
-next:
-  link: /plan/what-you-are-building/
-  label: What You Are Building
 ---
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
@@ -19,28 +16,9 @@ import Video from '@components/Video.astro';
 
 ## How a fold works
 
-<div class="fab-video-grid">
-  <Video
-    src="fabrica-folding-demo.mp4"
-    autoplay
-    caption="T-Shirt (5 steps): Left Wing → Right Wing → Top Hem → Center Flap → Front Collar Flap for a compact 220 × 220 mm collar-up retail fold."
-  />
-  <Video
-    src="fabrica-dress-shirt-3x4.mp4"
-    autoplay
-    caption="Dress Shirt (5 steps): Tucked long sleeves fold inward with Left & Right Wings, then tail & collar fold onto the center Base with collar & buttons face-up."
-  />
-  <Video
-    src="fabrica-pants-3x4.mp4"
-    autoplay
-    caption="Denim Jeans (4 steps): Left Wing folds leg-on-leg → Top ankles → Center knees → Front waistband last for a compact 220 × 220 mm stack."
-  />
-  <Video
-    src="fabrica-towel-3x4.mp4"
-    autoplay
-    caption="Bath Towel (5 steps): Left & Right Wings fold into thirds → Top, Center, and Front flaps fold into a shelf-ready 220 × 220 mm spa stack."
-  />
-</div>
+<Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid: Left Wing (Ch 0 + Ch 4) → Right Wing (Ch 1 + Ch 5) → Top Hem (Ch 6) → Center Flap (Ch 3) → Front Collar Flap (Ch 2) for a compact 220 × 220 mm collar-up finish." />
+
+Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Folding Demos & Video Gallery](./folding-demos/)** page.
 
 1. **Lay the garment flat:** Place a shirt or garment flat on the board with its body over the stationary center panels and its sleeves or sides resting on the outer flaps.
 2. **Start a routine:** Press one of the **4 physical buttons** on the front enclosure or tap a saved routine in the [**AIR Robotics mobile app**](./app/download/).

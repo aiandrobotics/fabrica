@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 The **Power Distribution** section sits along the bottom and left edges of the unified `90 × 70 mm` perfboard (`Rows 12–24`, `Cols 1–6` and `Cols 19–21`). It takes external `5 V, 3 A` DC power through an **XT30 or JST-VH** connector, protects against shorts, reverse polarity, and voltage spikes, and splits into **Branch A** (`+5.0 V` servo rail) and **Branch B** (`~4.75 V` diode-isolated logic rail).
 
@@ -15,7 +16,7 @@ Keep **[Parts & Perfboard Layout](../parts-and-layout/)** open for the full Fron
 Do **not** insert the ESP32-S3 or PCA9685 into their headers until both multimeter tests at the bottom of this page pass. And never connect USB-C and external 5 V at the same time.
 </Aside>
 
-<Img src="circuits/power_circuit.png" caption="Dual-branch power schematic with IRF4905 TO-220 front-view pinout: XT30/JST-VH input → MF-R500 PTC → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → C1 2200 µF bulk → Star split into Branch A (18 AWG + 470 µF at PCA9685 V+) and Branch B (1N5819 + C3 2200 µF + C4 100 nF → ~4.75 V ESP32-S3)." />
+<Img src="circuits/power_circuit.png" caption="Dual-branch power schematic: 5 V, 3 A DC input → MF-R500 PTC → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → C1 2200 µF bulk → Star split into Branch A (18 AWG + C2 470 µF at PCA9685 V+/GND) and Branch B (1N5819 + C3 2200 µF + C4 100 nF → ~4.75 V ESP32-S3 5V/GND)." />
 
 ## Parts for this module
 
@@ -30,10 +31,13 @@ Do **not** insert the ESP32-S3 or PCA9685 into their headers until both multimet
 Most off-the-shelf `5 V, 3 A` supplies ship with either screw terminals or a `5.5 × 2.1 mm` barrel plug:
 
 1. **Screw-terminal supply:** Attach a short **`18 AWG`** red (`+5V`) and black (`GND`) lead terminating in the mating **XT30 / JST-VH** plug.
-2. **Barrel-plug supply:** Cut the barrel plug off, strip both wires, and **verify `+5V` vs. `GND` with a multimeter** (never trust wire stripes alone!) before soldering to the XT30 / JST-VH plug (`+` to red, `−` to black) and insulating with heat-shrink.
+2. **Barrel-plug supply:** Cut the barrel plug off, strip both wires, and **verify `+5V` vs. `GND` with a multimeter** (never trust wire stripes alone!):
+   - Set your multimeter to **DC Volts (`V⎓`, `20 V` range)** and plug in the bare supply briefly with the stripped ends held apart.
+   - Touch the red probe to one wire and the black probe to the other: if the screen reads **`+5.0 V`** (no minus sign), the wire on the **red probe is `+5V`**; if it reads **`-5.0 V`**, they are swapped. Unplug the supply and mark `+` with red tape/marker immediately.
+   - Solder to your **XT30** (molded **`+` flat side = red**, **`−` beveled side = black**) or **JST-VH** plug and insulate both solder cups with heat-shrink tubing.
 
-<Aside type="tip" title="Plan for the Ø7.0 mm power-cord hole in interface_case (P11)">
-In `cad-designs/interface_case.py`, the left wall has a **`Ø7.0 mm` chamfered round cable-entry hole** with an internal **zip-tie strain-relief pillar** right inside it. Solder a short **`~80–100 mm` `18 AWG` pigtail** from pads `(1, 24)` / `(1, 22)` to your board-side **XT30 or JST-VH** connector so the connector can either sit neatly inside the case (with the power cord threaded through the `Ø7.0 mm` hole before terminating) or exit cleanly as an external pigtail.
+<Aside type="tip" title="Plan for the Ø7.0 mm power-cord hole in Interface Case (P11)">
+The left wall of **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" /> has a **`Ø7.0 mm` chamfered round cable-entry hole** with an internal **zip-tie strain-relief pillar** right inside it. Solder a short **`~80–100 mm` `18 AWG` pigtail** from pads `(1, 24)` / `(1, 22)` to your board-side **XT30 or JST-VH** connector so the connector can either sit neatly inside the case (with the power cord threaded through the `Ø7.0 mm` hole before terminating) or exit cleanly as an external pigtail.
 </Aside>
 
 ## 2. Step-by-step perfboard build
@@ -41,10 +45,12 @@ In `cad-designs/interface_case.py`, the left wall has a **`Ø7.0 mm` chamfered r
 Follow the mirrored **Back (Solder Side)** diagram on [Parts & Perfboard Layout](../parts-and-layout/) (`Cols 30 → 1`, top stays top):
 
 1. **Dry-fit and solder the empty female headers first:**
+   - **Cutting `22-pin` headers from 40-pin strips:** Never cut *on* pin 22 — pull the metal pin out of **slot 23** with needle-nose pliers, cut through the empty slot 23 with flush cutters, and trim the edge flat. *(Alternatively, butt shorter headers like `10 + 12` or `8 + 8 + 6` end-to-end using the ESP32-S3 as a jig.)*
    - Place the two **22-pin female headers** at **`Col 7` (`J1`)** and **`Col 17` (`J3`)**, `Rows 1–22` (10-hole / `25.4 mm` spacing).
    - **Alignment tip:** Temporarily plug the ESP32-S3 into both loose headers to hold them dead-parallel while you tack-solder 1 corner pin of each header, then **pull the ESP32-S3 back out** and solder the remaining 42 pins.
    - Solder the **6-pin JST-XH** vertical header (`J_LID`) at **`Col 2, Rows 3–8`** with the connector key/notch facing outward.
 2. **Solder the `18 AWG` power input pigtail** (`XT30` or `JST-VH`) at **`(1, 24)` (`+5V` red)** and **`(1, 22)` (`− GND` black)**. Mark `+` and `−` on the board with a permanent marker.
+   - *`18 AWG` tip:* `18 AWG` wire is thicker than a `1.0 mm` perfboard hole — **do not force it through a hole**. Strip `~6 mm`, twist and tin the strands, solder flat onto the solder-side pads at `(1, 24)` / `(1, 22)`, and anchor the pigtail to an adjacent empty hole with a tiny zip-tie or loop of `24 AWG` wire for strain relief.
 3. **Solder the protection chain along the bottom edge (exact order):**
    - **`F1` (`MF-R500` PTC fuse):** `(2, 24)` to `(4, 24)` (non-polarized). Bridge `(1, 24)` → `(2, 24)` on the back.
    - **`Q1` (`IRF4905` MOSFET):** Place at `Col 5, Rows 22–24` with the **printed front face pointing LEFT**:
@@ -55,14 +61,15 @@ Follow the mirrored **Back (Solder Side)** diagram on [Parts & Perfboard Layout]
    - **`D1` (`P6KE6.8A` TVS):** Anode (unbanded) at `(19, 18)` (`GND`), Cathode (**silver band**) at `(21, 18)` (`+5V`).
    - **`C2` (`470 µF` PCA9685 local bulk):** `−` at `(19, 14)` (`GND`), `+` at `(21, 14)` (`+5V`).
 4. **Reinforce the two `18 AWG` high-current buses on the solder side (critical!):**
-   - Lay stripped/tinned **`18 AWG`** wire flat (< `4 mm` tall) along both power buses instead of relying on thin solder bridges:
+   - Strip and pre-tin a length of **`18 AWG`** wire and lay it **flat on the solder-side pads** (< `4 mm` tall), soldering it directly across the protruding component legs instead of relying on thin solder bridges:
      - **Row 22 (`18 AWG` Star GND bus):** `(1, 22)` → `Q1-G (5, 22)` → `ESP32 J1-22 (7, 22)` → `ESP32 J3-22 (17, 22)` → `C1− (20, 22)`, then up Col 19 to `D1− (19, 18)` and `C2− (19, 14)` (leave a `~30 mm` `18 AWG` black lead ready for the PCA9685 `GND` screw terminal).
      - **Row 24 (`18 AWG` `+5.0 V` Servo bus):** `Q1-S (5, 24)` → `D2-A (6, 24)` → `C1+ (20, 24)` → `(21, 24)`, then up Col 21 to `D1+ (21, 18)` and `C2+ (21, 14)` (leave a `~30 mm` `18 AWG` red lead ready for the PCA9685 `V+` screw terminal).
+   - Cover `Q1`'s exposed top metal tab (`Drain`) with a small strip of **Kapton or electrical tape** so no stray wire can ever short against it.
    - Run a `24 AWG` vertical GND wire up Col 1/2 from `(1, 22)` to `C4− (2, 16)`, `C3− (2, 12)`, and `J_LID Pin 1 (2, 3)`.
 5. **Build Branch B (Isolated Logic Rail, `22–24 AWG`):**
    - Mount **`D2` (`1N5819` Schottky)** vertically on the **top** side from `(6, 24)` (**unbanded anode** on Row 24) to `(6, 20)` (**silver cathode band UP**).
    - Mount **`C3` (`2200 µF`)** at `(2, 12)` (`−`) / `(4, 12)` (`+`) and **`C4` (`100 nF`)** at `(2, 16)` / `(4, 16)`.
-   - On the back side, route `22–24 AWG` wire from **`D2` cathode `(6, 20)`** up Col 6 to **`C4+ (4, 16)`** and **`C3+ (4, 12)`**, and tie `(6, 21)` across to **`ESP32 5V` (`J1 Pin 21`, `(7, 21)`)**.
+   - On the back side, route `22–24 AWG` wire from **`D2` cathode `(6, 20)`** up Col 6 to **`C4+ (4, 16)`** and **`C3+ (4, 12)`**, and drop 1 hole from `(6, 20)` to `(6, 21)` then across to **`ESP32 5V` (`J1 Pin 21`, `(7, 21)`)** *(stopping at Row 21 — do not extend down to Row 22)*.
 
 <Aside type="danger" title="Critical solder-side clearance: Do NOT bridge Col 6 to Row 22!">
 `D2` (`1N5819`) spans vertically on the **top** side from `(6, 24)` to `(6, 20)`, so the **`18 AWG` Star GND bus on Row 22 passes underneath `D2`** on the solder side. Keep the Row 22 wire insulated or bridged cleanly past `(6, 22)` without touching `D2`, and verify `Q1`'s metal tab (`Drain`) cannot touch any ground wire.

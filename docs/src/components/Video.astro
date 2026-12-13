@@ -9,8 +9,9 @@ interface Props {
   title?: string;
   caption?: string;
   autoplay?: boolean;
+  loop?: boolean;
 }
-const { src, youtube, title, caption, autoplay = false } = Astro.props;
+const { src, youtube, title, caption, autoplay = false, loop = autoplay } = Astro.props;
 
 function extractYouTubeId(input: string): string | null {
   const trimmed = input.trim();
@@ -55,15 +56,24 @@ const localUrl = src ? all[`/src/assets/videos/${src}`] : undefined;
         />
       </div>
     ) : localUrl ? (
-      <video
-        controls
-        autoplay={autoplay}
-        loop={autoplay}
-        muted={autoplay}
-        preload={autoplay ? 'auto' : 'metadata'}
-        playsinline
-        src={localUrl}
-      />
+      <div class="fab-video-stage" data-playing={autoplay ? 'true' : 'false'}>
+        <video
+          controls
+          loop={loop}
+          muted={autoplay}
+          preload="metadata"
+          playsinline
+          data-fab-lazy-autoplay={autoplay ? 'true' : undefined}
+          src={localUrl}
+        />
+        {!autoplay && (
+          <button type="button" class="fab-play-btn" aria-label={title ? `Play ${title}` : 'Play video'}>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </button>
+        )}
+      </div>
     ) : (
       <div class="ph">
         <span class="badge">Video coming soon</span>
@@ -74,10 +84,110 @@ const localUrl = src ? all[`/src/assets/videos/${src}`] : undefined;
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
+<script>
+  function initFabVideos() {
+    const allVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('.fab-video video'));
+    if (!allVideos.length) return;
+
+    // Click-to-play overlay + auto-pause sibling videos so only one plays at a time
+    allVideos.forEach((video) => {
+      if (video.dataset.fabVideoInit === '1') return;
+      video.dataset.fabVideoInit = '1';
+      const stage = video.closest<HTMLElement>('.fab-video-stage');
+      const playBtn = stage?.querySelector<HTMLButtonElement>('.fab-play-btn');
+
+      playBtn?.addEventListener('click', () => {
+        video.play().catch(() => {});
+      });
+
+      video.addEventListener('play', () => {
+        delete video.dataset.userPaused;
+        if (stage) stage.dataset.playing = 'true';
+        // Pause all other playing videos on the page
+        allVideos.forEach((other) => {
+          if (other !== video && !other.paused) {
+            other.pause();
+          }
+        });
+      });
+
+      video.addEventListener('pause', () => {
+        if (stage) stage.dataset.playing = 'false';
+        const rect = video.getBoundingClientRect();
+        const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+        if (inView && !video.ended) {
+          video.dataset.userPaused = '1';
+        }
+      });
+    });
+
+    // Viewport-aware lazy autoplay for hero autoplay videos only
+    const autoVideos = allVideos.filter((v) => v.dataset.fabLazyAutoplay === 'true');
+    if (!autoVideos.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            if (video.dataset.userPaused !== '1') {
+              video.play().catch(() => {});
+            }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: '120px 0px', threshold: 0.15 },
+    );
+
+    autoVideos.forEach((video) => {
+      if (video.dataset.fabObserverInit === '1') return;
+      video.dataset.fabObserverInit = '1';
+      observer.observe(video);
+    });
+  }
+
+  initFabVideos();
+  document.addEventListener('astro:after-swap', initFabVideos);
+</script>
+
 <style>
   .fab-video {
     margin: 1.5rem 0;
     max-width: min(100%, 60rem);
+  }
+  .fab-video-stage {
+    position: relative;
+    width: 100%;
+  }
+  .fab-play-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0.2rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(6px);
+    transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+  }
+  .fab-play-btn:hover {
+    transform: scale(1.08);
+    background: var(--sl-color-accent, #0284c7);
+  }
+  .fab-video-stage[data-playing="true"] .fab-play-btn {
+    opacity: 0;
+    pointer-events: none;
   }
   .yt-frame {
     position: relative;

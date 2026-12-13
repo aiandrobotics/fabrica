@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="860" viewBox="0 0 1800 860">
   <defs>
     <style>
       .t { font-family: Inter, Arial, sans-serif; }
@@ -8,328 +8,356 @@
       .m { font-weight: 600; }
       .r { font-weight: 500; }
     </style>
+
+    <!-- Compact MG996R Servo graphic (180x90) -->
+    <g id="mg996r-mini">
+      <rect x="0" y="24" width="12" height="42" rx="2.5" fill="#475569"/>
+      <circle cx="6" cy="34" r="2.2" fill="#f8fafc"/>
+      <circle cx="6" cy="56" r="2.2" fill="#f8fafc"/>
+      <rect x="168" y="24" width="12" height="42" rx="2.5" fill="#475569"/>
+      <circle cx="174" cy="34" r="2.2" fill="#f8fafc"/>
+      <circle cx="174" cy="56" r="2.2" fill="#f8fafc"/>
+      <rect x="10" y="10" width="160" height="70" rx="8" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="132" cy="45" r="19" fill="#475569" stroke="#64748b" stroke-width="1.8"/>
+      <circle cx="132" cy="45" r="9.5" fill="#d4a537" stroke="#92400e" stroke-width="1.8"/>
+      <circle cx="132" cy="45" r="3" fill="#1e293b"/>
+      <rect x="20" y="22" width="82" height="46" rx="5" fill="#1e293b"/>
+      <text x="61" y="43" text-anchor="middle" class="t b" font-size="12.5" fill="#ffffff">MG996R</text>
+      <text x="61" y="59" text-anchor="middle" class="t r" font-size="10" fill="#94a3b8">180° Servo</text>
+    </g>
+
+    <!-- Reusable crisp GND symbol (origin at top of stem) -->
+    <g id="gnd">
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="-8.5" y1="6" x2="8.5" y2="6" stroke="#0f172a" stroke-width="2.2"/>
+      <line x1="-4" y1="12" x2="4" y2="12" stroke="#0f172a" stroke-width="2"/>
+    </g>
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="1800" height="1100" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1800" height="860" fill="#f8fafc"/>
 
-  <!-- Header Banner -->
-  <rect x="0" y="0" width="1800" height="92" fill="#0f172a"/>
-  <text x="36" y="42" class="t b" font-size="27" fill="#ffffff">Fabrica Complete Wiring Schematic (ESP32-S3 + PCA9685 + Isolated 5 V Power)</text>
-  <text x="36" y="70" class="t r" font-size="14.5" fill="#94a3b8">Unified 90 × 70 mm Perfboard · Up to 16 MG996R Servo Channels · Zero-Crossover I²C &amp; 6-Pin Lid Harness</text>
+  <!-- Header Banner (Compact, Title Only) -->
+  <rect x="0" y="0" width="1800" height="64" fill="#0f172a"/>
+  <text x="32" y="42" class="t b" font-size="26" fill="#ffffff">Fabrica Complete Wiring Schematic</text>
 
-  <!-- ==================== 5 V DC SUPPLY ==================== -->
-  <rect x="48" y="128" width="210" height="162" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
-  <text x="153" y="159" text-anchor="middle" class="t b" font-size="18" fill="#dc2626">5 V DC Supply</text>
-  <text x="153" y="182" text-anchor="middle" class="t b" font-size="13.5" fill="#0f172a">5 V, 3 A Regulated</text>
-  <text x="153" y="199" text-anchor="middle" class="t r" font-size="12" fill="#475569">(max 2 servos active)</text>
-  <rect x="74" y="212" width="158" height="28" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="153" y="231" text-anchor="middle" class="t b" font-size="12.5" fill="#b91c1c">XT30 / JST-VH</text>
-  <text x="153" y="260" text-anchor="middle" class="t m" font-size="11" fill="#334155">Top: (+) 5 V · Bottom: (−) GND</text>
-  <text x="153" y="276" text-anchor="middle" class="t b" font-size="11" fill="#b91c1c">Never plug USB-C + 5 V together</text>
+  <!-- ==================== TOP ROW: PROTECTED DUAL-RAIL 5 V POWER ==================== -->
+  <!-- 5 V DC Supply -->
+  <rect x="36" y="96" width="196" height="106" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="134" y="138" text-anchor="middle" class="t b" font-size="19" fill="#dc2626">5 V DC Supply</text>
+  <text x="134" y="166" text-anchor="middle" class="t b" font-size="14.5" fill="#0f172a">5 V, 3 A Regulated</text>
+  <line x1="134" y1="202" x2="134" y2="236" stroke="#0f172a" stroke-width="2.6"/>
+  <use href="#gnd" x="134" y="236"/>
+  <text x="148" y="224" class="t b" font-size="12" fill="#0f172a">(−) GND</text>
 
-  <!-- Supply (-) to Star Ground Bus (far left clean vertical run) -->
-  <polyline points="48,256 26,256 26,996 1510,996" fill="none" stroke="#0f172a" stroke-width="3.2"/>
-  <circle cx="26" cy="996" r="5" fill="#0f172a"/>
-  <line x1="26" y1="996" x2="26" y2="1014" stroke="#0f172a" stroke-width="2.5"/>
-  <line x1="12" y1="1014" x2="40" y2="1014" stroke="#0f172a" stroke-width="2.8"/>
-  <line x1="17" y1="1021" x2="35" y2="1021" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="22" y1="1028" x2="30" y2="1028" stroke="#0f172a" stroke-width="2.2"/>
-
-  <!-- ==================== PROTECTION CHAIN (TOP RAIL) ==================== -->
-  <line x1="258" y1="176" x2="296" y2="176" stroke="#dc2626" stroke-width="4"/>
+  <!-- +5V IN -> F1 -->
+  <line x1="232" y1="146" x2="298" y2="146" stroke="#dc2626" stroke-width="4"/>
+  <text x="265" y="135" text-anchor="middle" class="t b" font-size="12.5" fill="#dc2626">+5V IN</text>
 
   <!-- F1: MF-R500 -->
-  <rect x="296" y="144" width="106" height="64" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/>
-  <text x="349" y="167" text-anchor="middle" class="t b" font-size="13" fill="#713f12">F1: MF-R500</text>
-  <text x="349" y="184" text-anchor="middle" class="t m" font-size="11.5" fill="#854d0e">5 A PTC Fuse</text>
-  <text x="349" y="199" text-anchor="middle" class="t r" font-size="10.5" fill="#a16207">(non-polarized)</text>
+  <text x="348" y="100" text-anchor="middle" class="t b" font-size="13.5" fill="#0f172a">F1: MF-R500</text>
+  <rect x="298" y="122" width="100" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.4"/>
+  <text x="348" y="151" text-anchor="middle" class="t b" font-size="15" fill="#713f12">PTC 5 A</text>
+  <text x="348" y="188" text-anchor="middle" class="t m" font-size="11.5" fill="#475569">5 A / 10 A</text>
 
-  <line x1="402" y1="176" x2="438" y2="176" stroke="#dc2626" stroke-width="4"/>
+  <!-- F1 -> Q1 -->
+  <line x1="398" y1="146" x2="462" y2="146" stroke="#dc2626" stroke-width="4"/>
+  <text x="430" y="135" text-anchor="middle" class="t b" font-size="12.5" fill="#b91c1c">D</text>
 
   <!-- Q1: IRF4905 -->
-  <rect x="438" y="132" width="144" height="88" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
-  <text x="510" y="154" text-anchor="middle" class="t b" font-size="13.5" fill="#0f172a">Q1: IRF4905</text>
-  <text x="510" y="170" text-anchor="middle" class="t r" font-size="11" fill="#475569">P-Ch MOSFET (TO-220)</text>
-  <text x="510" y="189" text-anchor="middle" class="t b" font-size="11.5" fill="#b91c1c">D (2): In · S (3): Out</text>
-  <text x="510" y="207" text-anchor="middle" class="t b" font-size="11.5" fill="#0f172a">G (Pin 1) → GND</text>
-  <line x1="510" y1="220" x2="510" y2="242" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="498" y1="242" x2="522" y2="242" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="502" y1="248" x2="518" y2="248" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="506" y1="254" x2="514" y2="254" stroke="#0f172a" stroke-width="2.0"/>
+  <text x="524" y="108" text-anchor="middle" class="t b" font-size="13" fill="#0f172a">Reverse-Polarity MOSFET</text>
+  <rect x="462" y="120" width="124" height="52" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="524" y="143" text-anchor="middle" class="t b" font-size="14.5" fill="#0f172a">Q1: IRF4905</text>
+  <text x="524" y="160" text-anchor="middle" class="t m" font-size="11.5" fill="#475569">P-Ch MOSFET</text>
+  <line x1="524" y1="172" x2="524" y2="236" stroke="#0f172a" stroke-width="2.4"/>
+  <use href="#gnd" x="524" y="236"/>
+  <text x="536" y="210" class="t b" font-size="12" fill="#0f172a">G → GND</text>
 
-  <!-- Main Protected +5.0V Rail (Branch A) -> PCA9685 V+ -->
-  <polyline points="582,176 1310,176 1310,334" fill="none" stroke="#dc2626" stroke-width="4.2"/>
-  <polygon points="1310,338 1303,324 1317,324" fill="#dc2626"/>
-  <text x="980" y="162" text-anchor="middle" class="t b" font-size="14" fill="#b91c1c">Branch A: Protected +5.0 V Servo Rail (18 AWG Reinforced Bus) → PCA9685 V+</text>
+  <!-- Branch A: Protected +5.0V Servo Rail -> PCA9685 V+ -->
+  <text x="980" y="96" text-anchor="middle" class="t b" font-size="15" fill="#991b1b">Branch A: Protected +5.0 V Servo Rail (18 AWG) → PCA9685 V+</text>
+  <polyline points="586,146 1304,146 1304,332" fill="none" stroke="#dc2626" stroke-width="4.2" stroke-linejoin="round"/>
+  <text x="612" y="135" text-anchor="middle" class="t b" font-size="12.5" fill="#15803d">S</text>
 
   <!-- D1: P6KE6.8A TVS -->
-  <circle cx="628" cy="176" r="4.5" fill="#dc2626"/>
-  <line x1="628" y1="176" x2="628" y2="202" stroke="#0f172a" stroke-width="2.2"/>
-  <polyline points="614,207 618,202 638,202 642,197" fill="none" stroke="#0f172a" stroke-width="2.5"/>
-  <polygon points="628,203 617,224 639,224" fill="#0f172a"/>
-  <line x1="628" y1="224" x2="628" y2="246" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="616" y1="246" x2="640" y2="246" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="620" y1="252" x2="636" y2="252" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="624" y1="258" x2="632" y2="258" stroke="#0f172a" stroke-width="2.0"/>
-  <text x="628" y="146" text-anchor="middle" class="t b" font-size="12" fill="#0f172a">D1: P6KE6.8A</text>
-  <text x="628" y="161" text-anchor="middle" class="t r" font-size="10.5" fill="#475569">TVS (band → +5V)</text>
+  <circle cx="656" cy="146" r="5" fill="#dc2626"/>
+  <line x1="656" y1="146" x2="656" y2="188" stroke="#0f172a" stroke-width="2.4"/>
+  <polyline points="640,193 645,188 667,188 672,183" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="656,189 644,212 668,212" fill="#0f172a"/>
+  <line x1="656" y1="212" x2="656" y2="236" stroke="#0f172a" stroke-width="2.4"/>
+  <use href="#gnd" x="656" y="236"/>
+  <text x="678" y="186" class="t b" font-size="13" fill="#0f172a">D1: P6KE6.8A</text>
+  <text x="678" y="203" class="t r" font-size="11.5" fill="#475569">6.8 V TVS</text>
 
   <!-- C1: 2200 µF Servo Bulk -->
-  <circle cx="716" cy="176" r="4.5" fill="#dc2626"/>
-  <line x1="716" y1="176" x2="716" y2="206" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="702" y1="206" x2="730" y2="206" stroke="#0f172a" stroke-width="4"/>
-  <line x1="702" y1="217" x2="730" y2="217" stroke="#0f172a" stroke-width="4"/>
-  <line x1="716" y1="217" x2="716" y2="246" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="704" y1="246" x2="728" y2="246" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="708" y1="252" x2="724" y2="252" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="712" y1="258" x2="720" y2="258" stroke="#0f172a" stroke-width="2.0"/>
-  <text x="694" y="204" text-anchor="middle" class="t b" font-size="14" fill="#dc2626">+</text>
-  <text x="738" y="209" class="t b" font-size="12.5" fill="#0f172a">C1: 2200 µF</text>
-  <text x="738" y="224" class="t r" font-size="11" fill="#475569">≥ 10 V Bulk</text>
+  <circle cx="810" cy="146" r="5" fill="#dc2626"/>
+  <line x1="810" y1="146" x2="810" y2="192" stroke="#0f172a" stroke-width="2.4"/>
+  <line x1="792" y1="192" x2="828" y2="192" stroke="#0f172a" stroke-width="4.2"/>
+  <line x1="792" y1="204" x2="828" y2="204" stroke="#0f172a" stroke-width="4.2"/>
+  <line x1="810" y1="204" x2="810" y2="236" stroke="#0f172a" stroke-width="2.4"/>
+  <use href="#gnd" x="810" y="236"/>
+  <text x="784" y="190" text-anchor="middle" class="t b" font-size="16" fill="#dc2626">+</text>
+  <text x="834" y="193" class="t b" font-size="13" fill="#dc2626">C1: 2200 µF</text>
+  <text x="834" y="210" class="t r" font-size="11.5" fill="#475569">Servo Bulk</text>
 
   <!-- C2: 470 µF at PCA9685 -->
-  <circle cx="1210" cy="176" r="4.5" fill="#dc2626"/>
-  <line x1="1210" y1="176" x2="1210" y2="206" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="1196" y1="206" x2="1224" y2="206" stroke="#0f172a" stroke-width="4"/>
-  <line x1="1196" y1="217" x2="1224" y2="217" stroke="#0f172a" stroke-width="4"/>
-  <line x1="1210" y1="217" x2="1210" y2="246" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="1198" y1="246" x2="1222" y2="246" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="1202" y1="252" x2="1218" y2="252" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="1206" y1="258" x2="1214" y2="258" stroke="#0f172a" stroke-width="2.0"/>
-  <text x="1188" y="204" text-anchor="middle" class="t b" font-size="14" fill="#dc2626">+</text>
-  <text x="1182" y="209" text-anchor="end" class="t b" font-size="12.5" fill="#0f172a">C2: 470 µF</text>
-  <text x="1182" y="224" text-anchor="end" class="t r" font-size="11" fill="#475569">At V+/GND term.</text>
+  <circle cx="1220" cy="146" r="5" fill="#dc2626"/>
+  <line x1="1220" y1="146" x2="1220" y2="192" stroke="#0f172a" stroke-width="2.4"/>
+  <line x1="1202" y1="192" x2="1238" y2="192" stroke="#0f172a" stroke-width="4.2"/>
+  <line x1="1202" y1="204" x2="1238" y2="204" stroke="#0f172a" stroke-width="4.2"/>
+  <line x1="1220" y1="204" x2="1220" y2="236" stroke="#0f172a" stroke-width="2.4"/>
+  <use href="#gnd" x="1220" y="236"/>
+  <text x="1194" y="190" text-anchor="middle" class="t b" font-size="16" fill="#dc2626">+</text>
+  <text x="1182" y="193" text-anchor="end" class="t b" font-size="13" fill="#dc2626">C2: 470 µF</text>
+  <text x="1182" y="210" text-anchor="end" class="t r" font-size="11.5" fill="#475569">At PCA9685</text>
 
-  <!-- ==================== BRANCH B: ISOLATED LOGIC RAIL ==================== -->
-  <circle cx="682" cy="176" r="4.5" fill="#dc2626"/>
-  <polyline points="682,176 682,292 318,292 318,368 356,368" fill="none" stroke="#b45309" stroke-width="3.2"/>
+  <!-- ==================== BRANCH B: ISOLATED LOGIC RAIL (~4.75 V -> ESP32 5V) ==================== -->
+  <circle cx="766" cy="146" r="5" fill="#dc2626"/>
+  <polyline points="766,146 766,272 374,272 374,332 410,332" fill="none" stroke="#dc2626" stroke-width="3.4" stroke-linejoin="round"/>
 
   <!-- D2: 1N5819 Schottky -->
-  <text x="372" y="338" text-anchor="middle" class="t b" font-size="12.5" fill="#0f172a">D2: 1N5819</text>
-  <polygon points="356,352 356,384 384,368" fill="#0f172a"/>
-  <polyline points="389,352 384,352 384,384 379,384" fill="none" stroke="#0f172a" stroke-width="2.8"/>
-  <text x="372" y="402" text-anchor="middle" class="t r" font-size="11" fill="#475569">Schottky (band → Logic)</text>
+  <text x="424" y="302" text-anchor="middle" class="t b" font-size="13" fill="#0f172a">D2: 1N5819</text>
+  <polygon points="410,316 410,348 438,332" fill="#0f172a"/>
+  <polyline points="444,316 438,316 438,348 432,348" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+  <text x="424" y="366" text-anchor="middle" class="t m" font-size="11" fill="#b45309">Band → right</text>
 
-  <!-- ~4.75V Clean Logic Rail -> ESP32 5V -->
-  <line x1="384" y1="368" x2="664" y2="368" stroke="#b45309" stroke-width="3.4"/>
-  <polygon points="668,368 654,361 654,375" fill="#b45309"/>
-  <text x="510" y="346" text-anchor="middle" class="t b" font-size="12.5" fill="#b45309">Branch B: ~4.75 V Logic (22–24 AWG)</text>
+  <!-- Amber ~4.75 V rail -> ESP32 5V -->
+  <line x1="438" y1="332" x2="736" y2="332" stroke="#b45309" stroke-width="3.6"/>
+  <text x="588" y="318" text-anchor="middle" class="t b" font-size="13" fill="#b45309">Branch B: ~4.75 V Logic</text>
 
   <!-- C3: 2200 µF Hold-Up -->
-  <circle cx="470" cy="368" r="4.5" fill="#b45309"/>
-  <line x1="470" y1="368" x2="470" y2="398" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="456" y1="398" x2="484" y2="398" stroke="#0f172a" stroke-width="4"/>
-  <line x1="456" y1="408" x2="484" y2="408" stroke="#0f172a" stroke-width="4"/>
-  <line x1="470" y1="408" x2="470" y2="430" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="458" y1="430" x2="482" y2="430" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="462" y1="436" x2="478" y2="436" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="466" y1="442" x2="474" y2="442" stroke="#0f172a" stroke-width="2.0"/>
-  <text x="450" y="396" text-anchor="middle" class="t b" font-size="13" fill="#dc2626">+</text>
-  <text x="470" y="458" text-anchor="middle" class="t b" font-size="12" fill="#0f172a">C3: 2200 µF</text>
+  <circle cx="520" cy="332" r="4.5" fill="#b45309"/>
+  <line x1="520" y1="332" x2="520" y2="364" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="506" y1="364" x2="534" y2="364" stroke="#0f172a" stroke-width="4"/>
+  <line x1="506" y1="375" x2="534" y2="375" stroke="#0f172a" stroke-width="4"/>
+  <line x1="520" y1="375" x2="520" y2="398" stroke="#0f172a" stroke-width="2.2"/>
+  <use href="#gnd" x="520" y="398"/>
+  <text x="498" y="362" text-anchor="middle" class="t b" font-size="14" fill="#dc2626">+</text>
+  <text x="520" y="426" text-anchor="middle" class="t b" font-size="11.5" fill="#0f172a">C3: 2200 µF</text>
 
   <!-- C4: 100 nF Ceramic -->
-  <circle cx="556" cy="368" r="4.5" fill="#b45309"/>
-  <line x1="556" y1="368" x2="556" y2="398" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="542" y1="398" x2="570" y2="398" stroke="#0f172a" stroke-width="4"/>
-  <line x1="542" y1="408" x2="570" y2="408" stroke="#0f172a" stroke-width="4"/>
-  <line x1="556" y1="408" x2="556" y2="430" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="544" y1="430" x2="568" y2="430" stroke="#0f172a" stroke-width="2.4"/>
-  <line x1="548" y1="436" x2="564" y2="436" stroke="#0f172a" stroke-width="2.2"/>
-  <line x1="552" y1="442" x2="560" y2="442" stroke="#0f172a" stroke-width="2.0"/>
-  <text x="556" y="458" text-anchor="middle" class="t b" font-size="12" fill="#0f172a">C4: 100 nF</text>
+  <circle cx="604" cy="332" r="4.5" fill="#b45309"/>
+  <line x1="604" y1="332" x2="604" y2="364" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="590" y1="364" x2="618" y2="364" stroke="#0f172a" stroke-width="4"/>
+  <line x1="590" y1="375" x2="618" y2="375" stroke="#0f172a" stroke-width="4"/>
+  <line x1="604" y1="375" x2="604" y2="398" stroke="#0f172a" stroke-width="2.2"/>
+  <use href="#gnd" x="604" y="398"/>
+  <text x="604" y="426" text-anchor="middle" class="t b" font-size="11.5" fill="#0f172a">C4: 100 nF</text>
 
-  <!-- ==================== 3.3 V LOGIC SUPPLY (ESP32 3V3 -> PCA9685 VCC) ==================== -->
-  <polyline points="668,416 624,416 624,274 1170,274 1170,644 1206,644" fill="none" stroke="#2563eb" stroke-width="3"/>
-  <text x="898" y="264" text-anchor="middle" class="t b" font-size="13" fill="#2563eb">3.3 V Logic Supply (ESP32 3V3 J1-1 → PCA9685 VCC)</text>
+  <!-- ==================== BOTTOM-LEFT: INTERFACE PANEL (P12) FACEPLATE ==================== -->
+  <rect x="36" y="446" width="420" height="354" rx="28" fill="#ffffff" stroke="#64748b" stroke-width="2.6"/>
+  <rect x="46" y="456" width="400" height="334" rx="22" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+  <rect x="62" y="468" width="184" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="154" y="487" text-anchor="middle" class="t b" font-size="13" fill="#0f172a">Interface Panel (P12)</text>
 
-  <!-- ==================== ESP32-S3-DevKitC-1 ==================== -->
-  <rect x="668" y="304" width="332" height="580" rx="14" fill="#0f172a"/>
-  <text x="834" y="338" text-anchor="middle" class="t b" font-size="20" fill="#ffffff">ESP32-S3-DevKitC-1</text>
-  <text x="834" y="356" text-anchor="middle" class="t r" font-size="12" fill="#94a3b8">(N16R8 · Dual USB-C Facing Front)</text>
+  <!-- 5 mm Status LED (Top Center of P12) -->
+  <circle cx="246" cy="524" r="26" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <circle cx="246" cy="524" r="17" fill="#cffafe" stroke="#0891b2" stroke-width="2.6"/>
+  <line x1="229" y1="514" x2="229" y2="534" stroke="#0f172a" stroke-width="3.6"/>
+  <text x="246" y="528" text-anchor="middle" class="t b" font-size="11" fill="#0e7490">LED</text>
 
-  <!-- Left Pins on ESP32 (aligned straight across to 6-Pin JST-XH & Lid Panel!) -->
-  <circle cx="668" cy="368" r="5.5" fill="#fbbf24"/>
-  <text x="682" y="373" class="t b" font-size="13" fill="#fbbf24">5V (J1 Pin 21)</text>
+  <!-- LED Cathode (-) cleanly left of buttons -> Common GND -->
+  <polyline points="229,524 68,524 68,754 516,754" fill="none" stroke="#334155" stroke-width="3.2"/>
+  <circle cx="68" cy="754" r="4" fill="#334155"/>
 
-  <circle cx="668" cy="416" r="5.5" fill="#38bdf8"/>
-  <text x="682" y="421" class="t b" font-size="13" fill="#38bdf8">3V3 (J1 Pin 1)</text>
+  <!-- LED Anode (+) straight right -> JST Pin 6 -->
+  <line x1="263" y1="524" x2="516" y2="524" stroke="#0891b2" stroke-width="3.2"/>
 
-  <circle cx="668" cy="542" r="5.5" fill="#c084fc"/>
-  <text x="682" y="547" class="t b" font-size="13" fill="#d8b4fe">GPIO 4 · B1 (J1-4)</text>
+  <!-- Divider groove + Recessed pill button track -->
+  <line x1="88" y1="564" x2="404" y2="564" stroke="#e2e8f0" stroke-width="1.8"/>
+  <rect x="86" y="654" width="320" height="66" rx="33" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
 
-  <circle cx="668" cy="590" r="5.5" fill="#c084fc"/>
-  <text x="682" y="595" class="t b" font-size="13" fill="#d8b4fe">GPIO 5 · B2 (J1-5)</text>
+  <!-- 4 Buttons (B1..B4) -> Zero crossings to JST Pins 2..5 -->
+  <!-- B1 (Blue) -->
+  <circle cx="128" cy="687" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="128" y="692" text-anchor="middle" class="t b" font-size="14.5" fill="#1e3a8a">B1</text>
+  <line x1="116" y1="708" x2="116" y2="754" stroke="#334155" stroke-width="2.8"/>
+  <circle cx="116" cy="754" r="4" fill="#334155"/>
+  <polyline points="140,666 140,584 516,584" fill="none" stroke="#2563eb" stroke-width="3"/>
 
-  <circle cx="668" cy="638" r="5.5" fill="#c084fc"/>
-  <text x="682" y="643" class="t b" font-size="13" fill="#d8b4fe">GPIO 6 · B3 (J1-6)</text>
+  <!-- B2 (Green) -->
+  <circle cx="206" cy="687" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="2.8"/>
+  <text x="206" y="692" text-anchor="middle" class="t b" font-size="14.5" fill="#14532d">B2</text>
+  <line x1="194" y1="708" x2="194" y2="754" stroke="#334155" stroke-width="2.8"/>
+  <circle cx="194" cy="754" r="4" fill="#334155"/>
+  <polyline points="218,666 218,616 516,616" fill="none" stroke="#16a34a" stroke-width="3"/>
 
-  <circle cx="668" cy="686" r="5.5" fill="#c084fc"/>
-  <text x="682" y="691" class="t b" font-size="13" fill="#d8b4fe">GPIO 7 · B4 (J1-7)</text>
+  <!-- B3 (Amber) -->
+  <circle cx="284" cy="687" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2.8"/>
+  <text x="284" y="692" text-anchor="middle" class="t b" font-size="14.5" fill="#78350f">B3</text>
+  <line x1="272" y1="708" x2="272" y2="754" stroke="#334155" stroke-width="2.8"/>
+  <circle cx="272" cy="754" r="4" fill="#334155"/>
+  <polyline points="296,666 296,648 516,648" fill="none" stroke="#d97706" stroke-width="3"/>
 
-  <circle cx="668" cy="734" r="5.5" fill="#4ade80"/>
-  <text x="682" y="739" class="t b" font-size="13" fill="#4ade80">GPIO 15 · LED (J1-8)</text>
+  <!-- B4 (Red) -->
+  <circle cx="362" cy="687" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2.8"/>
+  <text x="362" y="692" text-anchor="middle" class="t b" font-size="14.5" fill="#7f1d1d">B4</text>
+  <line x1="350" y1="708" x2="350" y2="754" stroke="#334155" stroke-width="2.8"/>
+  <circle cx="350" cy="754" r="4" fill="#334155"/>
+  <line x1="386" y1="687" x2="516" y2="687" stroke="#dc2626" stroke-width="3"/>
 
-  <circle cx="668" cy="786" r="5.5" fill="#e2e8f0"/>
-  <text x="682" y="791" class="t b" font-size="13" fill="#f8fafc">GND (J1 Pin 22)</text>
+  <text x="246" y="778" text-anchor="middle" class="t m" font-size="11" fill="#475569">Common GND Bus → Pin 1</text>
 
-  <!-- Right Pins on ESP32 -->
-  <circle cx="1000" cy="482" r="5.5" fill="#e2e8f0"/>
-  <text x="986" y="487" text-anchor="end" class="t b" font-size="13" fill="#f8fafc">GND (J3 Pin 1)</text>
+  <!-- ==================== COMPACT 6-PIN JST-XH CONNECTOR ==================== -->
+  <rect x="516" y="468" width="94" height="316" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2.4"/>
+  <rect x="516" y="468" width="94" height="36" rx="8" fill="#6d28d9"/>
+  <rect x="516" y="488" width="94" height="16" fill="#6d28d9"/>
+  <text x="563" y="492" text-anchor="middle" class="t b" font-size="11.5" fill="#ffffff">6-Pin JST-XH</text>
 
-  <circle cx="1000" cy="542" r="5.5" fill="#2dd4bf"/>
-  <text x="986" y="547" text-anchor="end" class="t b" font-size="13" fill="#2dd4bf">GPIO 1 · SCL (J3-4)</text>
+  <!-- JST Pins -->
+  <rect x="530" y="512" width="66" height="24" rx="5" fill="#0891b2"/>
+  <text x="563" y="528" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">6 · LED</text>
+  <rect x="530" y="572" width="66" height="24" rx="5" fill="#2563eb"/>
+  <text x="563" y="588" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">2 · B1</text>
+  <rect x="530" y="604" width="66" height="24" rx="5" fill="#16a34a"/>
+  <text x="563" y="620" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">3 · B2</text>
+  <rect x="530" y="636" width="66" height="24" rx="5" fill="#d97706"/>
+  <text x="563" y="652" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">4 · B3</text>
+  <rect x="530" y="675" width="66" height="24" rx="5" fill="#dc2626"/>
+  <text x="563" y="691" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">5 · B4</text>
+  <rect x="530" y="742" width="66" height="24" rx="5" fill="#334155"/>
+  <text x="563" y="758" text-anchor="middle" class="t b" font-size="11" fill="#ffffff">1 · GND</text>
 
-  <circle cx="1000" cy="600" r="5.5" fill="#38bdf8"/>
-  <text x="986" y="605" text-anchor="end" class="t b" font-size="13" fill="#38bdf8">GPIO 2 · SDA (J3-5)</text>
+  <!-- ==================== JST-XH -> ESP32-S3 (WITH 220 Ω RESISTOR ON PIN 6!) ==================== -->
+  <line x1="610" y1="524" x2="640" y2="524" stroke="#0891b2" stroke-width="3.2"/>
+  <rect x="640" y="510" width="64" height="28" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="672" y="529" text-anchor="middle" class="t b" font-size="12.5" fill="#713f12">220 Ω</text>
+  <line x1="704" y1="524" x2="736" y2="524" stroke="#0891b2" stroke-width="3.2"/>
 
-  <!-- Readable Spec Box Inside ESP32 -->
-  <rect x="698" y="820" width="272" height="46" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
-  <text x="834" y="839" text-anchor="middle" class="t sb" font-size="11.5" fill="#e2e8f0">Internal Pull-Ups: GPIO 4–7 (Active Low)</text>
-  <text x="834" y="856" text-anchor="middle" class="t sb" font-size="11.5" fill="#93c5fd">I²C @ 100 kHz: SCL=GPIO 1 · SDA=GPIO 2</text>
+  <line x1="610" y1="584" x2="736" y2="584" stroke="#2563eb" stroke-width="3"/>
+  <line x1="610" y1="616" x2="736" y2="616" stroke="#16a34a" stroke-width="3"/>
+  <line x1="610" y1="648" x2="736" y2="648" stroke="#d97706" stroke-width="3"/>
+  <line x1="610" y1="687" x2="736" y2="687" stroke="#dc2626" stroke-width="3"/>
+  <line x1="610" y1="754" x2="736" y2="754" stroke="#334155" stroke-width="3.4"/>
+  <!-- Local GND drop on JST/ESP32 GND -->
+  <circle cx="672" cy="754" r="4.5" fill="#334155"/>
+  <line x1="672" y1="754" x2="672" y2="788" stroke="#0f172a" stroke-width="2.4"/>
+  <use href="#gnd" x="672" y="788"/>
 
-  <!-- ==================== ESP32 <-> PCA9685 SIGNAL WIRES ==================== -->
-  <line x1="1000" y1="482" x2="1206" y2="482" stroke="#0f172a" stroke-width="2.8"/>
-  <text x="1084" y="472" text-anchor="middle" class="t b" font-size="12" fill="#0f172a">GND (bridge OE → GND)</text>
+  <!-- ==================== CENTER: ESP32-S3-DevKitC-1 (SILKSCREEN LABELS ONLY) ==================== -->
+  <rect x="736" y="276" width="294" height="524" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.8"/>
+  <rect x="736" y="276" width="294" height="48" rx="12" fill="#2563eb"/>
+  <rect x="736" y="304" width="294" height="20" fill="#2563eb"/>
+  <text x="883" y="307" text-anchor="middle" class="t b" font-size="18.5" fill="#ffffff">ESP32-S3-DevKitC-1</text>
 
-  <line x1="1000" y1="542" x2="1206" y2="542" stroke="#0d9488" stroke-width="3"/>
-  <text x="1084" y="532" text-anchor="middle" class="t b" font-size="12.5" fill="#0f766e">I²C SCL (GPIO 1)</text>
+  <!-- Left Pins (Silkscreen only) -->
+  <circle cx="736" cy="332" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="337" class="t b" font-size="13.5" fill="#b45309">5V</text>
 
-  <line x1="1000" y1="600" x2="1206" y2="600" stroke="#0284c7" stroke-width="3"/>
-  <text x="1084" y="590" text-anchor="middle" class="t b" font-size="12.5" fill="#0369a1">I²C SDA (GPIO 2)</text>
+  <circle cx="736" cy="524" r="6" fill="#0891b2" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="529" class="t b" font-size="13.5" fill="#0e7490">GPIO 15 · LED</text>
 
-  <!-- ==================== PCA9685 MODULE ==================== -->
-  <rect x="1206" y="316" width="282" height="504" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
-  <rect x="1266" y="334" width="162" height="52" rx="8" fill="#15803d"/>
-  <text x="1310" y="366" text-anchor="middle" class="t b" font-size="16" fill="#ffffff">V+</text>
-  <text x="1386" y="366" text-anchor="middle" class="t b" font-size="16" fill="#ffffff">GND</text>
-  <polyline points="1386,334 1386,292 1510,292 1510,996" fill="none" stroke="#0f172a" stroke-width="3.2"/>
-  <text x="1450" y="282" text-anchor="middle" class="t b" font-size="12.5" fill="#0f172a">18 AWG Star GND</text>
+  <circle cx="736" cy="584" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="589" class="t b" font-size="13.5" fill="#1d4ed8">GPIO 4 · B1</text>
 
-  <text x="1347" y="414" text-anchor="middle" class="t b" font-size="22" fill="#166534">PCA9685</text>
-  <text x="1347" y="434" text-anchor="middle" class="t m" font-size="12.5" fill="#334155">16-Ch PWM Driver (I²C 0x40)</text>
-  <text x="1347" y="450" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">Leave A0–A5 jumpers OPEN · 50 Hz</text>
+  <circle cx="736" cy="616" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="621" class="t b" font-size="13.5" fill="#15803d">GPIO 5 · B2</text>
 
-  <circle cx="1206" cy="482" r="5.5" fill="#0f172a"/>
-  <text x="1218" y="487" class="t b" font-size="12.5" fill="#0f172a">GND + OE (bridged)</text>
+  <circle cx="736" cy="648" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="653" class="t b" font-size="13.5" fill="#b45309">GPIO 6 · B3</text>
 
-  <circle cx="1206" cy="542" r="5.5" fill="#0d9488"/>
-  <text x="1218" y="547" class="t b" font-size="12.5" fill="#0f766e">SCL</text>
+  <circle cx="736" cy="687" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="692" class="t b" font-size="13.5" fill="#b91c1c">GPIO 7 · B4</text>
 
-  <circle cx="1206" cy="600" r="5.5" fill="#0284c7"/>
-  <text x="1218" y="605" class="t b" font-size="12.5" fill="#0369a1">SDA</text>
+  <circle cx="736" cy="754" r="6" fill="#334155" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="752" y="759" class="t b" font-size="13.5" fill="#0f172a">GND</text>
 
-  <circle cx="1206" cy="644" r="5.5" fill="#2563eb"/>
-  <text x="1218" y="649" class="t b" font-size="12.5" fill="#1d4ed8">VCC (3.3 V)</text>
+  <!-- Right Pins (aligned straight across to PCA9685 GND, SCL, SDA, VCC) -->
+  <circle cx="1030" cy="422" r="6" fill="#334155" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1014" y="427" text-anchor="end" class="t b" font-size="13.5" fill="#0f172a">GND</text>
 
-  <!-- Servo 3-Pin Header Order Card -->
-  <rect x="1228" y="672" width="238" height="128" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
-  <text x="1347" y="698" text-anchor="middle" class="t b" font-size="13.5" fill="#166534">Servo 3-Pin Header Order</text>
-  <text x="1248" y="724" class="t b" font-size="12.5" fill="#b45309">Top: Yellow / Orange = PWM</text>
-  <text x="1248" y="746" class="t b" font-size="12.5" fill="#dc2626">Middle: Red = V+ (5 V)</text>
-  <text x="1248" y="768" class="t b" font-size="12.5" fill="#0f172a">Bottom: Brown / Black = GND</text>
-  <text x="1347" y="790" text-anchor="middle" class="t m" font-size="11" fill="#475569">Never plug servo connector backwards!</text>
+  <circle cx="1030" cy="498" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1014" y="503" text-anchor="end" class="t b" font-size="13.5" fill="#0f766e">GPIO 1 · SCL</text>
 
-  <!-- ==================== SERVO CHANNELS (RIGHT) ==================== -->
-  <line x1="1488" y1="484" x2="1560" y2="484" stroke="#15803d" stroke-width="2.6"/>
-  <rect x="1560" y="458" width="200" height="52" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-  <text x="1660" y="481" text-anchor="middle" class="t b" font-size="13.5" fill="#166534">Ch 0 — Left Flap</text>
-  <text x="1660" y="499" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">MG996R Servo</text>
+  <circle cx="1030" cy="536" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1014" y="541" text-anchor="end" class="t b" font-size="13.5" fill="#1d4ed8">GPIO 2 · SDA</text>
 
-  <line x1="1488" y1="556" x2="1560" y2="556" stroke="#15803d" stroke-width="2.6"/>
-  <rect x="1560" y="530" width="200" height="52" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-  <text x="1660" y="553" text-anchor="middle" class="t b" font-size="13.5" fill="#166534">Ch 1 — Right Flap</text>
-  <text x="1660" y="571" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">MG996R Servo</text>
+  <circle cx="1030" cy="574" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1014" y="579" text-anchor="end" class="t b" font-size="13.5" fill="#c2410c">3V3</text>
 
-  <line x1="1488" y1="628" x2="1560" y2="628" stroke="#2563eb" stroke-width="2.6"/>
-  <rect x="1560" y="602" width="200" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="1660" y="625" text-anchor="middle" class="t b" font-size="13.5" fill="#1d4ed8">Ch 2 — Bottom Flap</text>
-  <text x="1660" y="643" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">MG996R Servo</text>
+  <!-- ==================== ESP32 -> PCA9685 WIRES (ZERO CROSSINGS) ==================== -->
+  <line x1="1036" y1="422" x2="1174" y2="422" stroke="#334155" stroke-width="3.6"/>
+  <text x="1105" y="413" text-anchor="middle" class="t b" font-size="11.5" fill="#0f172a">Common GND</text>
 
-  <line x1="1488" y1="700" x2="1560" y2="700" stroke="#2563eb" stroke-width="2.6"/>
-  <rect x="1560" y="674" width="200" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="1660" y="697" text-anchor="middle" class="t b" font-size="13.5" fill="#1d4ed8">Ch 3 — Top Flap</text>
-  <text x="1660" y="715" text-anchor="middle" class="t r" font-size="11.5" fill="#475569">MG996R Servo</text>
+  <line x1="1036" y1="498" x2="1174" y2="498" stroke="#0d9488" stroke-width="3.6"/>
+  <text x="1105" y="489" text-anchor="middle" class="t b" font-size="11.5" fill="#0f766e">SCL (I²C)</text>
 
-  <line x1="1488" y1="772" x2="1560" y2="772" stroke="#64748b" stroke-width="2.4"/>
-  <rect x="1560" y="746" width="200" height="52" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
-  <text x="1660" y="769" text-anchor="middle" class="t b" font-size="13.5" fill="#334155">Ch 4–15</text>
-  <text x="1660" y="787" text-anchor="middle" class="t r" font-size="11.5" fill="#64748b">Extra / Custom Panels</text>
+  <line x1="1036" y1="536" x2="1174" y2="536" stroke="#2563eb" stroke-width="3.6"/>
+  <text x="1105" y="527" text-anchor="middle" class="t b" font-size="11.5" fill="#1d4ed8">SDA (I²C)</text>
 
-  <!-- ==================== ENCLOSURE LID PANEL + 6-PIN JST-XH (ZERO STAIR-STEPS!) ==================== -->
-  <rect x="48" y="476" width="356" height="408" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
-  <text x="226" y="504" text-anchor="middle" class="t b" font-size="17" fill="#6d28d9">Enclosure Lid Panel</text>
-  <text x="226" y="522" text-anchor="middle" class="t r" font-size="12" fill="#64748b">4 × 16 mm Momentary Buttons + 5 mm Status LED</text>
+  <line x1="1036" y1="574" x2="1174" y2="574" stroke="#f97316" stroke-width="3.6"/>
+  <text x="1105" y="565" text-anchor="middle" class="t b" font-size="11.5" fill="#c2410c">3.3 V Logic</text>
 
-  <!-- Common Lid GND bus inside lid panel -->
-  <polyline points="86,542 86,786 446,786" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- ==================== PCA9685 MODULE (EXACT PIN ORDER: GND, OE NC, SCL, SDA, VCC, V+ NC) ==================== -->
+  <rect x="1174" y="276" width="290" height="524" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2.8"/>
+  <rect x="1174" y="276" width="290" height="48" rx="12" fill="#15803d"/>
+  <rect x="1174" y="304" width="290" height="20" fill="#15803d"/>
+  <text x="1319" y="307" text-anchor="middle" class="t b" font-size="18.5" fill="#ffffff">PCA9685 16-Ch PWM</text>
 
-  <!-- B1..B4 straight horizontal lines to 6-Pin JST-XH and ESP32 -->
-  <!-- B1 -->
-  <line x1="86" y1="542" x2="132" y2="542" stroke="#0f172a" stroke-width="2.2"/>
-  <circle cx="86" cy="542" r="3.5" fill="#0f172a"/>
-  <rect x="132" y="526" width="166" height="32" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="215" y="547" text-anchor="middle" class="t b" font-size="13" fill="#4c1d95">Button 1 (B1)</text>
-  <line x1="298" y1="542" x2="446" y2="542" stroke="#9333ea" stroke-width="2.4"/>
+  <!-- Green V+ / GND Screw Terminal at top of PCA9685 -->
+  <rect x="1256" y="332" width="144" height="46" rx="8" fill="#15803d"/>
+  <text x="1304" y="361" text-anchor="middle" class="t b" font-size="15" fill="#ffffff">V+</text>
+  <text x="1364" y="361" text-anchor="middle" class="t b" font-size="15" fill="#ffffff">GND</text>
+  <!-- Clean local GND from PCA9685 screw terminal -->
+  <polyline points="1364,332 1364,224 1424,224 1424,236" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <use href="#gnd" x="1424" y="236"/>
+  <text x="1394" y="214" text-anchor="middle" class="t b" font-size="11.5" fill="#0f172a">Star GND</text>
 
-  <!-- B2 -->
-  <line x1="86" y1="590" x2="132" y2="590" stroke="#0f172a" stroke-width="2.2"/>
-  <circle cx="86" cy="590" r="3.5" fill="#0f172a"/>
-  <rect x="132" y="574" width="166" height="32" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="215" y="595" text-anchor="middle" class="t b" font-size="13" fill="#4c1d95">Button 2 (B2)</text>
-  <line x1="298" y1="590" x2="446" y2="590" stroke="#9333ea" stroke-width="2.4"/>
+  <!-- Left 6-Pin Logic Header in EXACT physical order -->
+  <circle cx="1174" cy="422" r="6" fill="#334155" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1190" y="427" class="t b" font-size="13.5" fill="#0f172a">GND</text>
 
-  <!-- B3 -->
-  <line x1="86" y1="638" x2="132" y2="638" stroke="#0f172a" stroke-width="2.2"/>
-  <circle cx="86" cy="638" r="3.5" fill="#0f172a"/>
-  <rect x="132" y="622" width="166" height="32" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="215" y="643" text-anchor="middle" class="t b" font-size="13" fill="#4c1d95">Button 3 (B3)</text>
-  <line x1="298" y1="638" x2="446" y2="638" stroke="#9333ea" stroke-width="2.4"/>
+  <circle cx="1174" cy="460" r="5.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/>
+  <text x="1190" y="465" class="t r" font-size="12.5" fill="#64748b">OE (NC)</text>
 
-  <!-- B4 -->
-  <line x1="86" y1="686" x2="132" y2="686" stroke="#0f172a" stroke-width="2.2"/>
-  <circle cx="86" cy="686" r="3.5" fill="#0f172a"/>
-  <rect x="132" y="670" width="166" height="32" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="215" y="691" text-anchor="middle" class="t b" font-size="13" fill="#4c1d95">Button 4 (B4)</text>
-  <line x1="298" y1="686" x2="446" y2="686" stroke="#9333ea" stroke-width="2.4"/>
+  <circle cx="1174" cy="498" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1190" y="503" class="t b" font-size="13.5" fill="#0f766e">SCL</text>
 
-  <!-- LED + 220 Ohm -->
-  <line x1="86" y1="734" x2="132" y2="734" stroke="#0f172a" stroke-width="2.2"/>
-  <circle cx="86" cy="734" r="3.5" fill="#0f172a"/>
-  <rect x="132" y="718" width="102" height="32" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="183" y="739" text-anchor="middle" class="t b" font-size="12.5" fill="#166534">LED (−/+)</text>
-  <line x1="234" y1="734" x2="260" y2="734" stroke="#16a34a" stroke-width="2.4"/>
-  <rect x="260" y="718" width="84" height="32" rx="7" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
-  <text x="302" y="739" text-anchor="middle" class="t b" font-size="12.5" fill="#854d0e">220 Ω</text>
-  <line x1="344" y1="734" x2="446" y2="734" stroke="#16a34a" stroke-width="2.4"/>
+  <circle cx="1174" cy="536" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1190" y="541" class="t b" font-size="13.5" fill="#1d4ed8">SDA</text>
 
-  <text x="226" y="838" text-anchor="middle" class="t m" font-size="11.5" fill="#475569">6-Pin JST-XH Pin Order (L → R):</text>
-  <text x="226" y="857" text-anchor="middle" class="t b" font-size="12" fill="#4c1d95">1:GND · 2:B1 · 3:B2 · 4:B3 · 5:B4 · 6:LED</text>
+  <circle cx="1174" cy="574" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1190" y="579" class="t b" font-size="13.5" fill="#c2410c">VCC (3.3 V)</text>
 
-  <!-- 6-Pin JST-XH Connector Block -->
-  <text x="504" y="508" text-anchor="middle" class="t b" font-size="13" fill="#6d28d9">6-Pin JST-XH</text>
-  <rect x="446" y="518" width="116" height="292" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
-  <text x="504" y="547" text-anchor="middle" class="t b" font-size="12.5" fill="#6d28d9">2: B1</text>
-  <text x="504" y="595" text-anchor="middle" class="t b" font-size="12.5" fill="#6d28d9">3: B2</text>
-  <text x="504" y="643" text-anchor="middle" class="t b" font-size="12.5" fill="#6d28d9">4: B3</text>
-  <text x="504" y="691" text-anchor="middle" class="t b" font-size="12.5" fill="#6d28d9">5: B4</text>
-  <text x="504" y="739" text-anchor="middle" class="t b" font-size="12.5" fill="#15803d">6: LED</text>
-  <text x="504" y="791" text-anchor="middle" class="t b" font-size="12.5" fill="#0f172a">1: GND</text>
+  <circle cx="1174" cy="612" r="5.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/>
+  <text x="1190" y="617" class="t r" font-size="12.5" fill="#64748b">V+ (NC)</text>
 
-  <!-- Straight Horizontal Wires from 6-Pin JST-XH -> ESP32-S3! -->
-  <line x1="562" y1="542" x2="668" y2="542" stroke="#9333ea" stroke-width="2.6"/>
-  <line x1="562" y1="590" x2="668" y2="590" stroke="#9333ea" stroke-width="2.6"/>
-  <line x1="562" y1="638" x2="668" y2="638" stroke="#9333ea" stroke-width="2.6"/>
-  <line x1="562" y1="686" x2="668" y2="686" stroke="#9333ea" stroke-width="2.6"/>
-  <line x1="562" y1="734" x2="668" y2="734" stroke="#16a34a" stroke-width="2.6"/>
-  <line x1="562" y1="786" x2="668" y2="786" stroke="#0f172a" stroke-width="2.8"/>
+  <!-- Right side inside PCA9685: Ch 0 / Ch 1 outputs + polarity summary -->
+  <rect x="1328" y="410" width="124" height="62" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="1390" y="446" text-anchor="middle" class="t b" font-size="14" fill="#1d4ed8">Ch 0</text>
 
-  <!-- Drop from Lid/ESP32 GND bus down to Star Ground Bus -->
-  <line x1="615" y1="786" x2="615" y2="996" stroke="#0f172a" stroke-width="2.8"/>
-  <circle cx="615" cy="786" r="4.5" fill="#0f172a"/>
-  <circle cx="615" cy="996" r="5" fill="#0f172a"/>
+  <rect x="1328" y="556" width="124" height="62" rx="8" fill="#f8fafc" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="1390" y="592" text-anchor="middle" class="t b" font-size="14" fill="#0f766e">Ch 1</text>
+
+  <!-- Address & Servo Polarity mini-box -->
+  <rect x="1194" y="656" width="250" height="122" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text x="1319" y="680" text-anchor="middle" class="t b" font-size="12.5" fill="#166534">I²C 0x40 (A0–A5 Open) · 50 Hz</text>
+  <text x="1319" y="706" text-anchor="middle" class="t b" font-size="12" fill="#a16207">Yellow / Orange = PWM</text>
+  <text x="1319" y="727" text-anchor="middle" class="t b" font-size="12" fill="#dc2626">Red = V+ (5 V)</text>
+  <text x="1319" y="748" text-anchor="middle" class="t b" font-size="12" fill="#0f172a">Brown / Black = GND</text>
+  <text x="1319" y="768" text-anchor="middle" class="t r" font-size="11" fill="#475569">Ch 2–6 (7-Motor) · Ch 7–15 free</text>
+
+  <!-- ==================== FAR RIGHT: 2 × MG996R SERVOS + EXTENSION JOINTS ==================== -->
+  <!-- Ch 0 3-wire bundle (y=424, 441, 458) -->
+  <line x1="1464" y1="424" x2="1584" y2="424" stroke="#eab308" stroke-width="4.2"/>
+  <line x1="1464" y1="441" x2="1584" y2="441" stroke="#dc2626" stroke-width="4.2"/>
+  <line x1="1464" y1="458" x2="1584" y2="458" stroke="#451a03" stroke-width="4.2"/>
+  <use href="#mg996r-mini" x="1584" y="396"/>
+  <rect x="1620" y="368" width="112" height="24" rx="12" fill="#2563eb"/>
+  <text x="1676" y="385" text-anchor="middle" class="t b" font-size="12" fill="#ffffff">Servo 1 · Ch 0</text>
+
+  <!-- Ch 1 3-wire bundle (y=570, 587, 604) -->
+  <line x1="1464" y1="570" x2="1584" y2="570" stroke="#eab308" stroke-width="4.2"/>
+  <line x1="1464" y1="587" x2="1584" y2="587" stroke="#dc2626" stroke-width="4.2"/>
+  <line x1="1464" y1="604" x2="1584" y2="604" stroke="#451a03" stroke-width="4.2"/>
+  <use href="#mg996r-mini" x="1584" y="542"/>
+  <rect x="1620" y="514" width="112" height="24" rx="12" fill="#0d9488"/>
+  <text x="1676" y="531" text-anchor="middle" class="t b" font-size="12" fill="#ffffff">Servo 2 · Ch 1</text>
+
+  <!-- Repeat note for Ch 2..6 / Ch 15 -->
+  <rect x="1500" y="676" width="264" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="1632" y="707" text-anchor="middle" class="t b" font-size="13" fill="#334155">… Repeat for Ch 2 – Ch 6</text>
+  <text x="1632" y="729" text-anchor="middle" class="t r" font-size="12" fill="#64748b">(7-Motor Grid · up to Ch 15)</text>
 
   <!-- ==================== FOOTER ==================== -->
-  <text x="900" y="1032" text-anchor="middle" class="t b" font-size="15.5" fill="#0f172a">STAR GROUND BUS — Supply (−), Q1 (G), D1, C1/C2/C3/C4 (−), 6-Pin JST-XH (Pin 1), ESP32-S3 GND, and PCA9685 GND share one common return</text>
-  <text x="900" y="1062" text-anchor="middle" class="t r" font-size="13" fill="#475569">Factory presets &amp; app Sequencer control Ch 0–3. Connect extra motorized panels (e.g. Ch 4–5 on 3×4 or custom grids) to Ch 4–15.</text>
+  <text x="900" y="836" text-anchor="middle" class="t b" font-size="14.5" fill="#0f172a">STAR GROUND — All GND symbols connect together on one common return to the 5 V (−) supply terminal</text>
 </svg>

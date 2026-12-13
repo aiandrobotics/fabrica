@@ -11,9 +11,10 @@ export interface ModuleCardItem {
 
 interface Props {
   items: ModuleCardItem[];
+  fit?: 'contain' | 'natural';
 }
 
-const { items } = Astro.props;
+const { items, fit = 'contain' } = Astro.props;
 
 const all = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/**/*.{png,jpg,jpeg,webp}',
@@ -29,7 +30,7 @@ const resolved = items.map((item) => {
 });
 ---
 
-<div class="fab-module-grid not-content">
+<div class:list={['fab-module-grid', 'not-content', { 'fit-natural': fit === 'natural' }]}>
   {resolved.map((item) => (
     <article class="fab-module-card">
       <h3>
@@ -111,6 +112,14 @@ const resolved = items.map((item) => {
     padding: 0.5rem;
     background: #ffffff;
     border-radius: 0.55rem;
+  }
+
+  .fab-module-grid.fit-natural .fab-module-card :global(img) {
+    aspect-ratio: auto;
+    object-fit: initial;
+    padding: 0;
+    background: transparent;
+    align-self: start;
   }
 
   .fab-module-card h3 {

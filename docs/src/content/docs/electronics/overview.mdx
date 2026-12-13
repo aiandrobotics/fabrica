@@ -7,36 +7,38 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import ModuleGrid from '@components/ModuleGrid.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 <Aside type="tip" title="Using an electronics kit pre-flashed with Fabrica firmware?">
 If your kit includes a pre-wired controller/power board and an ESP32-S3 **pre-flashed with Fabrica firmware**, you can skip **3 · Firmware** and **4 · Build Electronics** and go straight to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
-Fabrica's electronics are organized into **three build modules** centered on **one unified `90 × 70 mm` perfboard** inside `interface_case` (P11) (`140 × 120 × 44 mm`), plus the snap-fit lid controls in `interface_panel` (P12) connected by a single **6-pin JST-XH harness**.
+Fabrica's electronics are organized into **three build modules** centered on **one unified `90 × 70 mm` perfboard** inside **Interface Case (P11)** (`140 × 120 × 44 mm`) <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, plus the snap-fit lid controls in **Interface Panel (P12)** <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> connected by a single **6-pin JST-XH harness**.
 
 **Build and test in order (`Power → ESP32-S3/UI → PCA9685/Servos`):** because your ESP32-S3 is already flashed from **[3 · Firmware](../../firmware/overview/)**, you can live-test your Status LED, buttons, and servos as you complete each module — always starting with **Power Distribution** tested with both boards **unplugged**.
 
 ## The 3 Electronics Modules
 
 <ModuleGrid
+  fit="natural"
   items={[
     {
       title: 'Power Distribution',
-      description: 'Protected dual-rail 5 V circuit along the bottom/left of the perfboard (PTC fuse, IRF4905 MOSFET, TVS, Branch A/B) + mandatory unloaded multimeter test.',
+      description: 'Protected dual-rail 5 V power circuit (PTC fuse, reverse-polarity MOSFET, TVS clamp) separating high-current servo power (Branch A) from isolated logic power to drive the ESP32-S3 (Branch B), plus an unloaded multimeter test.',
       href: '../power-board/',
       src: 'circuits/power_circuit.png',
       alt: 'Dual-branch protected 5 V power distribution schematic',
     },
     {
       title: 'ESP32-S3, Buttons & LED',
-      description: 'ESP32-S3-DevKitC-1 on the left half of the perfboard, 5-wire J_LID traces, and 4 × 16 mm buttons + snap-in 5 mm Status LED in interface_panel (P12).',
+      description: 'Main ESP32-S3-DevKitC-1 controller wired to the 4 × 16 mm preset/E-Stop push buttons and snap-in 5 mm Status LED in Interface Panel (P12) via one removable 6-pin JST-XH harness.',
       href: '../controller-wiring/',
       src: 'circuits/buttons_led_harness.png',
       alt: 'ESP32-S3 lid controls and 6-pin JST-XH harness wiring diagram',
     },
     {
       title: 'PCA9685 & Servo Motors',
-      description: 'PCA9685 16-channel PWM driver on the right half (zero-crossover I²C + 18 AWG V+), 3-pin polarity, Ch 0–15 map, and row-matched extension cables.',
+      description: '16-channel I²C PWM servo driver (Ch 0–15) powering and commanding the MG996R folding-flap servos with verified 3-pin polarity and row-matched extension cables.',
       href: '../servo-wiring/',
       src: 'circuits/servo_channels_and_polarity.png',
       alt: 'PCA9685 servo channel map, extension cable lengths, and 3-pin header polarity',
@@ -51,8 +53,11 @@ All three modules connect together into one isolated, noise-tolerant system capa
 - **Branch A (`+5.0 V` Servo Rail, `18 AWG`):** Feeds the PCA9685 `V+` screw terminal directly from the protected external `5 V, 3 A` DC supply. Firmware (`MAX_MOTORS_PER_STEP = 2` in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h)) drives at most 2 servos simultaneously on any grid size, while the `MF-R500` PTC (`5 A` hold / `10 A` trip) protects against stalls or shorts.
 - **Branch B (`~4.75 V` Isolated Logic Rail, `22–24 AWG`):** The `1N5819` Schottky diode + `2200 µF` + `100 nF` capacitors isolate the ESP32-S3 `5V` pin so high-current servo startup surges cannot brown out or reset the microcontroller.
 - **Star Ground (`Row 22`, `18 AWG`):** Every ground return (supply `−`, protection ground, capacitors, PCA9685 `GND`, ESP32-S3 `GND`, and lid harness `GND`) meets on one common Star GND bus.
+- **ESP32-S3 ↔ PCA9685 I²C Control (`3.3 V` Logic):** Four wires link the controller to the servo driver (`GND → GND`, `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`) at I²C address `0x40` (`50 Hz` servo PWM). On the PCA9685 6-pin logic header, `OE` and `V+` stay unconnected.
+- **Interface Panel (P12) ↔ ESP32-S3 Lid Controls (`6-Pin JST-XH`):** A single detachable 6-pin harness connects `B1–B4` (`GPIO 4–7`, active-low with internal pull-ups), the status `LED` (`GPIO 15` through a `220 Ω` series resistor), and the lid's common `GND` bus (`Pin 1`).
+- **PCA9685 ↔ MG996R Servos (`Ch 0–6`, expandable to `Ch 15`):** Each servo connects to its 3-pin PCA9685 channel (`Yellow/Orange = PWM`, `Red = V+ 5 V`, `Brown/Black = GND`), driving the 7 motorized panels in the standard `3 × 4` grid with `Ch 7–15` free for expansion.
 
-<Img src="circuits/complete_wiring_schematic.png" caption="Complete wiring schematic: protected 5 V power (XT30/JST-VH input, MF-R500 PTC, IRF4905 reverse-polarity MOSFET, P6KE6.8A TVS, 2200 µF bulk) split into the 5 V servo rail (Branch A) and ~4.75 V isolated logic rail (Branch B), ESP32-S3, PCA9685, 6-pin JST-XH lid controls, and MG996R servos (Ch 0–15)." />
+<Img src="circuits/complete_wiring_schematic.png" caption="Complete wiring schematic: protected 5 V power split into Branch A (servo rail) and Branch B (isolated ESP32-S3 logic), Star GND, 6-pin JST-XH lid controls with 220 Ω LED resistor, 3.3 V I²C bus to the PCA9685 (OE and V+ unconnected), and MG996R servos (Ch 0–6, expandable to Ch 15)." />
 
 ## Three golden safety rules
 
