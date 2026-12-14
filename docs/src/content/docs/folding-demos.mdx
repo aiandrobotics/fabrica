@@ -1,5 +1,5 @@
 ---
-title: Folding Demos & Video Gallery
+title: Folding Demos
 description: Watch Fabrica fold adult T-shirts, dress shirts, denim jeans, bath towels, kids' clothes, and small hand towels across modular grid layouts.
 sidebar:
   order: 2
@@ -9,7 +9,7 @@ import Video from '@components/Video.astro';
 
 Watch how Fabrica's modular 3D-printed flaps fold different garments into compact, shelf-ready **`220 × 220 mm`** stacks. Because every module interlocks with sliding dovetails and supports up to **16 servo channels**, you can run different routines on the same grid or scale the grid to match your laundry.
 
-## `3 × 4` Standard Grid — Garment Demos
+## `3 × 4` Grid — Garment Demos
 
 The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modules + `1` stationary Center-Front Base Module at Row 1 + front Interface Module) handles both full-size adult garments (`712 × 942 mm` footprint) and smaller items like kids' clothes or hand towels on the **exact same grid** — small items simply run a 3-step lower-half routine while the top two rows stay flat and idle.
 
@@ -20,16 +20,7 @@ The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modu
       src="fabrica-folding-demo.mp4"
       title="Adult T-Shirt folding demo"
       loop
-      caption="5 steps: Left Wing → Right Wing → Top Hem (Row 3) → Center Flap (Row 2) → Front Collar Flap (Row 0) for a compact 220 × 220 mm collar-up retail fold."
-    />
-  </div>
-  <div>
-    <h3>Dress Shirt</h3>
-    <Video
-      src="fabrica-dress-shirt-3x4.mp4"
-      title="Dress Shirt folding demo"
-      loop
-      caption="5 steps: Tucked long sleeves fold inward with Left & Right Wings, then shirt tail & collar fold onto the Row 1 Base with pointed collar & pearl buttons face-up."
+      caption="5-step collar-up retail fold into a compact 220 × 220 mm stack."
     />
   </div>
   <div>
@@ -38,16 +29,7 @@ The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modu
       src="fabrica-pants-3x4.mp4"
       title="Denim Jeans folding demo"
       loop
-      caption="4 steps: Left Wing folds leg-on-leg → Row 3 ankles → Row 2 knees → Row 0 waistband last for a compact 220 × 220 mm stack."
-    />
-  </div>
-  <div>
-    <h3>Bath Towel</h3>
-    <Video
-      src="fabrica-towel-3x4.mp4"
-      title="Bath Towel folding demo"
-      loop
-      caption="5 steps: Left & Right Wings fold into thirds → Top, Center, and Front flaps fold into a shelf-ready 220 × 220 mm spa stack."
+      caption="4-step leg-on-leg fold into a compact 220 × 220 mm stack."
     />
   </div>
   <div>
@@ -56,7 +38,25 @@ The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modu
       src="fabrica-kids-tshirt-3x4.mp4"
       title="Kids' T-Shirt folding demo"
       loop
-      caption="3 steps on the same 3 × 4 grid: Only the lower 3 servos run (Left Wing Ch 4 → Right Wing Ch 5 → Front Collar Ch 2) while Rows 2 & 3 stay idle, landing collar-up on the Row 1 Base."
+      caption="3-step lower-half fold on the same 3 × 4 grid (upper rows stay flat)."
+    />
+  </div>
+  <div>
+    <h3>Bath Towel</h3>
+    <Video
+      src="fabrica-towel-3x4.mp4"
+      title="Bath Towel folding demo"
+      loop
+      caption="5-step fold into a shelf-ready 220 × 220 mm spa stack."
+    />
+  </div>
+  <div>
+    <h3>Dress Shirt</h3>
+    <Video
+      src="fabrica-dress-shirt-3x4.mp4"
+      title="Dress Shirt folding demo"
+      loop
+      caption="5-step long-sleeve fold finishing with collar and buttons face-up."
     />
   </div>
   <div>
@@ -65,7 +65,7 @@ The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modu
       src="fabrica-hand-towel-3x4.mp4"
       title="Small Hand Towel folding demo"
       loop
-      caption="3 steps on the same 3 × 4 grid: Lower Left Wing (Ch 4) → Lower Right Wing (Ch 5) → Front Flap (Ch 2) fold into a neat hotel-style 220 × 220 mm stack while the upper rows stay flat."
+      caption="3-step lower-half fold into a hotel-style 220 × 220 mm stack."
     />
   </div>
 </div>
@@ -81,7 +81,7 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-3x2-compact-towel.mp4"
       title="3 x 2 Compact Salon Towel folding demo"
       loop
-      caption="Lowest-cost starter build (3 Motorized + 2 Follower + 1 Base, 712 × 466 mm, only 3 servos): Left Wing (Ch 0) → Right Wing (Ch 1) → Front Flap (Ch 2) into a 220 × 220 mm stack."
+      caption="3-servo starter build (712 × 466 mm) folding into a 220 × 220 mm stack."
     />
   </div>
   <div>
@@ -90,7 +90,7 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-3x3-desk-polo.mp4"
       title="3 x 3 Desk Size Adult M Polo Shirt folding demo"
       loop
-      caption="Compact square desk build (6 Motorized + 2 Follower + 1 Base, 712 × 712 mm): Left & Right Wings → Top Hem (Row 2) → Front Collar (Row 0) landing collar & placket face-up."
+      caption="6-servo desk build (712 × 712 mm) folding collar and placket face-up."
     />
   </div>
   <div>
@@ -99,7 +99,7 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-4x4-large-hoodie.mp4"
       title="4 x 4 Large Oversized Hoodie folding demo"
       loop
-      caption="Full 16-tile modular build (10 Motorized + 4 Follower + 2 Base, 942 × 958 mm): 5-step dual-motor routine folds bulky hoodies into a neat 450 × 220 mm stack with hood & drawstrings framed on top."
+      caption="10-servo 16-tile build (942 × 958 mm) folding bulky hoodies into a 450 × 220 mm stack."
     />
   </div>
 </div>
@@ -107,11 +107,3 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
 <Aside type="tip" title="Build your own custom layout">
 Every layout above uses the exact same `P1`–`P12` parts and the same `5 V, 3 A` power supply (up to 2 servos move at once). See **[Bill of Materials](../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget)** and **[Folding Sequences & Garment Guide](../use/folding-sequences/)** for per-module print budgets, placement tips, and custom 16-channel routines.
 </Aside>
-
-## Practical hardware mods
-
-- **Silent TPU landing bumpers:** Print or cut `5 × 14 × 1.5 mm` pads from `95A` TPU and glue them into the recessed landing slots on each motorized and follower frame so flaps land quietly.
-- **Non-slip garment grip:** Add thin strips of silicone tape or non-slip drawer liner to flap faces if slick athletic fabrics slide during folds.
-- **Permanent table mounting:** Use the `Ø3.5 mm` corner countersinks on `base_module` (`P7`) to bolt or clamp the grid flat to a laundry table.
-- **Stiffer flaps for heavy hoodies / jeans:** Increase flap walls from `2` to `3` perimeters or infill to `25%` (or adjust `PADDLE_THICKNESS` in [Core Developers → CAD Designs](../developers/cad-designs/)).
-- **Custom button faceplates:** Modify `P12_interface_panel.step` (`P12`) to emboss preset icons (`T-Shirt`, `Long Sleeve`, `Pants`, `Towel`) or add an OLED screen cutout.

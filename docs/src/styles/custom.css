@@ -510,3 +510,30 @@ starlight-tabs [role="tab"][aria-selected="true"] {
   color: var(--sl-color-text-invert) !important;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
 }
+
+/* Compact 1-per-line path cards so all 4 build paths are visible together on mobile and web */
+.fab-path-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.fab-path-card {
+  padding: 0.8rem 1.05rem;
+  border: 1px solid var(--fab-subtle-border);
+  border-radius: 0.75rem;
+  background: var(--fab-surface);
+}
+
+.fab-path-card .fab-path-meta {
+  margin: 0 0 0.55rem !important;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.fab-path-card .fab-path-meta strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}

@@ -30,7 +30,7 @@ See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact `3 �
 - **4 Physical Push Buttons (`B1–B4`)** — mounted on the front enclosure lid for one-tap offline folding (Presets 1–4). Pressing any button during a fold triggers an instant `< 50 ms` Emergency Stop, and holding any button for `3 s` enters Bluetooth pairing mode.
 - **1 External Status LED** — mounted beside the buttons on the front enclosure to show robot status at a glance: slow heartbeat (idle), solid ON (folding), fast double-blink (BLE pairing), and rapid flashes (E-Stop or error).
 - **MG996R Servos (`7` on `3 × 4`, up to `16` channels)** — high-torque `180°` metal-gear servos mounted inside each motorized module and driven by the PCA9685 to swing each hinged flap `0° → 165°` and return flat to `0°`.
-- **Mobile app** — connects to the ESP32-S3 over Bluetooth LE for servo endpoint calibration and a visual routine sequencer covering all `16` servo channels (`Ch 0–15`).
+- **[Mobile app](../../app/download/)** — connects to the ESP32-S3 over Bluetooth LE for servo endpoint calibration and a visual routine sequencer covering all `16` servo channels (`Ch 0–15`).
 
 ## Physical modules
 
@@ -56,7 +56,7 @@ Fabrica is **not locked to a single board size**. Every module uses the same int
 3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in onboard flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
-Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or print directly from **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
+Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or print directly from [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/) profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 </Aside>
 
 ## Build order (and two rules that save rework)
