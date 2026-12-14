@@ -11,7 +11,7 @@ Fabrica is a **modular, open-source cloth folding robot** built from **3D-printe
 
 ## The standard `3 × 4` build
 
-These guides default to the **`3 × 4` standard shirt-folding grid** (`712 × 958 mm` footprint on a `256 mm` bed) — `7` motorized modules (`Ch 0–6`), `4` follower modules, `1` stationary center base module, and `1` front interface enclosure. It handles adult and kids' shirts, pants, and bath towels (~2 spools / `~1.7 kg` PLA, ~\$110–\$170 DIY).
+These guides default to the **`3 × 4` standard shirt-folding grid** (`680 × 910 mm` footprint on a `256 mm` bed) — `7` motorized modules (`Ch 0–6`), `4` follower modules, `1` stationary center base module, and `1` front interface enclosure. It handles adult and kids' shirts, pants, and bath towels (~2 spools / `~1.7 kg` PLA, ~\$105–\$160 DIY).
 
 <Aside type="note" title="Modular by design">
 Every panel uses the same sliding dovetails and the controller supports up to **16 servo channels**, so you can also build a smaller or larger custom `rows × columns` grid — see [Custom grid arrangement & routines](#custom-grid-arrangement--routines) below and [Other Grid Layouts](../../folding-demos/#other-grid-layouts).
@@ -56,13 +56,13 @@ Fabrica is **not locked to a single board size**. Every module uses the same int
 3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in onboard flash memory so the board works standalone with one tap.
 
 <Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
-Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or print directly from [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/) profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
+Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or grab ready-to-print **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 </Aside>
 
 ## Build order (and two rules that save rework)
 
 1. **Order parts & start 3D-printed parts** *(or pick up a kit / print service)*
-2. **Wire electronics & flash firmware** *(can run in parallel while prints finish)*
+2. **Flash firmware & wire electronics** *(flash the bare ESP32-S3 first, then wire while prints finish)*
 3. **Bench-test & zero every servo to `0°`** *(before attaching any servo horns)*
 4. **Assemble modules, join the grid & dock the interface enclosure**
 5. **Final wiring, pair the [AIR Robotics mobile app](../../app/download/), calibrate & run your first fold**
