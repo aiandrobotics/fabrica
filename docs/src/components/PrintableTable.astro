@@ -37,8 +37,8 @@ const { title = '', note = '' } = Astro.props;
 </div>
 
 <script>
-  if (!window.__fabPrintTableInit) {
-    window.__fabPrintTableInit = true;
+  if (document.documentElement.dataset.fabPrintTableInit !== '1') {
+    document.documentElement.dataset.fabPrintTableInit = '1';
 
     const cleanup = () => {
       document.body.classList.remove('fab-printing-one');

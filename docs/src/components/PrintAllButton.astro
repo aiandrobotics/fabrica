@@ -28,8 +28,8 @@ const { label = 'Print all' } = Astro.props;
 </div>
 
 <script>
-  if (!window.__fabPrintAllInit) {
-    window.__fabPrintAllInit = true;
+  if (document.documentElement.dataset.fabPrintAllInit !== '1') {
+    document.documentElement.dataset.fabPrintAllInit = '1';
     document.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
