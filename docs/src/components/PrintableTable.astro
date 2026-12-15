@@ -1,0 +1,90 @@
+---
+interface Props {
+  title?: string;
+  note?: string;
+}
+
+const { title = '', note = '' } = Astro.props;
+---
+
+<div class="fab-printable-block" data-print-title={title} data-print-note={note}>
+  <div class="fab-table-toolbar">
+    <button
+      type="button"
+      class="fab-print-table-btn"
+      aria-label={title ? `Print ${title}` : 'Print table'}
+      title={title ? `Print ${title}` : 'Print table'}
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>Print</span>
+    </button>
+  </div>
+  <slot />
+</div>
+
+<script>
+  if (!window.__fabPrintTableInit) {
+    window.__fabPrintTableInit = true;
+
+    const cleanup = () => {
+      document.body.classList.remove('fab-printing-one');
+      document.getElementById('fab-print-root')?.remove();
+    };
+
+    window.addEventListener('afterprint', cleanup);
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('.fab-print-table-btn');
+      if (!btn) return;
+
+      const block = btn.closest('.fab-printable-block');
+      if (!block) return;
+
+      const tableWrap = block.querySelector('.fab-plain-table') || block.querySelector('table');
+      if (!tableWrap) return;
+
+      cleanup();
+
+      const root = document.createElement('div');
+      root.id = 'fab-print-root';
+
+      const titleText = block.getAttribute('data-print-title');
+      if (titleText) {
+        const heading = document.createElement('h2');
+        heading.className = 'fab-print-root-title';
+        heading.textContent = titleText;
+        root.appendChild(heading);
+      }
+
+      const noteText = block.getAttribute('data-print-note');
+      if (noteText) {
+        const noteEl = document.createElement('p');
+        noteEl.className = 'fab-print-root-note';
+        noteEl.textContent = noteText;
+        root.appendChild(noteEl);
+      }
+
+      root.appendChild(tableWrap.cloneNode(true));
+      document.body.appendChild(root);
+      document.body.classList.add('fab-printing-one');
+
+      window.print();
+    });
+  }
+</script>

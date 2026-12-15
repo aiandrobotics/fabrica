@@ -4,24 +4,38 @@ interface Props {
   model: string;
   title?: string;
   label?: string;
+  inline?: boolean;
 }
-const { model, title, label = 'View in 3D' } = Astro.props;
+const { model, title, label = 'View in 3D', inline = false } = Astro.props;
 const displayTitle = title ?? model.split('/').pop() ?? '3D Model';
 ---
 
-<button
-  type="button"
-  class="fab-3d-btn"
-  data-fab-stl-url={model}
-  data-fab-stl-title={displayTitle}
->
-  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 2 2 7l10 5 10-5-10-5Z" />
-    <path d="m2 17 10 5 10-5" />
-    <path d="m2 12 10 5 10-5" />
-  </svg>
-  <span>{label}</span>
-</button>
+{
+  inline ? (
+    <button
+      type="button"
+      class="fab-3d-link"
+      data-fab-stl-url={model}
+      data-fab-stl-title={displayTitle}
+    >
+      {label}
+    </button>
+  ) : (
+    <button
+      type="button"
+      class="fab-3d-btn"
+      data-fab-stl-url={model}
+      data-fab-stl-title={displayTitle}
+    >
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+        <path d="m2 17 10 5 10-5" />
+        <path d="m2 12 10 5 10-5" />
+      </svg>
+      <span>{label}</span>
+    </button>
+  )
+}
 
 <script>
   import { mountStlViewer, type StlViewerHandle } from '../scripts/stl-viewer';
@@ -137,6 +151,24 @@ const displayTitle = title ?? model.split('/').pop() ?? '3D Model';
     background: var(--sl-color-accent-low);
     border-color: var(--sl-color-accent);
     transform: translateY(-1px);
+  }
+
+  .fab-3d-link {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    color: var(--sl-color-text-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  .fab-3d-link:hover {
+    color: var(--sl-color-white);
   }
 
   :global(.fab-stl-dialog) {

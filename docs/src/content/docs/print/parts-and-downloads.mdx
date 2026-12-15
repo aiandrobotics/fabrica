@@ -6,9 +6,10 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import PartDownloads from '@components/PartDownloads.astro';
+import PrintableTable from '@components/PrintableTable.astro';
 import PrintPlatforms from '@components/PrintPlatforms.astro';
 
-Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/), or download the raw `.stl` / `.step` files below in the quantity needed for your grid ([Bill of Materials](../../plan/bill-of-materials/#d--3d-printed-module-counts--print-budget)).
+Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/), or download the raw `.stl` / `.step` files below in the quantity needed for your grid (see [3D-printed module counts & print budget](#3d-printed-module-counts--print-budget) below).
 
 ## Community 3D print platforms
 
@@ -137,6 +138,45 @@ Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 m
     },
   ]}
 />
+
+## 3D-printed module counts & print budget
+
+Module counts below are **for reference** (`3 × 4` grid, `67` printed parts total) and will increase or decrease depending on your grid size — use the per-module budget below to estimate filament and print time for smaller or larger layouts.
+
+<PrintableTable title="2 · 3D Print — Module Counts (3 × 4)">
+<div class="fab-plain-table">
+
+| Item | Qty (`3 × 4`) & notes |
+|---|---|
+| **Motorized modules** | **7** (`Ch 0–6`) — 1 per active folding panel (including center Row 2) |
+| **Follower modules** | **4** — 1 per passive coupled wing flap |
+| **Base module (`P7`)** | **1** (center Row 1) — Stationary center deck |
+| **Interface module** | **1** (`case` + `panel`) — Front control enclosure |
+| **Frame joiners (`P8`)** | **17** — 1 per shared edge between adjacent frames |
+| **Drive couplers (`P9`)** | **4** — 1 per follower coupled to a motorized flap (`P2`) |
+| **End pivot pins (`P10`)** | **7** — 1 per follower (4) + 1 per standalone center motorized flap (3) |
+| **Total 3D-printed parts** | **67 parts** — ~32–48 h print time on a modern CoreXY |
+
+</div>
+</PrintableTable>
+
+### Per-module 3D print budget
+
+Reference estimates (`0.20 mm` layers, `2` walls, `15%` grid infill, PLA on a `256 mm` bed) for custom layouts:
+
+<PrintableTable title="2 · 3D Print — Per-Module Print Budget">
+<div class="fab-plain-table">
+
+| Module | Parts included, weight & print time |
+|---|---|
+| **1 × Motorized Module** | `motorized_frame` (`P1`), `motorized_flap` (`P2`), `motorized_servo_adapter` (`P3`), `motorized_servo_cover` (`P4`) (+ `end_pivot_pin` (`P10`) if standalone) — **~135 g** · **~3.0–4.0 h** |
+| **1 × Follower Module** | `follower_frame` (`P5`), `follower_flap` (`P6`), `drive_coupler` (`P9`), `end_pivot_pin` (`P10`) — **~115 g** · **~2.5–3.5 h** |
+| **1 × Base Module** | `base_module` (`P7`) — **~125 g** · **~2.0–2.5 h** |
+| **1 × Interface Module** | `interface_case` (`P11`), `interface_panel` (`P12`) — **~130 g** · **~2.5–3.0 h** |
+| **Frame Joiner (`P8`, each)** | `frame_joiner` (`P8`) — **~5 g** · **~12 min** |
+
+</div>
+</PrintableTable>
 
 ## Custom panel sizes
 

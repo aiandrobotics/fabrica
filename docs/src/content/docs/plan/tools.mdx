@@ -10,29 +10,61 @@ import { Aside } from '@astrojs/starlight/components';
 If you buy pre-printed parts from [Store, Kits & Support](../../reference/store-and-support/) or use a 3D printing service, you do **not** need a 3D printer. If you start with a pre-wired **Electronics Kit**, you do **not** need a soldering iron or multimeter.
 </Aside>
 
-## Tools & equipment checklist
+## 2 · 3D Print
 
 <div class="fab-plain-table">
 
-| Tool | Stage & what it's used for |
+| Tool | What it's used for |
 |---|---|
-| **3D Printer (`180 mm` or `256 mm` bed)** *(optional)* | **3D Printing** — Standard `0.4 mm` nozzle; print directly from [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/) profiles, or download STLs for `180 mm` (small panels) and `256 mm` (large panels) beds ([Parts & 3D Downloads](../../print/parts-and-downloads/)). |
-| **Hobby knife, flush cutters, 220–400 grit sandpaper, needle files** | **Post-processing** — Trimming 5 mm brims, deburring dovetail pockets, and cleaning axle bores & diamond sockets. |
-| **Soldering Iron** *(temperature-controlled, ~350 °C)* | **Electronics** — Soldering the power protection section, female pin headers, XT30/JST-VH leads, buttons, and LED on the `90 × 70 mm` perfboard. |
-| **Solder & Flux** | **Electronics** — 60/40 or lead-free rosin-core electronics solder (`0.6–0.8 mm`) + flux for clean joints on `18 AWG` power buses. |
-| **Wire Strippers & Cutters** *(+ masking tape & heat-shrink heat source)* | **Electronics** — Stripping `18 AWG` power wires / `24 AWG` signal leads, shrinking tubing, and labeling `CH 0`–`CH 6` servo cables. |
-| **Multimeter** *(continuity/ohms + DC volts)* | **Electronics** — **Mandatory safety check:** continuity test for `+5V / GND` shorts *before* applying power, then verifying `5.0 V` and `~4.75 V` rails. |
-| **Electrical tape** | **Electronics** — Securing servo extension plug joints against vibration (alternative to heat-shrink). |
-| **Precision Phillips Screwdriver + `2.5 mm` hex key** *(plus optional `2.0 mm` drill bit)* | **Assembly** — Tightening `M3 × 16 mm` servo screws (`2.5 mm` hex), `M2 × 8 mm` horn screws, and enlarging MG996R plastic horn holes to `2.0 mm` if tight. |
-| **Safety glasses** | **All workshop stages** — Eye protection when trimming 3D prints, clipping component leads, or soldering. |
-| **Computer (Linux / macOS / Windows) + USB-C data cable** | **Firmware** — Flashing ESP-IDF firmware to the ESP32-S3 and viewing serial boot logs. |
-| **Phone with Bluetooth LE** *(`iOS 14+` or `Android 8+`, optional)* | **App & Calibration** — Pairing over BLE, live-jogging servos, and programming custom routines (physical buttons work without a phone). |
+| **FDM 3D Printer (`180 mm` or `256 mm` bed)** | Standard `0.4 mm` nozzle; print directly from [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/) profiles, or download STLs for `180 mm` (small panels) and `256 mm` (large panels) beds ([Parts & 3D Downloads](../../print/parts-and-downloads/)). |
+| **Hobby knife & flush cutters** | Post-processing — trimming `5 mm` brims, deburring dovetail pockets, and cleaning axle bores & diamond sockets. |
+| **Safety glasses** | Eye protection when trimming 3D prints, clipping component leads, or soldering. |
 
 </div>
 
-<Aside type="tip" title="Skip buying a JST crimping tool">
-Buy a **pre-crimped 6-pin JST-XH pigtail + matching PCB header** (`FAB-E23` in the [Bill of Materials](../bill-of-materials/)) and solder/heat-shrink the 6 button/LED leads to the pigtail wires — no `$30` crimper required.
-</Aside>
+## 3 · Firmware
+
+<div class="fab-plain-table">
+
+| Tool | What it's used for |
+|---|---|
+| **Computer (Linux / macOS / Windows) + USB-C data cable** | Flashing ESP-IDF firmware to the bare ESP32-S3 and viewing serial boot logs. |
+
+</div>
+
+## 4 · Build Electronics
+
+<div class="fab-plain-table">
+
+| Tool | What it's used for |
+|---|---|
+| **Soldering Iron** *(temperature-controlled, ~350 °C)* | Soldering the power protection section, female pin headers, XT30/JST-VH leads, buttons, and LED on the `90 × 70 mm` perfboard. |
+| **Solder & Flux** | `60/40` or lead-free rosin-core electronics solder (`0.6–0.8 mm`) + flux for clean joints on `18 AWG` power buses. |
+| **Wire Strippers & Cutters** *(+ masking tape & heat-shrink heat source)* | Stripping `18 AWG` power wires / `24 AWG` signal leads, shrinking tubing, and labeling `CH 0`–`CH 6` servo cables. |
+| **Multimeter** *(continuity/ohms + DC volts)* | **Mandatory safety check:** continuity test for `+5V / GND` shorts *before* applying power, then verifying `5.0 V` and `~4.75 V` rails. |
+| **Electrical tape** | Securing servo extension plug joints against vibration (alternative to heat-shrink). |
+
+</div>
+
+## 5 · Assemble
+
+<div class="fab-plain-table">
+
+| Tool | What it's used for |
+|---|---|
+| **Precision Phillips Screwdriver + `2.5 mm` hex key** *(plus `2.0 mm` drill bit)* | Tightening `M3 × 16 mm` servo screws (`2.5 mm` hex), `M2 × 8 mm` horn screws, and enlarging MG996R plastic horn holes to `2.0 mm` if tight. |
+
+</div>
+
+## 6 · Mobile App
+
+<div class="fab-plain-table">
+
+| Tool | What it's used for |
+|---|---|
+| **Phone with Bluetooth LE** *(`iOS 14+` or `Android 8+`)* | Pairing over BLE, live-jogging servos, calibrating `0° / 165°` endpoints, and programming custom routines (physical buttons work without a phone). |
+
+</div>
 
 ## Before you start
 

@@ -1,6 +1,6 @@
 ---
 title: What You Are Building
-description: How Fabrica folds clothes, system architecture, physical modules, custom grid arrangement and routines, and the recommended build order.
+description: How Fabrica folds clothes, system architecture, custom grid arrangement and routines, and key build tips.
 sidebar:
   order: 1
 ---
@@ -9,15 +9,15 @@ import Img from '@components/Img.astro';
 
 Fabrica is a **modular, open-source cloth folding robot** built from **3D-printed parts** (print your own, use a print service, or start from a kit) and off-the-shelf electronics. Lay a garment flat across the panels, press one of **4 physical buttons** (or tap a routine in the [**AIR Robotics mobile app**](../../app/download/)), and hinged flaps swing `0° → 165°` and back in sequence to fold it neatly in seconds.
 
-## The standard `3 × 4` build
+## Reference `3 × 4` build
 
-These guides default to the **`3 × 4` standard shirt-folding grid** (`680 × 910 mm` footprint on a `256 mm` bed) — `7` motorized modules (`Ch 0–6`), `4` follower modules, `1` stationary center base module, and `1` front interface enclosure. It handles adult and kids' shirts, pants, and bath towels (~2 spools / `~1.7 kg` PLA, ~\$105–\$160 DIY).
+These guides default to the **`3 × 4` standard shirt-folding grid** (`680 × 910 mm` footprint on a `256 mm` bed) — `7` motorized modules (servo-driven flaps, `Ch 0–6`), `4` follower modules (passive coupled flaps), `1` stationary center base module, and `1` front interface enclosure. It handles adult and kids' shirts, pants, and bath towels (~2 spools / `~1.7 kg` PLA, ~\$95–\$145 DIY).
 
 <Aside type="note" title="Modular by design">
 Every panel uses the same sliding dovetails and the controller supports up to **16 servo channels**, so you can also build a smaller or larger custom `rows × columns` grid — see [Custom grid arrangement & routines](#custom-grid-arrangement--routines) below and [Other Grid Layouts](../../folding-demos/#other-grid-layouts).
 </Aside>
 
-See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact `3 × 4` part quantities, servo cable lengths, and per-module print budgets before you print or order.
+See **[Bill of Materials](../bill-of-materials/)** for reference `3 × 4` part quantities, servo cable lengths, and per-module print budgets before you print or order — the BOM will increase or decrease depending on your grid size.
 
 <Img src="cad/assembly-exploded.png" caption="Exploded view of an example 3 × 4 Fabrica grid: modular frames, hinged flaps, dovetail joiners, and servos." />
 
@@ -25,49 +25,28 @@ See **[Bill of Materials & Where to Buy](../bill-of-materials/)** for exact `3 �
 
 <Img src="cad/fabrica-architecture.png" caption="System architecture: physical buttons and BLE AIR Robotics mobile app → ESP32-S3 → PCA9685 (I²C) → MG996R servos on a dedicated 5 V rail." />
 
-- **Mechanics & 3D-printed parts** — interlocking dovetail modules, hinged flaps, and the front control enclosure.
-- **Controller & power** — an **ESP32-S3-DevKitC-1** running dual-core FreeRTOS C firmware, a **PCA9685** 16-channel I²C PWM driver, and a dedicated **5 V, 3 A** protected power board.
 - **4 Physical Push Buttons (`B1–B4`)** — mounted on the front enclosure lid for one-tap offline folding (Presets 1–4). Pressing any button during a fold triggers an instant `< 50 ms` Emergency Stop, and holding any button for `3 s` enters Bluetooth pairing mode.
 - **1 External Status LED** — mounted beside the buttons on the front enclosure to show robot status at a glance: slow heartbeat (idle), solid ON (folding), fast double-blink (BLE pairing), and rapid flashes (E-Stop or error).
-- **MG996R Servos (`7` on `3 × 4`, up to `16` channels)** — high-torque `180°` metal-gear servos mounted inside each motorized module and driven by the PCA9685 to swing each hinged flap `0° → 165°` and return flat to `0°`.
 - **[Mobile app](../../app/download/)** — connects to the ESP32-S3 over Bluetooth LE for servo endpoint calibration and a visual routine sequencer covering all `16` servo channels (`Ch 0–15`).
-
-## Physical modules
-
-Every Fabrica board — regardless of grid size — is assembled from these modular building blocks:
-
-| Module | What it does |
-|---|---|
-| **Motorized module** | Houses an MG996R servo and actively drives a hinged folding flap. |
-| **Follower module** | Passive hinged flap mechanically coupled to an adjacent motorized flap so both move together. |
-| **Base module** | Stationary center deck and structural spine where the garment body rests. |
-| **Interface module** | Front control enclosure housing the ESP32-S3, PCA9685, power board, 4 buttons, and status LED. |
-
-Drop-in dovetail **frame joiners (P8)** lock the modules together into a rigid board, while **drive coupler pins (P9)** and **end pivot pins (P10)** link and support the flaps. See [Parts & 3D Downloads](../../print/parts-and-downloads/) for the full CAD part list and interactive 3D previews.
-
-<Img src="cad/motorized-exploded.png" caption="Inside a motorized module: frame, flap, servo drive adapter, MG996R servo, cover, pivot pin, and dovetail joiners." />
+- **Controller & power** — an **ESP32-S3-DevKitC-1** running dual-core FreeRTOS C firmware, a **PCA9685** 16-channel I²C PWM driver, and a dedicated **5 V, 3 A** protected power board.
+- **MG996R Servos (`7` on `3 × 4`, up to `16` channels)** — high-torque `180°` metal-gear servos mounted inside each motorized module and driven by the PCA9685 to swing each hinged flap `0° → 165°` and return flat to `0°`.
+- **Mechanics & 3D-printed parts** — interlocking dovetail modules (`Base`, `Motorized`, `Follower`), hinged flaps, and the front control enclosure; see [3D Printing Overview](../../print/overview/) and [Parts & 3D Downloads](../../print/parts-and-downloads/) for module breakdowns and 3D previews.
 
 ## Custom grid arrangement & routines
 
-Fabrica is **not locked to a single board size**. Every module uses the same interlocking dovetails and the controller supports **up to 16 motorized panels**, so you can build any layout that fits your clothes — snap Base, Motorized, and Follower modules together in any `rows × columns` arrangement with frame joiners (P8) (one per shared edge) and plug each servo into any channel (`0–15`). Routines for **all 16 channels (`Ch 0–15`)** can be programmed in the [AIR Robotics mobile app](../../app/download/) without touching code:
+Fabrica is **not locked to a single board size**. Every panel snaps together using the same interlocking dovetails, and the controller has **16 servo channels (`Ch 0–15`)**—so you can build a compact starter board (`3 × 2`), the reference `3 × 4` grid, or a wider custom table, then program any folding sequence in the [AIR Robotics mobile app](../../app/download/) without writing code:
 
-1. **Build your physical grid:** Snap together any combination of `Base`, `Motorized`, and `Follower` modules (such as `3 × 2`, `3 × 4`, or a wider custom table) and plug each servo into its channel (`0–15`).
-2. **Create folding routines in the Sequencer tab:** Each **Preset (Button Slot 1–4)** holds a **Routine** made of up to **16 Steps**, and each step can drive **up to 2 Motors** simultaneously — mapped to any of the **16 servo channels (`Ch 0–15`)**. Test your routine live over BLE.
-3. **Save to the 4 physical buttons:** Assign your favorite routines (such as T-shirt, long-sleeve, or pants) to **Buttons 1–4** — they are stored in onboard flash memory so the board works standalone with one tap.
+1. **Snap together your grid:** Combine stationary **base**, **motorized**, and **follower** panels in any `rows × columns` layout using dovetail frame joiners, and plug each servo into an available port (`Ch 0–15`) on the controller.
+2. **Build routines in the app:** In the **Sequencer** tab, create a folding sequence of up to **16 steps** (each step can move **1 or 2 motorized panels** at the same time from `Ch 0–15`) and test it live over Bluetooth.
+3. **Save to the 4 physical buttons:** Assign your favorite routines (e.g., T-shirt, long-sleeve, pants, or towel) to **Buttons 1–4**. They save directly to the robot's memory, so you can fold with one tap—no phone needed.
 
 <Aside type="tip" title="180 mm (small panels) & 256 mm (large panels) ready to download">
 Download pre-exported STL/STEP files for both **small panels (`180 mm` bed)** and **large panels (`256 mm` bed)** — or grab ready-to-print **Bambu Studio (MakerWorld)**, **Creality Cloud**, and **Printables** profiles — on [Parts & 3D Downloads](../../print/parts-and-downloads/)! *(Need custom dimensions? See [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 </Aside>
 
-## Build order (and two rules that save rework)
-
-1. **Order parts & start 3D-printed parts** *(or pick up a kit / print service)*
-2. **Flash firmware & wire electronics** *(flash the bare ESP32-S3 first, then wire while prints finish)*
-3. **Bench-test & zero every servo to `0°`** *(before attaching any servo horns)*
-4. **Assemble modules, join the grid & dock the interface enclosure**
-5. **Final wiring, pair the [AIR Robotics mobile app](../../app/download/), calibrate & run your first fold**
+Follow the 7-step roadmap on **[Build Fabrica → Build steps](../../#build-steps)** (or skip completed stages if you bought a kit). Before you begin, keep these two rules in mind:
 
 <Aside type="caution" title="Two rules that save hours of rework">
-- **Run prints in parallel with electronics:** Printing takes multiple bed cycles over a couple of days — start your prints first and wire the electronics while they run.
+- **Run prints in parallel with firmware & electronics:** Printing takes multiple bed cycles over a couple of days — start your prints first, then flash the firmware and wire the electronics while they run.
 - **Zero servos before mechanical assembly:** Flash the firmware and command every servo to `0°` *before* bolting on its horn and flap, otherwise the flap can hit its stop and strip gears.
 </Aside>
