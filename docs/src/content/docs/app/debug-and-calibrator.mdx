@@ -1,30 +1,51 @@
 ---
-title: Calibrator & Diagnostics
-description: Use the Debug Panel's Calibrator sliders to live-jog all 16 servo channels (0°–180°) and inspect 10 Hz robot telemetry in Diagnostics.
+title: Test & Diagnostics
+description: Live-jog all 16 servo channels (0°–180°) from the Test bottom tab and inspect 10 Hz Fabrica telemetry, hardware checks, and raw FAB2 fields in Test → Debug.
 sidebar:
   order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Tap the top-right **`⋮`** menu → **Debug Panel** whenever you want to live-jog individual servos or inspect real-time robot telemetry.
+## Test tab
 
-## Calibrator tab
+Open the **Test** tab (4th bottom tab) whenever you want to live-jog individual servos and verify mechanical clearance — it's also just fun to jog panels using the sliders! 😊
 
-<Img src="app/app-calibrator.png" caption="Debug Panel → Calibrator: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16) and Home All." />
+<Img src="app/app-calibrator.png" caption="Test tab: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16), Debug button, and Home All." />
 
-- Lists all **16 servo channels (`Channel 1`–`Channel 16`)** in order regardless of Arrangement, with commanded vs. actual angle readouts and a **HOME ALL** button at the top.
+- Lists all **16 servo channels (`Channel 1`–`Channel 16`)** in order regardless of your **Layout**, with commanded vs. actual angle readouts (`0° (0°)`) and a **HOME ALL** button at the top.
 - Drag any channel's slider to verify **`0°` flat rest** and **`165°` full fold clearance** with zero frame or panel collision.
-- Firmware has no stored per-channel trim offsets — if a flap sits tilted at `0°`, adjust its servo horn mechanically by 1 spline tooth (`14.4°`) as described in **[Calibration & First Fold](../../use/calibration/)**.
+- Firmware has no stored per-channel trim offsets — if a flap sits tilted at `0°`, unplug `5 V`, pop off **Servo Cover (P4)**, and adjust its servo horn mechanically by 1 spline tooth (`14.4°`) on **[Motorized Modules](../../assemble/motorized-modules/)**.
 
 <Aside type="note" title="Calibration safety timeouts">
 - **10-second thermal cutoff:** If a servo stays stationary in Calibration mode for `10 s`, firmware sleeps the PCA9685 so coils don't overheat (moving any slider wakes it immediately).
 - **15-second inactivity auto-home:** After `15 s` with no jog input, firmware automatically homes all flaps to `0°` and exits Calibration mode.
 </Aside>
 
-## Diagnostics tab
+## Diagnostics (**Test → Debug**)
 
-- **Live `10 Hz` telemetry:** Displays real-time channel angles, telemetry packet rate, ESP32-S3 free heap, BLE RSSI signal strength, and active hardware/I²C fault flags.
-- **Device profile:** Shows firmware build info, device ID (`Fabrica-XXXX`), and current system state (`IDLE`, `RUNNING`, `CALIBRATING`, `ESTOP`).
+Tap the **Debug** button at the top of the **Test** tab for:
 
-Ready to verify your angles and fold your first garment? Head to **[7 · Calibrate & Fold](../../use/overview/)**.
+<Img src="app/app-debug.png" caption="Debug Panel: live 10 Hz / 1 Hz telemetry, active motorized channel angles, hardware checks checklist, and raw FAB2 telemetry fields table." />
+
+- **Live `10 Hz` telemetry:** Active motorized channel angles, packet rate, packet drops, ESP32-S3 free heap, and command status.
+- **Hardware checks checklist:** Green/red status for **I²C Motor Driver (PCA9685)**, **NVS Flash Storage**, **Emergency Stop**, plus any additional fault codes (`0xXX`).
+- **Telemetry fields table (`FAB2`):** Raw live values for all 11 telemetry packet fields.
+
+## First garment fold & final check
+
+1. Lay a garment that fits your grid flat on the board, keeping edges and sleeves inside the outer flap borders.
+2. Run your programmed routine (tap **Button 1 (`B1`)** or trigger it from the **Control** tab) — keep hands clear (tap **any button** anytime for an instant `< 50 ms` Emergency Stop).
+3. Verify each check below:
+
+<div class="fab-plain-table">
+
+| Check | Pass Criteria |
+|---|---|
+| **Resting flatness (`0°`)** | Every flap lies 100% flat on its frame rails at power-on (fix tilted flaps by 1 horn tooth = `14.4°`). |
+| **Full fold clearance (`165°`)** | Each populated channel reaches `165°` without hitting adjacent frames or panels. |
+| **Landing & E-Stop** | Flaps return smoothly (`30° → 0°` over `500 ms`) with no hinge binding; any button triggers `< 50 ms` E-Stop. |
+
+</div>
+
+For garment folding examples across shirts, jeans, dresses, and towels, see **[Folding Demos](../../folding-demos/)**.

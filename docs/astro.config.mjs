@@ -26,7 +26,6 @@ export default defineConfig({
           { label: '4 · Build Electronics', collapsed: true, items: [{ autogenerate: { directory: 'electronics' } }] },
           { label: '5 · Assemble', collapsed: true, items: [{ autogenerate: { directory: 'assemble' } }] },
           { label: '6 · Mobile App', collapsed: true, items: [{ autogenerate: { directory: 'app' } }] },
-          { label: '7 · Calibrate & Fold', collapsed: true, items: [{ autogenerate: { directory: 'use' } }] },
           {
             label: 'Help & Support',
             collapsed: true,

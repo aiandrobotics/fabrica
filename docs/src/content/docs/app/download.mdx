@@ -4,72 +4,109 @@ description: Overview of the AIR Robotics mobile app screens, Android/iOS downlo
 sidebar:
   order: 1
 ---
-import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 import ModuleGrid from '@components/ModuleGrid.astro';
+import qrAndroid from '../../../assets/app/qr-android.svg';
+import qrIos from '../../../assets/app/qr-ios.svg';
 
-Control Fabrica wirelessly over **Bluetooth Low Energy (BLE)**, match your physical grid in **Arrangement**, program custom routines onto Buttons 1–4 with the **Sequencer**, live-jog all 16 servos in **Calibrator**, and monitor `10 Hz` telemetry using the **AIR Robotics mobile app**.
+## Download for Android & iOS
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.75rem;margin:0.75rem 0 1rem;">
+  <a
+    href="https://play.google.com/store/apps/details?id=ai.airrobotics.app"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="display:flex;align-items:center;justify-content:space-between;gap:0.85rem;padding:0.9rem 1rem;border:2px solid var(--sl-color-text);border-radius:0.75rem;background:var(--sl-color-bg-nav);text-decoration:none;color:var(--sl-color-text);"
+  >
+    <span style="display:flex;align-items:center;gap:0.75rem;">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="#3DDC84" aria-hidden="true" style="flex-shrink:0;">
+        <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+      </svg>
+      <span>
+        <strong style="display:block;font-size:0.98rem;line-height:1.25;">Android — Google Play</strong>
+        <small style="color:var(--sl-color-gray-2);font-size:0.78rem;">Android 8.0+ (API 26+)</small>
+      </span>
+    </span>
+    <img src={qrAndroid.src} alt="QR code for Android Google Play download" width="64" height="64" style="width:64px;height:64px;flex-shrink:0;background:#fff;border-radius:0.35rem;padding:2px;" />
+  </a>
+  <a
+    href="https://apps.apple.com/app/air-robotics/id0000000000"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="display:flex;align-items:center;justify-content:space-between;gap:0.85rem;padding:0.9rem 1rem;border:2px solid var(--sl-color-text);border-radius:0.75rem;background:var(--sl-color-bg-nav);text-decoration:none;color:var(--sl-color-text);"
+  >
+    <span style="display:flex;align-items:center;gap:0.75rem;">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" style="flex-shrink:0;">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+      </svg>
+      <span>
+        <strong style="display:block;font-size:0.98rem;line-height:1.25;">iOS — Apple App Store</strong>
+        <small style="color:var(--sl-color-gray-2);font-size:0.78rem;">iOS 14.0+ (iPhone &amp; iPad)</small>
+      </span>
+    </span>
+    <img src={qrIos.src} alt="QR code for iOS Apple App Store download" width="64" height="64" style="width:64px;height:64px;flex-shrink:0;background:#fff;border-radius:0.35rem;padding:2px;" />
+  </a>
+</div>
+
+Use the **AIR Robotics mobile app** over Bluetooth Low Energy (BLE) to:
+
+- **Control:** Run Buttons 1–4 wirelessly, identify Fabrica, home all flaps, or trigger Emergency Stop.
+- **Routines:** Create custom folding sequences (up to 16 steps per routine) and save them directly to Buttons 1–4 in Fabrica flash.
+- **Layout:** Match the virtual grid (`Cols`/`Rows`, Motorized channels, Follower, and Base panels) to your physical build.
+- **Test:** Live-jog all 16 servo channels (`0°–180°`) to verify flat rest (`0°`) and full fold clearance.
+- **Diagnostics:** View `10 Hz` live telemetry, active channel angles, hardware checks, and raw `FAB2` fields from **Test → Debug**.
+- **Multiple Fabrica units:** Pair and connect multiple Fabrica units in the same app.
 
 <Aside type="tip" title="No phone required for daily folding">
-Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — see **[Daily Operation & Gestures](../../use/daily-operation/)**. You only need the app when you want wireless control, custom routines on `Ch 0–15`, or live servo jogging.
+Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — see **[Standalone Operation & Gestures](../pair-and-control/#standalone-operation-no-phone-needed)**. You only need the app when you want wireless control, custom routines on `Ch 0–15`, or live servo jogging.
 </Aside>
 
-## The 4 App Screens
+## The 5 App Screens
 
 <ModuleGrid
   items={[
     {
+      title: 'Pair',
+      description: 'Follow the 3-step pairing instructions and bond your phone directly to Fabrica-XXXX over BLE.',
+      href: '../pair-and-control/#pair-your-phone-over-ble',
+      src: 'app/app-pair.png',
+      alt: 'AIR Robotics mobile app Pair Fabrica screen',
+    },
+    {
       title: 'Control',
-      description: 'Live BLE status, Identify & Home All actions, 4 customizable Preset Buttons, and instant Emergency Stop.',
+      description: 'Live BLE status, Identify & Home All actions, 4 customizable Routine buttons (Routine 1–4), and instant Emergency Stop.',
       href: '../pair-and-control/#control-tab',
       src: 'app/app-control.png',
       alt: 'AIR Robotics mobile app Control tab',
     },
     {
-      title: 'Arrangement',
-      description: 'Set Cols/Rows and assign each panel as Motorized (Channel 1–16), Follower, or Base to match your grid.',
-      href: '../arrangement-and-sequencer/#arrangement-tab',
-      src: 'app/app-arrangement.png',
-      alt: 'AIR Robotics mobile app Arrangement tab',
-    },
-    {
-      title: 'Sequencer',
-      description: 'Build up to 16-step folding routines (max 2 motors/step), Preview on Robot, and save to Buttons 1–4 in flash.',
-      href: '../arrangement-and-sequencer/#sequencer-tab',
+      title: 'Routines',
+      description: 'Build folding routines with up to 16 steps per routine (max 2 motors/step), Preview on Robot, and save to Buttons 1–4 in flash.',
+      href: '../arrangement-and-sequencer/#routines-tab',
       src: 'app/app-sequencer.png',
-      alt: 'AIR Robotics mobile app Sequencer tab',
+      alt: 'AIR Robotics mobile app Routines tab',
     },
     {
-      title: 'Calibrator & Diagnostics',
-      description: 'Live 0°–180° manual jog sliders for all 16 channels plus 10 Hz telemetry, heap, RSSI, and fault flags.',
-      href: '../debug-and-calibrator/',
+      title: 'Layout',
+      description: 'Set Cols/Rows and assign each panel as Motorized (Channel 1–16), Follower, or Base to match your physical grid.',
+      href: '../arrangement-and-sequencer/#layout-tab',
+      src: 'app/app-arrangement.png',
+      alt: 'AIR Robotics mobile app Layout tab',
+    },
+    {
+      title: 'Test',
+      description: 'Live 0°–180° manual jog sliders for all 16 channels and Home All directly in the 4th bottom tab.',
+      href: '../debug-and-calibrator/#test-tab',
       src: 'app/app-calibrator.png',
-      alt: 'AIR Robotics mobile app Debug Panel Calibrator tab',
+      alt: 'AIR Robotics mobile app Test tab',
     },
   ]}
 />
 
-## Download for Android & iOS
-
-<Aside type="note" title="Store listings coming soon (placeholder links below)">
-The **Google Play** and **Apple App Store** links below are **placeholder links** while store review is finalized. Want to build and run the app from source locally? See **[Core Developers → AIR Robotics Mobile App](../../developers/mobile-app/)**.
-</Aside>
-
-<CardGrid>
-  <LinkCard
-    title="Android — Google Play (Coming Soon)"
-    description="Android 8.0+ (API 26+) · Placeholder store link"
-    href="https://play.google.com/store/apps/details?id=ai.airrobotics.app"
-  />
-  <LinkCard
-    title="iOS — Apple App Store (Coming Soon)"
-    description="iOS 14.0+ (iPhone & iPad) · Placeholder store link"
-    href="https://apps.apple.com/app/air-robotics/id0000000000"
-  />
-</CardGrid>
+*(App **Settings** — language, theme, app version, and docs links — live on the home screen. **Debug Panel** is available via the **Debug** button in the **Test** tab.)*
 
 ## Workflow
 
-1. **[Pair & Control](../pair-and-control/)** — Bond your phone to `Fabrica-XXXX` over BLE and run presets or Emergency Stop from the **Control** tab.
-2. **[Arrangement & Sequencer](../arrangement-and-sequencer/)** — Configure your exact grid layout (`3 × 4`, `3 × 2`, or custom), build custom folding routines across `Ch 0–15`, preview live, and save to Buttons 1–4.
-3. **[Calibrator & Diagnostics](../debug-and-calibrator/)** — Live-jog any channel (`0°–180°`) and inspect `10 Hz` robot telemetry.
-4. **Move to [7 · Calibrate & Fold](../../use/overview/)** to verify angles and fold your first garment.
+1. **[Pair & Control](../pair-and-control/)** — Bond your phone to `Fabrica-XXXX` over BLE and run **Routine 1–4** or Emergency Stop from the **Control** tab.
+2. **[Routines & Layout](../arrangement-and-sequencer/)** — Build custom folding routines across `Ch 0–15`, preview live, save to Buttons 1–4, and configure your exact grid layout (`3 × 4`, `3 × 2`, or custom).
+3. **[Test & Diagnostics](../debug-and-calibrator/)** — Live-jog all 16 channels (`0°–180°`) from the **Test** tab, inspect `10 Hz` Fabrica telemetry in **Test → Debug**, and run your first garment fold.

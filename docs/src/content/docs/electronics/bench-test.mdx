@@ -27,7 +27,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 
 ## 3. Test physical buttons & `< 50 ms` Emergency Stop
 
-1. **Tap Button 1 (`B1`):**
+1. **Tap Button 1 (`B1`):** *(always fun seeing your electronics move for the first time!)*
    - The Status LED turns **Solid ON**.
    - **Ch 0 → Ch 1 → Ch 2 → Ch 3** each sweep `0° → 165° → 30° → 0°` in turn (2 seconds per step).
    - *(Any unpopulated channel among Ch 0–3 passes silently with a brief 2 s pause; any extra servos on **Ch 4–15** remain still at `0°` under the factory preset until programmed in the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/) — that is expected, not a fault.)*
@@ -50,7 +50,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 3. Unplug the servos from the PCA9685 temporarily so you can bolt them cleanly into your frames in **[5 · Assemble](../../assemble/prepare/)**.
 
 <Aside type="note" title="Optional: jog individual channels (Ch 4–15) with the AIR Robotics mobile app">
-On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`, while factory `B1` sweeps `Ch 0–3`. If you want to test any extra channel (`Ch 4–15`) individually on the bench before assembly, you can optionally pair the [**AIR Robotics mobile app**](../../app/download/) and jog each channel in **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**. Fine angle calibration (`0°` flat / `165°` fold) happens *after* the flaps are mounted in **[7 · Calibrate & Fold](../../use/calibration/)**.
+On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`, while factory `B1` sweeps `Ch 0–3`. If you want to test any extra channel (`Ch 4–15`) individually on the bench before assembly, you can optionally pair the [**AIR Robotics mobile app**](../../app/download/) and jog each channel in **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**. Fine angle checks (`0°` flat / `165°` fold) happen *after* the flaps are mounted in **[5 · Assemble](../../assemble/motorized-modules/)** and **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**.
 </Aside>
 
 ## Bench test troubleshooting

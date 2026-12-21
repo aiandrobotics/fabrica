@@ -9,10 +9,13 @@ import Img from '@components/Img.astro';
 
 ## Pair your phone over BLE
 
+<Img src="app/app-pair.png" caption="Pair Fabrica screen: follow the 3-step pairing instructions and wait for Fabrica-XXXX to appear." />
+
 1. **First-time pairing (`0` bonded phones):** Out of the box (or after a full factory reset), Fabrica automatically enters BLE pairing mode and **stays open indefinitely until the first phone bonds** — the Status LED shows a **fast double-blink**.
-2. **Adding another phone later:** Hold **any physical button (`B1–B4`) for `3 seconds`** to open a **120-second pairing window**.
+2. **Start pairing mode on Fabrica (or add another phone):** Hold **any physical button (`B1–B4`) for `3 seconds`** to open a **120-second pairing window**.
 3. Open the [**AIR Robotics mobile app**](../download/) → tap **Add New Robot** → select **`Fabrica-XXXX`** → accept the OS Bluetooth pairing/bonding prompt.
 4. The Status LED glows **Solid ON for `1.0 s`** to confirm the bond. Future connections reconnect automatically!
+5. **Multiple Fabrica units:** Repeat steps 1–4 to add more Fabrica units to the same app and open any connected unit from the home screen.
 
 ### What is `Fabrica-XXXX`?
 
@@ -25,7 +28,7 @@ import Img from '@components/Img.astro';
 | Symptom | Cause & Fix |
 |---|---|
 | **`Fabrica-XXXX` never appears** | **Cause:** Permissions off or robot not in pairing mode. **Fix:** Enable Bluetooth & Nearby Devices/Location permissions, stand within `1–2 m`, and verify the Status LED shows a **fast double-blink** (hold any button `3 s` if it shows the slow idle heartbeat). |
-| **Already bonded to another phone** | **Cause:** Max 1 active connection (up to 4 stored bonds). **Fix:** Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
+| **Already bonded to another phone** | **Cause:** Each Fabrica accepts 1 active phone connection at a time (up to 4 stored phone bonds; one phone can connect to multiple Fabrica units). **Fix:** Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
 | **Bonding fails or drops immediately** | **Cause:** Stale OS Bluetooth cache. **Fix:** Open your phone's Bluetooth settings, **Forget** `Fabrica-XXXX`, and pair fresh inside a 120-second window. |
 
 </div>
@@ -34,10 +37,64 @@ import Img from '@components/Img.astro';
 
 The **Control** tab is your everyday wireless remote for Fabrica:
 
-<Img src="app/app-control.png" caption="Control tab: live BLE status, Identify & Home All quick actions, 4 customizable Preset Buttons, and Emergency Stop." />
+<Img src="app/app-control.png" caption="Control tab: live BLE status, Identify & Home All quick actions, 4 customizable Routine buttons (Routine 1–4), and Emergency Stop." />
 
 - **Status banner:** Shows live connection state (`IDLE` / `RUNNING`), LED state, BLE signal strength, **IDENTIFY** (blinks the robot's LED for `3 s` so you know which unit is connected), and **HOME ALL** (returns all flaps flat to `0°`).
-- **Preset Buttons (`1–4`):** Tap any card to run that physical button's stored folding routine with live step progress (`Step X/Y (Z%)`). Custom names and button colors set in the **Sequencer** appear here automatically.
+- **Preset Buttons (`1–4`):** Default labels are **`Routine 1`–`Routine 4`**. Tap any card to run that physical button's stored folding routine with live step progress (**`Step X of Y`**). Custom names and button colors set in the **Routines** tab appear here automatically.
 - **EMERGENCY STOP:** Aborts motion in `< 50 ms` and homes all flaps to `0°`.
+- **Top bar & `⋮` menu:** Tap the book icon for documentation, or open **`⋮`** for **Rename Robot**, **Restore Default Button Presets**, **Disconnect**, **Unpair**, and **Factory Reset**.
 
-Next, match your physical grid and program custom routines in **[Arrangement & Sequencer](../arrangement-and-sequencer/)**.
+## Standalone operation (no phone needed)
+
+Out of the box, the four factory presets control **Left (`Ch 0`), Right (`Ch 1`), Bottom (`Ch 2`), and Top (`Ch 3`)**. Any unpopulated channel passes silently with a brief pause, and extra channels (`Ch 4–15`) stay flat until you program them in the **Routines** tab.
+
+### Factory default presets
+
+<div class="fab-plain-table">
+
+| Button | Channel sequence |
+|---|---|
+| **Button 1** *(Routine 1)* | **4 steps:** `Ch 0` → `Ch 1` → `Ch 2` → `Ch 3` |
+| **Button 2** *(Routine 2)* | **5 steps:** `Ch 0 + Ch 1` → `Ch 3` → `Ch 0` → `Ch 1` → `Ch 2` |
+| **Button 3** *(Routine 3)* | **3 steps:** `Ch 0` → `Ch 2` → `Ch 3` |
+| **Button 4** *(Routine 4)* | **4 steps:** `Ch 0` → `Ch 1` → `Ch 2` → `Ch 3` |
+
+</div>
+
+<Aside type="note" title="Customize routines in the mobile app">
+To change any button's sequence, name, or color — or to include extra channels (`Ch 4–15`) — open the **[Routines tab](../arrangement-and-sequencer/#routines-tab)** in the mobile app and tap **SAVE TO BUTTON N**.
+</Aside>
+
+### Physical button gestures
+
+<div class="fab-plain-table">
+
+| Gesture & timing | Action |
+|---|---|
+| **Short tap `B1–B4`** *(idle, `< 500 ms`)* | Run assigned folding preset |
+| **Tap ANY button** *(while running, `< 500 ms`)* | **Emergency Stop** — abort motion, home all flaps to `0°`, latch E-Stop (`< 50 ms`) |
+| **Tap ANY button** *(in E-Stop, `< 500 ms`)* | Clear E-Stop latch and return to Idle |
+| **Hold ANY button** *(`3 seconds`)* | Open **120-second BLE pairing window** |
+| **Hold `B1 + B4` together** *(`5 seconds`)* | Clear all stored BLE phone bonds |
+| **Hold `B1 + B3 + B4` together** *(`10 seconds`)* | **Full Factory Reset** (restores presets, wipes BLE bonds — pairing reopens until the first phone bonds) |
+
+</div>
+
+### Status LED patterns
+
+<div class="fab-plain-table">
+
+| Pattern | Meaning |
+|---|---|
+| **Soft Heartbeat** (0.5 Hz, 10% duty) | Idle — ready for garment |
+| **Solid ON** | Folding routine actively running |
+| **Solid ON (1.0 s pulse)** | Phone connected & bonded |
+| **Solid ON (2.0 s pulse)** | Custom preset saved to NVS flash |
+| **Fast Double-Blink** | BLE Pairing Mode active |
+| **Fast Double-Blink (3.0 s)** | Visual Robot Locator (`0x0E`) |
+| **3 Fast Flashes** | Input error (empty preset or invalid command) |
+| **5 Rapid Flashes** | Emergency Stop latched |
+
+</div>
+
+Next, program custom routines and match your physical grid in **[Routines & Layout](../arrangement-and-sequencer/)**.
