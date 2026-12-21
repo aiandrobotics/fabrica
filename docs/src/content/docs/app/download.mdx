@@ -6,8 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import ModuleGrid from '@components/ModuleGrid.astro';
-import qrAndroid from '../../../assets/app/qr-android.svg';
-import qrIos from '../../../assets/app/qr-ios.svg';
+import QrCode from '@components/QrCode.astro';
 
 ## Download for Android & iOS
 
@@ -27,7 +26,7 @@ import qrIos from '../../../assets/app/qr-ios.svg';
         <small style="color:var(--sl-color-gray-2);font-size:0.78rem;">Android 8.0+ (API 26+)</small>
       </span>
     </span>
-    <img src={qrAndroid.src} alt="QR code for Android Google Play download" width="64" height="64" style="width:64px;height:64px;flex-shrink:0;background:#fff;border-radius:0.35rem;padding:2px;" />
+    <QrCode src="app/qr-android.svg" alt="QR code for Android Google Play download" />
   </a>
   <a
     href="https://apps.apple.com/app/air-robotics/id0000000000"
@@ -44,7 +43,7 @@ import qrIos from '../../../assets/app/qr-ios.svg';
         <small style="color:var(--sl-color-gray-2);font-size:0.78rem;">iOS 14.0+ (iPhone &amp; iPad)</small>
       </span>
     </span>
-    <img src={qrIos.src} alt="QR code for iOS Apple App Store download" width="64" height="64" style="width:64px;height:64px;flex-shrink:0;background:#fff;border-radius:0.35rem;padding:2px;" />
+    <QrCode src="app/qr-ios.svg" alt="QR code for iOS Apple App Store download" />
   </a>
 </div>
 

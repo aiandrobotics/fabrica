@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  size?: number;
+}
+const { src, alt, size = 64 } = Astro.props;
+
+const all = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.svg',
+  { eager: true },
+);
+const hit = all[`/src/assets/${src}`];
+if (!hit) {
+  throw new Error(`<QrCode> missing asset: src/assets/${src}`);
+}
+---
+
+<img
+  src={hit.default.src}
+  alt={alt}
+  width={size}
+  height={size}
+  style={`width:${size}px;height:${size}px;flex-shrink:0;background:#fff;border-radius:0.35rem;padding:2px;`}
+/>
