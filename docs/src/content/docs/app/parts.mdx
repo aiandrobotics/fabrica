@@ -1,0 +1,31 @@
+---
+title: Parts & Tools
+description: Hardware, tool, and device requirements for using the AIR Robotics mobile app with Fabrica over Bluetooth Low Energy.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+
+As noted in **[Bill of Materials & Tools](../../plan/bill-of-materials/#tools-required)**, **6 · Mobile App requires no additional parts to buy.**
+
+<div class="fab-plain-table">
+
+| Requirement | Details |
+|---|---|
+| **Assembled & powered Fabrica unit** | Powered via regulated **`5 V, 3 A` DC supply** (`FAB-E04`) with flashed ESP32-S3 firmware (`Fabrica-XXXX` BLE advertising) |
+| **Smartphone or tablet (BLE 4.2+)** | **Android 8.0+ (API 26+)** or **iOS 14.0+** (iPhone & iPad) with Bluetooth enabled |
+| **AIR Robotics mobile app** | Free download from Google Play or Apple App Store — see **[App Overview & Download](../download/)** |
+
+</div>
+
+<Aside type="tip" title="No phone required for daily folding">
+Once your routines are saved to flash (or using the factory defaults), Fabrica runs **100% standalone** via its 4 physical buttons (`B1–B4`).
+</Aside>
+
+## Verification
+
+Before starting **[Pair & Control](../pair-and-control/)**, confirm:
+
+- [ ] The **AIR Robotics app** is installed on your phone or tablet.
+- [ ] **Bluetooth** (and Location/Nearby Devices permission on Android) is enabled.
+- [ ] Your **Fabrica** unit is powered from its **`5 V, 3 A`** supply and the Status LED shows either a **fast double-blink** (pairing mode) or a **soft `0.5 Hz` heartbeat**.

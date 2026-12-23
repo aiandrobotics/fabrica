@@ -4,7 +4,7 @@
 [![FreeCAD API](https://img.shields.io/badge/CAD-FreeCAD%20Python%20Parametric-blue.svg)](cad-designs/)
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.0.2%20FreeRTOS-red.svg)](firmware/)
 [![Mobile App](https://img.shields.io/badge/mobile%20app-air--robotics--app-orange.svg)](https://github.com/aiandrobotics/air-robotics-app)
-[![License](https://img.shields.io/badge/license-MIT%20%2F%20Open%20Source-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0%20%2B%20Commercial-blue.svg)](LICENSE)
 
 **Fabrica** is a fully open-source, automated garment folding system designed to be built for **$80–$150** using standard desktop 3D-printed parts, off-the-shelf electronics, and embedded software.
 
@@ -312,5 +312,5 @@ make test-verbose
 
 ## License & Community
 
-This project is fully open source under the MIT License. Contributions to CAD models, firmware improvements, documentation, and the [AIR Robotics App](https://github.com/aiandrobotics/air-robotics-app) are welcome.
+This project is free for personal, educational, and non-commercial use under the **CC BY-NC-SA 4.0** license (see [LICENSE](LICENSE)). Selling Fabrica-based kits or commercial products requires a paid **commercial license** from Air Robotics (`contact@air-robotics.ai`). Contributions to CAD models, firmware improvements, documentation, and the [AIR Robotics App](https://github.com/aiandrobotics/air-robotics-app) are welcome.
 

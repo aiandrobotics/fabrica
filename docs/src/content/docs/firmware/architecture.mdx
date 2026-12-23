@@ -2,7 +2,8 @@
 title: Firmware Architecture & Motion Control
 description: Dual-core FreeRTOS task layout, PCA9685 I²C servo control, BLE GATT server, and NVS routine storage in Fabrica's ESP-IDF firmware.
 sidebar:
-  order: 4
+  label: Firmware Architecture
+  order: 6
 ---
 import { Aside } from '@astrojs/starlight/components';
 
@@ -40,7 +41,7 @@ What is **not** stored: per-channel calibration offsets (the firmware has none �
 
 If you want to customize pins, default servo pulse widths, or debug over serial:
 
-- **Pin assignments:** See [Pinout & System Limits](../../electronics/pinout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. To customize pin assignments or firmware behavior in C, see [Core Developers → Firmware](../../developers/firmware/).
+- **Pin assignments:** See [Parts, Layout, Pinout & System Limits](../../electronics/parts-and-layout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. To customize pin assignments or firmware behavior in C, see [Core Developers → Firmware](../../developers/firmware/).
 - **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">

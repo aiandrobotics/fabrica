@@ -1,20 +1,12 @@
 ---
-title: Parts & Perfboard Layout
-description: Link to the electronics BOM, bench tools, and our example 90 × 70 mm perfboard Front/Back reference layouts.
+title: Perfboard Layout, Pinout & System Limits
+description: Example 90 × 70 mm perfboard Front/Back reference layouts, Interface Case (P11) clearances, complete ESP32-S3 GPIO pinout, PCA9685 channel timing, and firmware operational limits.
 sidebar:
-  order: 2
+  order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import View3DButton from '@components/View3DButton.astro';
-
-All of Fabrica's board-level electronics fit on **one `90 × 70 mm` perfboard** (`2.54 mm` pitch). Gather every component from the **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../plan/bill-of-materials/#34--firmware--build-electronics)** (already grouped by circuit block) before heating your soldering iron.
-
-## Bench tools needed
-
-- Temperature-controlled **soldering iron** (`~350 °C`), rosin-core solder (`0.6–0.8 mm`) + flux
-- **Multimeter** with **Continuity / Ω**, **DC Volts (`V⎓`)**, and **Diode (`→|`)** modes *(mandatory!)*
-- Wire strippers, flush cutters, heat source for heat-shrink, masking tape, permanent marker, and safety glasses *(see [Tools Required](../../plan/tools/#4--build-electronics))*
 
 ## Example `90 × 70 mm` perfboard layout
 
@@ -28,16 +20,75 @@ Inside **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.
 
 <Img src="circuits/perfboard_90x70_back.png" caption="Example Back (Solder Side, mirrored horizontally — flip the board left-to-right like a book page): shows one clean way to route the 18 AWG Star GND bus, 18 AWG +5.0 V Servo bus, Branch B logic rail, and signal jumpers with zero wire crossings." />
 
-## Safe part substitutions & enclosure limits
+## ESP32-S3-DevKitC-1 GPIO map
 
-Building from your own parts bin or designing a custom PCB? These equivalents and mechanical limits keep full compatibility with **Interface Case (P11)** and the firmware:
+All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h):
 
-- **Power supply:** Any regulated **`5 V, 3 A – 5 A`** DC supply works (`MF-R500` still protects the rail at `5 A` hold / `10 A` trip).
-- **PTC fuse (`F1`):** `MF-R500`, `RGEF500`, or any radial `5 A` hold / `10 A` trip resettable PTC.
-- **Reverse-polarity P-FET (`Q1`):** `IRF4905` or any low-`Rds(on)` P-channel MOSFET with `|Vgs(th)| ≤ 3.5 V` and `Id ≥ 10 A` (e.g. `FQP27P06`, `SUP90P06`).
-- **TVS (`D1`) & Schottky (`D2`):** `D1` = `P6KE6.8A` or `1.5KE6.8A` (unidirectional); `D2` = `1N5819`, `1N5817`, `1N5818`, `1N5822`, or `SB140` (`≥ 1 A`, low `Vf` so Branch B stays `≥ 4.5 V`).
-- **Capacitors (`C1–C3`):** `1000–3300 µF` low-ESR radial, `≥ 10 V` (`16 V` or `25 V` fine if height fits).
-- **Wire gauge:** `16–18 AWG` for Branch A & Star GND buses (both fit PCA9685 screw terminals); `22–26 AWG` for I²C and lid signals.
-- **Custom layout / PCB mechanical envelope — Interface Case (P11):** `90 × 70 mm` board outline, `4 × M2` corner holes on `84 × 64 mm` pitch, **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
+<div class="fab-plain-table">
 
-With your parts sorted and the perfboard map ready, start building **[Power Distribution](../power-board/)**.
+| Signal & GPIO | Header, mode & connection |
+|---|---|
+| **Button 1 (`B1`)**<br/>`GPIO 4` | Left `J1` Pin 4 · Input, Internal Pull-Up, Active Low (`0`) → Button 1 (`B1`) |
+| **Button 2 (`B2`)**<br/>`GPIO 5` | Left `J1` Pin 5 · Input, Internal Pull-Up, Active Low (`0`) → Button 2 (`B2`) |
+| **Button 3 (`B3`)**<br/>`GPIO 6` | Left `J1` Pin 6 · Input, Internal Pull-Up, Active Low (`0`) → Button 3 (`B3`) |
+| **Button 4 (`B4`)**<br/>`GPIO 7` | Left `J1` Pin 7 · Input, Internal Pull-Up, Active Low (`0`) → Button 4 (`B4`) |
+| **Status LED**<br/>`GPIO 15` | Left `J1` Pin 8 · Output, Push-Pull, Active High (`1`) → Status LED via `220 Ω` |
+| **I²C SCL**<br/>`GPIO 1` | Right `J3` Pin 4 · Open-Drain + Pull-Up → PCA9685 `SCL` (`0x40`, `100 kHz`) |
+| **I²C SDA**<br/>`GPIO 2` | Right `J3` Pin 5 · Open-Drain + Pull-Up → PCA9685 `SDA` (`0x40`, `100 kHz`) |
+
+</div>
+
+- **PCA9685 logic pins:** `3V3` → `VCC`, `GND` → `GND`, leave `OE` and logic-header `V+` unconnected (NC).
+- **PCA9685 3-pin servo headers:** **Yellow (`PWM`)** → Signal, **Red (`V+`)** → `5 V` Servo Power, **Black (`GND`)** → Star GND.
+
+## Servo channels (`Ch 0–15`) & PWM timing
+
+Any motorized panel can plug into **any PCA9685 channel (`Ch 0–15`)** and be mapped in the **[AIR Robotics mobile app](../../app/arrangement-and-sequencer/)**. Out of the box, the **factory default presets** reference `Ch 0–3` as follows:
+
+<div class="fab-plain-table">
+
+| Channel & factory role | Grid status (`3 × 4` vs. `3 × 2`) |
+|---|---|
+| **`Ch 0`** · Left (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
+| **`Ch 1`** · Right (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
+| **`Ch 2`** · Bottom (hem) | **`3 × 4`:** Populated · **`3 × 2`:** Populated *(or unused)* |
+| **`Ch 3`** · Top (collar) | **`3 × 4`:** Populated · **`3 × 2`:** Unpopulated *(steps pass silently)* |
+| **`Ch 4–6`** · Extra panels (bottom sides & center) | **`3 × 4`:** Populated *(home to `0°` until assigned in app)* · **`3 × 2`:** Free |
+| **`Ch 7–15`** · Custom / Expansion | Free for larger grids (up to 16 channels) |
+
+</div>
+
+To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/).
+
+### Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
+
+<div class="fab-plain-table">
+
+| Angle & PWM pulse | Meaning |
+|---|---|
+| **`0.0°`** · `500 µs` (`102` counts) | Flat home rest |
+| **`30.0°`** · `833 µs` (`171` counts) | Mid-air brake / soft-landing start (`30° → 0°` linear ramp over `500 ms`) |
+| **`165.0°`** · `2333 µs` (`478` counts) | Standard fold target (`900 ms` sweep) |
+| **`180.0°`** · `2500 µs` (`512` counts) | Max mechanical range |
+
+</div>
+
+## Mechanical envelope & operational limits
+
+- **Custom layout / PCB envelope — Interface Case (P11):** `90 × 70 mm` board outline, `4 × M2` corner holes on `84 × 64 mm` pitch, **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
+- **Max servo channels:** `16` (`Ch 0–15` on PCA9685 at `0x40`, `100 kHz` I²C)
+- **Max steps per routine:** `16`
+- **Max simultaneous motors per step:** `2` *(keeps every grid size within a single regulated `5 V, 3 A` supply)*
+- **Physical presets:** `4` (NVS flash with IEEE 802.3 CRC32)
+- **Button gestures:** Tap (`< 500 ms`) = run preset / E-Stop · Hold any button `3 s` = `120 s` BLE pairing window · Hold `B1 + B4` for `5 s` = clear BLE bonds · Hold `B1 + B3 + B4` for `10 s` = factory reset
+- **Max bonded BLE phones:** `4`
+- **Button debounce:** `50 ms` | **E-Stop latency:** `< 50 ms`
+- **Calibration timeouts:** `10 s` thermal servo sleep | `15 s` auto-home & exit
+- **Telemetry rate:** `10 Hz` active / `1 Hz` idle
+
+## Verification
+
+Before heating your soldering iron for **[Mount ESP32-S3 & PCA9685](../mount-boards/)**, verify:
+
+- [ ] Your **`90 × 70 mm` perfboard** dry-fits flat on the 4 stepped M2 standoffs inside **Interface Case (P11)** with all **4 corner M2 holes** unobstructed.
+- [ ] You have confirmed your **ESP32-S3-DevKitC-1** matches the pin labels above (`3V3`, `5V`, `GND`, `GPIO 1`, `GPIO 2`, `GPIO 4–7`, `GPIO 15`).

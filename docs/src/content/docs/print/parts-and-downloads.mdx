@@ -11,6 +11,21 @@ import PrintPlatforms from '@components/PrintPlatforms.astro';
 
 Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/), or download the raw `.stl` / `.step` files below in the quantity needed for your grid (see [3D-printed module counts & print budget](#3d-printed-module-counts--print-budget) below).
 
+## Filament & tools needed
+
+Matching **[Bill of Materials & Tools → 2 · 3D Print](../../plan/bill-of-materials/#2--3d-print)**:
+
+<div class="fab-plain-table">
+
+| Item | Notes |
+|---|---|
+| **PLA or PLA+/PETG, `1.75 mm`** (`FAB-F01`) | Qty **`2 × 1 kg`** *(~1.5–1.8 kg for `3 × 4`)* — contrasting colours for frames vs. flaps look best |
+| **FDM 3D Printer (`180 mm` or `256 mm` bed)** | Standard `0.4 mm` nozzle *(skip if using a printing service or 3D Parts Kit)* |
+| **Hobby knife & flush cutters** | Trimming `5 mm` brims, deburring dovetail pockets, and cleaning axle bores & diamond sockets |
+| **Safety glasses** | Eye protection when trimming 3D prints |
+
+</div>
+
 ## Community 3D print platforms
 
 <PrintPlatforms />
@@ -141,7 +156,7 @@ Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 m
 
 ## 3D-printed module counts & print budget
 
-Module counts below are **for reference** (`3 × 4` grid, `67` printed parts total) and will increase or decrease depending on your grid size — use the per-module budget below to estimate filament and print time for smaller or larger layouts.
+Module counts below are **for reference** (`3 × 4` grid) and will increase or decrease depending on your grid size — use the per-module budget below to estimate filament and print time for smaller or larger layouts.
 
 <PrintableTable title="2 · 3D Print — Module Counts (3 × 4)">
 <div class="fab-plain-table">
@@ -155,7 +170,7 @@ Module counts below are **for reference** (`3 × 4` grid, `67` printed parts tot
 | **Frame joiners (`P8`)** | **17** — 1 per shared edge between adjacent frames |
 | **Drive couplers (`P9`)** | **4** — 1 per follower coupled to a motorized flap (`P2`) |
 | **End pivot pins (`P10`)** | **7** — 1 per follower (4) + 1 per standalone center motorized flap (3) |
-| **Total 3D-printed parts** | **67 parts** — ~32–48 h print time on a modern CoreXY |
+| **Print time estimate** | ~32–48 h print time on a modern CoreXY |
 
 </div>
 </PrintableTable>
@@ -167,13 +182,13 @@ Reference estimates (`0.20 mm` layers, `2` walls, `15%` grid infill, PLA on a `2
 <PrintableTable title="2 · 3D Print — Per-Module Print Budget">
 <div class="fab-plain-table">
 
-| Module | Parts included, weight & print time |
+| Module | Parts included & weight |
 |---|---|
-| **1 × Motorized Module** | **Motorized Frame (P1)**, **Motorized Flap (P2)**, **Servo Drive Adapter (P3)**, **Servo Cover (P4)** (+ **End Pivot Pin (P10)** if standalone) — **~135 g** · **~3.0–4.0 h** |
-| **1 × Follower Module** | **Follower Frame (P5)**, **Follower Flap (P6)**, **Drive Coupler Pin (P9)**, **End Pivot Pin (P10)** — **~115 g** · **~2.5–3.5 h** |
-| **1 × Base Module** | **Base Module (P7)** — **~125 g** · **~2.0–2.5 h** |
-| **1 × Interface Module** | **Interface Case (P11)**, **Interface Panel (P12)** — **~130 g** · **~2.5–3.0 h** |
-| **Frame Joiner (`P8`, each)** | **Frame Joiner (P8)** — **~5 g** · **~12 min** |
+| **1 × Motorized Module** | **Motorized Frame (P1)**, **Motorized Flap (P2)**, **Servo Drive Adapter (P3)**, **Servo Cover (P4)** (+ **End Pivot Pin (P10)** if standalone) — **~135 g** |
+| **1 × Follower Module** | **Follower Frame (P5)**, **Follower Flap (P6)**, **Drive Coupler Pin (P9)**, **End Pivot Pin (P10)** — **~115 g** |
+| **1 × Base Module** | **Base Module (P7)** — **~125 g** |
+| **1 × Interface Module** | **Interface Case (P11)**, **Interface Panel (P12)** — **~130 g** |
+| **Frame Joiner (`P8`, each)** | **Frame Joiner (P8)** — **~5 g** |
 
 </div>
 </PrintableTable>

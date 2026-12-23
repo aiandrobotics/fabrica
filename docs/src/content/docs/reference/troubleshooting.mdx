@@ -8,9 +8,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 Use the tables below to isolate and fix issues quickly. For general pre-build questions, see **[Frequently Asked Questions (FAQ)](../faq/)**.
 
-<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
-An older firmware revision used `SCL = GPIO 22`. If your board or firmware predates Nov 2026, update the firmware — do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status LED `GPIO 15` (see [Pinout & System Limits](../../electronics/pinout/)).
-</Aside>
+The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status LED `GPIO 15` (see [Perfboard Layout, Pinout & System Limits](../../electronics/parts-and-layout/)).
 
 ## 1 · Power & electronics
 
@@ -88,5 +86,5 @@ An older firmware revision used `SCL = GPIO 22`. If your board or firmware preda
 
 ## Still stuck?
 
-- **Live 1-on-1 debugging:** Book a **[1-Hour Video Call Support (\$55)](../video-call-support/)** with the Air Robotics team.
+- **Live 1-on-1 debugging:** Book a **[1-Hour Video / Phone Call Support (\$79)](../video-call-support/)** with the Air Robotics team.
 - **Bug reports & hardware fixes:** Open an issue with your logs and photos via **[Fabrica on GitHub](../github/)**.

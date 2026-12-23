@@ -2,7 +2,7 @@
 title: Power Distribution
 description: Solder the protected dual-rail 5 V power section and empty female headers onto the 90 × 70 mm perfboard, then pass the mandatory unloaded multimeter test.
 sidebar:
-  order: 3
+  order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
@@ -10,13 +10,40 @@ import View3DButton from '@components/View3DButton.astro';
 
 The **Power Distribution** section takes external `5 V, 3 A` DC power through an **XT30 or JST-VH connector, or wires directly soldered** to the perfboard, protects against shorts, reverse polarity, and voltage spikes, and splits into **Branch A** (`+5.0 V` servo rail) and **Branch B** (`~4.75 V` diode-isolated logic rail to drive the ESP32-S3).
 
-Keep **[Parts & Perfboard Layout](../parts-and-layout/)** open if you want to follow our example `90 × 70 mm` Front/Back layout as a placement reference.
+Keep **[Parts, Layout, Pinout & System Limits](../parts-and-layout/)** open if you want to follow our example `90 × 70 mm` Front/Back layout as a placement reference.
 
-<Aside type="danger" title="Leave ESP32-S3 and PCA9685 UNPLUGGED for this entire page">
-Do **not** insert the ESP32-S3 or PCA9685 into their headers until both multimeter tests at the bottom of this page pass. And never connect USB-C and external 5 V at the same time.
+<Aside type="danger" title="Power safety — keep boards UNPLUGGED if using female headers">
+- **Header-mounted (Option A):** Leave the **ESP32-S3** and **PCA9685** **unplugged** from their headers until both multimeter tests at the bottom of this page pass.
+- **Direct-soldered (Option B):** Because the boards are already soldered in place, you **must** pass the **power-OFF continuity & polarity checks** below with zero faults *before* plugging in `5 V` for the first time.
+- Never connect **USB-C** and **external `5 V`** at the same time.
 </Aside>
 
 <Img src="circuits/power_circuit.png" caption="Dual-branch power schematic: 5 V, 3 A DC input → MF-R500 PTC → IRF4905 reverse-polarity MOSFET → P6KE6.8A TVS → C1 2200 µF bulk → Star split into Branch A (18 AWG + C2 470 µF at PCA9685 V+/GND) and Branch B (1N5819 + C3 2200 µF + C4 100 nF → ~4.75 V ESP32-S3 5V/GND)." />
+
+## Parts needed
+
+Matching **[Bill of Materials → Power Distribution](../../plan/bill-of-materials/#34--firmware--build-electronics)**:
+
+<div class="fab-plain-table">
+
+| Part & Code | Qty | Notes |
+|---|---|---|
+| **5 V DC regulated power supply** (`FAB-E04`) | 1 | `5 V, 3 A` regulated DC, UL/CE-listed |
+| **XT30 or JST-VH connector pair** (`FAB-E22`) | 1 pair | XT30 (`30 A`) or JST-VH (`10 A`) — no barrel jack |
+| **PTC resettable fuse `MF-R500`** (`FAB-E18`) | 1 | `F1` · `5 A` hold / `10 A` trip, radial |
+| **P-channel MOSFET `IRF4905`** (`FAB-E19`) | 1 | `Q1` · TO-220, reverse-polarity protection |
+| **TVS diode `P6KE6.8A`** (`FAB-E20`) | 1 | `D1` · `6.8 V` unidirectional clamp |
+| **Schottky diode `1N5819`** (`FAB-E08`) | 1 | `D2` · `1 A, 40 V`, DO-41 (logic rail isolator) |
+| **Electrolytic capacitor `2200 µF`** (`FAB-E09`) | 2 | `C1` (servo bulk) + `C3` (logic hold-up), `≥ 10 V` |
+| **Electrolytic capacitor `470 µF`** (`FAB-E21`) | 1 | `C2` · `≥ 10 V`, placed near PCA9685 `V+` |
+| **Ceramic capacitor `100 nF`** (`FAB-E10`) | 1 | `C4` · `50 V`, high-frequency decoupling |
+| **18 AWG silicone wire** (`FAB-E15`) | `1 m` ea | Red (`+5V`) + Black (`Star GND`) buses & input |
+| **24 AWG silicone wire** (`FAB-E26`) | Shared | Short Branch B & JST-XH `GND` jumpers |
+| **Heat-shrink tubing** (`FAB-E16`) | Kit | Insulates XT30/JST-VH solder joints |
+
+</div>
+
+*(Also optionally solder the `6-pin` JST-XH vertical PCB header from `FAB-E23` now while the board is clear.)*
 
 ## 1. Prepare your external 5 V power cable
 
@@ -34,13 +61,10 @@ The left wall of **Interface Case (P11)** <View3DButton model="/models/P11_inter
 
 ## 2. Step-by-step perfboard build
 
-Follow the power schematic above (and our example Front/Back layout on [Parts & Perfboard Layout](../parts-and-layout/) as a placement reference):
+Follow the power schematic above (and our example Front/Back layout on [Parts, Layout, Pinout & System Limits](../parts-and-layout/) as a placement reference), working cleanly around the **ESP32-S3** and **PCA9685** footprints you already mounted:
 
-1. **Dry-fit and solder the empty female headers first:**
-   - **Cutting `22-pin` headers from 40-pin strips:** Never cut *on* pin 22 — pull the metal pin out of **slot 23** with needle-nose pliers, cut through the empty slot 23 with flush cutters, and trim the edge flat. *(Alternatively, butt shorter headers like `10 + 12` or `8 + 8 + 6` end-to-end using the ESP32-S3 as a jig.)*
-   - Place the two **22-pin female headers** parallel at **10-hole (`25.4 mm`) spacing** so the ESP32-S3 sits with its USB-C ports facing the front edge and PCB antenna toward the rear.
-   - **Alignment tip:** Temporarily plug the ESP32-S3 into both loose headers to hold them dead-parallel while you tack-solder 1 corner pin of each header, then **pull the ESP32-S3 back out** and solder the remaining 42 pins.
-   - Solder the **6-pin JST-XH** vertical header near the left edge of the board with the connector key/notch facing outward *(optional if you plan to solder the lid wires directly)*.
+1. **Solder the 6-pin JST-XH lid header (optional if soldering lid wires directly):**
+   - Solder the **6-pin JST-XH** vertical header near the left edge of the board with the connector key/notch facing outward.
 2. **Solder the `18 AWG` power input leads** (`XT30` / `JST-VH` pigtail, or the verified supply wires directly) to your board's **`+5V IN` (red)** and **`Star GND` (black)** input pads near the bottom-left edge. Mark `+` and `−` on the board with a permanent marker.
    - *`18 AWG` tip:* `18 AWG` wire is thicker than a `1.0 mm` perfboard hole — **do not force it through a hole**. Strip `~6 mm`, twist and tin the strands, solder flat onto the solder-side pads, and anchor the pigtail to an adjacent empty hole with a tiny zip-tie or loop of `24 AWG` wire for strain relief.
 3. **Solder the protection chain in exact electrical order:**
@@ -74,13 +98,18 @@ If `D2` (`1N5819`) spans across your Star GND bus on the component side, make su
 - **`IRF4905` (`Q1`, printed front facing you):** Pin 1 = **`G` (Star GND)**, Pin 2 = **`D` (from `F1`)**, Pin 3 = **`S` (Branch A `+5.0 V`)**.
 </Aside>
 
-## 3. Mandatory module gate test (boards STILL UNPLUGGED!)
+## 3. Verification (mandatory gate test)
 
-1. **Power-OFF Continuity Check (DO THIS FIRST!):**
-   - With 5 V **unplugged**, probe **Branch A (`C2+` / PCA9685 `V+` lead)** ↔ **Star GND** and **Branch B (`ESP32 5V` socket pin)** ↔ **Star GND**.
+1. **Power-OFF Continuity Check (DO THIS FIRST — especially if direct-soldered!):**
+   - With 5 V and USB-C **unplugged**, probe **Branch A (`C2+` / PCA9685 `V+` lead)** ↔ **Star GND** and **Branch B (`ESP32 5V` pin)** ↔ **Star GND**.
    - **Pass:** Brief cap-charge chirp, then resistance climbs to **kΩ / `OL`**. *(Continuous beep / `< 10 Ω` = dead short — fix before plugging in power!)*
-2. **Live Unloaded Voltage Check:**
-   - Plug in your regulated **`5 V, 3 A` DC supply** and measure DC Volts (`V⎓`) with black probe on **Star GND (`ESP32 GND` socket pin)**:
+2. **Polarized Part Visual Check:**
+   - **`C1`, `C2`, `C3`:** stripe = `−` (Star GND); longer leg = `+`.
+   - **`D1` (`P6KE6.8A`):** silver band = Branch A (`+5.0 V`).
+   - **`D2` (`1N5819`):** silver band = Branch B (`~4.75 V` / `ESP32 5V`).
+   - **`Q1` (`IRF4905`, front facing you):** `1:G` → Star GND, `2:D` → `F1`, `3:S` → Branch A (`+5.0 V`); metal tab insulated with tape.
+3. **Live Voltage Check:**
+   - Plug in your regulated **`5 V, 3 A` DC supply** (USB-C **unplugged**) and measure DC Volts (`V⎓`) with black probe on **Star GND (`ESP32 GND` pin)**:
      - **Branch A (`PCA9685 V+` lead):** **`4.90 V – 5.20 V`**
-     - **Branch B (`ESP32 5V` socket pin):** **`4.50 V – 4.85 V`**
-3. **Unplug 5 V and wait 5 seconds** for `C1`/`C3` to discharge before moving to **[ESP32-S3, Buttons & LED](../controller-wiring/)**.
+     - **Branch B (`ESP32 5V` pin):** **`4.50 V – 4.85 V`**
+4. **Unplug 5 V and wait 5 seconds** for `C1`/`C3` to discharge before moving to **[Buttons & LED](../controller-wiring/)**.

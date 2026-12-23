@@ -776,3 +776,19 @@ starlight-tabs [role="tab"][aria-selected="true"] {
     text-decoration: none !important;
   }
 }
+
+/* Compact list indentation on mobile screens */
+@media (max-width: 640px) {
+  .sl-markdown-content :is(ul, ol) {
+    list-style-position: inside;
+    padding-inline-start: 0;
+  }
+
+  .sl-markdown-content :is(ul, ol) :is(ul, ol) {
+    padding-inline-start: 0.75rem;
+  }
+
+  .sl-markdown-content :is(ul, ol) > li > p:first-child {
+    display: inline;
+  }
+}

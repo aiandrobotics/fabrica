@@ -10,7 +10,7 @@ import Img from '@components/Img.astro';
 import StepFlow from '@components/StepFlow.astro';
 import Video from '@components/Video.astro';
 
-**Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels interlock with sliding dovetails and are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
+**Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
 
 <Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid" />
 
@@ -23,7 +23,7 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 3. **Flaps fold in sequence:** Each motorized flap swings up (`0° → 165°`) to crease and fold its side inward, then returns flat before the next step fires — linked follower flaps move in lockstep so long garments fold cleanly as one piece.
 4. **Customize anytime:** Edit the fold order in the [AIR Robotics mobile app](./app/download/), then save your favorite routines to the front buttons for one-tap offline use.
 
-<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (7 motorized modules, 4 follower modules, 1 stationary center base module, and front Interface & Control). Every module interlocks with sliding dovetails so you can build any grid size." />
+<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (7 motorized modules, 4 follower modules, 1 stationary center base module, and front Interface & Control). Every module connects together so you can build any grid size." />
 
 ## Build steps
 
@@ -35,7 +35,7 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 2. **[3D Print](./print/overview/)** — 3D print the parts with verified settings and fit checks.
 3. **[Firmware](./firmware/overview/)** — Flash the dual-core FreeRTOS C firmware onto your bare ESP32-S3 over USB-C first.
 4. **[Build Electronics](./electronics/overview/)** — Power board, ESP32-S3, buttons/LED, PCA9685, live bench tests, and 0° servo zeroing.
-5. **[Assemble](./assemble/prepare/)** — Build wings, lock your custom grid, dock the interface case.
+5. **[Assemble](./assemble/prepare/)** — Dock the interface case, build wings, lock your custom grid.
 6. **[Mobile App](./app/download/)** — Install the AIR Robotics mobile app, pair over BLE, program routines, verify angles, and fold.
 
 </Steps>
@@ -46,19 +46,19 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 
 <div class="fab-path-list">
   <div class="fab-path-card">
-    <p class="fab-path-meta"><strong>Complete DIY</strong> — Sourcing & 3D printing everything yourself</p>
+    <p class="fab-path-meta"><strong>Complete DIY</strong> — Source & 3D print everything yourself</p>
     <StepFlow steps={[1,2,3,4,5,6]} />
   </div>
   <div class="fab-path-card">
-    <p class="fab-path-meta"><strong>3D Parts Kit</strong> — Pre-3D-printed parts; sourcing electronics yourself</p>
+    <p class="fab-path-meta"><a href="./reference/store-and-support/"><strong>3D Parts Kit</strong></a> — Buy pre-3D-printed parts; source electronics yourself</p>
     <StepFlow steps={[1,3,4,5,6]} />
   </div>
   <div class="fab-path-card">
-    <p class="fab-path-meta"><strong>Electronics Kit</strong> — Pre-wired electronics, pre-flashed with Fabrica firmware; 3D printing parts yourself</p>
+    <p class="fab-path-meta"><a href="./reference/store-and-support/"><strong>Electronics Kit</strong></a> — Buy pre-wired, pre-flashed electronics; 3D print parts yourself</p>
     <StepFlow steps={[1,2,5,6]} />
   </div>
   <div class="fab-path-card">
-    <p class="fab-path-meta"><strong>Complete Kit (Builder)</strong> — All parts 3D printed, electronics pre-wired & pre-flashed with Fabrica firmware</p>
+    <p class="fab-path-meta"><a href="./reference/store-and-support/"><strong>Complete Kit</strong></a> — Buy everything pre-3D-printed, pre-wired & pre-flashed</p>
     <StepFlow steps={[1,5,6]} />
   </div>
 </div>
@@ -76,6 +76,6 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 | **Power** | `5 V DC, 3 A` regulated external supply *(to run two motors in parallel)* |
 | **Controller** | ESP32-S3-DevKitC-1, PCA9685 (up to 16 servos), ESP-IDF firmware |
 | **Control** | 4 programmable physical buttons + Bluetooth LE [AIR Robotics mobile app](./app/download/) |
-| **License** | MIT — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |
+| **License** | **Completely free for non-commercial use** (**CC BY-NC-SA 4.0**); selling commercially requires a paid [commercial license](./reference/store-and-support/#commercial-licensing) — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |
 
 </div>

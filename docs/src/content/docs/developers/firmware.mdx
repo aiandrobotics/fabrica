@@ -10,7 +10,7 @@ The `firmware/` directory contains the **ESP-IDF** C firmware for the `ESP32-S3`
 
 ## Prerequisites
 
-- **ESP-IDF v6.0.2+** targeting `esp32s3` (configured in your shell via `export.sh`, or `~/.espressif/tools/activate_idf_v6.1.sh` if installed via ESP-IDF Installation Manager (EIM))
+- **ESP-IDF v6+** targeting `esp32s3` (configured in your shell via `export.sh`, or `~/.espressif/tools/activate_idf_v6.1.sh` if installed via ESP-IDF Installation Manager (EIM))
 - **GCC** (`gcc`) for running the host-side C unit and integration test suite
 - USB-C data cable connected to the ESP32-S3
 
@@ -26,9 +26,7 @@ If `idf.py: command not found` appears, activate ESP-IDF in your current shell (
 . "$HOME/.espressif/tools/activate_idf_v6.1.sh"
 ```
 
-<Aside type="caution" title="GPIO 22 does not exist on ESP32-S3">
-An older firmware revision used `SCL = GPIO 22` — if your board or firmware predates Nov 2026, update the firmware; do not wire `SCL` to GPIO 22. The current pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Pinout & System Limits](../../electronics/pinout/). The pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h); check that file if wiring and firmware ever disagree.
-</Aside>
+The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4/5/6/7`, status LED `GPIO 15` — see [Perfboard Layout, Pinout & System Limits](../../electronics/parts-and-layout/). The pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h).
 
 ## Source layout (`firmware/main/`)
 

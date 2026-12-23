@@ -1,0 +1,58 @@
+---
+title: "Option 1: Flash in Browser"
+description: Flash fabrica-firmware-v1.bin directly to your ESP32-S3-DevKitC-1 in Chrome, Edge, or Brave using ESP Web Tools — no software installs required.
+sidebar:
+  order: 3
+---
+import { Aside } from '@astrojs/starlight/components';
+import EspWebFlasher from '@components/EspWebFlasher.astro';
+
+<Aside type="tip" title="Pick only ONE flashing option">
+If you complete this page, **skip Option 2 and Option 3** and move straight to **[4 · Build Electronics](../../electronics/overview/)**. *(Works in **Chrome, Edge, or Brave** — **does not work in Safari or Firefox**. Use **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.)*
+</Aside>
+
+## 1. Plug in the ESP32-S3
+
+1. Connect the **ESP32-S3-DevKitC-1** to your computer using a **data-capable USB-C cable** (`UART` port recommended; native `USB` port also works).
+2. Make sure **external `5 V` power is unplugged** — never connect USB-C and external `5 V` at the same time.
+
+## 2. Flash with ESP Web Tools
+
+Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 3 steps:
+
+1. Click **Install Fabrica Firmware (v1)** below.
+2. Select your ESP32-S3 serial port (e.g., `CP210x`, `CH343`, `USB JTAG/serial`, `ttyUSB0`, or `COM3`).
+3. Click **Install** and wait ~30 seconds until installation completes.
+
+<EspWebFlasher manifest="/firmware/manifest.json" label="Install Fabrica Firmware (v1)" />
+
+<Aside type="tip" title="Not sure which port to pick?">
+- **Before & after trick (easiest):** Click **Install** *before* plugging in the ESP32-S3 to see what's already listed. Cancel, plug in your **ESP32-S3** via USB-C, and click **Install** again — the **new port that appeared** is your board.
+- **Look for common names:** Look for **`USB JTAG/serial`**, **`CP2102` / `CP210x`**, **`CH343` / `CH340` / `CH9102`**, **`ttyUSB0`**, **`ttyACM0`**, or **`usbserial` / `usbmodem`**. *(Ignore Bluetooth ports.)*
+- **Try the other USB-C port:** The **ESP32-S3-DevKitC-1** has two USB-C ports (`UART` and `USB`). Both work — if one doesn't appear, plug into the other.
+- **Check your OS:** Run the command for your OS *before* and *after* plugging in your ESP32-S3:
+  - **Linux:**
+    ```bash
+    ls /dev/ttyUSB* /dev/ttyACM*
+    ```
+  - **macOS:**
+    ```bash
+    ls /dev/cu.*
+    ```
+  - **Windows** *(or open **Device Manager → Ports (COM & LPT)**)*:
+    ```bat
+    mode
+    ```
+</Aside>
+
+*(If the browser does not detect the board, hold **`BOOT`**, tap **`RST`**, release **`BOOT`**, and try again. **Still having trouble installing from the browser?** Use **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.)*
+
+## 3. Verify the flash
+
+Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage 4), **the bare board will not blink after flashing — that is normal.**
+
+To confirm the firmware is running:
+- **In the [AIR Robotics mobile app](../../app/download/) (or any BLE scanner/debug app like nRF Connect / LightBlue):** Open the app on your phone and scan for **`Fabrica-XXXX`** over Bluetooth LE.
+- **Or in ESP Web Tools:** Click **Logs & Console** inside the installer popup right after flashing to see the boot log (`BLE GATT Server ready (Fabrica-XXXX)` and `System initialization complete`). *(Seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal.)*
+
+Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**.

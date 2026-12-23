@@ -1,7 +1,8 @@
 ---
 title: 3D Print Settings & Slicing
-description: 6-plate slicer layout (256 × 256 mm bed), PLA vs. PETG material selection, verified slicer settings, and tolerances for Fabrica parts.
+description: 6-plate slicer layout (256 × 256 mm bed), verified slicer settings, and tolerances for Fabrica parts.
 sidebar:
+  label: 3D Print Settings
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -32,19 +33,6 @@ For **`256 × 256 mm` print beds** (such as Bambu Lab P2S / P1 / X1 / A1), arran
 
 Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as well as direct [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/) profiles — are ready on **[Parts & 3D Downloads](../parts-and-downloads/)**. Fixed hardware cutouts (`MG996R` bay, screws, and Interface Case (P11)) stay full size so off-the-shelf electronics still fit cleanly. *(For custom sizes, see [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 
-## Material selection: PLA vs. PETG
-
-<div class="fab-plain-table">
-
-| Feature | PLA *(Recommended)* | PETG *(Alternative)* |
-|---|---|---|
-| **Printability** | Easy to print, minimal warping | Moderate; higher bed/nozzle temps (`230–250 °C`) |
-| **Fit & accuracy** | Crisp dovetails, bores, and diamond sockets | Slightly more stringing around small sockets |
-| **Strength & heat** | Plenty strong for room-temperature folding | Higher impact resistance and heat tolerance |
-| **Typical cost** | ~\$15–\$25 / kg | ~\$20–\$30 / kg |
-
-</div>
-
 ## Verified slicer settings
 
 <div class="fab-plain-table">
@@ -56,10 +44,3 @@ Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as 
 | **Supports & Brim** | **Supports:** **Auto (tree/normal)** on overhang bays (e.g. Motorized Frame (P1) servo bay & wall cutouts); **add support blockers inside dovetail pockets and M3 nut traps** so supports never clog tight tolerances · **Brim:** **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
 
 </div>
-
-## Quick quality check per print
-
-1. **Flatness:** Frames and base modules lie completely flat on a table with zero corner rock.
-2. **Hinge bores:** Knuckle bores (`Ø13.7 mm`) are round and free of stringing.
-3. **Diamond sockets:** Clean 45° diamond openings with no drooping roof strands.
-4. **Dovetails & nut traps:** Zero leftover support material inside pockets. Proceed to [Clean-up & Fit Check](../post-processing/).

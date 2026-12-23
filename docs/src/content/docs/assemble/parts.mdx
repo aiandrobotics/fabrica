@@ -1,0 +1,68 @@
+---
+title: Parts, Fasteners & Tools
+description: Complete mechanical assembly parts, fasteners, mounting options, tools, and prepared sub-assemblies matching the Fabrica Bill of Materials (3 × 4 reference).
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+import View3DButton from '@components/View3DButton.astro';
+
+Gather every prepared sub-assembly and fastener below before starting mechanical assembly. Quantities match **[Bill of Materials → 5 · Assemble](../../plan/bill-of-materials/#5--assemble)** for a **`3 × 4` grid** — adjust counts to match your layout. Buy **one spare** of anything marked **★**.
+
+## Prepared sub-assemblies
+
+- **Cleaned 3D-printed parts (`P1–P12`):** From **[2 · 3D Print → Parts & 3D Downloads](../../print/parts-and-downloads/)** in your grid's quantities
+- **Bench-zeroed & labeled MG996R servos (`FAB-E03`):** Zeroed to **`0°`** and labeled (`CH 0 — ZEROED`, …) from **[4 · Build Electronics → Bench Test & Zero Servos](../../electronics/bench-test/)** with row-matched extension cables (`FAB-E13`)
+- **Tested `90 × 70 mm` perfboard & wired Interface Panel (P12) lid:** Passed **[PCA9685 & Servo Motors → Verification](../../electronics/servo-wiring/#verification)**
+
+## Fasteners & hardware
+
+<div class="fab-plain-table">
+
+| Part & Code | Qty (`3 × 4`) | Notes |
+|---|---|---|
+| **M3 × 16 mm Phillips pan-head screw ★** (`FAB-H01`) | 14–28 *(2–4/servo)* | Servo mounting. *US alternative: `#4-40 × 1/2"` machine screws.* |
+| **M3 hex nut ★** (`FAB-H02`) | 14–28 *(2–4/servo)* | `5.5 mm` across flats. *US alternative: `#4-40` hex nuts (do not mix threads).* |
+| **M2 × 8 mm self-tapping screw (sharp tip) ★** (`FAB-H03`) | 14 *(2/servo)* | Bolts <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="P3" inline /> to MG996R horn *(generally ships with the servo)*. |
+| **M2 × 8 mm (or 10 mm) pan-head screw** (`FAB-H04`) | 4 | Secures perfboard to <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="P11" inline /> standoffs (`84 × 64 mm` pitch). |
+| **M2 hex nut** (`FAB-H05`) | 4 | Fits underside captive M2 nut traps in **Interface Case (P11)**. |
+| **Nylon cable ties (`100 mm`)** (`FAB-H06`) | 20 | Secures under-grid servo cabling clear of hinges. |
+
+</div>
+
+### Base & grid mounting *(optional — pick one)*
+
+<div class="fab-plain-table">
+
+| Part & Code | Qty | Best for |
+|---|---|---|
+| **Double-sided foam mounting tape** (`FAB-H09`) | 1–2 rolls | Preventing panels from lifting during folds without drilling |
+| **Adhesive rubber feet (`Ø20 × 2 mm`)** (`FAB-H07`) | 1 pack *(28–48 pcs)* | Moving the grid around (prevents sliding) |
+| **Flat-head M3 screws** (`FAB-H08`) | 4–8 | Bolting <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" label="P7" inline /> permanently to a workbench |
+
+</div>
+
+## Tools needed
+
+Matching **[Bill of Materials & Tools → Tools required](../../plan/bill-of-materials/#tools-required)**:
+
+<div class="fab-plain-table">
+
+| Tool | What it's used for |
+|---|---|
+| **Precision Phillips screwdriver** | Tightening `M3 × 16 mm` servo screws (or `#4-40 × 1/2"`), `M2 × 8 mm` horn screws, and `M2` perfboard screws |
+| **Fine-tip tweezers** | Holding `M3` (or `#4-40`) hex nuts inside **Motorized Frame (P1)** captive pockets while tightening screws |
+
+</div>
+
+<Aside type="danger" title="Verify servo zeroing before attaching horns">
+Do not bolt any `P3` servo adapter or horn onto an MG996R unless it was commanded to **`0°`** in **[Bench Test & Zero Servos](../../electronics/bench-test/)** and powered off while resting at `0°`.
+</Aside>
+
+## Verification
+
+Before starting **[Interface Enclosure](../interface-enclosure/)**, confirm:
+
+- [ ] All 3D-printed parts passed fit-check (no tight dovetails or warped frames).
+- [ ] Every MG996R servo is labeled **`ZEROED`** with horns still off.
+- [ ] All fasteners (`M3`, `M2`, cable ties) match your grid size.

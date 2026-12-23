@@ -1,21 +1,41 @@
-MIT License
+Fabrica Dual License — Non-Commercial (CC BY-NC-SA 4.0) + Commercial License
 
 Copyright (c) 2026 Air Robotics
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository (including parametric CAD scripts, STL/STEP exports, schematics,
+firmware source code, and documentation) is dual-licensed:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NON-COMMERCIAL LICENSE (CC BY-NC-SA 4.0)
+   For personal, educational, research, and other non-commercial use, you may
+   use, copy, modify, and share this work under the Creative Commons
+   Attribution-NonCommercial-ShareAlike 4.0 International License:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+   Under this license, you may NOT use the material for commercial purposes
+   (including selling kits, 3D-printed parts, PCBs, assembled robots, or
+   derivative commercial products) without a separate commercial license.
+
+   You must give appropriate credit to Air Robotics, provide a link to the
+   license, indicate if changes were made, and distribute any modifications
+   under the same license.
+
+2. COMMERCIAL LICENSE
+   If you want to build, distribute, or sell Fabrica-based kits, parts,
+   software, or commercial products, you must obtain a paid commercial license
+   from Air Robotics:
+
+   Email: contact@air-robotics.ai
+   Tiers: https://air-robotics.ai/docs/reference/store-and-support/#commercial-licensing
+
+3. TRADEMARKS
+   Neither license grants permission to use the "Air Robotics" or "Fabrica"
+   names, logos, or branding to endorse or promote derived products without
+   prior written permission.
+
+4. WARRANTY DISCLAIMER
+   THIS WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE WORK OR ITS USE.

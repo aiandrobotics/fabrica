@@ -1,0 +1,80 @@
+---
+title: "Option 2: Flash Prebuilt Binary"
+description: Download fabrica-firmware-v1.bin and flash it to your ESP32-S3-DevKitC-1 from the command line using esptool.
+sidebar:
+  order: 4
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip" title="Pick only ONE flashing option">
+If you complete this page, **skip Option 1 and Option 3** and move straight to **[4 · Build Electronics](../../electronics/overview/)**. *(Want a 1-click browser install with no terminal? Use **[Option 1: Flash in Browser](../flash-web/)**.)*
+</Aside>
+
+## 1. Create a folder & download the binary
+
+Create a single temporary folder (`fabrica-flash`) and open a terminal inside it:
+
+```bash
+mkdir -p fabrica-flash && cd fabrica-flash
+```
+
+Then download **`fabrica-firmware-v1.bin`** (`588 KB` — bootloader + partition table + app merged for offset `0x0`) and save it inside `fabrica-flash/`:
+
+- **[Download `fabrica-firmware-v1.bin`](/firmware/fabrica-firmware-v1.bin)**
+
+*(Move the file into `fabrica-flash/` if your browser saved it to `Downloads`.)*
+
+## 2. Install `esptool` in a virtual environment
+
+Requires Python 3. Keep the virtual environment inside the same `fabrica-flash` folder so you can delete the whole folder when you're done:
+
+**Linux / macOS**
+```bash
+python3 -m venv esptool-env
+source esptool-env/bin/activate
+pip install esptool
+```
+
+**Windows**
+```bat
+python -m venv esptool-env
+esptool-env\Scripts\activate
+pip install esptool
+```
+
+## 3. Plug in the ESP32-S3 & find your port
+
+1. Connect the **ESP32-S3-DevKitC-1** with a **data-capable USB-C cable** (`UART` port recommended; native `USB` port also works).
+2. Make sure **external `5 V` power is unplugged** — never connect USB-C and external `5 V` at the same time.
+3. Run the command below *before* and *after* plugging in — the newly added device is your ESP32-S3:
+
+   - **Linux:** `ls /dev/ttyUSB* /dev/ttyACM*` *(expect `/dev/ttyUSB0` or `/dev/ttyACM0`)*
+   - **macOS:** `ls /dev/cu.*` *(expect `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*`)*
+   - **Windows:** `mode` *(or **Device Manager → Ports (COM & LPT)**, e.g. `COM3`)*
+
+<Aside type="tip" title="Linux permission denied on /dev/ttyUSB0?">
+Add your user to the `dialout` group once, then log out and back in:
+```bash
+sudo usermod -a -G dialout $USER
+```
+</Aside>
+
+## 4. Flash the binary
+
+Flash **`fabrica-firmware-v1.bin`** at offset **`0x0`** *(replace `<port>` with your actual port, e.g. `/dev/ttyUSB0` or `COM3`)*:
+
+```bash
+esptool --chip esp32s3 -p <port> write_flash 0x0 fabrica-firmware-v1.bin
+```
+
+*(On older `esptool` versions, use `esptool.py` or `python -m esptool` instead.)*
+
+*(If `write_flash` reports a connection timeout, hold **`BOOT`**, tap **`RST`**, release **`BOOT`**, and re-run the command.)*
+
+## 5. Verify the flash
+
+Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage 4), **the bare board will not blink after flashing — that is normal.**
+
+Open the **[AIR Robotics mobile app](../../app/download/)** (or any BLE scanner/debug app like **nRF Connect** / **LightBlue**) on your phone and confirm **`Fabrica-XXXX`** appears over Bluetooth LE *(or inspect serial logs at `115200` baud with any serial terminal — seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal)*.
+
+Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**.

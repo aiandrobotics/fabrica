@@ -1,8 +1,8 @@
 ---
-title: Bill of Materials
-description: Reference Bill of Materials for a 3×4 Fabrica build organized by build step (scales up or down with grid size) with specs, quantities, cable lengths, and estimated prices.
+title: Bill of Materials & Tools
+description: Reference Bill of Materials and workshop tools for a 3×4 Fabrica build organized by build step (scales up or down with grid size) with specs, quantities, cable lengths, and estimated prices.
 sidebar:
-  order: 5
+  order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
 import PrintAllButton from '@components/PrintAllButton.astro';
@@ -29,7 +29,7 @@ Buy **Complete Kits**, **3D Parts Kits**, and **Electronics Kits** from the **AI
 </div>
 </PrintableTable>
 
-See **[Parts & 3D Downloads → Module counts & print budget](../../print/parts-and-downloads/#3d-printed-module-counts--print-budget)** for exact `3 × 4` part quantities (`67` parts) and per-module filament/time estimates.
+See **[Parts & 3D Downloads](../../print/parts-and-downloads/)** for exact `3 × 4` part quantities and per-module filament/time estimates.
 
 <Aside type="tip" title="Don't own a 3D printer?">
 Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, 0.20 mm layers, 15% grid infill, 2 walls**), or buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)).
@@ -121,16 +121,34 @@ Estimated cost for a **`3 × 4` build** *(smaller or larger grids cost proportio
 
 </div>
 
-## Before you order — checklist
+## Tools required
 
-- [ ] `1.75 mm` PLA filament (`2 kg` for `3 × 4`; adjust for your grid size)
-- [ ] `ESP32-S3-DevKitC-1-N16R8` (not a plain ESP32 or S2) + **data-capable** USB-C cable
-- [ ] `PCA9685` 16-channel I²C PWM/servo driver (`0x40`)
-- [ ] `MG996R` **180° metal-gear** servos (`7` for `3 × 4`; adjust for your grid size) — not 360° continuous or plastic-gear clones
-- [ ] Regulated `5 V, 3 A` DC supply + matching **XT30 or JST-VH connector pair**
-- [ ] Power protection parts: `MF-R500` PTC, `IRF4905` MOSFET, `P6KE6.8A` TVS, `1N5819` Schottky, **2 × `2200 µF` ≥ 10 V**, `470 µF` ≥ 10 V, `100 nF` ceramic
-- [ ] `90 × 70 mm` perfboard + **pre-crimped 6-pin JST-XH pigtail & PCB header** *(+ `2.54 mm` male pin headers if boards ship unsoldered)*
-- [ ] 4 × `16 mm` **2-pin non-illuminated NO** push buttons + `5 mm` LED + `220 Ω` resistor
-- [ ] **Row-matched servo extension cables** (`1000 mm` for top row, `600 mm` for mid row, `300 mm` for front row) + `18 AWG` (power) & `24 AWG` (signal) silicone wire + heat-shrink tubing
-- [ ] `M3 × 16 mm` screws & `M3` hex nuts *(or `#4-40 × 1/2"` screws & `#4-40` nuts)* (servos), `M2 × 8 mm` (or `10 mm`) screws & `M2` hex nuts (perfboard), `M2 × 8 mm` self-tapping sharp-tip horn screws *(generally ships with the servo motor)*, + `100 mm` nylon cable ties
-- [ ] **Base & Grid Mounting** *(optional — pick one)*: double-sided foam mounting tape, adhesive rubber feet, or flat-head M3 screws
+<Aside type="tip" title="You only need tools for your steps">
+If you buy pre-printed parts from [Store, Kits & Support](../../reference/store-and-support/) or use a 3D printing service, you do **not** need a 3D printer. If you start with a pre-wired **Electronics Kit**, you do **not** need a soldering iron or multimeter.
+</Aside>
+
+<PrintableTable title="Tools Required — All Stages (2–6)">
+<div class="fab-plain-table">
+
+| Stage & Tool | What it's used for |
+|---|---|
+| **2 · 3D Print** | |
+| **FDM 3D Printer (`180 mm` or `256 mm` bed)** | Standard `0.4 mm` nozzle; print from MakerWorld / Creality Cloud / Printables profiles or download STLs ([Parts & 3D Downloads](../../print/parts-and-downloads/)). |
+| **Hobby knife & flush cutters** | Trimming `5 mm` brims, deburring dovetail pockets, and cleaning axle bores & diamond sockets. |
+| **Safety glasses** | Eye protection when trimming 3D prints, clipping component leads, or soldering. |
+| **3 · Firmware** | |
+| **Computer (Linux / macOS / Windows) + USB-C data cable** | Flashing ESP-IDF firmware to the bare ESP32-S3 and viewing serial boot logs. |
+| **4 · Build Electronics** | |
+| **Soldering iron** *(temperature-controlled, ~350 °C)* | Soldering the power protection section, pin headers, XT30/JST-VH leads, buttons, and LED on the `90 × 70 mm` perfboard. |
+| **Solder & flux** | `60/40` or lead-free rosin-core electronics solder (`0.6–0.8 mm`) + flux for clean joints on `18 AWG` buses. |
+| **Wire strippers & cutters** *(+ masking tape & heat-shrink heat source)* | Stripping `18 AWG` power / `24 AWG` signal leads, shrinking tubing, and labeling `CH 0`–`CH 6` servo cables. |
+| **Multimeter** *(continuity/ohms + DC volts)* | **Mandatory safety check:** continuity test for `+5V / GND` shorts *before* applying power, then verifying `5.0 V` and `~4.75 V` rails. |
+| **Electrical tape** | Securing servo extension plug joints against vibration (alternative to heat-shrink) and insulating PCA9685 underside. |
+| **5 · Assemble** | |
+| **Precision Phillips screwdriver** | Tightening `M3 × 16 mm` servo screws (or `#4-40 × 1/2"`), `M2 × 8 mm` horn screws, and `M2` perfboard screws. |
+| **Fine-tip tweezers** | Holding `M3` (or `#4-40`) hex nuts inside **Motorized Frame (P1)** captive pockets while tightening screws. |
+| **6 · Mobile App** | |
+| **Phone with Bluetooth LE** *(`iOS 14+` or `Android 8+`)* | Pairing over BLE, live-jogging servos, calibrating `0° / 165°` endpoints, and programming custom routines. |
+
+</div>
+</PrintableTable>

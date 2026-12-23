@@ -1,0 +1,53 @@
+---
+interface Props {
+  manifest?: string;
+  label?: string;
+}
+const { manifest = '/firmware/manifest.json', label = 'Install Fabrica Firmware (v1)' } = Astro.props;
+---
+
+<div class="fab-web-flasher">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <esp-web-install-button manifest={manifest}>
+    <button slot="activate" type="button" class="fab-flash-btn">{label}</button>
+    <span slot="unsupported" class="fab-flash-note">
+      Your browser does not support Web Serial. Open this page in <strong>Chrome, Edge, or Brave</strong> on desktop — or use <strong>Option 2 (Download binary &amp; flash)</strong> below.
+    </span>
+    <span slot="not-allowed" class="fab-flash-note">
+      Web Serial requires HTTPS (or <code>localhost</code>). Use <strong>Option 2 (Download binary &amp; flash)</strong> if blocked.
+    </span>
+  </esp-web-install-button>
+</div>
+
+<style>
+  .fab-web-flasher {
+    margin: 0.75rem 0 1rem;
+  }
+
+  .fab-flash-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 140ms ease, transform 140ms ease;
+  }
+
+  .fab-flash-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .fab-flash-note {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.9rem;
+  }
+</style>

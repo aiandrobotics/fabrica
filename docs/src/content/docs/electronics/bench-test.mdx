@@ -2,7 +2,7 @@
 title: Bench Test & Zero Servos
 description: Live-test the PCA9685, buttons, LED, and Emergency Stop, and center every bare MG996R servo spline to 0° on your workbench before mechanical assembly.
 sidebar:
-  order: 7
+  order: 8
 ---
 import { Aside } from '@astrojs/starlight/components';
 
@@ -13,7 +13,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 ## 1. Connect the bench setup (USB-C UNPLUGGED)
 
 1. **Unplug the USB-C cable** from the ESP32-S3. (**Never** connect USB-C and external 5 V at the same time.)
-2. Confirm your perfboard passed all 7 checks in **[Pre-Power Verification](../verification/)**.
+2. Confirm your perfboard passed all 7 checks in **[PCA9685 & Servo Motors → Verification](../servo-wiring/#verification)**.
 3. Plug all servos for your grid into the PCA9685 — **with NO horns or adapters attached** — checking plug orientation (**Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**):
    - **`Ch 0`** (Left), **`Ch 1`** (Right), **`Ch 2`** (Bottom), **`Ch 3`** (Top), plus **`Ch 4`** / **`Ch 5`** (or any extra channels for your grid).
 4. Stick a small **masking-tape flag** onto each bare brass spline so you can clearly see which direction it turns.
@@ -65,4 +65,13 @@ Check for missing `5 V` on PCA9685 `V+`, missing `3.3 V` on `VCC`, swapped `SCL`
 **Unplug 5 V immediately.** The 3-pin plug is likely inserted backwards or into a channel that stays idle under factory `B1` (`Ch 4–15`). Verify **Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**, and test on `Ch 0`.
 
 **E-Stop does not trigger mid-sweep?**  
-Check for a loose button `GND` return or a button wired to a normally-closed (NC) terminal — re-check [Pre-Power Verification](../verification/) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed).
+Check for a loose button `GND` return or a button wired to a normally-closed (NC) terminal — re-check [PCA9685 & Servo Motors → Verification](../servo-wiring/#verification) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed).
+
+## Verification
+
+Before moving to **[5 · Assemble](../../assemble/prepare/)**, confirm:
+
+- [ ] **Power-up home:** Every plugged-in servo twitches cleanly to `0°` on boot with no buzzing, heating, or ESP32-S3 reboot.
+- [ ] **`B1` sequence:** `Ch 0 → Ch 1 → Ch 2 → Ch 3` each sweep `0° → 165° → 30° → 0°` and return flat to `0°` (any unpopulated channel passes silently).
+- [ ] **Emergency Stop:** Tapping any button (`B1–B4`) mid-sweep stops and returns to `0°` within `< 50 ms` with **5 rapid LED flashes**, and tapping once more clears E-Stop.
+- [ ] **Zeroed & labeled:** `5 V` unplugged with all servos at `0°`, tape flags removed, no spline rotated by hand, and every servo cable labeled (`CH 0 — ZEROED`, `CH 1 — ZEROED`, etc.).

@@ -1,0 +1,37 @@
+---
+title: Parts & Tools
+description: Hardware parts (FAB-E01, FAB-E17), tools, and computer requirements needed to compile and flash Fabrica firmware to the ESP32-S3-DevKitC-1.
+sidebar:
+  order: 2
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../plan/bill-of-materials/#34--firmware--build-electronics)**:
+
+<div class="fab-plain-table">
+
+| Part & Code | Qty | Notes |
+|---|---|---|
+| **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports) |
+| **USB-C data cable** (`FAB-E17`) | 1 | **Data-capable** (not charge-only) for flashing and serial monitor logs |
+
+</div>
+
+## Tools & computer requirements
+
+Matching **[Bill of Materials & Tools → Tools required](../../plan/bill-of-materials/#tools-required)**:
+
+- **Computer:** Linux, macOS, or Windows (`x86_64` or `arm64`) with an available USB port
+- **Disk space:** `~3 GB` free for `ESP-IDF v6+` and its ESP32-S3 toolchain
+- **Internet connection:** Needed once to download ESP-IDF and clone the `fabrica` repository
+
+<Aside type="tip" title="No soldering or external 5 V power supply needed yet">
+You flash the **bare ESP32-S3** straight out of the bag over USB-C. Leave the PCA9685, buttons, LED, servos, and `5 V` supply in their bags until **[4 · Build Electronics](../../electronics/overview/)**.
+</Aside>
+
+## Verification
+
+Before choosing a flashing option (**[Option 1](../flash-web/)**, **[Option 2](../flash-binary/)**, or **[Option 3](../flash/)**), confirm:
+
+- [ ] Your board label/spec reads **`ESP32-S3-DevKitC-1-N16R8`** (not a plain ESP32 or S2).
+- [ ] Your USB-C cable transfers **data** (not charge-only).

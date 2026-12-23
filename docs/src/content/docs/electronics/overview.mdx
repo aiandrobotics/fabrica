@@ -15,7 +15,7 @@ If your kit includes a pre-wired controller/power board and an ESP32-S3 **pre-fl
 
 Fabrica's electronics are organized into **three build modules** centered on **one unified `90 × 70 mm` perfboard** inside **Interface Case (P11)** (`140 × 120 × 44 mm`) <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, plus the snap-fit lid controls in **Interface Panel (P12)** <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> connected by a single **6-pin JST-XH harness**.
 
-**Build and test in order (`Power → ESP32-S3/UI → PCA9685/Servos`):** because your ESP32-S3 is already flashed from **[3 · Firmware](../../firmware/overview/)**, you can live-test your Status LED, buttons, and servos as you complete each module — always starting with **Power Distribution** tested with both boards **unplugged**.
+**Build and test in order (`Mount Boards → Power → Buttons & LED → PCA9685 & Servos → Bench Test`):** mounting the two big boards (**ESP32-S3** and **PCA9685**) first fixes every pin landmark so routing power and signals around them is straightforward. Because your ESP32-S3 is already flashed from **[3 · Firmware](../../firmware/overview/)**, every page ends with a quick verification check before you move on.
 
 ## The 3 Electronics Modules
 
@@ -75,7 +75,18 @@ Do not attach horns, adapters, or flaps during electronics wiring. First complet
 
 ## Workflow
 
-1. **[Parts & Perfboard Layout](../parts-and-layout/)** — Gather all electronics parts mapped by module and review our example `90 × 70 mm` Front & mirrored Back perfboard layouts.
-2. **Build the three modules in order** — **[Power Distribution](../power-board/)** → **[ESP32-S3, Buttons & LED](../controller-wiring/)** → **[PCA9685 & Servo Motors](../servo-wiring/)**, passing each module's quick multimeter check before moving on.
-3. **[Pre-Power Verification](../verification/)** — Run the final power-OFF go/no-go checklist and resolve any faults *before* powering the full board.
-4. **[Bench Test & Zero Servos](../bench-test/)** — Power from 5 V, test `B1` + `< 50 ms` E-Stop, and zero every bare MG996R servo spline to `0°` before moving to **[5 · Assemble](../../assemble/prepare/)**.
+1. **[Parts & Tools](../parts-and-tools/)** — Gather electronics components (`FAB-E01`–`FAB-E26`), bench tools, and review safe substitutions.
+2. **[Perfboard Layout, Pinout & System Limits](../parts-and-layout/)** — Review our `90 × 70 mm` Front/Back reference layouts, GPIO pinout, and firmware operational limits.
+3. **[Mount ESP32-S3 & PCA9685](../mount-boards/)** — Dry-fit, insulate, and mount/solder both big boards first to fix every pin landmark, then verify alignment, clearance, and continuity.
+4. **[Power Distribution](../power-board/)** — Build protected dual-rail `5 V` power (Branch A + Branch B + Star GND) around the mounted boards and pass the multimeter gate test.
+5. **[Buttons & LED](../controller-wiring/)** — Wire the 6-pin JST-XH lid harness and Interface Panel (P12) controls, then live-test your LED and buttons.
+6. **[PCA9685 & Servo Motors](../servo-wiring/)** — Wire I²C + `18 AWG` Branch A screw terminal, prepare row-matched servo cables, and run the final pre-power verification sign-off.
+7. **[Bench Test & Zero Servos](../bench-test/)** — Power from `5 V`, test `B1` + `< 50 ms` E-Stop, and zero every bare MG996R servo spline to `0°` before **[5 · Assemble](../../assemble/prepare/)**.
+
+## Verification
+
+Before opening **[Parts, Layout, Pinout & System Limits](../parts-and-layout/)**, confirm:
+
+- [ ] Your **ESP32-S3-DevKitC-1** is flashed with Fabrica firmware (from **[3 · Firmware](../../firmware/overview/)**) — or you have confirmed it came pre-flashed.
+- [ ] **USB-C cable is unplugged** from the ESP32-S3 and your external **`5 V, 3 A`** supply is disconnected while soldering.
+- [ ] All **servo horns, adapters, and flaps** are set aside off the bare MG996R splines.
