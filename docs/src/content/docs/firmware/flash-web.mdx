@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import EspWebFlasher from '@components/EspWebFlasher.astro';
+import Img from '@components/Img.astro';
 
 <Aside type="tip" title="Pick only ONE flashing option">
 If you complete this page, **skip Option 2 and Option 3** and move straight to **[4 · Build Electronics](../../electronics/overview/)**. *(Works in **Chrome, Edge, or Brave** — **does not work in Safari or Firefox**. Use **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.)*
@@ -17,6 +18,10 @@ If you complete this page, **skip Option 2 and Option 3** and move straight to *
 2. Make sure **external `5 V` power is unplugged** — never connect USB-C and external `5 V` at the same time.
 
 ## 2. Flash with ESP Web Tools
+
+<Aside type="caution" title="Put the ESP32-S3 in download mode if it is not detected">
+Most new **ESP32-S3-DevKitC-1** boards ship with a default LED-blink sketch running. **If the browser does not detect the board, hold `BOOT`, tap `RST`, release `BOOT`, and try again.**
+</Aside>
 
 Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 3 steps:
 
@@ -45,7 +50,17 @@ Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 3 ste
     ```
 </Aside>
 
-*(If the browser does not detect the board, hold **`BOOT`**, tap **`RST`**, release **`BOOT`**, and try again. **Still having trouble installing from the browser?** Use **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.)*
+*(**Still having trouble installing from the browser?** Use **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.)*
+
+### What to expect *(click any image to zoom)*
+
+<Img src="photos/firmware/esp-web-select-port.jpg" alt="Browser serial port picker showing USB JTAG/serial debug unit (ttyACM3)" caption="1. Select your ESP32-S3 port (e.g. USB JTAG/serial debug unit / ttyACM3) and click Connect." />
+
+<Img src="photos/firmware/esp-web-install-menu.jpg" alt="ESP Web Tools dialog showing Install Fabrica Firmware and Logs & Console" caption="2. Click Install Fabrica Firmware to start flashing (or Logs & Console to view boot logs)." />
+
+<Img src="photos/firmware/esp-web-installing.jpg" alt="ESP Web Tools installing progress modal at 29%" caption="3. Wait for installation to reach 100% — keep the tab visible." />
+
+<Img src="photos/firmware/esp-web-complete.jpg" alt="ESP Web Tools Installation complete! screen" caption="4. Installation complete! Click Next to finish." />
 
 ## 3. Verify the flash
 
@@ -53,6 +68,10 @@ Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage
 
 To confirm the firmware is running:
 - **In the [AIR Robotics mobile app](../../app/download/) (or any BLE scanner/debug app like nRF Connect / LightBlue):** Open the app on your phone and scan for **`Fabrica-XXXX`** over Bluetooth LE.
-- **Or in ESP Web Tools:** Click **Logs & Console** inside the installer popup right after flashing to see the boot log (`BLE GATT Server ready (Fabrica-XXXX)` and `System initialization complete`). *(Seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal.)*
+- **Or in ESP Web Tools:** Click **Next** on the *Installation complete!* screen to open **Logs & Console**. Because the board already booted during the *Installation complete!* screen, the console will start blank — click **Reset Device** at the bottom right *(or tap the physical **`RST`** button on the ESP32-S3)* to reboot and replay the full startup log (`BLE GATT Server ready (Fabrica-XXXX)` and `System initialization complete`). *(Seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal.)*
+
+<Img src="photos/firmware/esp-web-logs.jpg" alt="ESP Web Tools Logs window after clicking Reset Device showing Fabrica-F446 boot logs and System initialization complete" caption="ESP Web Tools Logs after clicking Reset Device (or pressing RST on the ESP32-S3): presets loaded, BLE GATT Server ready (Fabrica-F446), and System initialization complete." />
+
+<Img src="photos/firmware/app-discovered-fabrica.png" alt="AIR Robotics mobile app auto-discovering Fabrica-F446 over Bluetooth LE" caption="Verified in the AIR Robotics mobile app: Fabrica-XXXX appears automatically under Auto Discovered Robot ready to pair." />
 
 Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**.

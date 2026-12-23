@@ -5,6 +5,7 @@ sidebar:
   order: 5
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 <Aside type="tip" title="Only needed if modifying C code or pins">
 If you just want to flash the ready-made firmware without installing `ESP-IDF`, use **[Option 1: Flash in Browser](../flash-web/)** or **[Option 2: Flash Prebuilt Binary](../flash-binary/)** instead.
@@ -67,6 +68,8 @@ cd firmware
 make test
 ```
 
+You should see **`checks passed (100% Success)`** at the end.
+
 ## 4. Plug in the ESP32-S3 & find your port
 
 1. Connect the **ESP32-S3-DevKitC-1** with a **data-capable USB-C cable** (`UART` port recommended; native `USB` port also works).
@@ -100,6 +103,8 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage 4), **the bare board will not blink after flashing — that is normal.**
 
+### Method A: Serial monitor (`idf.py monitor`)
+
 In the `idf.py monitor` boot log, confirm these 5 things:
 1. **`Chip Model : ESP32-S3`** and **`CPU Cores : 2 @ 240 MHz`**
 2. **`GPIO Configuration: LED=15, B1=4, B2=5, B3=6, B4=7, SDA=2, SCL=1`**
@@ -111,4 +116,10 @@ In the `idf.py monitor` boot log, confirm these 5 things:
 On a bare ESP32-S3, nothing is wired to `GPIO 1` / `GPIO 2` yet, so seeing `PCA9685 not detected at I2C address 0x40` / `ESP_ERR_NOT_FOUND` is **completely normal**. Once you wire the PCA9685 in **[4 · Build Electronics](../../electronics/servo-wiring/)**, it changes to `PCA9685 driver ready. All 16 channels initialized to home position (0 deg).`
 </Aside>
 
-Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**. *(You can also verify BLE advertising anytime by scanning for **`Fabrica-XXXX`** in the [AIR Robotics mobile app](../../app/download/) or any BLE scanner/debug app like **nRF Connect** / **LightBlue**.)*
+### Method B: AIR Robotics mobile app *(or any BLE scanner app)*
+
+Open the **[AIR Robotics mobile app](../../app/download/)** (or any BLE scanner/debug app like **nRF Connect** / **LightBlue**) on your phone and confirm **`Fabrica-XXXX`** appears over Bluetooth LE.
+
+<Img src="photos/firmware/app-discovered-fabrica.png" alt="AIR Robotics mobile app auto-discovering Fabrica-F446 over Bluetooth LE" caption="Verified in the AIR Robotics mobile app: Fabrica-XXXX appears automatically under Auto Discovered Robot ready to pair." />
+
+Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**.

@@ -3,6 +3,7 @@
  * <Img src="photos/assembly/01-parts.jpg" caption="…" />
  * `src` is relative to src/assets/. Replace a placeholder by dropping a real
  * image with the SAME file name into that folder — no page edits needed.
+ * Click any image to zoom in a fullscreen lightbox.
  */
 import { Image } from 'astro:assets';
 
@@ -28,6 +29,43 @@ if (!hit) {
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
+<script>
+  const win = window as unknown as { __fabLightboxInit?: boolean };
+  if (!win.__fabLightboxInit) {
+    win.__fabLightboxInit = true;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'fab-lightbox';
+    dialog.innerHTML = '<button type="button" class="fab-lightbox-close" aria-label="Close image preview">×</button><img alt="" /><p class="fab-lightbox-caption"></p>';
+    document.body.appendChild(dialog);
+
+    const imgEl = dialog.querySelector('img') as HTMLImageElement;
+    const capEl = dialog.querySelector('.fab-lightbox-caption') as HTMLParagraphElement;
+    const closeBtn = dialog.querySelector('.fab-lightbox-close') as HTMLButtonElement;
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    closeBtn.addEventListener('click', close);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === imgEl) close();
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      const clicked = target?.closest('.fab-figure img') as HTMLImageElement | null;
+      if (!clicked) return;
+      imgEl.src = clicked.currentSrc || clicked.src;
+      imgEl.alt = clicked.alt;
+      const caption = clicked.closest('.fab-figure')?.querySelector('figcaption')?.textContent?.trim() ?? '';
+      capEl.textContent = caption;
+      capEl.hidden = !caption;
+      dialog.showModal();
+    });
+  }
+</script>
+
 <style>
   .fab-figure {
     margin: 1.5rem 0;
@@ -43,11 +81,73 @@ if (!hit) {
     object-fit: contain;
     border-radius: 0.85rem;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    cursor: zoom-in;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .fab-figure :global(img:hover) {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
   }
   figcaption {
     margin-top: 0.55rem;
     font-size: 0.84rem;
     color: var(--sl-color-gray-3);
     text-align: center;
+  }
+  :global(dialog.fab-lightbox) {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 2.5rem 1.25rem 1.5rem;
+    border: none;
+    background: rgba(10, 12, 18, 0.92);
+    color: #f8fafc;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: zoom-out;
+    z-index: 9999;
+  }
+  :global(dialog.fab-lightbox[open]) {
+    display: flex;
+  }
+  :global(dialog.fab-lightbox::backdrop) {
+    background: transparent;
+  }
+  :global(dialog.fab-lightbox img) {
+    max-width: 96vw;
+    max-height: calc(100dvh - 7rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+  }
+  :global(dialog.fab-lightbox .fab-lightbox-caption) {
+    margin: 0;
+    max-width: 56rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(248, 250, 252, 0.85);
+  }
+  :global(dialog.fab-lightbox .fab-lightbox-close) {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.9rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #f8fafc;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
   }
 </style>

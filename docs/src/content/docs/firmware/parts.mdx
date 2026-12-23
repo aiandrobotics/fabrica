@@ -5,6 +5,7 @@ sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../plan/bill-of-materials/#34--firmware--build-electronics)**:
 
@@ -24,6 +25,8 @@ Matching **[Bill of Materials & Tools → Tools required](../../plan/bill-of-mat
 - **Computer:** Linux, macOS, or Windows (`x86_64` or `arm64`) with an available USB port
 - **Disk space:** `~3 GB` free for `ESP-IDF v6+` and its ESP32-S3 toolchain
 - **Internet connection:** Needed once to download ESP-IDF and clone the `fabrica` repository
+
+<Img src="photos/firmware/esp32-s3-usb-parts.jpg" alt="Bare ESP32-S3-DevKitC-1 connected to a laptop over a USB-C data cable, with unsoldered yellow 22-pin header strips aside" caption="Everything needed for 3 · Firmware: bare ESP32-S3-DevKitC-1-N16R8 connected to your computer over a USB-C data cable (optional 22-pin header strips stay unsoldered until 4 · Build Electronics)." />
 
 <Aside type="tip" title="No soldering or external 5 V power supply needed yet">
 You flash the **bare ESP32-S3** straight out of the bag over USB-C. Leave the PCA9685, buttons, LED, servos, and `5 V` supply in their bags until **[4 · Build Electronics](../../electronics/overview/)**.

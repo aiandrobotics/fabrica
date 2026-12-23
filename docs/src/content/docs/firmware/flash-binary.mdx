@@ -5,6 +5,7 @@ sidebar:
   order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Img from '@components/Img.astro';
 
 <Aside type="tip" title="Pick only ONE flashing option">
 If you complete this page, **skip Option 1 and Option 3** and move straight to **[4 · Build Electronics](../../electronics/overview/)**. *(Want a 1-click browser install with no terminal? Use **[Option 1: Flash in Browser](../flash-web/)**.)*
@@ -67,8 +68,6 @@ Flash **`fabrica-firmware-v1.bin`** at offset **`0x0`** *(replace `<port>` with 
 esptool --chip esp32s3 -p <port> write_flash 0x0 fabrica-firmware-v1.bin
 ```
 
-*(On older `esptool` versions, use `esptool.py` or `python -m esptool` instead.)*
-
 *(If `write_flash` reports a connection timeout, hold **`BOOT`**, tap **`RST`**, release **`BOOT`**, and re-run the command.)*
 
 ## 5. Verify the flash
@@ -76,5 +75,7 @@ esptool --chip esp32s3 -p <port> write_flash 0x0 fabrica-firmware-v1.bin
 Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage 4), **the bare board will not blink after flashing — that is normal.**
 
 Open the **[AIR Robotics mobile app](../../app/download/)** (or any BLE scanner/debug app like **nRF Connect** / **LightBlue**) on your phone and confirm **`Fabrica-XXXX`** appears over Bluetooth LE *(or inspect serial logs at `115200` baud with any serial terminal — seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal)*.
+
+<Img src="photos/firmware/app-discovered-fabrica.png" alt="AIR Robotics mobile app auto-discovering Fabrica-F446 over Bluetooth LE" caption="Verified in the AIR Robotics mobile app: Fabrica-XXXX appears automatically under Auto Discovered Robot ready to pair." />
 
 Unplug the USB-C cable when done and continue to **[4 · Build Electronics](../../electronics/overview/)**.
