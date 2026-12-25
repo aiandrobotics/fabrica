@@ -10,12 +10,12 @@ Features:
    - Generous R = 12.0 mm vertical corners, 1.6 mm x 45 deg floating plinth base chamfer,
      and 0.8 mm top perimeter reveal chamfer forming a crisp two-tone shadow line with the lid.
 2. Universal 90 x 70 mm Perfboard Mounting (4x Diagonal 45 deg M2 Corner Slots + Flush Nut Pockets):
-   - 4x clean single-tier diagonal corner standoff pads flush inside L-guides (board rests at Z = 8.5 mm, 5.5 mm wire clearance).
-   - 2.8 x 10.0 mm 45 deg diagonal slots running right up to each L-guide corner (~0.8..6.5 mm inset across FR4 & phenolic boards).
-   - Recessed underside nut/washer pockets (6.6 mm wide x 2.8 mm deep inside 3.0 mm floor) with a 0.4 mm 2-layer stepped
+   - 4x flat single-tier diagonal corner standoff pads (board rests at Z = 8.5 mm, 5.5 mm wire clearance) with
+     no raised corner walls, so boards can be shifted or slightly rotated to align any hole layout cleanly.
+   - 2.8 x 10.0 mm 45 deg diagonal slots covering ~0.8..6.5 mm corner hole inset across FR4 & phenolic boards.
+   - Recessed underside nut/washer pockets (6.6 mm wide x 2.6 mm deep inside 3.0 mm floor) with a 0.4 mm 2-layer stepped
      bridge so the flat ceiling prints with zero supports and M2 nuts + optional Ø5 mm washers stay flush above Z = 0.
-   - Works with both M2 x 8 mm and M2 x 10 mm screws from top down through any 7 x 9 cm perfboard.
-   - 4x forgiving corner alignment L-guides (0.8 mm clearance/side) + 2x center edge anti-flex support pads.
+   - Works with both M2 x 8 mm and M2 x 10 mm screws from top down through any 7 x 9 cm perfboard + 2x center anti-flex pads.
 3. Hidden Internal Snap-Fit Retention (Zero Holes on Front or Side Walls):
    - 4x internal self-supporting snap catch pockets (2 Front, 2 Rear @ X = 35, 105 mm) recessed 1.2 mm into 3.5 mm walls.
    - 1x discreet rear-seam thumbnail pry notch (@ X = 70 mm) for easy toolless lid opening.
@@ -171,7 +171,9 @@ def construct_interface_case():
     inner_cavity.translate(App.Vector(wall_t, wall_t, floor_t))
     case_body = outer_box.cut(inner_cavity).removeSplitter()
 
-    # 3. Universal 90 x 70 mm Perfboard Mounting (4x Diagonal 45 deg M2 Corner Slots + Corner L-Guides + Anti-Flex Pads):
+    # 3. Universal 90 x 70 mm Perfboard Mounting (4x Flat Diagonal 45 deg M2 Corner Slots + Anti-Flex Pads):
+    # No raised corner L-guide walls above Z = 8.5 mm so slightly skewed, asymmetric, or oversized boards can
+    # be shifted or rotated freely to align all corner holes.
     pb_w = params.PERFBOARD_WIDTH         # 90.0 mm
     pb_d = params.PERFBOARD_HEIGHT        # 70.0 mm
     pb_cx = params.PERFBOARD_CENTER_X     # 70.0 mm
@@ -181,7 +183,7 @@ def construct_interface_case():
     board_seat_z = floor_t + standoff_h       # 8.5 mm
 
     slot_w = params.PERFBOARD_SLOT_WIDTH             # 2.80 mm
-    slot_inset_min = params.PERFBOARD_SLOT_INSET_MIN # -0.80 mm (clipped flush against inner L-guide walls)
+    slot_inset_min = params.PERFBOARD_SLOT_INSET_MIN # 0.80 mm (rounded slot extends past nominal corner)
     slot_inset_max = params.PERFBOARD_SLOT_INSET_MAX # 6.20 mm
     pocket_w = params.PERFBOARD_NUT_POCKET_WIDTH     # 6.60 mm
     pocket_margin = params.PERFBOARD_NUT_POCKET_MARGIN  # 2.50 mm
@@ -193,36 +195,7 @@ def construct_interface_case():
     pocket_len = slot_c2c + 2.0 * pocket_margin
     inset_mid = 0.5 * (slot_inset_min + slot_inset_max)
 
-    # Outer & inner L-guide clipping envelopes
-    inner_w = pb_w + 2.0 * pb_clear
-    inner_d = pb_d + 2.0 * pb_clear
-    guide_wall = 1.8
-    guide_lip_h = 2.0  # Extends from Z=8.5 to Z=10.5 mm (0.4 mm above 1.6 mm PCB)
-    guide_clip_box = Part.makeBox(
-        inner_w + 2.0 * guide_wall,
-        inner_d + 2.0 * guide_wall,
-        board_seat_z + 2.0,
-        App.Vector(pb_cx - inner_w / 2.0 - guide_wall, pb_cy - inner_d / 2.0 - guide_wall, -1.0)
-    )
-    guide_inner_clip = Part.makeBox(
-        inner_w,
-        inner_d,
-        board_seat_z + 2.0,
-        App.Vector(pb_cx - inner_w / 2.0, pb_cy - inner_d / 2.0, -1.0)
-    )
-    pocket_clip_margin = 0.2
-    pocket_clip_box = Part.makeBox(
-        inner_w + 2.0 * (guide_wall - pocket_clip_margin),
-        inner_d + 2.0 * (guide_wall - pocket_clip_margin),
-        floor_t + 1.0,
-        App.Vector(
-            pb_cx - inner_w / 2.0 - (guide_wall - pocket_clip_margin),
-            pb_cy - inner_d / 2.0 - (guide_wall - pocket_clip_margin),
-            -0.5
-        )
-    )
-
-    # Clean single-tier diagonal standoff pad (8.4 mm wide -> 2.8 mm solid walls beside the 2.8 mm slot)
+    # Fully rounded stadium/pill diagonal standoff pad (8.4 mm wide -> 2.8 mm solid walls beside the 2.8 mm slot)
     pad_len = slot_len + 4.8
     pad_w = slot_w + 5.6
 
@@ -237,62 +210,30 @@ def construct_interface_case():
             mid_y = corner_y - sy * inset_mid
             angle_deg = math.degrees(math.atan2(-sy, -sx))
 
-            # Single clean diagonal standoff pad, clipped strictly inside the L-guide outer boundary
-            raw_pad = make_oriented_rounded_box_z(
-                pad_len, pad_w, board_seat_z, mid_x, mid_y, 0.0, angle_deg, r=3.0
+            # Fully rounded pill-shaped diagonal standoff pad (no sharp clipped corners)
+            corner_pad = make_oriented_rounded_box_z(
+                pad_len, pad_w, board_seat_z, mid_x, mid_y, 0.0, angle_deg, r=None
             )
-            corner_pad = raw_pad.common(guide_clip_box)
             pb_mounts.append(corner_pad)
 
-            # 1) Recessed underside M2 nut/washer pocket (Z = 0..2.6 mm, clipped cleanly under pad/L-guide footprint)
-            raw_pocket = make_oriented_rounded_box_z(
-                pocket_len, pocket_w, pocket_depth + 0.1, mid_x, mid_y, -0.1, angle_deg, r=1.6
+            # 1) Recessed rounded underside M2 nut/washer pocket (Z = 0..2.6 mm; stays 100% flat)
+            nut_pocket = make_oriented_rounded_box_z(
+                pocket_len, pocket_w, pocket_depth + 0.1, mid_x, mid_y, -0.1, angle_deg, r=None
             )
-            nut_pocket = raw_pocket.common(pocket_clip_box)
-            # 2) 2-layer stepped bridge cut (Z = 2.6..3.0 mm): spans pocket length x slot width (zero supports!)
-            raw_bridge = make_oriented_rounded_box_z(
-                pocket_len, slot_w, bridge_h + 0.2, mid_x, mid_y, pocket_depth - 0.1, angle_deg, r=0.6
+            # 2) 2-layer stepped rounded bridge cut (Z = 2.6..3.0 mm): zero-support flat shelf
+            bridge_cut = make_oriented_rounded_box_z(
+                pocket_len, slot_w, bridge_h + 0.2, mid_x, mid_y, pocket_depth - 0.1, angle_deg, r=None
             )
-            bridge_cut = raw_bridge.common(pocket_clip_box)
-            # 3) Diagonal 45 deg M2 through-slot (Z = 3.0..8.5 mm), clipped flush right to L-guide inner walls
-            raw_slot = make_oriented_rounded_box_z(
+            # 3) Fully rounded diagonal 45 deg M2 through-slot (Z = 3.0..8.5 mm)
+            diag_slot = make_oriented_rounded_box_z(
                 slot_len, slot_w, board_seat_z - (pocket_depth + bridge_h) + 1.2,
                 mid_x, mid_y, pocket_depth + bridge_h - 0.2, angle_deg, r=None
             )
-            diag_slot = raw_slot.common(guide_inner_clip)
             m2_cuts.extend([nut_pocket, bridge_cut, diag_slot])
 
     # 2x Center Edge Anti-Flex Support Pads (under front & rear edges of perfboard)
     for dy in [-pb_d / 2.0 + 3.0, pb_d / 2.0 - 3.0]:
         pb_mounts.append(Part.makeCylinder(2.4, board_seat_z, App.Vector(pb_cx, pb_cy + dy, 0)))
-
-    # 4x Low-Profile Corner Alignment L-Guides (self-centers perfboard onto diagonal slots before screwing)
-    guide_outer = Part.makeBox(
-        inner_w + 2.0 * guide_wall,
-        inner_d + 2.0 * guide_wall,
-        standoff_h + guide_lip_h,
-        App.Vector(pb_cx - inner_w / 2.0 - guide_wall, pb_cy - inner_d / 2.0 - guide_wall, floor_t)
-    )
-    guide_inner = Part.makeBox(
-        inner_w,
-        inner_d,
-        standoff_h + guide_lip_h + 1.0,
-        App.Vector(pb_cx - inner_w / 2.0, pb_cy - inner_d / 2.0, floor_t)
-    )
-    cut_fb = Part.makeBox(
-        inner_w - 20.0,
-        inner_d + 2.0 * guide_wall + 2.0,
-        standoff_h + guide_lip_h + 2.0,
-        App.Vector(pb_cx - (inner_w - 20.0) / 2.0, pb_cy - inner_d / 2.0 - guide_wall - 1.0, floor_t - 0.5)
-    )
-    cut_lr = Part.makeBox(
-        inner_w + 2.0 * guide_wall + 2.0,
-        inner_d - 20.0,
-        standoff_h + guide_lip_h + 2.0,
-        App.Vector(pb_cx - inner_w / 2.0 - guide_wall - 1.0, pb_cy - (inner_d - 20.0) / 2.0, floor_t - 0.5)
-    )
-    corner_guides = guide_outer.cut(Part.makeCompound([guide_inner, cut_fb, cut_lr])).removeSplitter()
-    pb_mounts.append(corner_guides)
 
     # 3b. Rear Cable-Management Divider Wall:
     # Divider wall at Y = 91.0..93.0 mm (14.0 mm tall above floor -> Z = 3.0..17.0 mm)

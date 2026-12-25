@@ -36,12 +36,12 @@ PERFBOARD_CENTER_Y     = 51.0  # Y in [16.0, 86.0] -> 12.5mm front USB reach, 30
 PERFBOARD_STANDOFF_H   = 5.5   # 5.5mm underside clearance for 18AWG solder buses (board rests at Z=8.5mm)
 PERFBOARD_CLEARANCE    = 0.80  # 0.80mm per-side clearance for multi-vendor 7x9cm board outer tolerance
 
-# Universal 45-deg Diagonal Corner Slots (extends flush right to inner L-guide walls -> covers edge holes up to 6.5mm inset)
+# Universal 45-deg Diagonal Corner Slots (fully rounded stadium/pill slots & pads; covers edge holes up to 6.5mm inset)
 PERFBOARD_SLOT_WIDTH        = 2.80  # Fits M2 screw (+-0.4mm off-diagonal play) while bearing 4.0mm AF M2 nut
-PERFBOARD_SLOT_INSET_MIN    = -0.80 # Extended to inner L-guide corner (clipped flush to L-guide inner walls)
+PERFBOARD_SLOT_INSET_MIN    = 0.80  # Outer slot arc-center inset (rounded slot clears nominal corner & edge holes)
 PERFBOARD_SLOT_INSET_MAX    = 6.20  # Inner slot arc-center inset from nominal 90x70 corner
 PERFBOARD_NUT_POCKET_WIDTH  = 6.60  # Recessed underside pocket width (fits 4.0mm AF M2 nut + Ø5mm washer)
-PERFBOARD_NUT_POCKET_MARGIN = 2.50  # Extra pocket length beyond each slot end for flat nut/washer seating
+PERFBOARD_NUT_POCKET_MARGIN = 2.50  # Extra pocket length beyond each slot arc center for flat nut/washer seating
 PERFBOARD_BRIDGE_STEP_H     = 0.40  # 2-layer stepped bridge (Z=2.6..3.0mm) for zero-support flat nut ceiling
 
 # M2 Screw & Recessed Underside Nut Pocket (DIN 934 M2: 4.0mm AF x 1.6mm H)

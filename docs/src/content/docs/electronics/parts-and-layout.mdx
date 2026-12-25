@@ -46,7 +46,7 @@ All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandr
 
 ## Mechanical envelope & operational limits
 
-- **Custom layout / PCB envelope — Interface Case (P11):** `90 × 70 mm` nominal board outline (`0.8 mm` clearance/side inside corner L-guides), `4 × M2` corner holes supported along **`45°` diagonal slots** (flush to the L-guide inner walls up to `~6.5 mm` inset), **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
+- **Custom layout / PCB envelope — Interface Case (P11):** `90 × 70 mm` nominal board outline (open flat standoff deck with no raised corner walls — shift/rotate freely to fit oversized or skewed boards), `4 × M2` corner holes supported along **`45°` diagonal slots** (up to `~6.5 mm` corner inset), **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
 - **Max servo channels:** `16` (`Ch 0–15` on PCA9685 at `0x40`, `100 kHz` I²C)
 - **Max steps per routine:** `16`
 - **Max simultaneous motors per step:** `2` *(keeps every grid size within a single regulated `5 V, 3 A` supply)*
