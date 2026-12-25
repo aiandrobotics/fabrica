@@ -2,6 +2,7 @@
 title: Perfboard Layout, Pinout & System Limits
 description: Example 90 × 70 mm perfboard Front/Back reference layouts, Interface Case (P11) clearances, complete ESP32-S3 GPIO pinout, PCA9685 channel timing, and firmware operational limits.
 sidebar:
+  label: Pinouts
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -16,11 +17,13 @@ Perfboard hole counts and silkscreen numbering vary between vendors, and you may
 Inside **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, the `90 × 70 mm` perfboard rests on **4 stepped M2 standoffs** (`84 × 64 mm` corner hole pitch) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner M2 holes completely clear**, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush.
 </Aside>
 
-<Img src="circuits/perfboard_90x70_front.png" caption="Example Front (Component Side) 90 × 70 mm perfboard layout: 6-pin JST-XH lid header on the left edge, power protection along the bottom-left, ESP32-S3-DevKitC-1 in the center-left (dual USB-C facing front/bottom), and PCA9685 on the right." />
+<Img src="circuits/perfboard_90x70_front.png" caption="Example Front (Component Side) 90 × 70 mm (31 × 26 hole) perfboard layout: entire power circuit (F1, Q1, D1, C1, D2, C3, C4, C2) down the left side (Cols 2–4, Star GND on Col 4), 6-pin JST-XH lid header beside the ESP32-S3 (Col 7), ESP32-S3-DevKitC-1 in the center-left (Cols 9 & 19, dual USB-C facing bottom), and PCA9685 on the right." />
 
 <Img src="circuits/perfboard_90x70_back.png" caption="Example Back (Solder Side, mirrored horizontally — flip the board left-to-right like a book page): shows one clean way to route the 18 AWG Star GND bus, 18 AWG +5.0 V Servo bus, Branch B logic rail, and signal jumpers with zero wire crossings." />
 
 ## ESP32-S3-DevKitC-1 GPIO map
+
+<Img src="circuits/esp32-s3.png" alt="ESP32-S3-DevKitC-1 pinout diagram showing all GPIO, power, and ground pins on headers J1 and J3" caption="ESP32-S3-DevKitC-1 full pinout diagram (click to zoom). Fabrica uses GPIO 4–7 (B1–B4), GPIO 15 (Status LED), GPIO 1 (SCL), GPIO 2 (SDA), 3V3, 5V, and GND." />
 
 All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h):
 
@@ -40,38 +43,6 @@ All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandr
 
 - **PCA9685 logic pins:** `3V3` → `VCC`, `GND` → `GND`, leave `OE` and logic-header `V+` unconnected (NC).
 - **PCA9685 3-pin servo headers:** **Yellow (`PWM`)** → Signal, **Red (`V+`)** → `5 V` Servo Power, **Black (`GND`)** → Star GND.
-
-## Servo channels (`Ch 0–15`) & PWM timing
-
-Any motorized panel can plug into **any PCA9685 channel (`Ch 0–15`)** and be mapped in the **[AIR Robotics mobile app](../../app/arrangement-and-sequencer/)**. Out of the box, the **factory default presets** reference `Ch 0–3` as follows:
-
-<div class="fab-plain-table">
-
-| Channel & factory role | Grid status (`3 × 4` vs. `3 × 2`) |
-|---|---|
-| **`Ch 0`** · Left (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
-| **`Ch 1`** · Right (top) | **`3 × 4`:** Populated · **`3 × 2`:** Populated |
-| **`Ch 2`** · Bottom (hem) | **`3 × 4`:** Populated · **`3 × 2`:** Populated *(or unused)* |
-| **`Ch 3`** · Top (collar) | **`3 × 4`:** Populated · **`3 × 2`:** Unpopulated *(steps pass silently)* |
-| **`Ch 4–6`** · Extra panels (bottom sides & center) | **`3 × 4`:** Populated *(home to `0°` until assigned in app)* · **`3 × 2`:** Free |
-| **`Ch 7–15`** · Custom / Expansion | Free for larger grids (up to 16 channels) |
-
-</div>
-
-To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/).
-
-### Servo PWM calibration (`50 Hz`, 12-bit PCA9685)
-
-<div class="fab-plain-table">
-
-| Angle & PWM pulse | Meaning |
-|---|---|
-| **`0.0°`** · `500 µs` (`102` counts) | Flat home rest |
-| **`30.0°`** · `833 µs` (`171` counts) | Mid-air brake / soft-landing start (`30° → 0°` linear ramp over `500 ms`) |
-| **`165.0°`** · `2333 µs` (`478` counts) | Standard fold target (`900 ms` sweep) |
-| **`180.0°`** · `2500 µs` (`512` counts) | Max mechanical range |
-
-</div>
 
 ## Mechanical envelope & operational limits
 

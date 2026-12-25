@@ -6,7 +6,6 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
-import View3DButton from '@components/View3DButton.astro';
 
 Mounting both large boards — the **ESP32-S3-DevKitC-1** and the **PCA9685** 16-channel servo driver — first gives you exact physical landmarks for every pin (`GPIO 1`, `GPIO 2`, `GPIO 4–7`, `GPIO 15`, `3V3`, `5V`, `GND`, the 6-pin logic header, and the green `V+ / GND` screw terminal) before you place power components or route a single jumper around them.
 
@@ -28,51 +27,65 @@ Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../p
 | **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | 16 MB flash, 8 MB PSRAM, dual USB-C |
 | **PCA9685 16-ch PWM/servo driver** (`FAB-E02`) | 1 | I²C (`0x40`), 6-pin logic header + green `V+` terminal |
 | **2.54 mm male pin header strip (22-pin)** (`FAB-E24`) | 2 | *Only if ESP32-S3 ships without soldered pins* |
-| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 1 | *Only if PCA9685 ships without soldered pins* |
+| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 2 | *Only if PCA9685 ships without soldered pins* |
 
 </div>
 
-<Img src="circuits/perfboard_90x70_front.png" caption="Reference Front (Component Side) layout: ESP32-S3-DevKitC-1 in the center-left (dual USB-C facing front/bottom), PCA9685 on the right (green V+/GND screw terminal facing inward toward C2), leaving room on the left for the 6-pin JST-XH header and bottom-left power protection parts." />
+<Img src="photos/electronics/mount-boards-parts.jpg" alt="PCA9685 16-channel servo driver with 6-pin male header, 90 × 70 mm double-sided perfboard, and ESP32-S3-DevKitC-1 with two 22-pin yellow male header strips" caption="Parts needed to mount both boards: PCA9685 16-channel servo driver with 6-pin header (left), 90 × 70 mm double-sided perfboard (center), and ESP32-S3-DevKitC-1-N16R8 with two 22-pin header strips (right)." />
 
-## 1. Dry-fit both boards together (no solder yet)
+## 1. Prepare the ESP32-S3 (solder headers first)
 
-- Place the **ESP32-S3-DevKitC-1** in the **center-left** zone spanning **10 holes (`25.4 mm`)** between its two 22-pin rows — **dual USB-C ports facing front/bottom**, **PCB antenna facing rear**.
-- Place the **PCA9685** vertically on the **right** half:
-  - **Green `V+ / GND` screw terminal** facing **inward** toward the ESP32-S3 (leaving space right beside it for local cap **`C2 470 µF`**).
-  - **16 vertical 3-pin servo headers (`Ch 0–15`)** running down the **right edge**, facing the cable exit of **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />.
-  - **6-pin logic header** (`GND`, `OE`, `SCL`, `SDA`, `VCC`, `V+`) at the **top-right**, leaving the bottom 6-pin cascade header unconnected.
-- Confirm room remains on the **left** for the **6-pin JST-XH header** and bottom-left **power protection** parts, and that all **4 corner M2 mounting holes** (`84 × 64 mm` pitch) stay completely clear.
+**Solder both 22-pin male headers directly to the ESP32-S3-DevKitC-1 first** (yellow plastic spacer on the **top** side, long pins going down through the board).
 
-## 2. Mount the ESP32-S3-DevKitC-1
-
-Choose the mounting style that fits your build:
-
-- **Option A — Female headers (recommended):**
-  - Cut two **22-pin female headers** from 40-pin strips *(never cut on pin 22 — pull the metal pin from **slot 23** with pliers, cut through the empty slot, and trim flat; or butt shorter headers like `10 + 12` end-to-end)*.
-  - Plug the ESP32-S3 into both loose headers so they stay dead-parallel, drop them into the perfboard, and **tack-solder 1 corner pin** of each header from the back.
-  - Confirm square alignment, solder the remaining pins, and then **unplug the ESP32-S3** until **[Power Distribution](../power-board/)** passes its live voltage test.
-- **Option B — Direct solder:**
-  - Tape the ESP32-S3 flat onto the perfboard, tack-solder two opposite corner pins, verify alignment from the top, solder the remaining `42` pins, and trim pin tails **under `4 mm`** on the underside.
-  - *Note:* Direct-soldered boards cannot be unplugged during power testing, so you **must** pass the strict **power-OFF continuity & polarity checks** in **[Power Distribution](../power-board/)** before applying `5 V`.
-
-**Mark key pin landmarks on the solder side (flip left-to-right like a book page):**  
-Use a fine permanent marker to label **`5V`**, **`GND`**, **`3V3`**, **`1` (`SCL`)**, **`2` (`SDA`)**, **`4–7` (`B1–B4`)**, and **`15` (`LED`)**.
-
-## 3. Mount the PCA9685
-
-<Aside type="tip" title="Leave OE and logic-header V+ unconnected (NC)">
-Standard PCA9685 breakout boards include an onboard `10 kΩ` pull-down on `OE` to `GND`, so leaving **`OE`** unconnected automatically enables all 16 PWM channels. Leave **`V+`** on the 6-pin logic header unconnected too — high-current servo power enters exclusively through the **green `V+ / GND` screw terminal**.
+<Aside type="caution" title="Why solder headers to the ESP32-S3 first?">
+Trying to solder loose header pins straight onto the perfboard first can leave weak or intermittent contact with the ESP32-S3 pads. Soldering the headers directly to the ESP32-S3 **first** guarantees a solid electrical connection on every pin before you mount and solder it to the perfboard in the next step.
 </Aside>
 
-1. **Check address jumpers (`A0–A5`):** Confirm all 6 solder jumper pads are **open (unbridged)** so the board uses default I²C address **`0x40`**.
-2. **Insulate the underside (mandatory!):** Cover the entire underside solder area of the PCA9685 with **Kapton tape** or **electrical tape** so exposed servo pins cannot short against perfboard copper pads underneath.
-3. **Mount according to your PCA9685 header style:**
-   - **Option A — Straight downward-pointing pins + `1 × 6` female header (recommended):** Solder a `1 × 6` female header at the top-right (`GND`, `OE`, `SCL`, `SDA`, `VCC`, `V+`), secure the board on **`3–5 mm` nylon spacers** (or thick double-sided foam mounting tape over the insulated underside), and keep it **unplugged** until **[Power Distribution](../power-board/)** passes its live voltage test.
-   - **Option B — Pre-soldered right-angle (`90°`) 6-pin header:** Leave the `90°` male header pointing **inward** toward the ESP32-S3 (ready for `24 AWG` soldered wires or DuPont jumpers in **[PCA9685 & Servo Motors](../servo-wiring/)**), and mount the PCA9685 on **`3–5 mm` nylon spacers** or foam mounting tape over the insulated underside.
-   - **Option C — Direct solder (straight pins only):** Tack-solder the two outer logic pins first, verify squareness and underside insulation, then solder the middle 4 pins and trim tails **under `4 mm`**.
-4. **Mark the logic header pins:** Label **`GND`**, **`SCL`**, **`SDA`**, and **`VCC`**, and mark **`OE`** and logic **`V+`** with a dot or `×` so they stay unconnected.
+1. Insert both **22-pin male header strips** from the **top** side of the ESP32-S3 so the plastic spacer rests on top and the **long pins** extend underneath — this gives you enough pin length to pass all the way through the perfboard and solder cleanly on the back. *(Do not put the short side downward; it won't be long enough to reach through the perfboard.)*
+2. Keep both strips straight and flush against the board, flip it over carefully, and tack-solder **1 corner pin** on each side from the underside. Confirm alignment before soldering the remaining pins.
+3. Inspect all `44` joints — each pad should have a smooth shiny fillet with no solder bridges between adjacent pins.
 
-## 4. Verification
+<div class="fab-img-pair">
+<Img src="photos/electronics/esp32-s3-headers-soldered.jpg" alt="ESP32-S3-DevKitC-1 top view with two 22-pin yellow male header strips seated on the top side" caption="Top view: both 22-pin yellow male header strips seated flat on the top side of the ESP32-S3-DevKitC-1." />
+<Img src="photos/electronics/esp32-s3-headers-bottom.jpg" alt="ESP32-S3-DevKitC-1 underside view showing all 44 long header pins cleanly soldered with smooth fillets and no bridges" caption="Underside view: all 44 long pins soldered cleanly to the ESP32-S3-DevKitC-1 with no bridges, ready to pass through the perfboard." />
+</div>
+
+## 2. Solder the ESP32-S3 to the perfboard
+
+1. Place the prepared **ESP32-S3-DevKitC-1** into the **center-left** zone of the `90 × 70 mm` perfboard — **dual USB-C ports facing bottom**, **PCB antenna facing top**, leaving room on the **right** for the PCA9685 and on the **left** for the power components and JST-XH header.
+2. Flip the board over carefully, tack-solder **2 opposite corner pins**, confirm the board sits flat and square from the top, then solder all remaining pins (`44` total).
+3. **Once soldered, cut off the extra header pin lengths** flush on the underside with flush cutters so all joints stay **under `4 mm` tall** and clear the standoffs inside **Interface Case (P11)**.
+
+<div class="fab-img-pair">
+<Img src="photos/electronics/esp32-s3-perfboard-top.jpg" alt="ESP32-S3-DevKitC-1 soldered onto the center-left of the 90 × 70 mm perfboard, dual USB-C ports facing bottom" caption="Top view: ESP32-S3-DevKitC-1 seated flat on the perfboard with dual USB-C facing bottom." />
+<Img src="photos/electronics/esp32-s3-perfboard-bottom.jpg" alt="Perfboard underside showing all 44 ESP32-S3 header pins soldered and trimmed flush" caption="Underside view: all 44 pins soldered cleanly and trimmed short." />
+</div>
+
+## 3. Prepare the PCA9685 (solder 6-pin header)
+
+The **PCA9685** comes with a pre-soldered right-angle (`90°`) 6-pin header on one side. **Solder the straight 6-pin male header directly to the opposite side** (black plastic spacer on the **top** side, long pins pointing straight down through the board — the same way you did for the ESP32-S3).
+
+1. Insert the **6-pin male header strip** from the **top** side into the empty 6-pin row (`GND`, `OE`, `SCL`, `SDA`, `VCC`, `V+`) with the **long pins** extending downward underneath.
+2. Keep the strip straight and flush, flip the board over, tack-solder **1 outer pin**, check alignment, and solder the remaining 5 pins.
+3. Inspect all `6` joints — smooth shiny fillets with no solder bridges between adjacent pins.
+
+<div class="fab-img-pair">
+<Img src="photos/electronics/pca9685-header-top.jpg" alt="PCA9685 top view with straight 6-pin male header soldered on the right edge opposite the pre-soldered right-angle header" caption="Top view: straight 6-pin header soldered on the right side (opposite the pre-soldered right-angle header)." />
+<Img src="photos/electronics/pca9685-header-bottom.jpg" alt="PCA9685 underside view showing all 6 header pins cleanly soldered with no bridges" caption="Underside view: all 6 pins soldered cleanly with no bridges, ready to mount to the perfboard." />
+</div>
+
+## 4. Solder the PCA9685 to the perfboard
+
+1. Place the **PCA9685** on the **right** side of the perfboard — **green `V+ / GND` screw terminal facing inward** toward the ESP32-S3, **16 servo headers (`Ch 0–15`)** along the right edge, and the straight 6-pin male header inserted through the perfboard at the **top-right**.
+2. Flip the board over, tack-solder **1 outer pin** of the 6-pin header, check alignment from the top, then solder all remaining 5 pins and **cut off the extra pin lengths** flush on the underside (`< 4 mm`).
+3. **Secure the opposite end:** Because this PCA9685 shipped with a pre-soldered right-angle header on the bottom edge, only the top 6-pin side is soldered to the perfboard. A **small bolt and nut** is used on the bottom corner hole so the board sits firmly and flat. *(If your PCA9685 ships without pre-soldered headers, soldering straight 6-pin headers on **both** ends like the ESP32-S3 is recommended — this bolt/nut is not in the BOM.)*
+
+<div class="fab-img-pair">
+<Img src="photos/electronics/pca9685-perfboard-top.jpg" alt="Top view of both ESP32-S3-DevKitC-1 and PCA9685 mounted on the 90 × 70 mm perfboard" caption="Top view: PCA9685 mounted on the right with green screw terminal facing inward and servo headers along the right edge." />
+<Img src="photos/electronics/pca9685-perfboard-bottom.jpg" alt="Underside view showing the 6 soldered PCA9685 pins trimmed flush and a small bolt and nut securing the opposite corner" caption="Underside view: 6 PCA9685 pins soldered and trimmed flush (top-left), with a small bolt and nut securing the opposite end (bottom-left)." />
+</div>
+
+## 5. Verification
 
 Complete every check below **with power OFF** before moving to **[Power Distribution](../power-board/)**:
 

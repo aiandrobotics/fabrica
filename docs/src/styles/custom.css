@@ -792,3 +792,21 @@ starlight-tabs [role="tab"][aria-selected="true"] {
     display: inline;
   }
 }
+
+/* Responsive side-by-side image pair (stacks vertically on mobile) */
+.sl-markdown-content .fab-img-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.sl-markdown-content .fab-img-pair > figure {
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .sl-markdown-content .fab-img-pair {
+    grid-template-columns: 1fr;
+  }
+}
