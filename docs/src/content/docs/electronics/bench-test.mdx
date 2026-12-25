@@ -13,7 +13,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 ## 1. Connect the bench setup (USB-C UNPLUGGED)
 
 1. **Unplug the USB-C cable** from the ESP32-S3. (**Never** connect USB-C and external 5 V at the same time.)
-2. Confirm your perfboard passed all 7 checks in **[PCA9685 & Servo Motors → Verification](../servo-wiring/#verification)**.
+2. Confirm your perfboard passed the checks in **[PCA9685 & Servo Motors → Verification](../servo-wiring/#3-verification--connect-one-servo--test)**.
 3. Plug all servos for your grid into the PCA9685 — **with NO horns or adapters attached** — checking plug orientation (**Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**):
    - **`Ch 0`** (Left), **`Ch 1`** (Right), **`Ch 2`** (Bottom), **`Ch 3`** (Top), plus **`Ch 4`** / **`Ch 5`** (or any extra channels for your grid).
 4. Stick a small **masking-tape flag** onto each bare brass spline so you can clearly see which direction it turns.
@@ -24,6 +24,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 1. The instant `5 V` power turns on, the firmware homes **all 16 channels (`Ch 0–15`) to `0°` (`500 µs` pulse)**. Every plugged-in servo will twitch briefly to its `0°` home stop and hold there.
 2. Confirm the **Status LED** is doing a **fast double-blink** (zero-bond pairing mode) or a **soft `0.5 Hz` heartbeat** (if already paired).
 3. Wait 2 seconds for all splines to stop moving. **Do not turn the splines by hand** — back-driving an MG996R can strip metal gears and moves the spline off `0°`.
+4. **Re-zero anytime:** Press the **`RST` (Reset)** button on the ESP32-S3 to reboot the firmware and re-home **all 16 channels (`Ch 0–15`) back to `0°`**. *(Do not press `BOOT` — `BOOT` is only for flashing firmware.)*
 
 ## 3. Test physical buttons & `< 50 ms` Emergency Stop
 

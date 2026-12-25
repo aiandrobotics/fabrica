@@ -15,17 +15,17 @@ The **Interface Enclosure** (**Interface Case (P11)** + **Interface Panel (P12)*
 
 - **Interface Case (P11)** + pre-wired **Interface Panel (P12)** lid (with 6-pin JST-XH harness)
 - Tested unified `90 × 70 mm` perfboard (`ESP32-S3` + `PCA9685` + power protection)
-- `4 × M2 × 8 mm` (or `M2 × 10 mm`) pan-head screws + `4 × M2` hex nuts (for the underside captive nut traps)
-- `100 mm` nylon cable ties (`FAB-H06`) for power-cord and rear wire-trough strain relief
+- `4 × M2 × 8 mm` (or `M2 × 10 mm`) pan-head screws + `4 × M2` hex nuts *(optional `Ø5 mm` M2 washers recommended for the recessed underside pockets)*
+- `100 mm` nylon cable ties (`FAB-H06`) for rear wire-trough strain relief
 
 ## 1. Seat & secure the unified `90 × 70 mm` perfboard
 
-1. **Press `4 × M2` hex nuts** into the 4 recessed underside hex pockets on the flat bottom of `interface_case` (P11) (`cad-designs/interface_case.py` — `84 × 64 mm` pitch; the nuts sit flush/recessed so the bottom stays completely flat).
-2. Hold your tested **`90 × 70 mm` perfboard** with the **ESP32-S3 dual USB-C ports facing the front wall (`Y = 0`)** and the **PCA9685 servo banks on the right** beside the rear cable divider wall.
-3. Drop the board flat into the **4 corner alignment L-guides** inside **Interface Case (P11)**. It rests on **4 stepped M2 standoffs** (`5.5 mm` underside wire clearance) plus 2 center anti-flex pads. Fasten from top-down with **`4 × M2 × 8 mm` (or `M2 × 10 mm`) screws** into the captive M2 nuts.
+1. Hold your tested **`90 × 70 mm` perfboard** with the **ESP32-S3 dual USB-C ports facing the front wall (`Y = 0`)** and the **PCA9685 servo banks on the right** beside the rear cable divider wall.
+2. Drop the board flat into the **4 corner alignment L-guides** (`0.8 mm` clearance/side for multi-vendor `7 × 9 cm` boards) inside **Interface Case (P11)**. It rests on **4 diagonal `45°` slotted corner standoffs** (`5.5 mm` underside wire clearance) plus 2 center anti-flex pads.
+3. Align the perfboard's corner holes over the **4 diagonal `45°` corner slots** (which extend flush to the inner L-guide walls and cover variable corner-hole insets across green FR4 and brown phenolic boards). Drop **`M2 × 8 mm` (or `M2 × 10 mm`) screws** top-down through the open corner holes and secure them from underneath with **`M2` hex nuts** *(and optional `Ø5 mm` M2 washers)* inside the **flush recessed underside pockets** so the bottom stays 100% flat.
 4. Check enclosure clearances and cable routing:
    - **Front wall (solid & seamless):** The ESP32-S3 USB-C ports stay safely enclosed with `12.5 mm` of front clearance — whenever you need USB-C for flashing, pop open the toolless snap-fit lid via the discreet rear thumbnail pry notch.
-   - **Left wall (`Ø7.0 mm` chamfered power-cord hole):** Route your `18 AWG` external 5 V power cord through the left-wall entry hole and zip-tie it to the **internal strain-relief anchor pillar** directly inside the hole.
+   - **Left wall (`Ø7.0 mm` chamfered power-cord hole):** Thread your `18 AWG` external 5 V power cord through the left-wall entry hole (add a snug zip-tie stop around the jacket just inside the wall so tugs never pull on solder joints).
    - **Rear cable bay (`23.5 mm` trough behind the `14 mm` divider wall):** Dedicated space with 4 zip-tie slots for neatly managing excess servo wire slack entering through the **16 pill-shaped vertical rear slots** (`3.6 × 15.0 mm`).
 
 <Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view of the unified 90 × 70 mm perfboard seated inside Interface Case (P11) (lid off) with cable routing checks." />

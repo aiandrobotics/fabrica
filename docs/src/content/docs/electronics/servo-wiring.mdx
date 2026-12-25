@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
 
 Your **PCA9685** and **`18 AWG` Branch A (`V+ / GND`)** power rails are already mounted and soldered from **[Mount ESP32-S3 & PCA9685](../mount-boards/)** and **[Power Distribution](../power-board/)**. This page covers soldering the **4 I²C & `3.3 V` logic wires** (`GND`, `SCL`, `SDA`, `VCC`), checking servo polarity, and **connecting one bare MG996R servo to test**.
 
@@ -81,6 +82,8 @@ There is no fixed wiring order between panels and PCA9685 channels — assign wh
 2. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 3 A` DC supply**.
 3. Tap **`B1`** on **Interface Panel (P12)** *(or test `Ch 0` in the **[Fabrica mobile app](../../app/pair-and-control/)**)* — the bare spline should rotate smoothly with **no twitching, buzzing, or ESP32-S3 resets**.
 4. **Unplug `5 V`** and wait 5 seconds before continuing to **[Bench Test & Zero Servos](../bench-test/)**.
+
+<Video youtube="https://youtu.be/d1KcWZWP1JA" title="PCA9685 & single servo verification test" caption="Verification: single bare MG996R servo connected to Ch 0 (horn OFF), sweeping smoothly via the PCA9685 with no ESP32-S3 resets." />
 
 ### Quick troubleshooting
 

@@ -25,21 +25,29 @@ INTERFACE_WALL_THICK   = 3.5   # 3.5mm perimeter walls allow hidden internal sna
 INTERFACE_FLOOR_THICK  = 3.0   # 3.0mm flat floor housing recessed M2 hex nut traps
 INTERFACE_CORNER_R     = 12.0  # 12.0mm consumer-grade vertical corner fillet radius
 
-# Single 90 x 70 mm Unified Perfboard & M2 Captive Hex-Nut Mounting
+# Single 90 x 70 mm Unified Perfboard & Universal Diagonal M2 Slot Mounting
 PERFBOARD_WIDTH        = 90.0
 PERFBOARD_HEIGHT       = 70.0
 PERFBOARD_THICKNESS    = 1.6
-PERFBOARD_PITCH_X      = 84.0  # Standard 90x70mm perfboard corner hole pitch (3mm inset)
+PERFBOARD_PITCH_X      = 84.0  # Nominal 90x70mm perfboard corner hole pitch (3mm inset, used for CAD reference)
 PERFBOARD_PITCH_Y      = 64.0
 PERFBOARD_CENTER_X     = INTERFACE_PANEL_WIDTH / 2.0  # 70.0mm (X in [25.0, 115.0])
 PERFBOARD_CENTER_Y     = 51.0  # Y in [16.0, 86.0] -> 12.5mm front USB reach, 30.5mm rear wire plenum
 PERFBOARD_STANDOFF_H   = 5.5   # 5.5mm underside clearance for 18AWG solder buses (board rests at Z=8.5mm)
-PERFBOARD_CLEARANCE    = 0.35  # 0.35mm per-side FDM alignment clearance
+PERFBOARD_CLEARANCE    = 0.80  # 0.80mm per-side clearance for multi-vendor 7x9cm board outer tolerance
 
-# M2 Screw & Captive Underside Hex Nut Pocket (DIN 934 M2: 4.0mm AF x 1.6mm H)
-M2_SCREW_CLEARANCE_DIA = 2.40  # M2 clearance bore through standoff into captive nut
-M2_HEX_NUT_AF          = 4.30  # 4.0mm nominal + 0.30mm FDM press-fit clearance across flats
-M2_HEX_POCKET_DEPTH    = 3.20  # Recessed from Z=0..3.2mm (nut sits flush/recessed inside flat bottom)
+# Universal 45-deg Diagonal Corner Slots (extends flush right to inner L-guide walls -> covers edge holes up to 6.5mm inset)
+PERFBOARD_SLOT_WIDTH        = 2.80  # Fits M2 screw (+-0.4mm off-diagonal play) while bearing 4.0mm AF M2 nut
+PERFBOARD_SLOT_INSET_MIN    = -0.80 # Extended to inner L-guide corner (clipped flush to L-guide inner walls)
+PERFBOARD_SLOT_INSET_MAX    = 6.20  # Inner slot arc-center inset from nominal 90x70 corner
+PERFBOARD_NUT_POCKET_WIDTH  = 6.60  # Recessed underside pocket width (fits 4.0mm AF M2 nut + Ø5mm washer)
+PERFBOARD_NUT_POCKET_MARGIN = 2.50  # Extra pocket length beyond each slot end for flat nut/washer seating
+PERFBOARD_BRIDGE_STEP_H     = 0.40  # 2-layer stepped bridge (Z=2.6..3.0mm) for zero-support flat nut ceiling
+
+# M2 Screw & Recessed Underside Nut Pocket (DIN 934 M2: 4.0mm AF x 1.6mm H)
+M2_SCREW_CLEARANCE_DIA = 2.40  # Legacy M2 bore reference
+M2_HEX_NUT_AF          = 4.30  # Legacy hex pocket reference
+M2_HEX_POCKET_DEPTH    = 2.60  # Recessed inside 3.0mm floor (2.6mm pocket + 0.4mm bridge = 3.0mm floor; flush above Z=0)
 
 # Enclosure External Ports & HMI Controls
 POWER_CABLE_HOLE_DIA   = 7.0   # Clean round 18 AWG 5V power-cord entry on Left wall

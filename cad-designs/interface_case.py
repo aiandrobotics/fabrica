@@ -9,12 +9,13 @@ Features:
 1. Sleek Consumer Desktop Console Chassis (140.0 x 120.0 x 44.0 mm):
    - Generous R = 12.0 mm vertical corners, 1.6 mm x 45 deg floating plinth base chamfer,
      and 0.8 mm top perimeter reveal chamfer forming a crisp two-tone shadow line with the lid.
-2. Rock-Solid 90 x 70 mm Perfboard Mounting (4x M2 Screws + Underside Captive Hex Nut Traps):
-   - 4x stepped M2 standoffs at exact 84.0 x 64.0 mm pitch (board rests at Z = 8.5 mm, 5.5 mm underside wire clearance).
-   - Recessed underside M2 hex nut pockets (4.30 mm AF x 3.20 mm deep from Z = 0) with 0.4 mm lead-in chamfer:
-     push standard M2 hex nuts in from the flat bottom; nuts stay recessed so the underside stays 100% flat!
-   - Works with both M2 x 8 mm and M2 x 10 mm screws from top down through the perfboard.
-   - 4x slim corner alignment L-guides + 2x center edge anti-flex support pads.
+2. Universal 90 x 70 mm Perfboard Mounting (4x Diagonal 45 deg M2 Corner Slots + Flush Nut Pockets):
+   - 4x clean single-tier diagonal corner standoff pads flush inside L-guides (board rests at Z = 8.5 mm, 5.5 mm wire clearance).
+   - 2.8 x 10.0 mm 45 deg diagonal slots running right up to each L-guide corner (~0.8..6.5 mm inset across FR4 & phenolic boards).
+   - Recessed underside nut/washer pockets (6.6 mm wide x 2.8 mm deep inside 3.0 mm floor) with a 0.4 mm 2-layer stepped
+     bridge so the flat ceiling prints with zero supports and M2 nuts + optional Ø5 mm washers stay flush above Z = 0.
+   - Works with both M2 x 8 mm and M2 x 10 mm screws from top down through any 7 x 9 cm perfboard.
+   - 4x forgiving corner alignment L-guides (0.8 mm clearance/side) + 2x center edge anti-flex support pads.
 3. Hidden Internal Snap-Fit Retention (Zero Holes on Front or Side Walls):
    - 4x internal self-supporting snap catch pockets (2 Front, 2 Rear @ X = 35, 105 mm) recessed 1.2 mm into 3.5 mm walls.
    - 1x discreet rear-seam thumbnail pry notch (@ X = 70 mm) for easy toolless lid opening.
@@ -23,11 +24,9 @@ Features:
    - Left Wall (X = 0): Compact chamfered Ø7.0 mm 5V power-cord entry port (@ Y = 32.0 mm).
    - Rear Wall (Y = 120): 16x pill-shaped vertical servo wire slots (3.6 x 15.0 mm, 5.4 mm pitch, X = 40.0..124.6 mm).
    - Bottom Floor: 5x pill-shaped passive convection vent slots centered below the perfboard.
-5. Integrated Cable-Management Bay & Strain Relief (Zero Supports):
+5. Integrated Cable-Management Bay (Zero Supports):
    - Rear Cable Divider Wall (@ Y = 91.0..93.0 mm, 14.0 mm tall): isolates a dedicated 23.5 mm rear
      wire trough for excess servo slack, with 4x zip-tie / Velcro pass-through slots (6.0 x 3.2 mm).
-   - Left 5V Power-Cord Strain-Relief Anchor Pillar (@ X = 13.0 mm, Y = 32.0 mm) with zip-tie slot
-     directly inside the Ø7.0 mm power entry hole.
 6. Integrated External Male Sliding Dovetail Key + Wire Raceway on Rear Left (@ X = 25.0 mm):
    - 100% compatible with Fabrica frame_joiner dovetail sockets.
 """
@@ -104,16 +103,20 @@ def make_stadium_prism_y(width_x, height_z, depth_y, r=None):
     return box
 
 
-def make_hex_prism(af, height, center_x, center_y, z_start):
-    """Creates a regular hexagonal prism with width across flats = af, extruded along +Z."""
-    r_circum = (af / 2.0) / math.cos(math.pi / 6.0)
-    pts = []
-    for i in range(6):
-        ang = math.radians(i * 60.0)
-        pts.append(App.Vector(center_x + r_circum * math.cos(ang), center_y + r_circum * math.sin(ang), z_start))
-    pts.append(pts[0])
-    face = Part.Face(Part.makePolygon(pts))
-    return face.extrude(App.Vector(0, 0, height))
+def make_oriented_rounded_box_z(length, width, height, cx, cy, z_start, angle_deg, r=None):
+    """
+    Creates a Z-extruded rounded box (or stadium when r is omitted) of size length x width x height,
+    centered in XY at (cx, cy), starting at z_start, rotated by angle_deg around Z.
+    """
+    if r is None:
+        r = min(length, width) / 2.0 - 0.01
+    r = min(r, length / 2.0 - 0.01, width / 2.0 - 0.01)
+    box = make_rounded_box(length, width, height, r)
+    box.translate(App.Vector(-length / 2.0, -width / 2.0, z_start))
+    if abs(angle_deg) > 1e-6:
+        box.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), angle_deg)
+    box.translate(App.Vector(cx, cy, 0))
+    return box
 
 
 def make_internal_snap_pocket(cx, y_inner, z_bot, width_x, depth_y, catch_h, direction):
@@ -168,53 +171,102 @@ def construct_interface_case():
     inner_cavity.translate(App.Vector(wall_t, wall_t, floor_t))
     case_body = outer_box.cut(inner_cavity).removeSplitter()
 
-    # 3. Unified 90 x 70 mm Perfboard Mounting (4x M2 Stepped Standoffs + Corner L-Guides + Anti-Flex Pads):
+    # 3. Universal 90 x 70 mm Perfboard Mounting (4x Diagonal 45 deg M2 Corner Slots + Corner L-Guides + Anti-Flex Pads):
     pb_w = params.PERFBOARD_WIDTH         # 90.0 mm
     pb_d = params.PERFBOARD_HEIGHT        # 70.0 mm
     pb_cx = params.PERFBOARD_CENTER_X     # 70.0 mm
     pb_cy = params.PERFBOARD_CENTER_Y     # 51.0 mm
-    pb_pitch_x = params.PERFBOARD_PITCH_X # 84.0 mm
-    pb_pitch_y = params.PERFBOARD_PITCH_Y # 64.0 mm
-    pb_clear = params.PERFBOARD_CLEARANCE # 0.35 mm
+    pb_clear = params.PERFBOARD_CLEARANCE # 0.80 mm (accommodates multi-vendor 7x9cm outer tolerance)
     standoff_h = params.PERFBOARD_STANDOFF_H  # 5.5 mm
     board_seat_z = floor_t + standoff_h       # 8.5 mm
+
+    slot_w = params.PERFBOARD_SLOT_WIDTH             # 2.80 mm
+    slot_inset_min = params.PERFBOARD_SLOT_INSET_MIN # -0.80 mm (clipped flush against inner L-guide walls)
+    slot_inset_max = params.PERFBOARD_SLOT_INSET_MAX # 6.20 mm
+    pocket_w = params.PERFBOARD_NUT_POCKET_WIDTH     # 6.60 mm
+    pocket_margin = params.PERFBOARD_NUT_POCKET_MARGIN  # 2.50 mm
+    pocket_depth = params.M2_HEX_POCKET_DEPTH        # 2.60 mm inside 3.0 mm floor
+    bridge_h = params.PERFBOARD_BRIDGE_STEP_H        # 0.40 mm (Z = 2.6..3.0 mm zero-support stepped bridge)
+
+    slot_c2c = (slot_inset_max - slot_inset_min) * math.sqrt(2.0)
+    slot_len = slot_c2c + slot_w
+    pocket_len = slot_c2c + 2.0 * pocket_margin
+    inset_mid = 0.5 * (slot_inset_min + slot_inset_max)
+
+    # Outer & inner L-guide clipping envelopes
+    inner_w = pb_w + 2.0 * pb_clear
+    inner_d = pb_d + 2.0 * pb_clear
+    guide_wall = 1.8
+    guide_lip_h = 2.0  # Extends from Z=8.5 to Z=10.5 mm (0.4 mm above 1.6 mm PCB)
+    guide_clip_box = Part.makeBox(
+        inner_w + 2.0 * guide_wall,
+        inner_d + 2.0 * guide_wall,
+        board_seat_z + 2.0,
+        App.Vector(pb_cx - inner_w / 2.0 - guide_wall, pb_cy - inner_d / 2.0 - guide_wall, -1.0)
+    )
+    guide_inner_clip = Part.makeBox(
+        inner_w,
+        inner_d,
+        board_seat_z + 2.0,
+        App.Vector(pb_cx - inner_w / 2.0, pb_cy - inner_d / 2.0, -1.0)
+    )
+    pocket_clip_margin = 0.2
+    pocket_clip_box = Part.makeBox(
+        inner_w + 2.0 * (guide_wall - pocket_clip_margin),
+        inner_d + 2.0 * (guide_wall - pocket_clip_margin),
+        floor_t + 1.0,
+        App.Vector(
+            pb_cx - inner_w / 2.0 - (guide_wall - pocket_clip_margin),
+            pb_cy - inner_d / 2.0 - (guide_wall - pocket_clip_margin),
+            -0.5
+        )
+    )
+
+    # Clean single-tier diagonal standoff pad (8.4 mm wide -> 2.8 mm solid walls beside the 2.8 mm slot)
+    pad_len = slot_len + 4.8
+    pad_w = slot_w + 5.6
 
     pb_mounts = []
     m2_cuts = []
 
-    hex_af = params.M2_HEX_NUT_AF            # 4.30 mm across flats
-    hex_depth = params.M2_HEX_POCKET_DEPTH   # 3.20 mm from Z=0
-    hex_r_circum = (hex_af / 2.0) / math.cos(math.pi / 6.0)
-    m2_bore_r = params.M2_SCREW_CLEARANCE_DIA / 2.0  # 1.20 mm
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            corner_x = pb_cx + sx * (pb_w / 2.0)
+            corner_y = pb_cy + sy * (pb_d / 2.0)
+            mid_x = corner_x - sx * inset_mid
+            mid_y = corner_y - sy * inset_mid
+            angle_deg = math.degrees(math.atan2(-sy, -sx))
 
-    for dx in [-pb_pitch_x / 2.0, pb_pitch_x / 2.0]:
-        for dy in [-pb_pitch_y / 2.0, pb_pitch_y / 2.0]:
-            bx = pb_cx + dx
-            by = pb_cy + dy
+            # Single clean diagonal standoff pad, clipped strictly inside the L-guide outer boundary
+            raw_pad = make_oriented_rounded_box_z(
+                pad_len, pad_w, board_seat_z, mid_x, mid_y, 0.0, angle_deg, r=3.0
+            )
+            corner_pad = raw_pad.common(guide_clip_box)
+            pb_mounts.append(corner_pad)
 
-            # Stepped cylindrical standoff boss (sturdy base around hex pocket, slim top clearing solder pads)
-            base_cyl = Part.makeCylinder(4.0, floor_t + 2.0, App.Vector(bx, by, 0))
-            taper = Part.makeCone(4.0, 2.9, 1.5, App.Vector(bx, by, floor_t + 2.0))
-            top_cyl = Part.makeCylinder(2.9, board_seat_z - (floor_t + 3.5), App.Vector(bx, by, floor_t + 3.5))
-            pb_mounts.extend([base_cyl, taper, top_cyl])
-
-            # Underside captive M2 hex nut pocket (push nut in from flat bottom; recessed flush)
-            hex_trap = make_hex_prism(hex_af, hex_depth + 0.1, bx, by, -0.1)
-            # 0.4 mm lead-in chamfer at bottom entrance for easy nut push-in
-            hex_chamfer = Part.makeCone(hex_r_circum + 0.45, hex_r_circum, 0.45, App.Vector(bx, by, -0.05))
-            # M2 screw clearance bore from hex pocket ceiling straight up through standoff
-            screw_bore = Part.makeCylinder(m2_bore_r, board_seat_z - hex_depth + 1.0, App.Vector(bx, by, hex_depth - 0.2))
-            m2_cuts.extend([hex_trap, hex_chamfer, screw_bore])
+            # 1) Recessed underside M2 nut/washer pocket (Z = 0..2.6 mm, clipped cleanly under pad/L-guide footprint)
+            raw_pocket = make_oriented_rounded_box_z(
+                pocket_len, pocket_w, pocket_depth + 0.1, mid_x, mid_y, -0.1, angle_deg, r=1.6
+            )
+            nut_pocket = raw_pocket.common(pocket_clip_box)
+            # 2) 2-layer stepped bridge cut (Z = 2.6..3.0 mm): spans pocket length x slot width (zero supports!)
+            raw_bridge = make_oriented_rounded_box_z(
+                pocket_len, slot_w, bridge_h + 0.2, mid_x, mid_y, pocket_depth - 0.1, angle_deg, r=0.6
+            )
+            bridge_cut = raw_bridge.common(pocket_clip_box)
+            # 3) Diagonal 45 deg M2 through-slot (Z = 3.0..8.5 mm), clipped flush right to L-guide inner walls
+            raw_slot = make_oriented_rounded_box_z(
+                slot_len, slot_w, board_seat_z - (pocket_depth + bridge_h) + 1.2,
+                mid_x, mid_y, pocket_depth + bridge_h - 0.2, angle_deg, r=None
+            )
+            diag_slot = raw_slot.common(guide_inner_clip)
+            m2_cuts.extend([nut_pocket, bridge_cut, diag_slot])
 
     # 2x Center Edge Anti-Flex Support Pads (under front & rear edges of perfboard)
     for dy in [-pb_d / 2.0 + 3.0, pb_d / 2.0 - 3.0]:
         pb_mounts.append(Part.makeCylinder(2.4, board_seat_z, App.Vector(pb_cx, pb_cy + dy, 0)))
 
-    # 4x Low-Profile Corner Alignment L-Guides (self-centers perfboard onto M2 holes before screwing)
-    inner_w = pb_w + 2.0 * pb_clear
-    inner_d = pb_d + 2.0 * pb_clear
-    guide_wall = 1.8
-    guide_lip_h = 2.0  # Extends from Z=8.5 to Z=10.5 mm (0.4 mm above 1.6 mm PCB)
+    # 4x Low-Profile Corner Alignment L-Guides (self-centers perfboard onto diagonal slots before screwing)
     guide_outer = Part.makeBox(
         inner_w + 2.0 * guide_wall,
         inner_d + 2.0 * guide_wall,
@@ -242,7 +294,7 @@ def construct_interface_case():
     corner_guides = guide_outer.cut(Part.makeCompound([guide_inner, cut_fb, cut_lr])).removeSplitter()
     pb_mounts.append(corner_guides)
 
-    # 3b. Rear Cable-Management Divider Wall & Left 5V Power-Cord Strain-Relief Anchor:
+    # 3b. Rear Cable-Management Divider Wall:
     # Divider wall at Y = 91.0..93.0 mm (14.0 mm tall above floor -> Z = 3.0..17.0 mm)
     # Separates electronics bay from dedicated 23.5 mm rear servo wire slack trough.
     div_y = 91.0
@@ -261,16 +313,6 @@ def construct_interface_case():
     except Exception:
         pass
     pb_mounts.append(divider_wall)
-
-    # Left 5V power-cord strain-relief zip-tie anchor pillar (@ X = 11.5..14.5 mm, Y = 26.0..38.0 mm)
-    pwr_anchor = Part.makeBox(3.0, 12.0, 14.0, App.Vector(11.5, 26.0, floor_t))
-    try:
-        top_pa_edges = [e for e in pwr_anchor.Edges if abs(e.BoundBox.ZMin - (floor_t + 14.0)) < 0.01]
-        if top_pa_edges:
-            pwr_anchor = pwr_anchor.makeChamfer(0.5, top_pa_edges)
-    except Exception:
-        pass
-    pb_mounts.append(pwr_anchor)
 
     case_body = case_body.fuse(Part.makeCompound(pb_mounts)).removeSplitter()
 
@@ -370,11 +412,10 @@ def construct_interface_case():
         vent.translate(App.Vector(pb_cx - 27.0, pb_cy + dy - 1.4, -1.0))
         cooling_slots.append(vent)
 
-    # D) Zip-Tie / Velcro Strain-Relief Slots through Rear Divider Wall (4x) & Left Power Anchor (1x):
+    # D) Zip-Tie / Velcro Strain-Relief Slots through Rear Divider Wall (4x):
     ziptie_slots = []
     for zx in [32.0, 58.0, 84.0, 110.0]:
         ziptie_slots.append(Part.makeBox(6.0, div_t + 2.0, 3.2, App.Vector(zx - 3.0, div_y - 1.0, floor_t + 4.5)))
-    ziptie_slots.append(Part.makeBox(5.0, 5.5, 3.5, App.Vector(10.5, 32.0 - 2.75, floor_t + 4.5)))
 
     all_cuts = (
         m2_cuts
