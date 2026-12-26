@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
 
 Each **Follower Module** sits inline with a Motorized Module and moves in exact lockstep via a double-male **Drive Coupler Pin (P9)** — extending folding length without a second servo. Repeat the steps below for every follower in your grid (`4` followers for `3 × 4`; `2` followers for `3 × 2`).
 
@@ -19,56 +20,41 @@ Each **Follower Module** sits inline with a Motorized Module and moves in exact 
 
 <Img src="photos/assemble/follower-parts-laid-out.jpg" caption="3D-printed parts for one Follower Module: Follower Frame (P5), Follower Flap (P6), Drive Coupler Pin (P9), End Pivot Pin (P10), and Frame Joiners (P8)." />
 
-## 1. Seat **Follower Flap (P6)** in **Follower Frame (P5)**
+## 1. Assemble the Follower Module
 
-1. Lay **Follower Frame (P5)** flat on your workbench.
-2. Drop **Follower Flap (P6)** flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
+1. Lay **Follower Frame (P5)** flat on your workbench and drop **Follower Flap (P6)** flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
+2. Push **End Pivot Pin (P10)** through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
+3. **Hand-swing test (before coupling):** Swing the uncoupled follower flap smoothly by hand from **`0° → 180°`**. It must rotate effortlessly with zero binding. *(Once coupled to the motorized flap, powered folds stop at `160°`.)*
 
-## 2. Lock the outer **End Pivot Pin (P10)**
+<div class="fab-img-pair">
+  <Img src="photos/assemble/follower-swing-test.jpg" caption="Hand-swing test: Follower Flap (P6) swung open 180° with End Pivot Pin (P10) locked on the outer knuckle and Drive Coupler Pin (P9) seated on the inner side." />
+  <Img src="photos/assemble/follower-flat-coupled-ready.jpg" caption="Follower Module lying dead flat at 0° with End Pivot Pin (P10) flush on the outer knuckle and Drive Coupler Pin (P9) ready to slide into the matching Motorized Flap (P2)." />
+</div>
 
-1. Push **End Pivot Pin (P10)** through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
-2. **Hand-swing test (before coupling):** Swing the uncoupled follower flap smoothly by hand from **`0° → 180°`**. It must rotate effortlessly with zero binding. *(Once coupled to the motorized flap, powered folds stop at `165°`.)*
-
-   <Img src="photos/assemble/follower-swing-test.jpg" caption="Hand-swing test: Follower Flap (P6) swung open 180° with End Pivot Pin (P10) locked on the outer knuckle and Drive Coupler Pin (P9) seated on the inner side." />
-
-## 3. Couple to the Motorized Module with **Drive Coupler Pin (P9)**
-
-Push both ends of **Drive Coupler Pin (P9)** **fully home** — never halfway:
+## 2. Couple, fix to your table & test on the Interface Module
 
 1. Lay both the **Follower Module** and its matching **Motorized Module** (with **Drive Coupler Pin (P9)** already seated in its bottom socket) **dead flat at `0°`** inline on your workbench.
-2. Guide the exposed end of **Drive Coupler Pin (P9)** fully into the **inner diamond socket** of **Follower Flap (P6)** until the coupler's round journal shoulder bridges the gap cleanly between the two frames.
-
-   <Img src="photos/assemble/follower-flat-coupled-ready.jpg" caption="Follower Module lying dead flat at 0° with End Pivot Pin (P10) flush on the outer knuckle and Drive Coupler Pin (P9) ready to slide into the matching Motorized Flap (P2)." />
-
+2. Guide the exposed end of **Drive Coupler Pin (P9)** **fully home — never halfway** — into the **inner diamond socket** of **Follower Flap (P6)** until the coupler's round journal shoulder bridges the gap cleanly between the two frames.
 3. Drop **1 × Frame Joiner (P8)** from the top into the dovetail pocket bridging **Motorized Frame (P1)** and **Follower Frame (P5)** until flush.
 
 <Aside type="caution" title="Keep BOTH flaps 100% flat (0°) while coupling">
-Both the motorized flap (P2) (zeroed at `0°`) and the follower flap (P6) must lie **dead flat at `0°`** as you slide **Drive Coupler Pin (P9)** home. If one flap is lifted while coupling, the two panels will be permanently out of phase!
+Both the motorized flap (P2) (zeroed at `0°`) and the follower flap (P6) must lie **dead flat at `0°`** as you slide **Drive Coupler Pin (P9)** home. Do not lift either flap by hand once coupled (moving the follower back-drives the servo gears). If the follower sits tilted, pull apart and re-seat **P9** with both flaps flat; if the *motorized* flap sits tilted, adjust its horn by 1 spline tooth (`14.4°`) on **[Motorized Modules](../motorized-modules/)**.
 </Aside>
 
-## 4. Visual phase check (do NOT push coupled flaps by hand)
-
-Sight across both panels against the workbench: **both flaps must lie flat and level with each other at `0°`**. Do not lift either flap by hand once coupled (moving the follower back-drives the motorized servo's gears through the coupler):
-- If the follower sits tilted relative to a flat motorized flap, pull the pair apart, lay both flaps flat at `0°`, and re-seat **Drive Coupler Pin (P9)** fully.
-- If the *motorized* flap itself sits tilted at rest, fix its servo horn by 1 spline tooth (`14.4°`) on **[Motorized Modules](../motorized-modules/)**.
-
-## 5. Fix to your table & test on the Interface Module
-
-1. **Secure both frames to your table** *(pick **one** option)* so the servo doesn't lift the panels during a fold:
-   - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling)*
+4. **Secure both frames to your table** *(pick **one** option)* so the servo doesn't lift the panels during a fold:
+   - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling; for bench testing before final grid assembly, peel lightly or tape just 2 corners so you can reposition panels when joining the full grid)*
    - **Adhesive rubber feet** *(prevents sliding if you want to move the board around)*
    - **Flat-head `M3` screws** *(permanent mount)*
 
-   <Aside type="note" title="Photo coming soon">
-   *Placeholder — a photo showing mounting tape / feet / screws applied to the underside of the frames will be added here.*
-   </Aside>
+   <div class="fab-img-pair">
+     <Img src="photos/assemble/follower-coupled-flat-test.jpg" caption="Coupled Follower + Motorized pair resting dead flat at 0° with Frame Joiner (P8) locked in place, plugged into Interface Case (P11) for bench testing." />
+     <Img src="photos/assemble/follower-coupled-open.jpg" caption="Coupled pair opened flat showing Drive Coupler Pin (P9) bridging both flaps in lockstep, Frame Joiner (P8) securing the seam, and End Pivot Pin (P10) locked on the outer knuckle." />
+   </div>
 
-2. With **`5 V` power unplugged**, plug the coupled Motorized Module's servo cable into **`Ch 0`** on the PCA9685 inside the open **Interface Case (P11)**.
-3. Confirm both coupled flaps have clear space to swing, plug in **`5 V` power**, and press the **1st button** on the **Interface Panel (P12)** — confirm **both flaps** rotate smoothly together in lockstep from **`0°`** and return flat to **`0°`** without hitting the frame or binding.
-4. **Unplug `5 V` power** and disconnect the servo cable before moving on.
+5. With **`5 V` power unplugged**, plug the coupled Motorized Module's servo cable into **`Ch 0`** *(match **Yellow/Orange → PWM**, **Red → V+**, **Brown/Black → GND**)* on the PCA9685 inside the open **Interface Case (P11)**. Test each pair on **`Ch 0`** here so it fires on Step 1 of factory **`B1`**, then label the module's final channel.
+6. Confirm both coupled flaps have clear space to swing, plug in **`5 V` power**, and press the **1st button** on the **Interface Panel (P12)** — confirm **both flaps** rotate smoothly together in lockstep from **`0°`** and return flat to **`0°`** without hitting the frame or binding.
+7. **Unplug `5 V` power** and disconnect the servo cable before moving on.
 
-<Aside type="note" title="Demo video coming soon">
-*Placeholder — a short video showing the coupled Motorized + Follower Ch 0 test fold will be added here.*
-</Aside>
+<Video youtube="https://youtube.com/shorts/TlOb_9rNyME" title="Coupled Follower + Motorized Module Ch 0 fold test" caption="Verification: coupled Follower + Motorized pair driven from PCA9685 Ch 0, rotating together smoothly in lockstep from 0° and returning flat with zero binding or frame lift." />
 
-Repeat Steps 1–5 for every remaining follower pair, then move to **[Base & Full Grid](../base-and-grid/)**.
+Repeat Steps 1–2 for every remaining follower pair, then move to **[Full Grid, Wiring & Power-On](../base-and-grid/)**.

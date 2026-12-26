@@ -44,55 +44,71 @@ void test_factory_preset_library_standardization(void)
     /* Preset 1: Adult T-Shirt (4 Steps) */
     TEST_ASSERT(storage_load_routine(1, &r1) == ESP_OK, "Preset 1 loads from NVS");
     TEST_ASSERT(r1.step_count == 4, "Preset 1 has 4 steps");
-    TEST_ASSERT(r1.steps[0].motor_count == 1 && r1.steps[0].motor_ids[0] == SERVO_FLAP_LEFT,
-                "Preset 1 Step 1 is Left Flap (Ch 0)");
-    TEST_ASSERT(r1.steps[1].motor_count == 1 && r1.steps[1].motor_ids[0] == SERVO_FLAP_RIGHT,
-                "Preset 1 Step 2 is Right Flap (Ch 1)");
-    TEST_ASSERT(r1.steps[2].motor_count == 1 && r1.steps[2].motor_ids[0] == SERVO_FLAP_BOTTOM,
-                "Preset 1 Step 3 is Bottom Flap (Ch 2)");
-    TEST_ASSERT(r1.steps[3].motor_count == 1 && r1.steps[3].motor_ids[0] == SERVO_FLAP_TOP,
-                "Preset 1 Step 4 is Top Collar Flap (Ch 3)");
+    TEST_ASSERT(r1.steps[0].motor_count == 2 &&
+                r1.steps[0].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT &&
+                r1.steps[0].motor_ids[1] == SERVO_CH_R2C1_LEFT_TOP,
+                "Preset 1 Step 1 is Full Left Wing (Ch 0 + Ch 1)");
+    TEST_ASSERT(r1.steps[1].motor_count == 2 &&
+                r1.steps[1].motor_ids[0] == SERVO_CH_R3C3_RIGHT_BOT &&
+                r1.steps[1].motor_ids[1] == SERVO_CH_R1C3_RIGHT_TOP,
+                "Preset 1 Step 2 is Full Right Wing (Ch 2 + Ch 3)");
+    TEST_ASSERT(r1.steps[2].motor_count == 1 && r1.steps[2].motor_ids[0] == SERVO_CH_R4C2_BOTTOM,
+                "Preset 1 Step 3 is Bottom Flap (Ch 6)");
+    TEST_ASSERT(r1.steps[3].motor_count == 1 && r1.steps[3].motor_ids[0] == SERVO_CH_R1C2_TOP,
+                "Preset 1 Step 4 is Top Collar Flap (Ch 4)");
     TEST_ASSERT(r1.checksum == storage_compute_crc32(&r1), "Preset 1 CRC32 is valid");
 
     /* Preset 2: Long-Sleeve Shirt (5 Steps) */
     TEST_ASSERT(storage_load_routine(2, &r2) == ESP_OK, "Preset 2 loads from NVS");
     TEST_ASSERT(r2.step_count == 5, "Preset 2 has 5 steps");
     TEST_ASSERT(r2.steps[0].motor_count == 2 &&
-                r2.steps[0].motor_ids[0] == SERVO_FLAP_LEFT &&
-                r2.steps[0].motor_ids[1] == SERVO_FLAP_RIGHT,
-                "Preset 2 Step 1 is Parallel Dual-Sleeve (Left + Right)");
-    TEST_ASSERT(r2.steps[1].motor_count == 1 && r2.steps[1].motor_ids[0] == SERVO_FLAP_TOP,
-                "Preset 2 Step 2 is Top Collar Fold (Ch 3)");
-    TEST_ASSERT(r2.steps[2].motor_count == 1 && r2.steps[2].motor_ids[0] == SERVO_FLAP_LEFT,
-                "Preset 2 Step 3 is Left Body Fold (Ch 0)");
-    TEST_ASSERT(r2.steps[3].motor_count == 1 && r2.steps[3].motor_ids[0] == SERVO_FLAP_RIGHT,
-                "Preset 2 Step 4 is Right Body Fold (Ch 1)");
-    TEST_ASSERT(r2.steps[4].motor_count == 1 && r2.steps[4].motor_ids[0] == SERVO_FLAP_BOTTOM,
-                "Preset 2 Step 5 is Bottom Fold (Ch 2)");
+                r2.steps[0].motor_ids[0] == SERVO_CH_R2C1_LEFT_TOP &&
+                r2.steps[0].motor_ids[1] == SERVO_CH_R1C3_RIGHT_TOP,
+                "Preset 2 Step 1 is Parallel Top Sleeves (Ch 1 + Ch 3)");
+    TEST_ASSERT(r2.steps[1].motor_count == 1 && r2.steps[1].motor_ids[0] == SERVO_CH_R1C2_TOP,
+                "Preset 2 Step 2 is Top Collar Fold (Ch 4)");
+    TEST_ASSERT(r2.steps[2].motor_count == 2 &&
+                r2.steps[2].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT &&
+                r2.steps[2].motor_ids[1] == SERVO_CH_R2C1_LEFT_TOP,
+                "Preset 2 Step 3 is Left Body Fold (Ch 0 + Ch 1)");
+    TEST_ASSERT(r2.steps[3].motor_count == 2 &&
+                r2.steps[3].motor_ids[0] == SERVO_CH_R3C3_RIGHT_BOT &&
+                r2.steps[3].motor_ids[1] == SERVO_CH_R1C3_RIGHT_TOP,
+                "Preset 2 Step 4 is Right Body Fold (Ch 2 + Ch 3)");
+    TEST_ASSERT(r2.steps[4].motor_count == 1 && r2.steps[4].motor_ids[0] == SERVO_CH_R4C2_BOTTOM,
+                "Preset 2 Step 5 is Bottom Fold (Ch 6)");
     TEST_ASSERT(r2.checksum == storage_compute_crc32(&r2), "Preset 2 CRC32 is valid");
 
     /* Preset 3: Trousers / Jeans (3 Steps) */
     TEST_ASSERT(storage_load_routine(3, &r3) == ESP_OK, "Preset 3 loads from NVS");
     TEST_ASSERT(r3.step_count == 3, "Preset 3 has 3 steps");
-    TEST_ASSERT(r3.steps[0].motor_count == 1 && r3.steps[0].motor_ids[0] == SERVO_FLAP_LEFT,
-                "Preset 3 Step 1 is Vertical Fold (Ch 0)");
-    TEST_ASSERT(r3.steps[1].motor_count == 1 && r3.steps[1].motor_ids[0] == SERVO_FLAP_BOTTOM,
-                "Preset 3 Step 2 is Bottom Fold (Ch 2)");
-    TEST_ASSERT(r3.steps[2].motor_count == 1 && r3.steps[2].motor_ids[0] == SERVO_FLAP_TOP,
-                "Preset 3 Step 3 is Top Waistband Fold (Ch 3)");
+    TEST_ASSERT(r3.steps[0].motor_count == 2 &&
+                r3.steps[0].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT &&
+                r3.steps[0].motor_ids[1] == SERVO_CH_R2C1_LEFT_TOP,
+                "Preset 3 Step 1 is Left Vertical Fold (Ch 0 + Ch 1)");
+    TEST_ASSERT(r3.steps[1].motor_count == 1 && r3.steps[1].motor_ids[0] == SERVO_CH_R4C2_BOTTOM,
+                "Preset 3 Step 2 is Bottom Fold (Ch 6)");
+    TEST_ASSERT(r3.steps[2].motor_count == 1 && r3.steps[2].motor_ids[0] == SERVO_CH_R1C2_TOP,
+                "Preset 3 Step 3 is Top Waistband Fold (Ch 4)");
     TEST_ASSERT(r3.checksum == storage_compute_crc32(&r3), "Preset 3 CRC32 is valid");
 
     /* Preset 4: Towel / Linen (4 Steps) */
     TEST_ASSERT(storage_load_routine(4, &r4) == ESP_OK, "Preset 4 loads from NVS");
     TEST_ASSERT(r4.step_count == 4, "Preset 4 has 4 steps");
-    TEST_ASSERT(r4.steps[0].motor_count == 1 && r4.steps[0].motor_ids[0] == SERVO_FLAP_LEFT,
-                "Preset 4 Step 1 is Left Half Fold (Ch 0)");
-    TEST_ASSERT(r4.steps[1].motor_count == 1 && r4.steps[1].motor_ids[0] == SERVO_FLAP_RIGHT,
-                "Preset 4 Step 2 is Right Quarter Fold (Ch 1)");
-    TEST_ASSERT(r4.steps[2].motor_count == 1 && r4.steps[2].motor_ids[0] == SERVO_FLAP_BOTTOM,
-                "Preset 4 Step 3 is Bottom Fold (Ch 2)");
-    TEST_ASSERT(r4.steps[3].motor_count == 1 && r4.steps[3].motor_ids[0] == SERVO_FLAP_TOP,
-                "Preset 4 Step 4 is Top Final Fold (Ch 3)");
+    TEST_ASSERT(r4.steps[0].motor_count == 2 &&
+                r4.steps[0].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT &&
+                r4.steps[0].motor_ids[1] == SERVO_CH_R2C1_LEFT_TOP,
+                "Preset 4 Step 1 is Left Half Fold (Ch 0 + Ch 1)");
+    TEST_ASSERT(r4.steps[1].motor_count == 2 &&
+                r4.steps[1].motor_ids[0] == SERVO_CH_R3C3_RIGHT_BOT &&
+                r4.steps[1].motor_ids[1] == SERVO_CH_R1C3_RIGHT_TOP,
+                "Preset 4 Step 2 is Right Quarter Fold (Ch 2 + Ch 3)");
+    TEST_ASSERT(r4.steps[2].motor_count == 1 && r4.steps[2].motor_ids[0] == SERVO_CH_R4C2_BOTTOM,
+                "Preset 4 Step 3 is Bottom Fold (Ch 6)");
+    TEST_ASSERT(r4.steps[3].motor_count == 2 &&
+                r4.steps[3].motor_ids[0] == SERVO_CH_R2C2_MID &&
+                r4.steps[3].motor_ids[1] == SERVO_CH_R1C2_TOP,
+                "Preset 4 Step 4 is Mid + Top Final Fold (Ch 5 + Ch 4)");
     TEST_ASSERT(r4.checksum == storage_compute_crc32(&r4), "Preset 4 CRC32 is valid");
 }
 
@@ -163,10 +179,10 @@ void test_mid_sweep_emergency_stop_preemption(void)
     state_machine_init();
 
     /* 1. Simulate active motion: channels swept to 180 degrees */
-    pca9685_set_servo_angle(SERVO_FLAP_LEFT, FOLD_ANGLE_DEG);
-    pca9685_set_servo_angle(SERVO_FLAP_RIGHT, FOLD_ANGLE_DEG);
-    TEST_ASSERT(pca9685_mock_get_channel_off_count(SERVO_FLAP_LEFT) == 512, "Left flap at 180 deg");
-    TEST_ASSERT(pca9685_mock_get_channel_off_count(SERVO_FLAP_RIGHT) == 512, "Right flap at 180 deg");
+    pca9685_set_servo_angle(SERVO_CH_R4C1_LEFT_BOT, FOLD_ANGLE_DEG);
+    pca9685_set_servo_angle(SERVO_CH_R2C1_LEFT_TOP, FOLD_ANGLE_DEG);
+    TEST_ASSERT(pca9685_mock_get_channel_off_count(SERVO_CH_R4C1_LEFT_BOT) == 512, "Left bottom flap at 180 deg");
+    TEST_ASSERT(pca9685_mock_get_channel_off_count(SERVO_CH_R2C1_LEFT_TOP) == 512, "Left top flap at 180 deg");
 
     /* 2. Dispatch E-Stop command */
     command_t cmd_estop;
@@ -261,7 +277,7 @@ void test_nvs_power_loss_and_corruption_resilience(void)
     esp_err_t err = storage_load_routine(1, &loaded);
     TEST_ASSERT(err == ESP_ERR_INVALID_CRC, "Corrupted blob detected with ESP_ERR_INVALID_CRC");
     TEST_ASSERT(loaded.step_count == 4, "Gracefully restored default factory Preset 1 (4 steps)");
-    TEST_ASSERT(loaded.steps[0].motor_ids[0] == SERVO_FLAP_LEFT, "Restored Step 1 is Left Flap (Ch 0)");
+    TEST_ASSERT(loaded.steps[0].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT, "Restored Step 1 starts with Left Bottom Flap (Ch 0)");
 
     /* 3. Corrupt payload byte inside steps array */
     storage_save_routine(1, &custom);

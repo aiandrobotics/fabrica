@@ -14,7 +14,7 @@ Open the **Test** tab (4th bottom tab) whenever you want to live-jog individual 
 <Img src="app/app-calibrator.png" caption="Test tab: live 0°–180° manual jog sliders for all 16 channels (Channel 1–16), Debug button, and Home All." />
 
 - Lists all **16 servo channels (`Channel 1`–`Channel 16`)** in order regardless of your **Layout**, with commanded vs. actual angle readouts (`0° (0°)`) and a **HOME ALL** button at the top.
-- Drag any channel's slider to verify **`0°` flat rest** and **`165°` full fold clearance** with zero frame or panel collision.
+- Drag any channel's slider to verify **`0°` flat rest** and **`160°` full fold clearance** with zero frame or panel collision.
 - Firmware has no stored per-channel trim offsets — if a flap sits tilted at `0°`, unplug `5 V`, pop off **Servo Cover (P4)**, and adjust its servo horn mechanically by 1 spline tooth (`14.4°`) on **[Motorized Modules](../../assemble/motorized-modules/)**.
 
 <Aside type="note" title="Calibration safety timeouts">
@@ -43,7 +43,7 @@ Tap the **Debug** button at the top of the **Test** tab for:
 | Check | Pass Criteria |
 |---|---|
 | **Resting flatness (`0°`)** | Every flap lies 100% flat on its frame rails at power-on (fix tilted flaps by 1 horn tooth = `14.4°`). |
-| **Full fold clearance (`165°`)** | Each populated channel reaches `165°` without hitting adjacent frames or panels. |
+| **Full fold clearance (`160°`)** | Each populated channel reaches `160°` without hitting adjacent frames or panels. |
 | **Landing & E-Stop** | Flaps return smoothly (`30° → 0°` over `500 ms`) with no hinge binding; any button triggers `< 50 ms` E-Stop. |
 
 </div>

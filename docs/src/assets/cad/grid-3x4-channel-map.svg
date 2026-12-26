@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 790" width="820" height="790" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .axis-label { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.04em; text-transform: uppercase; }
+      .coord { font-size: 12px; font-weight: 700; fill: rgba(255,255,255,0.88); }
+      .role { font-size: 13px; font-weight: 600; fill: #ffffff; }
+      .sub { font-size: 11px; fill: rgba(255,255,255,0.9); }
+      .ch-pill { fill: #0f172a; stroke: rgba(255,255,255,0.85); stroke-width: 1.5; }
+      .ch-text { font-size: 14px; font-weight: 800; fill: #f8fafc; }
+      .coupler-line { stroke: #0f172a; stroke-width: 2.5; stroke-dasharray: 4 3; fill: none; }
+      .coupler-dot { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+      .legend-text { font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .foot-note { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- Background card -->
+  <rect class="bg" x="0" y="0" width="820" height="790" rx="16" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text class="title" x="410" y="38" text-anchor="middle">Fabrica 3 × 4 Grid — Panel Coordinates &amp; Default PCA9685 Channels</text>
+  <text class="subtitle" x="410" y="58" text-anchor="middle">Top-down view facing the front Interface Module (Row 1 = top/collar · Row 4 = bottom/hem)</text>
+
+  <!-- Column labels -->
+  <text class="axis-label" x="235" y="92" text-anchor="middle">Col 1 · Left Wing</text>
+  <text class="axis-label" x="415" y="92" text-anchor="middle">Col 2 · Center Column</text>
+  <text class="axis-label" x="595" y="92" text-anchor="middle">Col 3 · Right Wing</text>
+
+  <!-- Row labels -->
+  <text class="axis-label" x="122" y="168" text-anchor="end">Row 1</text>
+  <text class="axis-label" x="122" y="303" text-anchor="end">Row 2</text>
+  <text class="axis-label" x="122" y="438" text-anchor="end">Row 3</text>
+  <text class="axis-label" x="122" y="573" text-anchor="end">Row 4</text>
+
+  <!-- Grid Panels: width=164, height=120, colX=[153, 333, 513] (gap 16), rowY=[106, 241, 376, 511] (gap 15) -->
+
+  <!-- === ROW 1 === -->
+  <!-- R1C1 Follower (orange) -->
+  <g transform="translate(153,106)">
+    <rect width="164" height="120" rx="10" fill="#e07a24" stroke="#b45309" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R1C1</text>
+    <text class="role" x="82" y="58" text-anchor="middle">Follower</text>
+    <text class="sub" x="82" y="78" text-anchor="middle">Left Top (P5/P6)</text>
+    <text class="sub" x="82" y="97" text-anchor="middle">Driven by Ch 1</text>
+  </g>
+
+  <!-- R1C2 Motorized Ch 4 (red) -->
+  <g transform="translate(333,106)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R1C2</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 4</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Top / Collar Fold</text>
+  </g>
+
+  <!-- R1C3 Motorized Ch 3 (red) -->
+  <g transform="translate(513,106)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R1C3</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 3</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Right Top Wing</text>
+    <text class="sub" x="82" y="102" text-anchor="middle">(+ R2C3 follower)</text>
+  </g>
+
+  <!-- === ROW 2 === -->
+  <!-- R2C1 Motorized Ch 1 (red) -->
+  <g transform="translate(153,241)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R2C1</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 1</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Left Top Wing</text>
+    <text class="sub" x="82" y="102" text-anchor="middle">(+ R1C1 follower)</text>
+  </g>
+
+  <!-- R2C2 Motorized Ch 5 (red) -->
+  <g transform="translate(333,241)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R2C2</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 5</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Mid-Center Panel</text>
+  </g>
+
+  <!-- R2C3 Follower (orange) -->
+  <g transform="translate(513,241)">
+    <rect width="164" height="120" rx="10" fill="#e07a24" stroke="#b45309" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R2C3</text>
+    <text class="role" x="82" y="58" text-anchor="middle">Follower</text>
+    <text class="sub" x="82" y="78" text-anchor="middle">Right Top (P5/P6)</text>
+    <text class="sub" x="82" y="97" text-anchor="middle">Driven by Ch 3</text>
+  </g>
+
+  <!-- === ROW 3 === -->
+  <!-- R3C1 Follower (orange) -->
+  <g transform="translate(153,376)">
+    <rect width="164" height="120" rx="10" fill="#e07a24" stroke="#b45309" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R3C1</text>
+    <text class="role" x="82" y="58" text-anchor="middle">Follower</text>
+    <text class="sub" x="82" y="78" text-anchor="middle">Left Bottom (P5/P6)</text>
+    <text class="sub" x="82" y="97" text-anchor="middle">Driven by Ch 0</text>
+  </g>
+
+  <!-- R3C2 Base Module (slate blue) -->
+  <g transform="translate(333,376)">
+    <rect width="164" height="120" rx="10" fill="#476a84" stroke="#2c4a60" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R3C2</text>
+    <text class="role" x="82" y="60" text-anchor="middle">Base Module</text>
+    <text class="sub" x="82" y="80" text-anchor="middle">Stationary Anchor (P7)</text>
+    <text class="sub" x="82" y="98" text-anchor="middle">No Servo</text>
+  </g>
+
+  <!-- R3C3 Motorized Ch 2 (red) -->
+  <g transform="translate(513,376)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R3C3</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 2</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Right Bottom Wing</text>
+    <text class="sub" x="82" y="102" text-anchor="middle">(+ R4C3 follower)</text>
+  </g>
+
+  <!-- === ROW 4 === -->
+  <!-- R4C1 Motorized Ch 0 (red) -->
+  <g transform="translate(153,511)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R4C1</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 0</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Left Bottom Wing</text>
+    <text class="sub" x="82" y="102" text-anchor="middle">(+ R3C1 follower)</text>
+  </g>
+
+  <!-- R4C2 Motorized Ch 6 (red) -->
+  <g transform="translate(333,511)">
+    <rect width="164" height="120" rx="10" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R4C2</text>
+    <rect class="ch-pill" x="98" y="8" width="56" height="24" rx="12"/>
+    <text class="ch-text" x="126" y="25" text-anchor="middle">Ch 6</text>
+    <text class="role" x="82" y="64" text-anchor="middle">Motorized</text>
+    <text class="sub" x="82" y="84" text-anchor="middle">Bottom / Hem Fold</text>
+  </g>
+
+  <!-- R4C3 Follower (orange) -->
+  <g transform="translate(513,511)">
+    <rect width="164" height="120" rx="10" fill="#e07a24" stroke="#b45309" stroke-width="1.5"/>
+    <text class="coord" x="12" y="22">R4C3</text>
+    <text class="role" x="82" y="58" text-anchor="middle">Follower</text>
+    <text class="sub" x="82" y="78" text-anchor="middle">Right Bottom (P5/P6)</text>
+    <text class="sub" x="82" y="97" text-anchor="middle">Driven by Ch 2</text>
+  </g>
+
+  <!-- Drive Coupler Pin (P9) links between Motorized & Follower pairs -->
+  <!-- Left Top: R1C1 <-> R2C1 (inner edge x=307) -->
+  <line class="coupler-line" x1="303" y1="214" x2="303" y2="253"/>
+  <circle class="coupler-dot" cx="303" cy="233.5" r="5"/>
+  <!-- Left Bottom: R3C1 <-> R4C1 (inner edge x=307) -->
+  <line class="coupler-line" x1="303" y1="484" x2="303" y2="523"/>
+  <circle class="coupler-dot" cx="303" cy="503.5" r="5"/>
+  <!-- Right Top: R1C3 <-> R2C3 (inner edge x=527) -->
+  <line class="coupler-line" x1="527" y1="214" x2="527" y2="253"/>
+  <circle class="coupler-dot" cx="527" cy="233.5" r="5"/>
+  <!-- Right Bottom: R3C3 <-> R4C3 (inner edge x=527) -->
+  <line class="coupler-line" x1="527" y1="484" x2="527" y2="523"/>
+  <circle class="coupler-dot" cx="527" cy="503.5" r="5"/>
+
+  <!-- Interface Module (bottom center, freestanding ~20 mm gap) -->
+  <g transform="translate(361,654)">
+    <rect width="108" height="62" rx="10" fill="#2d9cdb" stroke="#1b6fa0" stroke-width="1.5"/>
+    <circle cx="54" cy="14" r="3.5" fill="#fef08a" stroke="#1b6fa0" stroke-width="1"/>
+    <circle cx="24" cy="34" r="7" fill="#1d4ed8" stroke="#0f172a" stroke-width="1"/>
+    <circle cx="44" cy="34" r="7" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+    <circle cx="64" cy="34" r="7" fill="#eab308" stroke="#0f172a" stroke-width="1"/>
+    <circle cx="84" cy="34" r="7" fill="#dc2626" stroke="#0f172a" stroke-width="1"/>
+    <text x="54" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Interface (P11/P12)</text>
+  </g>
+  <text class="subtitle" x="482" y="690" text-anchor="start">~20 mm gap (freestanding)</text>
+
+  <!-- Legend -->
+  <g transform="translate(88,738)">
+    <rect x="0" y="0" width="16" height="16" rx="4" fill="#c0392b"/>
+    <text class="legend-text" x="23" y="13">Motorized (P1/P2)</text>
+
+    <rect x="166" y="0" width="16" height="16" rx="4" fill="#e07a24"/>
+    <text class="legend-text" x="189" y="13">Follower (P5/P6)</text>
+
+    <rect x="322" y="0" width="16" height="16" rx="4" fill="#476a84"/>
+    <text class="legend-text" x="345" y="13">Base Anchor (P7)</text>
+
+    <circle cx="484" cy="8" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text class="legend-text" x="496" y="13">Drive Coupler (P9)</text>
+  </g>
+  <text class="foot-note" x="410" y="774" text-anchor="middle">Factory B1 (T-Shirt): Ch 0+1 (Left) → Ch 2+3 (Right) → Ch 6 (Bottom) → Ch 4 (Top) · Ch 7–15 spare for custom grids</text>
+</svg>

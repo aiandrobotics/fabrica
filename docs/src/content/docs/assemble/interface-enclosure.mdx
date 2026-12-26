@@ -1,11 +1,12 @@
 ---
 title: Interface Enclosure
-description: Mount the unified 90 × 70 mm perfboard inside Interface Case (P11) and position or dock the enclosure at the front center of your grid.
+description: Mount the unified 90 × 70 mm perfboard inside Interface Case (P11), route the 5 V power adapter and XT30 connector, and run a power-on LED and voltage check.
 sidebar:
   order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
 
 The **Interface Enclosure** (**Interface Case (P11)** + **Interface Panel (P12)**, `140 × 120 × 44 mm`) houses the **unified `90 × 70 mm` electronics perfboard**, the **4 push buttons**, and the **5 mm status LED**.
 
@@ -15,8 +16,13 @@ The **Interface Enclosure** (**Interface Case (P11)** + **Interface Panel (P12)*
 
 - **Interface Case (P11)** + pre-wired **Interface Panel (P12)** lid (with 6-pin JST-XH harness)
 - Tested unified `90 × 70 mm` perfboard (`ESP32-S3` + `PCA9685` + power protection)
-- `4 × M2 × 8 mm` (or `M2 × 10 mm`) pan-head screws + `4 × M2` hex nuts *(optional `Ø5 mm` M2 washers recommended for the recessed underside pockets)*
-- `100 mm` nylon cable ties (`FAB-H06`) for rear wire-trough strain relief
+- **5 V, 3 A regulated DC power adapter (`FAB-E04`)** *(keep unplugged from the wall during assembly)*
+- **XT30 (or JST-VH) power connector pair (`FAB-E22`)** — mating plug on the `5 V` adapter lead + socket on the perfboard `18 AWG` input lead *(no barrel jack, no JST-XH for power)*
+- `4 × M2 × 8 mm` (or `M2 × 10 mm`) pan-head screws + `4 × M2` hex nuts *(optional `Ø5 mm` M2 washers recommended for the recessed underside pockets — you may need a different screw size such as `M1.6` or `M2.5` depending on your perfboard's corner hole diameter)*
+- `100 mm` nylon cable ties (`FAB-H06`) for power-cord and rear wire-trough strain relief
+- **Tools:** **precision Phillips screwdriver** (for the `M2` perfboard screws) and **fine-tip tweezers** (optional, to hold `M2` hex nuts in the underside pockets)
+
+<Img src="photos/assemble/interface-parts-laid-out.jpg" caption="Interface Enclosure parts laid out: Interface Case (P11) with 45° diagonal M2 slots (top left), 5 V, 3 A DC power adapter with XT30 lead (top right), unified 90 × 70 mm perfboard with XT30 input and M2 hardware (bottom left), and pre-wired Interface Panel (P12) lid with 6-pin JST-XH harness (bottom right)." />
 
 ## 1. Seat & secure the unified `90 × 70 mm` perfboard
 
@@ -25,20 +31,59 @@ The **Interface Enclosure** (**Interface Case (P11)** + **Interface Panel (P12)*
 3. Align the perfboard's corner holes over the **4 rounded diagonal `45°` corner slots** (covering variable corner-hole insets across green FR4 and brown phenolic boards). Drop **`M2 × 8 mm` (or `M2 × 10 mm`) screws** top-down through the open corner holes and secure them from underneath with **`M2` hex nuts** *(and optional `Ø5 mm` M2 washers)* inside the **flush recessed underside pockets** so the bottom stays 100% flat.
 4. Check enclosure clearances and cable routing:
    - **Front wall (solid & seamless):** The ESP32-S3 USB-C ports stay safely enclosed with `12.5 mm` of front clearance — whenever you need USB-C for flashing, pop open the toolless snap-fit lid via the discreet rear thumbnail pry notch.
-   - **Left wall (`Ø7.0 mm` chamfered power-cord hole):** Thread your `18 AWG` external 5 V power cord through the left-wall entry hole (add a snug zip-tie stop around the jacket just inside the wall so tugs never pull on solder joints).
+   - **Left wall (`Ø7.0 mm` chamfered power-cord hole):** Dedicated entry for your external `5 V` power cord / XT30 lead (installed in Step 2 below).
    - **Rear cable bay (`23.5 mm` trough behind the `14 mm` divider wall):** Dedicated space with 4 zip-tie slots for neatly managing excess servo wire slack entering through the **16 pill-shaped vertical rear slots** (`3.6 × 15.0 mm`).
 
-<Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view of the unified 90 × 70 mm perfboard seated inside Interface Case (P11) (lid off) with cable routing checks." />
+<div class="fab-img-pair">
+  <Img src="photos/assemble/case-boards-mounted.jpg" caption="Top view: unified 90 × 70 mm perfboard secured on the 4 diagonal 45° slotted standoffs inside Interface Case (P11)." />
+  <Img src="photos/assemble/case-boards-underside.jpg" caption="Underside view: M2 washers and hex nuts seated flush inside the recessed diagonal corner pockets, with cooling vents beneath the board." />
+</div>
 
 <Aside type="caution" title="Leave Interface Panel (P12) open until Final Wiring">
-Do **not** snap **Interface Panel (P12)** shut yet — you need the lid open to plug in all servo cables in **[Final Wiring & Power-On](../final-wiring-and-poweron/)**. Keep the 6-pin JST-XH lid harness plugged in (or ready nearby) with `~150–200 mm` of slack.
+Do **not** snap **Interface Panel (P12)** shut yet — you need the lid open to plug in all servo cables in **[Full Grid, Wiring & Power-On](../base-and-grid/)**. Keep the 6-pin JST-XH lid harness plugged in (or ready nearby) with `~150–200 mm` of slack.
 </Aside>
 
-## 2. Position or dock **Interface Case (P11)** at the front of the grid
+## 2. Connect the `5 V` power adapter & XT30 connector
 
-How **Interface Case (P11)** attaches depends on which module sits at your front-center edge:
+1. **Keep the `5 V, 3 A` power adapter unplugged from the wall.**
+2. Feed the **external `5 V` power cord** through the **left-wall `Ø7.0 mm` chamfered entry hole** of **Interface Case (P11)**.
+3. **Tie a snug strain-relief knot on both sides of the wall** (or cinch a `100 mm` cable tie around the jacket on either side):
+   - **Inside knot:** sits tight against the inside wall face so anyone pulling the cord from outside pulls against the enclosure shell — never disconnecting the **XT30** or stressing the perfboard solder joints.
+   - **Outside knot:** sits tight against the outside wall face so the cord cannot be pushed inward onto the electronics.
+4. Mate the **XT30 (or JST-VH) connector pair (`FAB-E22`)** firmly between the `5 V` adapter lead and the perfboard's `18 AWG` input lead *(confirm polarity: **Red `+5 V` → `+`**, **Black `GND` → `−`**)*. Tuck the mated connector neatly along the left side clear of the ESP32-S3 and divider wall.
 
-- **When a **Base Module (P7)** sits at the front center** *(e.g. **`3 × 2` starter grid** or custom layouts with a front base panel)*: slide the **integrated rear-left male dovetail key** on **Interface Case (P11)** straight down into the open front dovetail socket of that **Base Module (P7)**.
-- **When Bottom Motorized sits at the front center** *(e.g. **standard `3 × 4` grid**, where its front edge is the hinge axle rather than a dovetail socket)*: place **Interface Case (P11)** freestanding right in front of the center column (leaving `~20 mm` clearance so the front-center flap swings cleanly without touching the enclosure), and feed the under-grid servo cables straight into the 16 rear wire slots. *(Optional: add 4 adhesive rubber feet underneath **Interface Case (P11)** so it stays planted on the table.)*
+<div class="fab-img-pair">
+  <Img src="photos/assemble/interface-power-knot-outside.jpg" caption="Outside strain-relief knot tied snugly against the left-wall Ø7.0 mm entry hole (5 V adapter still unplugged)." />
+  <Img src="photos/assemble/interface-power-xt30-inside.jpg" caption="Inside strain-relief knot behind the entry hole with the XT30 connector mated and tucked neatly along the left side of the perfboard." />
+</div>
+
+## 3. Power-on light & voltage check
+
+<Aside type="danger" title="Single power source only">
+Make sure **USB-C is unplugged** before plugging in the external **`5 V, 3 A` adapter** — never connect both at the same time.
+</Aside>
+
+1. Plug the **`5 V, 3 A` power adapter** into the wall (with the lid still open and no servos attached yet).
+2. **Check indicator LEDs:** Confirm the **adapter LED** (blue) lights up, the **ESP32-S3 power LED** (red) lights up, and the **PCA9685 power LED** (red) lights up steadily with no flickering or heat.
+3. **Verify voltages with a multimeter** (black probe on **`Star GND` / `GND`**):
+
+<div class="fab-plain-table">
+
+| Test Point | Expected DC Voltage |
+|---|---|
+| **ESP32-S3 `5Vin` pin** *(Branch B)* | **`4.50–4.85 V`** |
+| **ESP32-S3 `3V3` pin** | **`3.25–3.35 V`** |
+| **PCA9685 `V+` screw terminal** *(Branch A)* | **`4.90–5.20 V`** |
+
+</div>
+
+<Img src="photos/assemble/interface-power-on-check.jpg" caption="Powered-on verification: blue indicator LED on the 5 V, 3 A adapter, red power LED lit on the ESP32-S3, and red power LED lit on the PCA9685." />
+
+<Video youtube="https://youtube.com/shorts/N-hcSLuEsWw" title="Fabrica Interface Enclosure — 5V Power, XT30 & Voltage Check" caption="Power-on verification: 5 V adapter LED, ESP32-S3 & PCA9685 power LEDs, and multimeter voltage checks across ESP32-S3 (5Vin, 3V3) and PCA9685 V+." />
+
+4. **Unplug the `5 V` adapter from the wall** before connecting the lid or moving on to the remaining modules.
+5. **Connect the Interface Panel (P12) lid harness:** Plug the **6-pin JST-XH connector** firmly into the perfboard header (**Pin 1 `GND` aligned**). Keep the lid **open** beside the case so you can plug in servo cables during the next steps.
+
+<Img src="photos/assemble/interface-lid-connected.jpg" caption="Pre-wired Interface Panel (P12) lid connected via the 6-pin JST-XH harness (keep the lid open until Final Wiring & Power-On so you can plug in servo cables)." />
 
 Next, assemble your **[Motorized Modules](../motorized-modules/)** — with **Interface Case (P11)** open on the bench, you can plug in and test each module's `0°` rest and sweep as you build it.

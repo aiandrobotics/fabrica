@@ -810,3 +810,18 @@ starlight-tabs [role="tab"][aria-selected="true"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hide bullet dots on Markdown task lists so only checkboxes render */
+.sl-markdown-content ul.contains-task-list,
+.sl-markdown-content li.task-list-item,
+.sl-markdown-content li:has(> input[type="checkbox"]) {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.sl-markdown-content li.task-list-item > input[type="checkbox"],
+.sl-markdown-content li > input[type="checkbox"] {
+  margin-inline-end: 0.45rem;
+  vertical-align: middle;
+  cursor: pointer;
+}

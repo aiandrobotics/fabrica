@@ -1,13 +1,13 @@
 ---
-title: Base & Full Grid
-description: Lock your Base Modules and assembled folding wings into one rigid table using drop-in Frame Joiner (P8) dovetails.
+title: Full Grid, Wiring & Power-On
+description: Lock your Base Modules and folding wings into one rigid grid, route servo cables into Interface Case (P11), snap the lid shut, and run your first powered dry test.
 sidebar:
   order: 6
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 
-Now lock your **Base Modules (P7)** and assembled **Motorized / Follower wings** into one rigid folding board using drop-in **Frame Joiner (P8)** dovetail bridges (`1` joiner per shared edge between adjacent modules). Both **Motorized Frame (P1)** and **Follower Frame (P5)** provide 3 outer dovetail pockets (Front, Back, and Inner Rail), and **Base Module (P7)** provides dovetails on all 4 sides.
+Now lock your **Base Modules (P7)** and assembled **Motorized / Follower wings** into one rigid folding board using drop-in **Frame Joiner (P8)** dovetail bridges (`1` joiner per shared edge between adjacent modules), route all servo cables underneath into **Interface Case (P11)**, and run your first full powered test. Both **Motorized Frame (P1)** and **Follower Frame (P5)** provide 3 outer dovetail pockets (Front, Back, and Inner Rail), and **Base Module (P7)** provides dovetails on all 4 sides.
 
 ## Verify outer grid dimensions
 
@@ -21,13 +21,15 @@ Each module is **`220 × 220 mm`** with a **`10 mm`** inter-module fabric/cable 
 
 - **Base Module (P7)** panels (`1` for the 7-motor `3 × 4` build; `2` for `3 × 2`) + all assembled Motorized and Follower wings
 - **Frame Joiner (P8)** dovetail bridges (`17` total for `3 × 4`; `7` total for `3 × 2`)
+- **Open `Interface Case (P11)`** with pre-wired **Interface Panel (P12)** lid attached via the 6-pin JST-XH harness
+- **`100 mm` nylon cable ties (`FAB-H06`)** for bundling under-grid servo cable slack
 - **Table mounting** *(pick **one**)*: **double-sided foam mounting tape** (`FAB-H09`), **adhesive rubber feet** (`FAB-H07`, `Ø20 mm`), or **flat-head `M3` screws** (`FAB-H08`)
 
 <Img src="photos/assemble/base-module-printed.jpg" caption="3D-printed Base Module (P7) top view showing 4-sided dovetail pockets, diagonal micro-grip grooves, weight-reduction cutouts, and Ø3.5 mm corner mounting countersinks." />
 
 ## 1. Fix & assemble the center **Base Module (P7)** spine
 
-1. **Secure each **Base Module (P7)** to your table** *(pick **one** option)*:
+1. **Secure each Base Module (P7) to your table** *(pick **one** option)*:
    - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling)*
    - **Adhesive rubber feet** *(press `4 × Ø20 mm` into the underside recesses — prevents sliding if you want to move the board around)*
    - **Flat-head `M3` screws** *(permanent mount through the `Ø3.5 mm` corner countersinks)*
@@ -38,10 +40,92 @@ Each module is **`220 × 220 mm`** with a **`10 mm`** inter-module fabric/cable 
 
 2. Lay your **Base Module (P7)** panels end-to-end with the `10 mm` gap and drop **Frame Joiner (P8)** bridges from the top until flush with the deck.
 
-## 2. Join the folding wings to the center column
+## 2. Join the folding wings & route servo cables underneath
 
-Drop **Frame Joiner (P8)** bridges from the top into every shared seam. If a joiner is snug, tap gently with a **rubber mallet over a scrap block of wood** — never hammer bare PLA.
+1. Drop **Frame Joiner (P8)** bridges from the top into every shared seam. If a joiner is snug, tap gently with a **rubber mallet over a scrap block of wood** — never hammer bare PLA.
+2. As you join each row, route its labeled servo extension cable (**`1000 mm`** top row, **`600 mm`** mid row, **`300 mm`** front row) through the **wire pass-through channels** inside **Frame Joiner (P8)** bridges and the **under-deck conduits** of the center **Base Module (P7)** panels toward the front center.
+3. Feed every servo cable into **Interface Case (P11)** through the **16 vertical motor wire slots** along the rear wall (one cable per slot keeps the bundle flat and tangle-free).
+4. Bundle slack underneath the stationary **Base Module (P7)** panels using **`100 mm` nylon cable ties**. Double-check that **zero wires cross a moving hinge line or flap cutout**.
+5. Measure your finished perimeter (`680 × 910 mm` for `3 × 4` or `680 × 450 mm` for `3 × 2`) and confirm the whole grid sits flat on the table with zero wobble.
 
-<Img src="photos/assemble/grid-joined-top.jpg" caption="Assembled 3 × 4 grid locked with frame joiners (P8) (top view)." />
+<Img src="cad/3d-overview.png" caption="Example 3 × 4 Fabrica grid (7 motorized modules, 4 follower modules, 1 stationary center base module, and front Interface & Control) locked with Frame Joiners (P8)." />
 
-Measure your finished perimeter (`680 × 910 mm` for `3 × 4` or `680 × 450 mm` for `3 × 2`) and confirm the whole grid sits flat on the table with zero wobble. Route each row's servo cables through the **Base Module (P7)** and **Frame Joiner (P8)** under-deck conduits toward your front **Interface Case (P11)** as you go, then proceed to **[Final Wiring & Power-On](../final-wiring-and-poweron/)**.
+<Aside type="note" title="Photo coming soon">
+*Placeholder — add a photo showing the underside cable routing through the Base Module (P7) / Frame Joiner (P8) conduits and into the rear slots of Interface Case (P11).*
+</Aside>
+
+## 3. Connect servos to the PCA9685 (power UNPLUGGED)
+
+Use **Row × Column** coordinates (facing the **Interface Module** at the bottom, reading left-to-right, top-to-bottom) to label and plug in each motorized module on a **`3 × 4` grid**:
+
+<Img src="cad/grid-3x4-channel-map.svg" caption="3 × 4 grid panel map showing R×C coordinates, module types, Drive Coupler (P9) pairs, and default PCA9685 channels (Ch 0–6)." />
+
+With the **5 V power supply UNPLUGGED** and **USB-C UNPLUGGED**, plug each labeled cable into its matching PCA9685 channel — checking plug orientation on every single plug (**Yellow/Orange = PWM top**, **Red = V+ middle**, **Brown/Black = GND bottom**):
+
+<div class="fab-plain-table">
+
+| PCA9685 channel | Grid position & role (`3 × 4`) |
+|---|---|
+| **`Ch 0`** | **`R4C1`** — Bottom-left wing *(+ `R3C1` follower)* |
+| **`Ch 1`** | **`R2C1`** — Top-left wing *(+ `R1C1` follower)* |
+| **`Ch 2`** | **`R3C3`** — Bottom-right wing *(+ `R4C3` follower)* |
+| **`Ch 3`** | **`R1C3`** — Top-right wing *(+ `R2C3` follower)* |
+| **`Ch 4`** | **`R1C2`** — Top-center panel *(collar fold)* |
+| **`Ch 5`** | **`R2C2`** — Mid-center panel |
+| **`Ch 6`** | **`R4C2`** — Bottom-center panel *(hem fold)* |
+| **`Ch 7–15`** | **Spare / Custom** — Available for larger custom grids |
+
+</div>
+
+<Aside type="note" title="Out-of-box factory presets (`B1–B4`) match this `3 × 4` map">
+The firmware factory presets (`B1–B4` in `firmware/main/storage.c`) now use these exact **`Ch 0–6`** assignments — e.g. **`B1` (Adult T-Shirt)** runs **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)**. Customize anytime in the [**AIR Robotics mobile app**](../../app/download/) (all 16 channels **`Ch 0–15`**, up to 16 steps, max 2 motors/step).
+</Aside>
+
+<Aside type="note" title="Photo coming soon">
+*Placeholder — add a photo showing all labeled servo cables plugged into the PCA9685 header inside Interface Case (P11) with polarity aligned (Yellow/Orange = PWM, Red = V+, Brown/Black = GND).*
+</Aside>
+
+## 4. Position the enclosure & snap **Interface Panel (P12)** shut
+
+1. Verify the **6-pin JST-XH lid harness** is plugged firmly into the perfboard header (**Pin 1 `GND` aligned**) and tuck slack neatly clear of the 16 mm button bodies.
+2. Confirm all I²C wires (`GPIO 1/2`), `3V3`, `XT30`, and `18 AWG` power leads are seated firmly with no stray wire strands.
+3. Align the 4 cantilever snap legs on **Interface Panel (P12)** with the front/rear wall snap windows on **Interface Case (P11)** and press straight down until all 4 tabs **click** flush.
+4. Place **Interface Case (P11)** at the front center:
+   - **On a `3 × 2` grid** (with a front-center **Base Module (P7)**): slide the rear-left male dovetail key straight into that panel's front dovetail socket.
+   - **On a `3 × 4` grid** (with a front-center **Bottom Motorized Module**): place it freestanding right in front of the center column with **`~20 mm` clearance** so the front flap swings freely.
+
+<Img src="photos/assemble/final-wired-robot.jpg" caption="Fully assembled Fabrica folding grid with servo cables routed underneath into the front interface enclosure." />
+
+## 5. First powered mechanical test (no garment)
+
+1. Clear the table around the assembled grid and keep fingers clear of all hinges.
+2. Plug your regulated **5 V, 3 A DC supply** into the wall. Every flap must stay **flat at `0°`**. *(If any flap jumps violently or hits the frame, unplug 5 V immediately — that servo was not zeroed before horn installation!)*
+
+<Aside type="danger" title="Never connect USB-C and external 5 V at the same time">
+Power the board from **one source only** — external 5 V for operation, or USB-C alone for flashing.
+</Aside>
+
+3. **Tap Button 1 (`B1`)** (short tap `< 500 ms`):
+   - Runs the 4-step factory preset: **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)**. *(Any unpopulated channel passes silently with a 2 s pause; `Ch 5` is used by `B4`.)*
+   - Each moving flap sweeps **`0° → 160°`** (`900 ms`), returns **`160° → 30°`** (`600 ms`), and ramps **`30° → 0°`** (`500 ms`).
+   - Listen for smooth, even gear sound and confirm flaps sweep cleanly without hitting adjacent panels. If a flap sits crooked at `0°` or slams hard, adjust its horn by 1 spline tooth (`14.4°`) on **[Motorized Modules](../motorized-modules/)**.
+4. **Test Emergency Stop (`< 50 ms`):** Tap **`B1`** to start a fold, then immediately tap **any button (`B1–B4`)** while a flap is moving. All flaps must abort and return flat to `0°` within `50 ms`, and the Status LED flashes **5 rapid bursts**. Tap any button once more to clear E-Stop.
+
+<Aside type="note" title="Demo video coming soon">
+*Placeholder — add a short video showing the full-grid `B1` dry-run sweep (`Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4`) and Emergency Stop check.*
+</Aside>
+
+## Assembly go / no-go sign-off
+
+<div class="fab-plain-table">
+
+| Check | Pass Criteria |
+|---|---|
+| **Resting flatness (`0°`)** | Every motorized and coupled follower flap lies 100% flat on its frame rails at power-on. |
+| **Dry-run sweep (`B1`)** | `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` sweep `0° → 160° → 30° → 0°` cleanly with zero panel collision or cable snag. |
+| **Emergency Stop** | Tapping any button mid-sweep aborts and returns flaps to `0°` in `< 50 ms` with 5 rapid LED flashes. |
+| **Enclosure lid & cables** | **Interface Panel (P12)** is clicked flush on all 4 snap legs; zero wires cross moving hinge lines. |
+
+</div>
+
+**Congratulations — your Fabrica robot is alive!** Enjoy that first dry run, then proceed to **[6 · Mobile App](../../app/download/)** to pair your phone, test angles in the **Test** tab, and run custom routines *(or start folding immediately with the 4 physical buttons — see all **[physical button gestures & LED patterns](../../app/pair-and-control/#physical-button-gestures)**)*.

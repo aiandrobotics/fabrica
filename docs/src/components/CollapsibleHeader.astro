@@ -88,13 +88,43 @@ import Default from '@astrojs/starlight/components/Header.astro';
     });
   }
 
+  function initTaskCheckboxes() {
+    const checkboxes = document.querySelectorAll<HTMLInputElement>(
+      '.sl-markdown-content input[type="checkbox"]',
+    );
+    const pageKey = `fabrica-checks:${window.location.pathname}`;
+    let saved: Record<string, boolean> = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(pageKey) ?? '{}') || {};
+    } catch {
+      saved = {};
+    }
+    checkboxes.forEach((cb, idx) => {
+      if (cb.dataset.fabInteractive === '1') return;
+      cb.dataset.fabInteractive = '1';
+      cb.disabled = false;
+      const key = String(idx);
+      if (saved[key]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        saved[key] = cb.checked;
+        try {
+          localStorage.setItem(pageKey, JSON.stringify(saved));
+        } catch {
+          // Ignore storage quota/privacy errors
+        }
+      });
+    });
+  }
+
   initSidebarToggle();
   enforceExternalLinksNewTab();
   initTableCards();
+  initTaskCheckboxes();
   document.addEventListener('astro:after-swap', () => {
     initSidebarToggle();
     enforceExternalLinksNewTab();
     initTableCards();
+    initTaskCheckboxes();
   });
 </script>
 

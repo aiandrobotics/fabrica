@@ -36,13 +36,16 @@ extern "C" {
 #define COMMAND_QUEUE_LENGTH         16  /* Unified command queue capacity */
 
 /* ========================================================================= */
-/* Physical Servo Flap Channel Assignments (Standard Folding Grid)          */
+/* Physical Servo Flap Channel Assignments (3 x 4 Folding Grid)              */
 /* ========================================================================= */
 
-#define SERVO_FLAP_LEFT              0   /* Left side folding flap */
-#define SERVO_FLAP_RIGHT             1   /* Right side folding flap */
-#define SERVO_FLAP_BOTTOM            2   /* Bottom / waist folding flap */
-#define SERVO_FLAP_TOP               3   /* Top / collar folding flap */
+#define SERVO_CH_R4C1_LEFT_BOT       0   /* Bottom-left wing (+ R3C1 follower) */
+#define SERVO_CH_R2C1_LEFT_TOP       1   /* Top-left wing (+ R1C1 follower) */
+#define SERVO_CH_R3C3_RIGHT_BOT      2   /* Bottom-right wing (+ R4C3 follower) */
+#define SERVO_CH_R1C3_RIGHT_TOP      3   /* Top-right wing (+ R2C3 follower) */
+#define SERVO_CH_R1C2_TOP            4   /* Top-center / collar flap */
+#define SERVO_CH_R2C2_MID            5   /* Mid-center flap */
+#define SERVO_CH_R4C2_BOTTOM         6   /* Bottom-center / hem flap */
 
 /* ========================================================================= */
 /* System Timing Parameters (Milliseconds)                                   */
@@ -54,7 +57,7 @@ extern "C" {
 #define BUTTON_BOND_RESET_MS         5000   /* Simultaneous B1+B4 hold time (5s) to clear BLE bonds */
 #define BUTTON_FACTORY_RESET_MS      10000  /* Simultaneous B1+B3+B4 hold time (10s) to wipe presets and bonds */
 #define BLE_PAIRING_TIMEOUT_MS       120000 /* 120-second (2-minute) BLE discovery/pairing window */
-#define FOLD_FORWARD_SWEEP_MS        900    /* Forward travel time to reach 165 deg */
+#define FOLD_FORWARD_SWEEP_MS        900    /* Forward travel time to reach 160 deg */
 #define LANDING_APPROACH_MS          600    /* Return to 30 deg + mid-air brake settle */
 #define LANDING_RAMP_MS              500    /* Linear soft-landing from 30 deg -> 0 deg (25 frames, 60 deg/s) */
 #define LANDING_STEP_MS              20     /* Soft-landing frame interval (50 Hz native PWM) */
@@ -87,7 +90,7 @@ extern "C" {
 #define HOME_ANGLE_DEG               0.0f   /* Flat resting angle */
 #define LANDING_START_ANGLE_DEG      30.0f  /* Mid-air brake hold & soft-landing start angle */
 #define FOLD_ANGLE_DEG               180.0f /* Full servo mechanical range (degrees) */
-#define FOLD_TARGET_ANGLE_DEG        165.0f /* Max folding sweep target angle */
+#define FOLD_TARGET_ANGLE_DEG        160.0f /* Max folding sweep target angle */
 
 /* ========================================================================= */
 /* PCA9685 I2C & PWM Configuration                                           */

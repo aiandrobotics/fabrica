@@ -94,7 +94,7 @@ bool motion_is_busy(void);
 
 /**
  * @brief Execute a single folding step (single or parallel dual-motor sweep).
- *        Sweeps target motor(s) directly 0° -> 165° (900ms), returns and brakes
+ *        Sweeps target motor(s) directly 0° -> 160° (900ms), returns and brakes
  *        at 30° (600ms), then lowers 30° -> 0° (500ms, 25 x 20ms frames at 60°/s).
  *        Checks for E-Stop every 10ms.
  * @param step Pointer to fold_step_t structure.

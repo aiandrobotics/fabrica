@@ -1,6 +1,6 @@
 ---
 title: Assembly Overview & Prep
-description: The 4 mechanical assembly modules, workbench parts & fasteners checklist, full grid overview, and end-to-end assembly workflow.
+description: The 4 mechanical assembly modules, full grid overview, and end-to-end assembly workflow.
 sidebar:
   order: 1
 ---
@@ -40,8 +40,8 @@ Before bolting on any servo horn, adapter, or flap, every MG996R must have its b
       alt: 'Follower module exploded assembly diagram',
     },
     {
-      title: 'Base & Full Grid',
-      description: 'Lock the center base module (P7) spine and all folding wings into one flat, rigid table with drop-in frame joiners (P8).',
+      title: 'Full Grid, Wiring & Power-On',
+      description: 'Lock the center base module (P7) spine and folding wings together, route servo cables into P11, close the lid, and run your first powered test.',
       href: '../base-and-grid/',
       src: 'cad/base-module.png',
       alt: 'Base module and dovetail grid diagram',
@@ -57,23 +57,10 @@ Before bolting on any servo horn, adapter, or flap, every MG996R must have its b
 All frames and flaps print from the **same non-mirrored STL files**. When you rotate an identical `Motorized + Follower` pair **180° around Z** to form the right wing so its hinge axis sits on the outer right edge and folds inward to the left, the motorized servo bay naturally sits at the **bottom** of that right-wing pair (with the follower above it) — both halves still move in exact lockstep through **Drive Coupler Pin (P9)**.
 </Aside>
 
-## Workbench checklist
-
-- **Cleaned 3D-printed parts** ([Parts & 3D Downloads](../../print/parts-and-downloads/)) — P1–P12 in your grid's quantities
-- **Bench-zeroed & labeled MG996R servos** (`CH 0 — ZEROED`, `CH 1 — ZEROED`, …) with row-matched extension cables taped at every joint
-- **Tested `90 × 70 mm` perfboard** ([PCA9685 & Servo Motors → Verification](../../electronics/servo-wiring/#verification)) and wired **Interface Panel (P12)** lid (4 buttons + status LED on the 6-pin JST-XH harness)
-- **Fasteners & tools** *(reference `3 × 4` quantities from the [Bill of Materials](../../plan/bill-of-materials/#5--assemble); adjust for your grid size)*:
-  - `M3 × 16 mm` Phillips pan-head screws (`2–4/servo`, `14–28` for `3 × 4`) + `M3` hex nuts (`2–4/servo`, `14–28` for `3 × 4`) *(US / imperial alternative: `#4-40 × 1/2"` machine screws + matching `#4-40` hex nuts)*
-  - `M2 × 8 mm` pan-head self-tapping sharp-tip screws (`2/servo`, `14` for `3 × 4`, generally ships with the servo motor, for `P3` servo horns) + Phillips driver
-  - `M2 × 8 mm` (or `10 mm`) pan-head screws (`4`) + `M2` hex nuts (`4`) for mounting the perfboard to **Interface Case (P11)** standoffs
-  - `100 mm` nylon cable ties (`20` for `3 × 4`)
-  - **Base & Grid Mounting** *(optional — pick one)*: double-sided foam mounting tape (`1–2` rolls), adhesive rubber feet (`1` pack, `28–48` pcs), or flat-head `M3` screws (`4–8`)
-
 ## Workflow
 
-1. **[Parts & Fasteners](../parts/)** — Gather prepared sub-assemblies, fasteners (`M3`, `M2`, cable ties), and your chosen base mounting option.
+1. **[Parts, Fasteners & Tools](../parts/)** — Gather prepared sub-assemblies, fasteners (`M3`, `M2`, cable ties), and your chosen base mounting option.
 2. **[Interface Enclosure](../interface-enclosure/)** — Mount the unified `90 × 70 mm` perfboard inside **Interface Case (P11)** (leave the lid open) and position/dock it at the front center.
 3. **[Motorized Modules](../motorized-modules/)** — Build all active servo-driven panels, label each cable with its PCA9685 channel, and optionally test each module as you go *(leave the bottom socket open on any module that couples to a follower)*.
 4. **[Follower Modules](../follower-modules/)** — Assemble each passive follower and couple it dead-flat (`0°`) to its motorized partner with **Drive Coupler Pin (P9)**.
-5. **[Base & Full Grid](../base-and-grid/)** — Lock the center **Base Module (P7)** spine and all folding wings together with **Frame Joiner (P8)** dovetails, routing cables through the under-grid conduits as you go.
-6. **[Final Wiring & Power-On](../final-wiring-and-poweron/)** — Finish plugging all servo cables into the PCA9685, snap **Interface Panel (P12)** shut, and pass your first powered mechanical dry test + E-Stop check.
+5. **[Full Grid, Wiring & Power-On](../base-and-grid/)** — Lock the center **Base Module (P7)** spine and all folding wings together with **Frame Joiner (P8)** dovetails, route cables into **Interface Case (P11)**, plug into the PCA9685, snap **Interface Panel (P12)** shut, and run your first powered dry test + E-Stop check.

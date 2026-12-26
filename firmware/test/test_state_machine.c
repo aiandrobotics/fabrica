@@ -194,7 +194,7 @@ void test_factory_reset_and_live_jog(void)
     TEST_ASSERT(led_get_state() == LED_STATE_SAVE_SUCCESS, "LED set to LED_STATE_SAVE_SUCCESS after factory restore");
 
     fold_routine_t r3;
-    TEST_ASSERT(storage_load_routine(3, &r3) == ESP_OK && r3.step_count == 3 && r3.steps[0].motor_ids[0] == SERVO_FLAP_LEFT,
+    TEST_ASSERT(storage_load_routine(3, &r3) == ESP_OK && r3.step_count == 3 && r3.steps[0].motor_ids[0] == SERVO_CH_R4C1_LEFT_BOT,
                 "Preset 3 restored to factory default Trousers routine");
 
     /* 2. Live Servo Jog from mobile app */
@@ -320,7 +320,7 @@ void test_ble_pairing_mode_and_timeout(void)
     memset(&custom_routine, 0, sizeof(custom_routine));
     custom_routine.step_count = 1;
     custom_routine.steps[0].motor_count = 1;
-    custom_routine.steps[0].motor_ids[0] = SERVO_FLAP_LEFT;
+    custom_routine.steps[0].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;
     storage_save_routine(1, &custom_routine);
 
     const uint8_t mock_peer[6] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66};

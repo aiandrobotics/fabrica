@@ -126,72 +126,80 @@ esp_err_t storage_get_default_routine(uint8_t preset_id, fold_routine_t *routine
 
     switch (preset_id) {
         case 1:
-            /* Preset 1: Adult T-Shirt (4 Steps: Left -> Right -> Bottom -> Top) */
+            /* Preset 1: Adult T-Shirt (4 Steps: Left Wing -> Right Wing -> Bottom -> Top) */
             routine->step_count = 4;
-            /* Step 1: Left fold (Flap Left - Ch 0) */
-            routine->steps[0].motor_count = 1;
-            routine->steps[0].motor_ids[0] = SERVO_FLAP_LEFT;
-            /* Step 2: Right fold (Flap Right - Ch 1) */
-            routine->steps[1].motor_count = 1;
-            routine->steps[1].motor_ids[0] = SERVO_FLAP_RIGHT;
-            /* Step 3: Bottom fold (Flap Bottom - Ch 2) */
+            /* Step 1: Full left wing fold (R4C1 Ch 0 + R2C1 Ch 1) */
+            routine->steps[0].motor_count = 2;
+            routine->steps[0].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;
+            routine->steps[0].motor_ids[1] = SERVO_CH_R2C1_LEFT_TOP;
+            /* Step 2: Full right wing fold (R3C3 Ch 2 + R1C3 Ch 3) */
+            routine->steps[1].motor_count = 2;
+            routine->steps[1].motor_ids[0] = SERVO_CH_R3C3_RIGHT_BOT;
+            routine->steps[1].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP;
+            /* Step 3: Bottom / hem fold (R4C2 Ch 6) */
             routine->steps[2].motor_count = 1;
-            routine->steps[2].motor_ids[0] = SERVO_FLAP_BOTTOM;
-            /* Step 4: Top / collar fold (Flap Top - Ch 3) */
+            routine->steps[2].motor_ids[0] = SERVO_CH_R4C2_BOTTOM;
+            /* Step 4: Top / collar fold (R1C2 Ch 4) */
             routine->steps[3].motor_count = 1;
-            routine->steps[3].motor_ids[0] = SERVO_FLAP_TOP;
+            routine->steps[3].motor_ids[0] = SERVO_CH_R1C2_TOP;
             break;
 
         case 2:
-            /* Preset 2: Long-Sleeve Shirt (5 Steps: Parallel sleeves -> Top -> Left -> Right -> Bottom) */
+            /* Preset 2: Long-Sleeve Shirt (5 Steps: Top Sleeves -> Top -> Left Wing -> Right Wing -> Bottom) */
             routine->step_count = 5;
-            /* Step 1: Parallel sleeve folds (Left & Right Flaps synchronously) */
+            /* Step 1: Parallel top sleeve folds (R2C1 Ch 1 + R1C3 Ch 3) */
             routine->steps[0].motor_count = 2;
-            routine->steps[0].motor_ids[0] = SERVO_FLAP_LEFT;
-            routine->steps[0].motor_ids[1] = SERVO_FLAP_RIGHT;
-            /* Step 2: Top collar fold (Flap Top - Ch 3) */
+            routine->steps[0].motor_ids[0] = SERVO_CH_R2C1_LEFT_TOP;
+            routine->steps[0].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP;
+            /* Step 2: Top collar fold (R1C2 Ch 4) */
             routine->steps[1].motor_count = 1;
-            routine->steps[1].motor_ids[0] = SERVO_FLAP_TOP;
-            /* Step 3: Left body fold (Flap Left - Ch 0) */
-            routine->steps[2].motor_count = 1;
-            routine->steps[2].motor_ids[0] = SERVO_FLAP_LEFT;
-            /* Step 4: Right body fold (Flap Right - Ch 1) */
-            routine->steps[3].motor_count = 1;
-            routine->steps[3].motor_ids[0] = SERVO_FLAP_RIGHT;
-            /* Step 5: Bottom fold (Flap Bottom - Ch 2) */
+            routine->steps[1].motor_ids[0] = SERVO_CH_R1C2_TOP;
+            /* Step 3: Left body fold (R4C1 Ch 0 + R2C1 Ch 1) */
+            routine->steps[2].motor_count = 2;
+            routine->steps[2].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;
+            routine->steps[2].motor_ids[1] = SERVO_CH_R2C1_LEFT_TOP;
+            /* Step 4: Right body fold (R3C3 Ch 2 + R1C3 Ch 3) */
+            routine->steps[3].motor_count = 2;
+            routine->steps[3].motor_ids[0] = SERVO_CH_R3C3_RIGHT_BOT;
+            routine->steps[3].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP;
+            /* Step 5: Bottom fold (R4C2 Ch 6) */
             routine->steps[4].motor_count = 1;
-            routine->steps[4].motor_ids[0] = SERVO_FLAP_BOTTOM;
+            routine->steps[4].motor_ids[0] = SERVO_CH_R4C2_BOTTOM;
             break;
 
         case 3:
-            /* Preset 3: Trousers / Jeans (3 Steps: Vertical fold -> Bottom fold -> Top fold) */
+            /* Preset 3: Trousers / Jeans (3 Steps: Left Vertical -> Bottom -> Top) */
             routine->step_count = 3;
-            /* Step 1: Vertical fold (Flap Left - Ch 0) */
-            routine->steps[0].motor_count = 1;
-            routine->steps[0].motor_ids[0] = SERVO_FLAP_LEFT;
-            /* Step 2: Bottom fold (Flap Bottom - Ch 2) */
+            /* Step 1: Vertical fold (R4C1 Ch 0 + R2C1 Ch 1) */
+            routine->steps[0].motor_count = 2;
+            routine->steps[0].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;
+            routine->steps[0].motor_ids[1] = SERVO_CH_R2C1_LEFT_TOP;
+            /* Step 2: Bottom fold (R4C2 Ch 6) */
             routine->steps[1].motor_count = 1;
-            routine->steps[1].motor_ids[0] = SERVO_FLAP_BOTTOM;
-            /* Step 3: Top waistband fold (Flap Top - Ch 3) */
+            routine->steps[1].motor_ids[0] = SERVO_CH_R4C2_BOTTOM;
+            /* Step 3: Top waistband fold (R1C2 Ch 4) */
             routine->steps[2].motor_count = 1;
-            routine->steps[2].motor_ids[0] = SERVO_FLAP_TOP;
+            routine->steps[2].motor_ids[0] = SERVO_CH_R1C2_TOP;
             break;
 
         case 4:
-            /* Preset 4: Towel / Linen (4 Steps: Half fold -> Quarter fold -> Bottom fold -> Top fold) */
+            /* Preset 4: Towel / Linen (4 Steps: Left -> Right -> Bottom -> Mid + Top) */
             routine->step_count = 4;
-            /* Step 1: Left half fold (Flap Left - Ch 0) */
-            routine->steps[0].motor_count = 1;
-            routine->steps[0].motor_ids[0] = SERVO_FLAP_LEFT;
-            /* Step 2: Right quarter fold (Flap Right - Ch 1) */
-            routine->steps[1].motor_count = 1;
-            routine->steps[1].motor_ids[0] = SERVO_FLAP_RIGHT;
-            /* Step 3: Bottom fold (Flap Bottom - Ch 2) */
+            /* Step 1: Left half fold (R4C1 Ch 0 + R2C1 Ch 1) */
+            routine->steps[0].motor_count = 2;
+            routine->steps[0].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;
+            routine->steps[0].motor_ids[1] = SERVO_CH_R2C1_LEFT_TOP;
+            /* Step 2: Right quarter fold (R3C3 Ch 2 + R1C3 Ch 3) */
+            routine->steps[1].motor_count = 2;
+            routine->steps[1].motor_ids[0] = SERVO_CH_R3C3_RIGHT_BOT;
+            routine->steps[1].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP;
+            /* Step 3: Bottom fold (R4C2 Ch 6) */
             routine->steps[2].motor_count = 1;
-            routine->steps[2].motor_ids[0] = SERVO_FLAP_BOTTOM;
-            /* Step 4: Top final fold (Flap Top - Ch 3) */
-            routine->steps[3].motor_count = 1;
-            routine->steps[3].motor_ids[0] = SERVO_FLAP_TOP;
+            routine->steps[2].motor_ids[0] = SERVO_CH_R4C2_BOTTOM;
+            /* Step 4: Mid + Top final fold (R2C2 Ch 5 + R1C2 Ch 4) */
+            routine->steps[3].motor_count = 2;
+            routine->steps[3].motor_ids[0] = SERVO_CH_R2C2_MID;
+            routine->steps[3].motor_ids[1] = SERVO_CH_R1C2_TOP;
             break;
 
         default:

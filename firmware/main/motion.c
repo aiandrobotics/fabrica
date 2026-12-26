@@ -210,9 +210,9 @@ static bool is_step_valid(const fold_step_t *step)
 /**
  * @brief Execute a single folding step (single servo or parallel dual servos).
  *
- * Articulation Profile (Direct Fold + Mid-Air Brake @ 30° + Linear Landing, 0° -> 165° -> 30° -> 0°, 2000ms):
- *   1. Direct Forward Sweep: 0° -> 165° (900ms)
- *   2. Return & Brake Hold: 165° -> 30° (600ms)
+ * Articulation Profile (Direct Fold + Mid-Air Brake @ 30° + Linear Landing, 0° -> 160° -> 30° -> 0°, 2000ms):
+ *   1. Direct Forward Sweep: 0° -> 160° (900ms)
+ *   2. Return & Brake Hold: 160° -> 30° (600ms)
  *   3. Linear Soft-Landing: 30° -> 0° (25 frames x 20ms = 500ms, -1.2°/frame, 60°/s)
  *
  * @param step Pointer to fold_step_t containing motor count and channel IDs.
@@ -241,7 +241,7 @@ esp_err_t motion_execute_step(const fold_step_t *step)
     }
 #endif
 
-    /* 1. Direct Forward Sweep (0° -> 165°, 900ms) */
+    /* 1. Direct Forward Sweep (0° -> 160°, 900ms) */
 #ifdef ESP_PLATFORM
     ESP_LOGD(TAG, "[Phase 1] Forward 0 -> %.0f deg (%dms)",
              FOLD_TARGET_ANGLE_DEG, FOLD_FORWARD_SWEEP_MS);
@@ -251,7 +251,7 @@ esp_err_t motion_execute_step(const fold_step_t *step)
         goto abort_step;
     }
 
-    /* 2. Return & Mid-Air Brake Hold at 30° (165° -> 30°, 600ms to kill momentum) */
+    /* 2. Return & Mid-Air Brake Hold at 30° (160° -> 30°, 600ms to kill momentum) */
 #ifdef ESP_PLATFORM
     ESP_LOGD(TAG, "[Phase 2] Return & brake -> %.0f deg (%dms)",
              LANDING_START_ANGLE_DEG, LANDING_APPROACH_MS);

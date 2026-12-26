@@ -15,7 +15,7 @@ interface Props {
 const { src, caption, alt } = Astro.props;
 
 const all = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/**/*.{png,jpg,jpeg,webp}',
+  '/src/assets/**/*.{png,jpg,jpeg,webp,svg}',
   { eager: true },
 );
 const hit = all[`/src/assets/${src}`];

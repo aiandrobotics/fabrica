@@ -6,6 +6,7 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import Video from '@components/Video.astro';
 
 Build one Motorized Module completely using the steps below, then repeat identically for every motorized panel in your grid (`7` modules for `3 × 4`; `2` modules for `3 × 2`). Label each servo cable with the PCA9685 channel (`Ch 0–15`) you will use so you can arrange and program it in the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/) accordingly.
 
@@ -25,16 +26,17 @@ Verify every servo spline was commanded to **`0°`** in **[Bench Test & Zero Ser
 - **Tools:** **precision Phillips screwdriver** (`M2` horn screws and `M3` / `#4-40` servo screws), plus **fine-tip tweezers** (for holding hex nuts inside the frame's captive pockets)
 - **Table mounting** *(pick **one**)*: **double-sided foam mounting tape** (`FAB-H09`), **adhesive rubber feet** (`FAB-H07`), or **flat-head `M3` screws** (`FAB-H08`)
 
-<Img src="photos/assemble/motorized-parts-laid-out.jpg" caption="Motorized Module kit laid out: Motorized Frame (P1, top), Motorized Flap (P2, bottom), MG996R servo with round horn, Servo Drive Adapter (P3), Servo Cover (P4), End Pivot Pin (P10), Drive Coupler Pin (P9, for coupled followers), M2/M3 fasteners, and precision driver + tweezers." />
+<Img src="photos/assemble/motorized-parts-laid-out.jpg" caption="Motorized Module kit laid out: double-sided foam mounting tape (top), Motorized Frame (P1), Motorized Flap (P2, bottom), MG996R servo with round horn, Servo Drive Adapter (P3), Servo Cover (P4), End Pivot Pin (P10), Drive Coupler Pin (P9, for coupled followers), M2/M3 fasteners, and precision driver + tweezers." />
 
 ## 1. Bolt the Servo Drive Adapter (P3) to the round servo horn
 
 1. Take the **black round MG996R servo horn** *(ships with the servo motor — not 3D-printed)* and **Servo Drive Adapter (P3)**.
 2. Seat the round horn into the adapter's recessed pocket and fasten with **`2–4 × M2 × 8 mm` pan-head screws** using the Phillips driver (snug — do not strip the PLA).
 
-<Img src="photos/assemble/motorized-horn-adapter-parts.jpg" caption="Parts for Step 1: 3D-printed Servo Drive Adapter (P3, top), round MG996R servo horn (included with the servo motor, middle), 2 × M2 × 8 mm self-tapping sharp-tip screws, and precision Phillips screwdriver." />
-
-<Img src="photos/assemble/motorized-horn-adapter.jpg" caption="Round MG996R servo horn bolted flush to Servo Drive Adapter (P3) with M2 × 8 mm pan-head screws." />
+<div class="fab-img-pair">
+  <Img src="photos/assemble/motorized-horn-adapter-parts.jpg" caption="Parts for Step 1: 3D-printed Servo Drive Adapter (P3, top), round MG996R servo horn (included with the servo motor, middle), 2 × M2 × 8 mm self-tapping sharp-tip screws, and precision Phillips screwdriver." />
+  <Img src="photos/assemble/motorized-horn-adapter.jpg" caption="Round MG996R servo horn bolted flush to Servo Drive Adapter (P3) with M2 × 8 mm pan-head screws." />
+</div>
 
 ## 2. Mount the zeroed MG996R servo & align **Motorized Flap (P2)** at `0°`
 
@@ -63,7 +65,7 @@ When the servo is already bolted in place at `0°` and the flap rests flat on th
 1. **Flatness check:** Confirm **Motorized Flap (P2)** rests **100% flat** on the frame rails at `0°` — no raised outer edge and no pressure pushing down into the frame. If it sits tilted, your horn is **1 spline tooth (`14.4°`) off**: pull the horn off the spline while keeping the flap flat, rotate it **1 tooth (`14.4°`)**, re-seat, and check again.
 
 2. **Install the right bottom pin for this module:**
-   - **If this module drives a Follower** *(e.g. the outer wing motorized modules)*: **DO NOT install **End Pivot Pin (P10)**!** Instead, push one **Drive Coupler Pin (P9)** straight through the bottom knuckle into the flap's bottom diamond socket until the round journal shoulder seats against the knuckle — ready to slide into the Follower on the next page ([Follower Modules](../follower-modules/)).
+   - **If this module drives a Follower** *(e.g. the outer wing motorized modules)*: **DO NOT install End Pivot Pin (P10)!** Instead, push one **Drive Coupler Pin (P9)** straight through the bottom knuckle into the flap's bottom diamond socket until the round journal shoulder seats against the knuckle — ready to slide into the Follower on the next page ([Follower Modules](../follower-modules/)).
    - **If this is a standalone Motorized Module with NO follower** *(e.g. the top-center, mid-center, and bottom-center modules on `3 × 4`)*: push **End Pivot Pin (P10)** through the bottom knuckle into the flap's bottom socket until the cantilever snap barb **clicks** flush.
 
 ## 4. Snap on **Servo Cover (P4)**
@@ -73,31 +75,22 @@ When the servo is already bolted in place at `0°` and the flap rests flat on th
 
 <Img src="photos/assemble/motorized-cover-assembled.jpg" caption="Completed standalone Motorized Module with Servo Cover (P4) clicked flush, End Pivot Pin (P10) seated in the bottom knuckle, and servo cable exiting cleanly." />
 
-## 5. Visual check (no hand-turning!)
-
-Confirm without forcing the flap by hand (back-driving strips gears):
-- Flap rests **dead flat at `0°`** on the frame rails.
-- Top diamond socket is fully seated on the servo drive adapter (P3) peg with zero gap.
-- Bottom knuckle has **End Pivot Pin (P10)** clicked flush (**standalone modules**) OR **Drive Coupler Pin (P9)** seated (**coupled modules**).
-- Servo cover (P4) is clicked flush and servo cable exits cleanly with its channel tape label so you can identify which channel it uses when wiring and programming in the mobile app.
-
-## 6. Fix to your table & test on the Interface Module
+## 5. Fix to your table & test on the Interface Module
 
 1. **Secure the module to your table** *(pick **one** option)* so the servo doesn't lift the frame during a fold:
-   - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling)*
+   - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling; for bench testing before final grid assembly, peel lightly or tape just 2 corners so you can reposition modules when joining the full grid)*
    - **Adhesive rubber feet** *(prevents sliding if you want to move the board around)*
    - **Flat-head `M3` screws** *(permanent mount)*
 
-   <Aside type="note" title="Photo coming soon">
-   *Placeholder — a photo showing mounting tape / feet / screws applied to the underside of the frame will be added here.*
-   </Aside>
+   <div class="fab-img-pair">
+     <Img src="photos/assemble/motorized-mounting-tape.jpg" caption="Four strips of double-sided foam mounting tape applied to the underside corners of Motorized Frame (P1)." />
+     <Img src="photos/assemble/motorized-connected-test.jpg" caption="Module pressed flat to the table and plugged into Ch 0 on the PCA9685 inside the open Interface Case (P11), ready for a test fold." />
+   </div>
 
-2. With **`5 V` power unplugged**, plug the servo cable into **`Ch 0`** on the PCA9685 inside the open **Interface Case (P11)**.
+2. With **`5 V` power unplugged**, plug the servo cable into **`Ch 0`** *(match **Yellow/Orange → PWM**, **Red → V+**, **Brown/Black → GND**)* on the PCA9685 inside the open **Interface Case (P11)**. Test each module on **`Ch 0`** here so it fires on Step 1 of factory **`B1`** — then **label and remember the module's final channel** so it matches your layout in the mobile app.
 3. Confirm the flap has clear space to swing, plug in **`5 V` power**, and press the **1st button** on the **Interface Panel (P12)** — confirm the flap rotates smoothly from **`0°`** and returns flat to **`0°`** without hitting the frame or binding.
 4. **Unplug `5 V` power** and disconnect the servo cable before moving on.
 
-<Aside type="note" title="Demo video coming soon">
-*Placeholder — a short video showing the Ch 0 test fold will be added here.*
-</Aside>
+<Video youtube="https://youtube.com/shorts/-FEkxUzd8I0" title="Motorized Module Ch 0 fold test" caption="Verification: Motorized Module taped flat to the bench and plugged into PCA9685 Ch 0, sweeping smoothly from 0° and returning flat with zero binding or frame lift." />
 
-Repeat Steps 1–6 for every remaining motorized module in your grid, then proceed to **[Follower Modules](../follower-modules/)**.
+Repeat Steps 1–5 for every remaining motorized module in your grid, then proceed to **[Follower Modules](../follower-modules/)**.

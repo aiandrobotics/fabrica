@@ -108,19 +108,19 @@ cd firmware
 make test
 ```
 
-## Enabling extra servo channels (`Ch 4–15`) in factory presets
+## Customizing servo channels (`Ch 0–15`) in factory presets
 
-The motion engine supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c) reference only `Ch 0–3`. To drive extra channels such as `Ch 4–6` (e.g. bottom side wings and center flap on a `3 × 4` grid) in the compiled-in defaults, update `storage_get_default_routine()` in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c), reflash, and run **Restore Factory Presets**:
+The motion engine supports all **16 PCA9685 channels** (`TOTAL_SERVO_CHANNELS = 16`) and **up to 2 simultaneous motors per step** (`MAX_MOTORS_PER_STEP = 2`). Stock factory presets in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c) target **`Ch 0–6`** matching the standard `3 × 4` grid (`SERVO_CH_R4C1_LEFT_BOT = 0` through `SERVO_CH_R4C2_BOTTOM = 6` in `firmware/main/config.h`). To customize or add spare channels (`Ch 7–15`) in the compiled-in defaults, update `storage_get_default_routine()` in [`firmware/main/storage.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/storage.c), reflash, and run **Restore Factory Presets**:
 
 ```c
-/* Example: fold full Left column (Ch 0 + Ch 4) together, then full Right column (Ch 1 + Ch 5) */
+/* Example: fold full Left wing (R4C1 Ch 0 + R2C1 Ch 1), then full Right wing (R3C3 Ch 2 + R1C3 Ch 3) */
 routine->steps[0].motor_count = 2;
-routine->steps[0].motor_ids[0] = 0;  /* Left-Top (Ch 0) */
-routine->steps[0].motor_ids[1] = 4;  /* Left-Bottom (Ch 4) */
+routine->steps[0].motor_ids[0] = SERVO_CH_R4C1_LEFT_BOT;  /* Ch 0 */
+routine->steps[0].motor_ids[1] = SERVO_CH_R2C1_LEFT_TOP;  /* Ch 1 */
 
 routine->steps[1].motor_count = 2;
-routine->steps[1].motor_ids[0] = 1;  /* Right-Top (Ch 1) */
-routine->steps[1].motor_ids[1] = 5;  /* Right-Bottom (Ch 5) */
+routine->steps[1].motor_ids[0] = SERVO_CH_R3C3_RIGHT_BOT; /* Ch 2 */
+routine->steps[1].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP; /* Ch 3 */
 ```
 
 <Aside type="caution" title="Firmware PR requirements">
