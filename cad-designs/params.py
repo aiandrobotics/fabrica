@@ -54,6 +54,11 @@ POWER_CABLE_HOLE_DIA   = 7.0   # Clean round 18 AWG 5V power-cord entry on Left 
 POWER_PORT_WIDTH       = 7.0   # Legacy alias
 POWER_PORT_HEIGHT      = 7.0   # Legacy alias
 DC_JACK_DIAMETER       = 11.50 # Legacy alias kept for backward compatibility
+USB_PORT_WIDTH         = 30.0  # Single front-wall rounded slot covering both ESP32-S3 USB-C ports + cable plugs
+USB_PORT_HEIGHT        = 10.0  # Sleek vertical clearance for flush-soldered ESP32-S3 USB-C plugs (Z=10.5..20.5 mm)
+USB_PORT_CENTER_X      = 64.0  # Aligned with ESP32-S3 dual USB-C centerline (Col 14 on 90x70 mm perfboard)
+USB_PORT_CENTER_Z      = 15.5  # Centered for flush-soldered USB-C plugs (~10.5..20.5 mm); clears perfboard top (Z=10.1 mm)
+USB_PORT_CORNER_R      = 3.5   # Rounded rectangle corner radius for clean consumer look & easy bridging
 BUTTON_HOLE_DIA        = 16.00
 BUTTON_PITCH           = 30.0
 BUTTON_ROW_Y           = 46.0  # Ergonomic lower-center button strip

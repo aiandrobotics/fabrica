@@ -19,14 +19,18 @@ Features:
 3. Hidden Internal Snap-Fit Retention (Zero Holes on Front or Side Walls):
    - 4x internal self-supporting snap catch pockets (2 Front, 2 Rear @ X = 35, 105 mm) recessed 1.2 mm into 3.5 mm walls.
    - 1x discreet rear-seam thumbnail pry notch (@ X = 70 mm) for easy toolless lid opening.
-4. Clean Consumer Exterior & 16 Rounded Servo Wire Slots:
-   - Front Wall (Y = 0): 100% solid, seamless consumer face (ESP32-S3 USB-C safely hidden inside under toolless lid).
+4. Clean Consumer Exterior, Dual USB-C Access & 16 Rounded Servo Wire Slots:
+   - Front Wall (Y = 0): Single rounded pill slot (30.0 x 10.0 mm, R = 3.5 mm @ X = 64.0 mm, Z = 15.5 mm)
+     providing direct cable access to both ESP32-S3 USB-C ports (opposite wall from the motor wire slots).
    - Left Wall (X = 0): Compact chamfered Ø7.0 mm 5V power-cord entry port (@ Y = 32.0 mm).
    - Rear Wall (Y = 120): 16x pill-shaped vertical servo wire slots (3.6 x 15.0 mm, 5.4 mm pitch, X = 40.0..124.6 mm).
    - Bottom Floor: 5x pill-shaped passive convection vent slots centered below the perfboard.
-5. Integrated Cable-Management Bay (Zero Supports):
-   - Rear Cable Divider Wall (@ Y = 91.0..93.0 mm, 14.0 mm tall): isolates a dedicated 23.5 mm rear
-     wire trough for excess servo slack, with 4x zip-tie / Velcro pass-through slots (6.0 x 3.2 mm).
+5. Integrated Cable-Management Divider Wall (Zero Supports):
+   - Rear Cable Divider Wall (@ Y = 92.0..95.0 mm, 3.0 mm thick, 75% case height Z = 3.0..33.0 mm):
+     separates the electronics bay from the 21.5 mm rear servo wire trough with ample clearance below the
+     upper lid and alignment rib. Ends flush with the outer end of the rear-right M2 screw oval pad
+     (X ≈ 118.1 mm) with a 1.4 mm rounded bullnose edge, leaving an 18.4 mm open pass-through at the
+     PCA9685 (right) end for all 16 servo cables (no small holes in the wall).
 6. Integrated External Male Sliding Dovetail Key + Wire Raceway on Rear Left (@ X = 25.0 mm):
    - 100% compatible with Fabrica frame_joiner dovetail sockets.
 """
@@ -235,22 +239,38 @@ def construct_interface_case():
     for dy in [-pb_d / 2.0 + 3.0, pb_d / 2.0 - 3.0]:
         pb_mounts.append(Part.makeCylinder(2.4, board_seat_z, App.Vector(pb_cx, pb_cy + dy, 0)))
 
-    # 3b. Rear Cable-Management Divider Wall:
-    # Divider wall at Y = 91.0..93.0 mm (14.0 mm tall above floor -> Z = 3.0..17.0 mm)
-    # Separates electronics bay from dedicated 23.5 mm rear servo wire slack trough.
-    div_y = 91.0
-    div_t = 2.0
-    div_h = 14.0
+    # 3b. Rear Cable-Management Divider Wall (3.0 mm thick, 75% case height, open at PCA9685 end):
+    # Divider wall at Y = 92.0..95.0 mm (1.2 mm behind LED snap collet), 75% height Z = 3.0..33.0 mm
+    # (7.5 mm below InterfacePanel left_rib @ Z = 40.5 mm -> zero lid interference). Extends to the
+    # outer end of the rear-right diagonal M2 screw oval pad (X ≈ 118.1 mm), leaving an 18.4 mm wide
+    # open pass-through on the PCA9685 motor-board end so all 16 servo cables route around cleanly.
+    div_y = 92.0
+    div_t = params.WALL_THICKNESS  # 3.0 mm structural stiffness
+    div_top_z = h * 0.75           # 33.0 mm -> 75% of 44.0 mm case height (7.5 mm clear of lid rib)
+    div_h = div_top_z - floor_t    # 30.0 mm
+    rear_right_pad_cx = (pb_cx + pb_w / 2.0) - inset_mid
+    div_x_end = rear_right_pad_cx + ((pad_len - pad_w) / 2.0) / math.sqrt(2.0) + (pad_w / 2.0)
     divider_wall = Part.makeBox(
-        w - 2.0 * wall_t + 1.0,
+        div_x_end - (wall_t - 0.5),
         div_t,
         div_h,
         App.Vector(wall_t - 0.5, div_y, floor_t)
     )
     try:
-        top_div_edges = [e for e in divider_wall.Edges if abs(e.BoundBox.ZMin - (floor_t + div_h)) < 0.01]
+        # Smooth bullnose on the vertical free edge so servo cables never snag or chafe
+        free_vert_edges = [
+            e for e in divider_wall.Edges
+            if abs(e.BoundBox.XMin - div_x_end) < 0.01 and abs(e.BoundBox.XMax - div_x_end) < 0.01
+            and abs(e.BoundBox.ZMax - e.BoundBox.ZMin - div_h) < 0.01
+        ]
+        if free_vert_edges:
+            divider_wall = divider_wall.makeFillet(1.4, free_vert_edges)
+        top_div_edges = [
+            e for e in divider_wall.Edges
+            if abs(e.BoundBox.ZMin - div_top_z) < 0.01 and abs(e.BoundBox.ZMax - div_top_z) < 0.01
+        ]
         if top_div_edges:
-            divider_wall = divider_wall.makeChamfer(0.6, top_div_edges)
+            divider_wall = divider_wall.makeChamfer(0.4, top_div_edges)
     except Exception:
         pass
     pb_mounts.append(divider_wall)
@@ -324,7 +344,14 @@ def construct_interface_case():
     pry_notch = Part.makeBox(12.0, 1.8, 1.4, App.Vector(w / 2.0 - 6.0, d - 1.6, h - 1.2))
 
     # 6. Clean Consumer External Ports:
-    # Front Wall (Y = 0) stays 100% solid & seamless (ESP32-S3 USB-C safely enclosed; access via toolless lid).
+    # A0) Front Wall Single Rounded Slot for Both ESP32-S3 USB-C Ports (opposite wall from rear motor wire slots):
+    usb_w = params.USB_PORT_WIDTH          # 30.0 mm (X = 49.0..79.0 mm)
+    usb_h = params.USB_PORT_HEIGHT         # 10.0 mm (Z = 10.5..20.5 mm)
+    usb_cx = params.USB_PORT_CENTER_X      # 64.0 mm (aligned with Col 14 ESP32-S3 dual USB-C centerline)
+    usb_cz = params.USB_PORT_CENTER_Z      # 15.5 mm (sleek fit around flush-soldered USB-C plugs)
+    usb_r = params.USB_PORT_CORNER_R       # 3.5 mm
+    usb_cut = make_stadium_prism_y(usb_w, usb_h, wall_t + 2.0, r=usb_r)
+    usb_cut.translate(App.Vector(usb_cx, -1.0, usb_cz))
 
     # A) Left Wall Compact Chamfered Ø7.0 mm 5V Power-Cord Entry (@ Y = 32.0 mm):
     pwr_cy = 32.0
@@ -353,16 +380,10 @@ def construct_interface_case():
         vent.translate(App.Vector(pb_cx - 27.0, pb_cy + dy - 1.4, -1.0))
         cooling_slots.append(vent)
 
-    # D) Zip-Tie / Velcro Strain-Relief Slots through Rear Divider Wall (4x):
-    ziptie_slots = []
-    for zx in [32.0, 58.0, 84.0, 110.0]:
-        ziptie_slots.append(Part.makeBox(6.0, div_t + 2.0, 3.2, App.Vector(zx - 3.0, div_y - 1.0, floor_t + 4.5)))
-
     all_cuts = (
         m2_cuts
         + snap_pockets
-        + ziptie_slots
-        + [pry_notch, raceway_box, pwr_cut, pwr_bezel]
+        + [pry_notch, raceway_box, usb_cut, pwr_cut, pwr_bezel]
         + motor_slots
         + cooling_slots
     )
