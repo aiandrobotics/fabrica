@@ -41,5 +41,5 @@
 
 ## Merge Criteria
 - [ ] `cad-designs/specs/2026-08-22-phase-5-interface-module/` contains approved `plan.md`, `requirements.md`, and `validation.md`.
-- [ ] `export_all.py` builds all parts and assemblies with a 100% pass rate.
+- [ ] `export_all.py` exports all 12 printable parts (`256mm` and `180mm` scaled + universal once) into `exports/` with a 100% pass rate (assemblies built on demand via `./run.sh <assembly>.py`).
 - [ ] All code and documentation committed to `feature/phase-5-interface-module`.

@@ -30,7 +30,7 @@ All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep
 
 ### Scaling for `180 mm` printers
 
-Run `FABRICA_SCALE=0.703125 ./run.sh export_all` (i.e. `180.0 / 256.0`, optionally with `FABRICA_EXPORT_DIR=exports-180mm`). Panel widths/heights and `MODULE_GAP` scale down to fit a `180 mm` bed while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case` (P11)) stay full size for off-the-shelf electronics.
+`./run.sh export_all` automatically exports both `256 mm` (`SCALE = 1.0`) and `180 mm` (`SCALE = 180.0 / 256.0`) versions of the 5 scaled panel parts (`P1`, `P2`, `P5`, `P6`, `P7`) plus the 7 universal hardware parts (`P3`, `P4`, `P8`–`P12`) once into the single `cad-designs/exports/` folder (34 `.stl`/`.step` files total; assemblies are skipped unless run directly). For a custom bed size, pass `FABRICA_SCALE=<ratio>` (e.g. `FABRICA_SCALE=0.859375 ./run.sh export_all` for `220 mm`). Panel widths/heights and `MODULE_GAP` scale down while fixed hardware cutouts (`MG996R` bay, `M3` screws, and `interface_case` (P11)) stay full size for off-the-shelf electronics.
 
 ## Module & script architecture
 
@@ -45,7 +45,7 @@ Run `FABRICA_SCALE=0.703125 ./run.sh export_all` (i.e. `180.0 / 256.0`, optional
 | `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `drive_coupler.py`, `end_pivot_pin.py`<br/>`P3`, `P4`, `P9`, `P10` `.{stl,step}` | `6.35 → 5.90 mm` tapered diamond pegs (`0.35 mm` corner relief clips) for zero-backlash hand insertion + snap-on servo cover |
 | `base_module.py`, `frame_joiner.py`<br/>`P7_base_module_<bed>.{stl,step}`, `P8_frame_joiner.{stl,step}` | 4-sided dovetail pockets with `3.0 mm` bottom drop stops, `Ø6.0 mm` push-out holes, and `6.8 × 8.6 mm` internal cable raceways |
 | `interface_case.py`, `interface_panel.py`<br/>`P11_interface_case.{stl,step}`, `P12_interface_panel.{stl,step}` | `140 × 120 × 44 mm` rounded chassis (`R=12 mm`), open flat `90 × 70 mm` perfboard deck (no raised corner walls; `5.5 mm` standoffs with 4 × universal `45°` diagonal M2 corner slots and zero-support stepped-bridge underside nut pockets), solid seamless front wall, `Ø7.0 mm` left-wall power-cord entry, 16 rear wire slots, 4 hidden snap-lock lid pockets |
-| `*_assembly.py`, `assembly.py`<br/>`*assembly.{stl,step}` | Visual reference assemblies (`interface_assembly.py` uses unified `90 × 70 mm` perfboard; `assembly.py` builds the 6-module `3 × 2` reference layout) |
+| `*_assembly.py`, `assembly.py`<br/>*(on-demand only)* | Visual reference assemblies — skipped by `export_all.py`; run directly via `./run.sh <script>` when inspecting fit (`interface_assembly.py` uses unified `90 × 70 mm` perfboard; `assembly.py` builds the 6-module `3 × 2` reference layout) |
 
 </div>
 
@@ -59,7 +59,7 @@ cd cad-designs
 ./run.sh interface_case.py
 ```
 
-**2. Batch-export all 12 unique parts + assemblies**
+**2. Batch-export all 12 printable parts (`256 mm` + `180 mm` scaled, universal once)**
 ```bash
 cd cad-designs
 ./run.sh export_all

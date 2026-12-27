@@ -104,8 +104,8 @@ cad-designs/
 ├── drive_coupler.py                ← modular double-male 6.35→5.90mm × 12.0mm 45° diamond tapered square coupler (smooth Ø12.6mm body, 66.0mm total length)
 ├── end_pivot_pin.py                ← outside-headed click-lock pivot pin (Ø16.0×2.5mm outer cap with +X tick, single blade-side R=9.1mm cantilever snap barb on 1.5mm spring beam with 45° slot roof, 6.35→5.90mm × 12.0mm 45° diamond tapered square peg, 32.5mm total length)
 ├── assembly.py                     ← full universal folding robot assembly model (2 Base + 2 Follower + 2 Motorized + 7 Joiners)
-├── export_all.py                   ← batch script to export all STEP and STL models
+├── export_all.py                   ← batch script to export the 12 printable parts (STEP & STL, 256mm & 180mm scaled + universal once; assemblies skipped)
 ├── run.sh                          ← CLI entrypoint for building and exporting CAD models
 ├── README.md
-└── exports/                        ← target directory for generated STL and STEP files
+└── exports/                        ← flat target directory for generated P1–P12 STL and STEP files (no 180mm/ subfolder)
 ```

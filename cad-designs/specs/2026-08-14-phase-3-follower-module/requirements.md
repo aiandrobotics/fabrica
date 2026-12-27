@@ -112,7 +112,7 @@ Axis    |  |     [Organic Gradient Circular Cutouts]     |   |
 ---
 
 ## 3. Acceptance Criteria
-- [x] `./run.sh export_all` passes with exit code `0` and generates valid STEP/STL files for all 6 models.
+- [x] `./run.sh export_all` passes with exit code `0` and generates valid STEP/STL files for all 12 printable parts (`256mm` and `180mm` scaled + universal once) in `exports/` (assemblies built on demand via `./run.sh <assembly>.py`).
 - [x] $\varnothing 13.0\text{ mm}$ drive axle rotates smoothly in $\varnothing 13.5\text{ mm}$ frame knuckles ($0.25\text{ mm}$ clearance).
 - [x] Drive couplers ($6.50\text{ mm}$ 45° diamond tapered square) engage with adjacent active and follower module drive shafts with minimal angular backlash.
 - [x] 4th wall dovetail joint has $3.0\text{ mm}$ solid continuous outer walls, zero floating slivers, and zero supports.

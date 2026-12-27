@@ -8,6 +8,8 @@ elif command -v freecadcmd >/dev/null 2>&1; then
     FREECAD_CMD="freecadcmd"
 elif command -v FreeCADCmd >/dev/null 2>&1; then
     FREECAD_CMD="FreeCADCmd"
+elif command -v freecad.cmd >/dev/null 2>&1; then
+    FREECAD_CMD="freecad.cmd"
 elif command -v freecad >/dev/null 2>&1; then
     FREECAD_CMD="freecad"
 else

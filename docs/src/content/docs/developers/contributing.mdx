@@ -55,7 +55,7 @@ Always branch from **`main`** and open your Pull Request **into `main`** for bot
 
 ### Pre-PR verification commands
 
-**CAD (`cad-designs/`)** — keep dimensions parameterized in `params.py`, regenerate exports, and verify the assembly:
+**CAD (`cad-designs/`)** — keep dimensions parameterized in `params.py`, regenerate the flat `exports/` folder (12 printable parts: `256mm` & `180mm` scaled + universal once), and verify the assembly on demand:
 ```bash
 cd cad-designs
 ./run.sh export_all

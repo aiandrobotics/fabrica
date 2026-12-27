@@ -85,7 +85,7 @@ The mechanical system is built programmatically using parametric FreeCAD Python 
   - **Follower Module (`follower_frame.py`, `follower_flap.py`)**: Passive folding extension with dual $\varnothing 13.7\text{ mm}$ bearing knuckles, uniform $\varnothing 13.7\text{ mm}$ axle cradle, dual $14.0\text{ mm}$ deep $6.50\text{ mm}$ 45° diamond female square drive sockets, and solid un-grooved $2.4\text{ mm}$ hinge neck.
   - **Interface Enclosure (`interface_case.py`, `interface_panel.py`)**: Compact enclosure housing the 4 tactile push buttons, status LED diffuser, ESP32-S3-DevKitC-1, PCA9685, and power distribution boards.
   - **Hardware Interlocks (`frame_joiner.py`, `drive_coupler.py`, `end_pivot_pin.py`)**: Click-lock hollow sliding dovetail bridges with wire routing tunnels, double-male $6.35 \to 5.90\text{ mm} \times 12.0\text{ mm}$ 45° diamond tapered square coupler pins (smooth $\varnothing 12.6\text{ mm}$ body), and outside-headed click-lock end pivot pins (`R = 9.1 mm` blade-side snap barb on a `1.5 mm` spring beam).
-- **Pre-Exported Assets**: Clean STEP and STL files available in [`cad-designs/exports/`](cad-designs/exports/).
+- **Pre-Exported Assets**: Clean `P1`–`P12` STEP and STL files in a single flat [`cad-designs/exports/`](cad-designs/exports/) folder (`_256mm` and `_180mm` for the 5 scaled panel parts; universal hardware parts once; no separate `180mm/` subfolder or assembly dumps).
 - **Slicer Profile**: Bambu Studio / OrcaSlicer project file ready for printing in [`cad-designs/3d-print/fabrica-bambu-lab-256.3mf`](cad-designs/3d-print/fabrica-bambu-lab-256.3mf).
 
 ### 2. Embedded Firmware (`firmware/`)
@@ -216,9 +216,9 @@ fabrica/
 │   ├── drive_coupler.py       # Double-male 6.35→5.90mm × 12.0mm 45° diamond square coupler pin
 │   ├── end_pivot_pin.py       # Outside-headed click-lock pivot pin (6.35→5.90mm × 12.0mm square peg)
 │   ├── assembly.py            # Full 6-module universal folding robot assembly
-│   ├── export_all.py          # Batch export script (STEP & STL)
+│   ├── export_all.py          # Batch export script (12 printable parts: 256mm & 180mm scaled + universal, STEP & STL)
 │   ├── 3d-print/              # Bambu Studio 3MF slicer projects
-│   └── exports/               # Exported STEP and STL assets
+│   └── exports/               # Flat folder of exported P1–P12 STEP and STL assets (no 180mm/ subfolder)
 ├── firmware/                  # ESP-IDF v6.0.2 FreeRTOS embedded C firmware
 │   ├── main/                  # Firmware source modules
 │   │   ├── main.c             # App startup & dual-core task launch
@@ -251,14 +251,14 @@ fabrica/
 
 ### Exporting CAD Assets
 
-To generate all STEP and STL files from the parametric FreeCAD Python scripts:
+To generate all 12 printable parts (`.step` and `.stl`, with both `256mm` and `180mm` variants for the 5 scaled panel parts and universal parts once) into the single `cad-designs/exports/` folder:
 
 ```bash
 cd cad-designs
 python3 export_all.py
 ```
 
-To run an individual script headlessly:
+Assemblies are skipped by `export_all.py` and can be built on demand (e.g. `./run.sh assembly`). To run an individual script headlessly:
 
 ```bash
 ./run.sh motorized_frame.py

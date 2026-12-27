@@ -65,7 +65,7 @@ Phase 5 implements the **Interface Module & Electronics Enclosure** for the Fabr
 1. **Headless Visual Validation**:
    - Execute multi-view burst renders (`Isometric`, `Front`, `Top`, `Right`, `Bottom`) and exploded view via `render_freecad_script` and `inspect_freecad_assembly`.
 2. **Production Pipeline Export**:
-   - Integrate `interface_case.py`, `interface_panel.py`, and `interface_assembly.py` into `export_all.py`.
+   - Integrate `interface_case.py` and `interface_panel.py` into `export_all.py` (with `interface_assembly.py` runnable on demand via `./run.sh interface_assembly.py`).
    - Verify 100% build pass rate across all STEP and STL production models.
 3. **Documentation & Changelog**:
    - Update `CHANGELOG.md` with complete Phase 5 release details.

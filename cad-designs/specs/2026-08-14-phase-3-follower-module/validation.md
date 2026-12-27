@@ -12,7 +12,7 @@ Validation specification and acceptance criteria for the Passive Follower Module
 - Execute `./run.sh frame_joiner.py` -> exit code `0`, valid `P8_frame_joiner.{step,stl}` generated in `exports/`.
 - Execute `./run.sh drive_coupler.py` -> exit code `0`, valid `P9_drive_coupler.{step,stl}` generated in `exports/`.
 - Execute `./run.sh assembly.py` -> exit code `0`, valid `assembly.step` and `assembly.stl` generated in `exports/`.
-- Run `./run.sh export_all` -> all 6 scripts build without warnings or boolean topology errors.
+- Run `./run.sh export_all` -> all 12 printable parts (`256mm` and `180mm` for scaled parts, universal parts once) export cleanly into the single `exports/` folder without warnings or boolean topology errors (assemblies run on demand via `./run.sh <assembly>.py`).
 
 ### 2. Kinematic & Interference Check (`check_interference`)
 - Verify axle and bearing knuckle engagement:

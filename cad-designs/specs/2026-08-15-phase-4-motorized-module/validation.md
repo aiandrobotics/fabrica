@@ -12,7 +12,7 @@ Validation specification and acceptance criteria for the Active Motorized Module
 - Execute `./run.sh motorized_servo_adapter.py` -> exit code `0`, valid `P3_motorized_servo_adapter.step` and `P3_motorized_servo_adapter.stl` generated in `exports/`.
 - Execute `./run.sh motorized_servo_cover.py` -> exit code `0`, valid `P4_motorized_servo_cover.step` and `P4_motorized_servo_cover.stl` generated in `exports/`.
 - Execute `./run.sh motorized_assembly.py` -> exit code `0`, valid `motorized_assembly.step` and `motorized_assembly.stl` generated in `exports/`.
-- Run `python3 export_all.py` -> all CAD scripts build cleanly without warnings or OpenCASCADE boolean topology errors.
+- Run `python3 export_all.py` -> all 12 printable parts (both `256mm` and `180mm` for scaled parts, universal parts once) export cleanly into the single `exports/` folder without warnings or OpenCASCADE boolean topology errors (assemblies run on demand via `./run.sh <assembly>.py`).
 
 ### 2. Kinematic & Interference Check (`check_interference`)
 - **Flat Base Verification**: All frame undersides coplanar at $Z = 0.0\text{ mm}$ with zero downward bumps or steps.
