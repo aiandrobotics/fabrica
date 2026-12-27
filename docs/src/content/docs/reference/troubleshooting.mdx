@@ -46,10 +46,10 @@ The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status L
 |---|---|
 | **Flap hits frame at rest (`0°`)** | **Cause:** Servo was not zeroed before fitting adapter/horn. **Fix:** Unplug power, remove adapter/horn, bench-zero at `0°`, and re-seat flat. |
 | **Follower flap lags or binds** | **Cause:** Drive coupler (`P9`) twisted or axle bore tight. **Fix:** Ensure both flaps are flat at `0°` when coupling; smooth the bore lightly with a round file. |
-| **Flap slams hard at `0°` or `160°`** | **Cause:** Hinge binding, or servo horn one tooth off (one MG996R spline tooth = `14.4°`). **Fix:** Power off, verify the flap swings freely by hand, then bench-zero at `0°` and re-seat the horn. |
+| **Flap slams hard at `0°` or `150°`** | **Cause:** Hinge binding, or servo horn one tooth off (one MG996R spline tooth = `14.4°`). **Fix:** Power off, verify the flap swings freely by hand, then bench-zero at `0°` and re-seat the horn. |
 | **Servo horn on backwards / flap folds the wrong way** | **Cause:** Horn seated `180°` out after zeroing. **Fix:** Power off, remove the horn, bench-zero at `0°` with the flap resting flat, and re-seat the horn the right way round. |
 | **Frame joiners (`P8`) won't drop in** | **Cause:** Elephant foot or over-extrusion. **Fix:** Sand dovetail flanks lightly; verify printer XY compensation (`0 mm`). |
-| **Grinding noise on fold** | **Cause:** Garment caught in hinge or horn colliding with stop. **Fix:** Clear fabric from the hinge line and re-check `0°` / `160°` endpoints. |
+| **Grinding noise on fold** | **Cause:** Garment caught in hinge or horn colliding with stop. **Fix:** Clear fabric from the hinge line and re-check `0°` / `150°` endpoints. |
 
 </div>
 
@@ -73,7 +73,7 @@ The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status L
 | Symptom | Cause & Fix |
 |---|---|
 | **Garment slides off flap** | **Cause:** Slick fabric or fast flip. **Fix:** Add thin silicone grip strips on flaps (the Sequencer has no speed setting). |
-| **Heavy hoodies don't crease cleanly** | **Cause:** Hold time at `160°` too brief for thick fabric. **Fix:** Firmware returns from `160°` immediately — press the crease lightly by hand after the fold. |
+| **Heavy hoodies don't crease cleanly** | **Cause:** Hold time at `150°` too brief for thick fabric. **Fix:** Firmware returns from `150°` immediately — press the crease lightly by hand after the fold. |
 
 </div>
 
@@ -82,7 +82,7 @@ The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status L
 1. **Power rail:** Measure `5.0 V ± 0.25 V` at the PCA9685 `V+` screw terminal while commanding a flap.
 2. **I²C bus:** Confirm `idf.py monitor` logs PCA9685 initialization at address `0x40` with no NACK errors.
 3. **Buttons & LED:** Tap Buttons 1–4 and verify serial logs show each button event cleanly.
-4. **Servo endpoints:** Run `0°` and `160°` in the app's **Calibrator** tab before running a full garment sequence.
+4. **Servo endpoints:** Run `0°` and `150°` in the app's **Calibrator** tab before running a full garment sequence.
 
 ## Still stuck?
 

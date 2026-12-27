@@ -94,8 +94,8 @@ The embedded firmware runs natively on the **ESP32-S3-DevKitC-1** using **ESP-ID
 
 - **Core 0 (Motion Engine & Actuation)**:
   - High-precision 50 Hz PWM servo trajectory generator driving the PCA9685 controller over I2C (`GPIO 2 SDA`, `GPIO 1 SCL`).
-  - Single-motor and parallel dual-servo sequential fold sweeps with mid-air brake and 50 Hz linear soft-landing ($0^\circ \to 160^\circ \to 30^\circ \to 0^\circ$).
-  - `900ms` direct forward fold (`0° -> 160°`), `600ms` return & mid-air brake (`160° -> 30°`), `500ms` linear `-1.2°/20ms` soft-landing (`30° -> 0°`, `60°/s`), and `10ms` inter-step settling delay (`2000ms` total per step).
+  - Single-motor and parallel dual-servo sequential fold sweeps with soft-start ramping, `80ms` parallel stagger, mid-air brake, 50 Hz linear soft-landing ($0^\circ \to 150^\circ \to 30^\circ \to 0^\circ$), and per-channel PCA9685 `FULL_OFF` de-energizing when idle.
+  - `900ms` forward ramp (`0° -> 150°`, `40×20ms` + `100ms` hold), `600ms` return ramp & brake (`150° -> 30°`, `25×20ms` + `100ms` hold), `500ms` linear `-1.2°/20ms` soft-landing (`30° -> 0°`, `60°/s`), and `10ms` inter-step settling delay (`2000ms` per 1-motor step, `2080ms` per 2-motor parallel step).
   - Sub-50ms latched Emergency Stop (E-Stop) preemption handler.
 - **Core 1 (UI, BLE Wireless & Storage)**:
   - 4-Button debouncer with 50ms low-pass filter and multi-gesture detection (short press, 3-second hold-to-pair, 5-second `B1+B4` bond reset, 10-second `B1+B3+B4` full factory reset).

@@ -164,6 +164,23 @@ esp_err_t pca9685_set_multi_servo_angles(uint16_t channel_mask, float angle_deg)
 esp_err_t pca9685_home_all(void);
 
 /**
+ * @brief Cut PWM output (FULL_OFF) on a single servo channel while keeping its
+ *        0.0 deg count stored in the lower 12 bits so the servo de-energizes.
+ *
+ * @param channel Channel index (0 to 15).
+ * @return ESP_OK on success, ESP_ERR_INVALID_ARG if channel >= 16.
+ */
+esp_err_t pca9685_disable_channel(uint8_t channel);
+
+/**
+ * @brief Cut PWM output (FULL_OFF) across all 16 servo channels simultaneously
+ *        using ALL_LED broadcast registers so all idle servos de-energize.
+ *
+ * @return ESP_OK on success.
+ */
+esp_err_t pca9685_disable_all(void);
+
+/**
  * @brief Put PCA9685 internal oscillator to sleep (low power) or wake it.
  *
  * @param enable True to sleep, False to wake.

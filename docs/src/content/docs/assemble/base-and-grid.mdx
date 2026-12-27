@@ -107,7 +107,7 @@ Power the board from **one source only** — external 5 V for operation, or USB-
 
 3. **Tap Button 1 (`B1`)** (short tap `< 500 ms`):
    - Runs the 4-step factory preset: **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)**. *(Any unpopulated channel passes silently with a 2 s pause; `Ch 5` is used by `B4`.)*
-   - Each moving flap sweeps **`0° → 160°`** (`900 ms`), returns **`160° → 30°`** (`600 ms`), and ramps **`30° → 0°`** (`500 ms`).
+   - Each moving flap ramps smoothly **`0° → 150°`** (`900 ms`, `80 ms` stagger on parallel pairs), returns **`150° → 30°`** (`600 ms`), and lands **`30° → 0°`** (`500 ms`), then de-energizes (`FULL_OFF`) so resting panels stay silent.
    - Listen for smooth, even gear sound and confirm flaps sweep cleanly without hitting adjacent panels. If a flap sits crooked at `0°` or slams hard, adjust its horn by 1 spline tooth (`14.4°`) on **[Motorized Modules](../motorized-modules/)**.
 4. **Test Emergency Stop (`< 50 ms`):** Tap **`B1`** to start a fold, then immediately tap **any button (`B1–B4`)** while a flap is moving. All flaps must abort and return flat to `0°` within `50 ms`, and the Status LED flashes **5 rapid bursts**. Tap any button once more to clear E-Stop.
 
@@ -122,7 +122,7 @@ Power the board from **one source only** — external 5 V for operation, or USB-
 | Check | Pass Criteria |
 |---|---|
 | **Resting flatness (`0°`)** | Every motorized and coupled follower flap lies 100% flat on its frame rails at power-on. |
-| **Dry-run sweep (`B1`)** | `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` sweep `0° → 160° → 30° → 0°` cleanly with zero panel collision or cable snag. |
+| **Dry-run sweep (`B1`)** | `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` sweep `0° → 150° → 30° → 0°` cleanly with zero panel collision or cable snag. |
 | **Emergency Stop** | Tapping any button mid-sweep aborts and returns flaps to `0°` in `< 50 ms` with 5 rapid LED flashes. |
 | **Enclosure lid & cables** | **Interface Panel (P12)** is clicked flush on all 4 snap legs; zero wires cross moving hinge lines. |
 

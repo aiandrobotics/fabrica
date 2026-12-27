@@ -23,7 +23,7 @@ Use the **Routines** tab (2nd bottom tab) to build custom folding routines and s
 2. **Edit or add steps (up to `16` steps per routine):**
    - Tap any step in the list to select it, then **tap `1` or `2` Motorized panels** on the compact flap map above to assign which servo(s) move in that step (2 panels = simultaneous dual motion).
    - Tap **+ ADD STEP (n/16)** to append another step, or tap `×` on a step to remove it.
-   - Step timing is fixed in firmware (`0° → 160°` in `900 ms`, back to `30°` in `600 ms`, ramp `30° → 0°` in `500 ms`).
+   - Step timing is fixed in firmware (`0° → 150°` soft-start ramp in `900 ms` with `80 ms` parallel stagger, return ramp `150° → 30°` in `600 ms`, landing ramp `30° → 0°` in `500 ms`, plus idle `FULL_OFF`).
 3. **Preview safely:** Tap **PREVIEW ON ROBOT** to run your sequence live on the hardware *without* overwriting the button's saved routine yet.
 4. **Save to robot flash:** Tap **SAVE TO BUTTON N** to write the sequence to NVS flash (Status LED glows **Solid ON for `2.0 s`** to confirm). You can now trigger it anytime from that physical button with no phone needed.
 

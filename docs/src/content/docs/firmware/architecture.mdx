@@ -20,13 +20,14 @@ There is **no separate motion task** — routines run synchronously from the sta
 
 ## Motion planning
 
-Each fold step runs the same 2000 ms, three-phase profile:
+Each fold step runs a `2000 ms` (`2080 ms` for 2 parallel motors), three-phase ramped profile:
 
-1. **Forward sweep: 0° → 160° in 900 ms.** The firmware sends a single angle command for 160° and waits 900 ms. It does **not** interpolate the angle in small steps — the servo slews to 160° at its own speed and stops abruptly there.
-2. **Return & brake: 160° → 30° in 600 ms.** One command for 30°, then a 600 ms wait so the panel's momentum dies down before the final approach.
-3. **Landing ramp: 30° → 0° in 500 ms.** The firmware steps the angle down in 25 frames of 20 ms, −1.2° per frame (a constant 60°/s). The ramp is **linear, not eased**: the speed is constant and stops abruptly at 0°. It is gentler than a single jump from 30°, but it is not a true soft landing — the panel can still hit hard, especially the follower panel, if a hinge binds. Easing (ramping the speed down near 0°) is a planned improvement, not current behaviour.
-4. **Sequencing:** steps run one at a time (or in synchronized groups defined by the routine, at most 2 motors per step) so peak current stays within the 5 V supply budget, and every step ends back at 0° home before the next flap starts, preventing colliding panels.
-5. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../../electronics/bench-test/)): you verify each servo sits flat at 0° and reaches 160° without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = 14.4°).
+1. **Forward soft-start ramp: `0° → 150°` in `900 ms`.** Steps smoothly in **`40 frames × 20 ms`** (`+3.75°/frame`, `800 ms` ramp) plus a `100 ms` hold at `150°`. For 2 parallel motors, the second motor is **staggered by `4 frames` (`80 ms`)** so breakaway startup spikes never overlap on the `5 V, 3 A` supply.
+2. **Return ramp & brake: `150° → 30°` in `600 ms`.** Steps smoothly in **`25 frames × 20 ms`** (`−4.8°/frame`, `500 ms` ramp) plus a `100 ms` brake hold at `30°`.
+3. **Landing ramp: `30° → 0°` in `500 ms`.** Steps linearly down in **`25 frames × 20 ms`** (`−1.2°/frame`, `60°/s`) for a controlled return to flat home.
+4. **Per-channel auto-disable (`FULL_OFF`):** Only the active step's 1–2 motors receive `50 Hz` PWM. Every motor is switched to PCA9685 `FULL_OFF` (`0 V` steady LOW, zero hum/heat) `500 ms` after boot homing, immediately after each step lands at `0°`, and on routine completion.
+5. **Sequencing:** steps run one at a time (or in synchronized pairs, at most 2 motors per step) so peak current stays within the `5 V` supply budget, and every step ends back at `0°` home before the next flap starts.
+6. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../../electronics/bench-test/)): you verify each servo sits flat at `0°` and reaches `150°` without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = `14.4°`).
 
 ## Persistent storage (NVS)
 

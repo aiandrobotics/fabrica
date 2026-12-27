@@ -429,6 +429,86 @@ esp_err_t pca9685_home_all(void)
 }
 
 /**
+ * @brief Cut PWM output (FULL_OFF bit) on one channel to de-energize the servo at rest.
+ *
+ * Preserves the 0 deg home count in the lower 12 bits so angle telemetry remains 0 deg.
+ */
+esp_err_t pca9685_disable_channel(uint8_t channel)
+{
+    if (channel >= TOTAL_SERVO_CHANNELS) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    uint16_t home_counts = pca9685_angle_to_counts(HOME_ANGLE_DEG);
+    uint8_t write_buf[5] = {
+        PCA9685_CHANNEL_ON_L(channel),
+        0,
+        0,
+        (uint8_t)(home_counts & 0xFF),
+        (uint8_t)(((home_counts >> 8) & 0x0F) | 0x10)
+    };
+
+#ifdef ESP_PLATFORM
+    if (s_pca9685_dev_handle == NULL) {
+        s_i2c_fault = true;
+        return ESP_ERR_INVALID_STATE;
+    }
+    esp_err_t err = i2c_master_transmit(s_pca9685_dev_handle, write_buf, sizeof(write_buf), I2C_TIMEOUT_MS);
+    s_i2c_fault = (err != ESP_OK);
+    if (err == ESP_OK) {
+        s_channel_angles[channel] = 0;
+    }
+    return err;
+#else
+    for (int i = 0; i < 4; i++) {
+        s_mock_regs[PCA9685_CHANNEL_ON_L(channel) + i] = write_buf[1 + i];
+    }
+    s_channel_angles[channel] = 0;
+    return ESP_OK;
+#endif
+}
+
+/**
+ * @brief Cut PWM output (FULL_OFF bit) on all 16 channels simultaneously.
+ */
+esp_err_t pca9685_disable_all(void)
+{
+    uint16_t home_counts = pca9685_angle_to_counts(HOME_ANGLE_DEG);
+    uint8_t write_buf[5] = {
+        PCA9685_REG_ALL_LED_ON_L,
+        0,
+        0,
+        (uint8_t)(home_counts & 0xFF),
+        (uint8_t)(((home_counts >> 8) & 0x0F) | 0x10)
+    };
+
+#ifdef ESP_PLATFORM
+    if (s_pca9685_dev_handle == NULL) {
+        s_i2c_fault = true;
+        return ESP_ERR_INVALID_STATE;
+    }
+    esp_err_t err = i2c_master_transmit(s_pca9685_dev_handle, write_buf, sizeof(write_buf), I2C_TIMEOUT_MS);
+    s_i2c_fault = (err != ESP_OK);
+    if (err == ESP_OK) {
+        memset((void *)s_channel_angles, 0, sizeof(s_channel_angles));
+    }
+    return err;
+#else
+    for (int i = 0; i < 4; i++) {
+        s_mock_regs[PCA9685_REG_ALL_LED_ON_L + i] = write_buf[1 + i];
+    }
+    for (uint8_t ch = 0; ch < TOTAL_SERVO_CHANNELS; ch++) {
+        s_mock_regs[PCA9685_CHANNEL_ON_L(ch)]  = write_buf[1];
+        s_mock_regs[PCA9685_CHANNEL_ON_H(ch)]  = write_buf[2];
+        s_mock_regs[PCA9685_CHANNEL_OFF_L(ch)] = write_buf[3];
+        s_mock_regs[PCA9685_CHANNEL_OFF_H(ch)] = write_buf[4];
+    }
+    memset((void *)s_channel_angles, 0, sizeof(s_channel_angles));
+    return ESP_OK;
+#endif
+}
+
+/**
  * @brief Put PCA9685 into low-power sleep mode or wake it back up.
  *
  * @param enable true to enter sleep (oscillator off), false to wake up with restart.

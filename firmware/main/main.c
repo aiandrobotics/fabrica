@@ -142,7 +142,9 @@ void app_main(void)
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "PCA9685 initialization returned: %s (Check I2C bus wiring/pullups)", esp_err_to_name(err));
     } else {
-        ESP_LOGI(TAG, "PCA9685 driver ready. All 16 channels initialized to home position (0 deg).");
+        ESP_LOGI(TAG, "PCA9685 driver ready. All 16 channels homed to 0 deg; settling 500ms then de-energizing...");
+        vTaskDelay(pdMS_TO_TICKS(500));
+        (void)pca9685_disable_all();
     }
 
     /* 6. Initialize Non-Volatile Storage (NVS) Sequence Manager */
