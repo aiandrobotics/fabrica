@@ -11,10 +11,10 @@ import View3DButton from '@components/View3DButton.astro';
 
 ## Example `90 × 70 mm` perfboard layout
 
-Perfboard hole counts and silkscreen numbering vary between vendors, and you may even use a slightly different board size or layout. The diagrams below show **our reference `90 × 70 mm` layout** as a visual guide — you can follow the same component zones or arrange parts to fit your own board as long as every electrical connection matches the schematics and the finished board fits inside **Interface Case (P11)**.
+Perfboard hole counts and silkscreen numbering vary between vendors, and you may even use a slightly different board size or layout. The diagrams below show **our reference `90 × 70 mm` layout** as a visual guide — you can follow the same component zones or arrange parts to fit your own board as long as every electrical connection matches the schematics and the finished board fits inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />.
 
 <Aside type="note" title="Enclosure clearance rules — Interface Case (P11)">
-Inside **Interface Case (P11)** <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, the `90 × 70 mm` perfboard rests on **4 diagonal `45°` slotted M2 corner standoffs** (covering variable corner hole spacing across green FR4 and brown phenolic boards) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner mounting holes clear** where possible, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush.
+Inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, the `90 × 70 mm` perfboard rests on **4 diagonal `45°` slotted M2 corner standoffs** (covering variable corner hole spacing across green FR4 and brown phenolic boards) with **`5.5 mm` of underside wire clearance**. Keep the **4 corner mounting holes clear** where possible, and keep all underside solder joints and `18 AWG` buses flat (**under `4 mm` tall**) so the board seats flush.
 </Aside>
 
 <Img src="circuits/perfboard_90x70_front.png" caption="Example Front (Component Side) 90 × 70 mm (31 × 26 hole) perfboard layout: entire power circuit (F1, Q1, D1, C1, D2, C3, C4, C2) down the left side (Cols 2–4, Star GND on Col 4), 6-pin JST-XH lid header beside the ESP32-S3 (Col 7), ESP32-S3-DevKitC-1 in the center-left (Cols 9 & 19, dual USB-C facing bottom), and PCA9685 on the right." />
@@ -46,14 +46,14 @@ All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandr
 
 ## Mechanical envelope & operational limits
 
-- **Custom layout / PCB envelope — Interface Case (P11):** `90 × 70 mm` nominal board outline (open flat standoff deck with no raised corner walls — shift/rotate freely to fit oversized or skewed boards), `4 × M2` corner holes supported along **`45°` diagonal slots** (up to `~6.5 mm` corner inset), **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height so **Interface Panel (P12)** snaps flush without hitting the `16 mm` button bodies.
+- **Custom layout / PCB envelope — <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />:** `90 × 70 mm` nominal board outline (open flat standoff deck with no raised corner walls — shift/rotate freely to fit oversized or skewed boards), `4 × M2` corner holes supported along **`45°` diagonal slots** (up to `~6.5 mm` corner inset), **`< 4 mm`** underside protrusion (`5.5 mm` standoffs), and **`≤ 30 mm`** top-side component height in open areas. **Keep-out height warning:** the four `16 mm` button bodies (`X = 25, 55, 85, 115 mm`, `Y = 46 mm`) sit directly above the perfboard edges, leaving only **`~9–16 mm`** above the board directly under `B1–B4` — lay tall `2200 µF` capacitors flat or keep them outside the button footprints so <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> snaps flush.
 - **Max servo channels:** `16` (`Ch 0–15` on PCA9685 at `0x40`, `100 kHz` I²C)
 - **Max steps per routine:** `16`
-- **Max simultaneous motors per step:** `2` *(keeps every grid size within a single regulated `5 V, 3 A` supply)*
+- **Max simultaneous motors per step:** `2` *(sized for a UL/CE-listed regulated **`5 V, 5 A`** DC supply; `5 V, 3 A` works for bench testing and light fabrics, while `5 A` prevents brownouts under heavy garments or stalled flaps. The `MF-R500` PTC trips at `10 A` as short-circuit backup, not single-servo stall protection.)*
 - **Physical presets:** `4` (NVS flash with IEEE 802.3 CRC32)
-- **Button gestures:** Tap (`< 500 ms`) = run preset / E-Stop · Hold any button `3 s` = `120 s` BLE pairing window · Hold `B1 + B4` for `5 s` = clear BLE bonds · Hold `B1 + B3 + B4` for `10 s` = factory reset
+- **Button gestures:** Tap (`< 500 ms`) = run preset / E-Stop · Hold any button `3 s` = `120 s` BLE pairing window *(applies only when `bond_count > 0`; zero-bond pairing stays open **indefinitely** until the first phone pairs)* · Hold `B1 + B4` for `5 s` = clear BLE bonds · Hold `B1 + B3 + B4` for `10 s` = factory reset
 - **Max bonded BLE phones:** `4`
-- **Button debounce:** `50 ms` | **E-Stop latency:** `< 50 ms`
+- **Button debounce:** `50 ms` | **E-Stop latency:** `~100 ms` tap-and-release debounce path *(BLE `0x02`/`0x03` is `< 50 ms`)* *(not physical servo return time)*
 - **Calibration timeouts:** `10 s` thermal servo sleep | `15 s` auto-home & exit
 - **Telemetry rate:** `10 Hz` active / `1 Hz` idle
 
@@ -61,5 +61,5 @@ All pin definitions live in [`firmware/main/config.h`](https://github.com/aiandr
 
 Before heating your soldering iron for **[Mount ESP32-S3 & PCA9685](../mount-boards/)**, verify:
 
-- [ ] Your **`90 × 70 mm` perfboard** dry-fits flat on the 4 diagonal slotted corner standoffs inside **Interface Case (P11)** with corner M2 holes aligned over the slots.
+- [ ] Your **`90 × 70 mm` perfboard** dry-fits flat on the 4 diagonal slotted corner standoffs inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> with corner M2 holes aligned over the slots.
 - [ ] You have confirmed your **ESP32-S3-DevKitC-1** matches the pin labels above (`3V3`, `5V`, `GND`, `GPIO 1`, `GPIO 2`, `GPIO 4–7`, `GPIO 15`).

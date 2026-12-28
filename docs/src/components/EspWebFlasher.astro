@@ -11,10 +11,10 @@ const { manifest = '/firmware/manifest.json', label = 'Install Fabrica Firmware 
   <esp-web-install-button manifest={manifest} data-fab-manifest>
     <button slot="activate" type="button" class="fab-flash-btn">{label}</button>
     <span slot="unsupported" class="fab-flash-note">
-      Your browser does not support Web Serial. Open this page in <strong>Chrome, Edge, or Brave</strong> on desktop — or use <strong>Option 2 (Download binary &amp; flash)</strong> below.
+      Your browser does not support Web Serial. Open this page in <strong>Chrome, Edge, or Brave</strong> on desktop — or use <a href="../flash-binary/"><strong>Option 2: Flash Prebuilt Binary</strong></a>.
     </span>
     <span slot="not-allowed" class="fab-flash-note">
-      Web Serial requires HTTPS (or <code>localhost</code>). Use <strong>Option 2 (Download binary &amp; flash)</strong> if blocked.
+      Web Serial requires HTTPS (or <code>localhost</code>). Use <a href="../flash-binary/"><strong>Option 2: Flash Prebuilt Binary</strong></a> if blocked.
     </span>
   </esp-web-install-button>
 </div>

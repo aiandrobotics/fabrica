@@ -238,12 +238,12 @@
   <line x1="943" y1="666" x2="943" y2="578" stroke="#dc2626" stroke-width="4.5" marker-end="url(#arr-red)"/>
   <text x="960" y="630" class="t b" font-size="19" fill="#dc2626">5 V Servo Rail</text>
 
-  <!-- ==================== 6. BOTTOM: 5 V, 3 A POWER SUPPLY ==================== -->
+  <!-- ==================== 6. BOTTOM: 5 V, 3–5 A POWER SUPPLY ==================== -->
   <rect x="32" y="666" width="1536" height="120" rx="16" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
   <rect x="32" y="666" width="1536" height="54" rx="14" fill="#fef2f2"/>
   <rect x="32" y="698" width="1536" height="22" fill="#fef2f2"/>
   <line x1="32" y1="720" x2="1568" y2="720" stroke="#fecaca" stroke-width="1.8"/>
 
-  <text x="800" y="702" text-anchor="middle" class="t b" font-size="24" fill="#dc2626">5 V, 3 A Regulated DC Power Supply</text>
+  <text x="800" y="702" text-anchor="middle" class="t b" font-size="24" fill="#dc2626">5 V, 3–5 A Regulated DC Power Supply</text>
   <text x="800" y="762" text-anchor="middle" class="t m" font-size="19" fill="#334155">Protected Dual-Rail Power  ·  Isolated Logic &amp; Servo Rails  ·  Common GND</text>
 </svg>

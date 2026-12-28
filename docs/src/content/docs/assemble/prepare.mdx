@@ -7,6 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import ModuleGrid from '@components/ModuleGrid.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 In this stage you combine your **cleaned 3D-printed parts**, **bench-zeroed MG996R servos**, and **tested `90 × 70 mm` electronics perfboard** into a finished folding robot. Every step works for **any grid layout** (see [Parts & 3D Downloads](../../print/parts-and-downloads/#3d-printed-module-counts--print-budget) for reference `3 × 4` module counts and per-module estimates, or the [Bill of Materials](../../plan/bill-of-materials/) for full hardware quantities).
 
@@ -27,21 +28,21 @@ Before bolting on any servo horn, adapter, or flap, every MG996R must have its b
     },
     {
       title: 'Motorized Modules',
-      description: 'Bolt servo drive adapters (P3) to horns, mount zeroed MG996R servos into frames (P1), seat flaps (P2), and snap covers (P4) on.',
+      description: 'Bolt Servo Drive Adapter (P3) to horns, mount zeroed MG996R servos into frames (P1), seat flaps (P2), and snap covers (P4) on.',
       href: '../motorized-modules/',
       src: 'cad/motorized-exploded.png',
       alt: 'Motorized module exploded assembly diagram',
     },
     {
       title: 'Follower Modules',
-      description: 'Seat follower flaps (P6), click outer end pivot pins (P10), and couple in phase at 0° with drive couplers (P9).',
+      description: 'Seat Follower Flap (P6), click outer End Pivot Pin (P10), and couple in phase at 0° with Drive Coupler Pin (P9).',
       href: '../follower-modules/',
       src: 'cad/follower-exploded.png',
       alt: 'Follower module exploded assembly diagram',
     },
     {
       title: 'Full Grid, Wiring & Power-On',
-      description: 'Lock the center base module (P7) spine and folding wings together, route servo cables into P11, close the lid, and run your first powered test.',
+      description: 'Lock the center Base Module (P7) spine and folding wings together, route servo cables into Interface Case (P11), close the lid, and run your first powered test.',
       href: '../base-and-grid/',
       src: 'cad/base-module.png',
       alt: 'Base module and dovetail grid diagram',
@@ -54,13 +55,17 @@ Before bolting on any servo horn, adapter, or flap, every MG996R must have its b
 <Img src="cad/assembly-iso.png" caption="Completed 3 × 4 folding grid: 7 motorized panels, 4 coupled follower panels, 1 stationary center base module, and drop-in dovetail joiners." />
 
 <Aside type="tip" title="Left wing vs. right wing orientation (no mirrored STLs required)">
-All frames and flaps print from the **same non-mirrored STL files**. When you rotate an identical `Motorized + Follower` pair **180° around Z** to form the right wing so its hinge axis sits on the outer right edge and folds inward to the left, the motorized servo bay naturally sits at the **bottom** of that right-wing pair (with the follower above it) — both halves still move in exact lockstep through **Drive Coupler Pin (P9)**.
+All frames and flaps print from the **same non-mirrored STL files**. **Both wing columns hinge along their inner edges** adjacent to `Col 2`:
+- **Right wing (`Col 3`) — unrotated (`0°`):** hinge sits on the inner (left) edge, with the motorized servo bay at the **top** (`R1C3` `Ch 3`, `R3C3` `Ch 2`) and the follower below it (`R2C3`, `R4C3`).
+- **Left wing (`Col 1`) — rotated `180°` around Z:** hinge sits on the inner (right) edge, with the motorized servo bay at the **bottom** (`R2C1` `Ch 1`, `R4C1` `Ch 0`) and the follower above it (`R1C1`, `R3C1`).
+
+Both halves of each pair move in exact lockstep through <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline />.
 </Aside>
 
 ## Workflow
 
 1. **[Parts, Fasteners & Tools](../parts/)** — Gather prepared sub-assemblies, fasteners (`M3`, `M2`, cable ties), and your chosen base mounting option.
-2. **[Interface Enclosure](../interface-enclosure/)** — Mount the unified `90 × 70 mm` perfboard inside **Interface Case (P11)** (leave the lid open) and position/dock it at the front center.
-3. **[Motorized Modules](../motorized-modules/)** — Build all active servo-driven panels, label each cable with its PCA9685 channel, and optionally test each module as you go *(leave the bottom socket open on any module that couples to a follower)*.
-4. **[Follower Modules](../follower-modules/)** — Assemble each passive follower and couple it dead-flat (`0°`) to its motorized partner with **Drive Coupler Pin (P9)**.
-5. **[Full Grid, Wiring & Power-On](../base-and-grid/)** — Lock the center **Base Module (P7)** spine and all folding wings together with **Frame Joiner (P8)** dovetails, route cables into **Interface Case (P11)**, plug into the PCA9685, snap **Interface Panel (P12)** shut, and run your first powered dry test + E-Stop check.
+2. **[Interface Enclosure](../interface-enclosure/)** — Mount the unified `90 × 70 mm` perfboard inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />, connect the `5 V` / XT30 power input, verify voltages, and leave the lid open beside the bench for testing.
+3. **[Motorized Modules](../motorized-modules/)** — Verify each servo's **`CH X — ZEROED`** label, build all active servo-driven panels, attach row-matched `FAB-E13` extension cables, and optionally test each module as you go *(install `P9` — not `P10` — on modules that couple to a follower)*.
+4. **[Follower Modules](../follower-modules/)** — Assemble each passive follower and couple it dead-flat (`0°`) to its motorized partner with <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline />.
+5. **[Full Grid, Wiring & Power-On](../base-and-grid/)** — Lock the center <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" label="Base Module (P7)" inline /> spine and all folding wings together with <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline /> dovetails, route cables into <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />, plug into the PCA9685, snap <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> shut, and run your first powered dry test + E-Stop check.

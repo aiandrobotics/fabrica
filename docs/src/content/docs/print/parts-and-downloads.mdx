@@ -9,7 +9,7 @@ import PartDownloads from '@components/PartDownloads.astro';
 import PrintableTable from '@components/PrintableTable.astro';
 import PrintPlatforms from '@components/PrintPlatforms.astro';
 
-Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), or [**Printables**](https://www.printables.com/), or download the raw `.stl` / `.step` files below in the quantity needed for your grid (see [3D-printed module counts & print budget](#3d-printed-module-counts--print-budget) below).
+Fabrica uses **12 unique 3D-printable part designs**, available in **both `256 mm` (large panels, `220 × 220 mm`) and `180 mm` (small panels, `~155 × 155 mm`)** sizes. Print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](../../coming-soon/?item=makerworld), [**Creality Cloud**](../../coming-soon/?item=creality), or [**Printables**](../../coming-soon/?item=printables), or download the raw `.stl` / `.step` files below in the quantity needed for your grid (see [3D-printed module counts & print budget](#3d-printed-module-counts--print-budget) below).
 
 ## Filament & tools needed
 
@@ -61,11 +61,11 @@ Matching **[Bill of Materials & Tools → 2 · 3D Print](../../plan/bill-of-mate
     },
     {
       id: 'P3',
-      name: 'Servo drive adapter',
+      name: 'Servo drive adapter (metal horn · M3)',
       bed256Stl: 'cad-designs/exports/P3_motorized_servo_adapter.stl',
       bed256Step: 'cad-designs/exports/P3_motorized_servo_adapter.step',
       usedIn: [{ label: 'Motorized Module', href: '../motorized-module/' }],
-      usedInNote: '(1 per module)',
+      usedInNote: '(1 per module · aluminum 25T horn + M3 × 10–12 mm)',
     },
     {
       id: 'P4',
@@ -165,9 +165,9 @@ Module counts below are **for reference** (`3 × 4` grid) and will increase or d
 |---|---|
 | **Motorized modules** | **7** (`Ch 0–6`) — 1 per active folding panel (including center Row 2) |
 | **Follower modules** | **4** — 1 per passive coupled wing flap |
-| **Base module (`P7`)** | **1** (center Row 1) — Stationary center deck |
+| **Base module (`P7`)** | **1** (`R3C2`, Row 3 center) — Stationary center deck |
 | **Interface module** | **1** (`case` + `panel`) — Front control enclosure |
-| **Frame joiners (`P8`)** | **17** — 1 per shared edge between adjacent frames |
+| **Frame joiners (`P8`)** | **6** used on the inward-hinging `3 × 4` layout (`4` on wing pairs + `2` mid-wing row seams `R2C1–R3C1` & `R2C3–R3C3`; hinge rails have no dovetail pockets, so remaining edges butt-align) |
 | **Drive couplers (`P9`)** | **4** — 1 per follower coupled to a motorized flap (`P2`) |
 | **End pivot pins (`P10`)** | **7** — 1 per follower (4) + 1 per standalone center motorized flap (3) |
 | **Print time estimate** | ~32–48 h print time on a modern CoreXY |

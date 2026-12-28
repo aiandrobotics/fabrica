@@ -29,9 +29,7 @@ import QrCode from '@components/QrCode.astro';
     <QrCode src="app/qr-android.svg" alt="QR code for Android Google Play download" />
   </a>
   <a
-    href="https://apps.apple.com/app/air-robotics/id0000000000"
-    target="_blank"
-    rel="noopener noreferrer"
+    href="../../coming-soon/?item=ios"
     style="display:flex;align-items:center;justify-content:space-between;gap:0.85rem;padding:0.9rem 1rem;border:2px solid var(--sl-color-text);border-radius:0.75rem;background:var(--sl-color-bg-nav);text-decoration:none;color:var(--sl-color-text);"
   >
     <span style="display:flex;align-items:center;gap:0.75rem;">
@@ -87,7 +85,7 @@ Fabrica works **100% standalone** using its 4 physical buttons (`B1–B4`) — s
     },
     {
       title: 'Layout',
-      description: 'Set Cols/Rows and assign each panel as Motorized (Channel 1–16), Follower, or Base to match your physical grid.',
+      description: 'Set Cols/Rows and assign each panel as Motorized (Channel 1–16; App Channel N = firmware/PCA9685 Ch N−1, e.g. Channel 1 = Ch 0), Follower, or Base to match your physical grid.',
       href: '../arrangement-and-sequencer/#layout-tab',
       src: 'app/app-arrangement.png',
       alt: 'AIR Robotics mobile app Layout tab',

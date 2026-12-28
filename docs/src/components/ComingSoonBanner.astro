@@ -1,0 +1,75 @@
+---
+---
+
+<div id="cs-highlight" class="cs-highlight" hidden>
+  <strong id="cs-highlight-title"></strong>
+  <span id="cs-highlight-text"></span>
+</div>
+
+<script>
+  const messages: Record<string, { title: string; text: string }> = {
+    ios: {
+      title: 'iOS — Apple App Store is coming soon',
+      text: 'The iOS listing is being finalized. You can operate Fabrica standalone using buttons B1–B4 or use the Android app in the meantime.',
+    },
+    makerworld: {
+      title: 'Bambu Lab MakerWorld profile is coming soon',
+      text: 'The direct MakerWorld link is being published. Download the STL/STEP files directly from Parts & 3D Downloads to start printing today.',
+    },
+    creality: {
+      title: 'Creality Cloud profile is coming soon',
+      text: 'The direct Creality Cloud link is being published. Download the STL/STEP files directly from Parts & 3D Downloads to start printing today.',
+    },
+    printables: {
+      title: 'Prusa Printables listing is coming soon',
+      text: 'The direct Printables link is being published. Download the STL/STEP files directly from Parts & 3D Downloads to start printing today.',
+    },
+  };
+
+  const item = new URLSearchParams(window.location.search).get('item');
+  const box = document.getElementById('cs-highlight');
+  const titleEl = document.getElementById('cs-highlight-title');
+  const textEl = document.getElementById('cs-highlight-text');
+
+  if (item && messages[item] && box && titleEl && textEl) {
+    titleEl.textContent = messages[item].title;
+    textEl.textContent = messages[item].text;
+    box.hidden = false;
+  }
+
+  const backLink = document.getElementById('cs-back-link');
+  if (backLink && window.history.length > 1) {
+    backLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.history.back();
+    });
+  }
+</script>
+
+<style>
+  .cs-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 1rem 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1.5px solid var(--sl-color-accent);
+    border-left-width: 4px;
+    border-radius: 0.65rem;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .cs-highlight[hidden] {
+    display: none;
+  }
+
+  .cs-highlight strong {
+    font-size: 1rem;
+    color: var(--sl-color-text);
+  }
+
+  .cs-highlight span {
+    font-size: 0.92rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

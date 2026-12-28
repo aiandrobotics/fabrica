@@ -28,7 +28,7 @@ import Img from '@components/Img.astro';
 | Symptom | Cause & Fix |
 |---|---|
 | **`Fabrica-XXXX` never appears** | **Cause:** Permissions off or robot not in pairing mode. **Fix:** Enable Bluetooth & Nearby Devices/Location permissions, stand within `1–2 m`, and verify the Status LED shows a **fast double-blink** (hold any button `3 s` if it shows the slow idle heartbeat). |
-| **Already bonded to another phone** | **Cause:** Each Fabrica accepts 1 active phone connection at a time (up to 4 stored phone bonds; one phone can connect to multiple Fabrica units). **Fix:** Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
+| **Already bonded to another phone** | **Cause:** Each Fabrica accepts 1 active phone connection at a time (up to 4 stored phone bonds; pairing a 5th phone silently evicts the oldest bond in FIFO order; one phone can connect to multiple Fabrica units). **Fix:** Disconnect the other phone, or hold **`B1 + B4` together for `5 seconds`** to wipe all stored bonds and re-pair. |
 | **Bonding fails or drops immediately** | **Cause:** Stale OS Bluetooth cache. **Fix:** Open your phone's Bluetooth settings, **Forget** `Fabrica-XXXX`, and pair fresh inside a 120-second window. |
 
 </div>
@@ -74,9 +74,10 @@ To change any button's sequence, name, or color — or to include spare channels
 | **Short tap `B1–B4`** *(idle, `< 500 ms`)* | Run assigned folding preset |
 | **Tap ANY button** *(while running, `< 500 ms`)* | **Emergency Stop** — abort motion, home all flaps to `0°`, latch E-Stop (`< 50 ms`) |
 | **Tap ANY button** *(in E-Stop, `< 500 ms`)* | Clear E-Stop latch and return to Idle |
-| **Hold ANY button** *(`3 seconds`)* | Open **120-second BLE pairing window** |
-| **Hold `B1 + B4` together** *(`5 seconds`)* | Clear all stored BLE phone bonds |
-| **Hold `B1 + B3 + B4` together** *(`10 seconds`)* | **Full Factory Reset** (restores presets, wipes BLE bonds — pairing reopens until the first phone bonds) |
+| **Tap ANY button** *(in Calibration, `< 500 ms`)* | Home all flaps to `0°` and exit Calibration mode to Idle |
+| **Hold ANY button** *(`3 seconds`, Idle / E-Stop / Calibration)* | Open **120-second BLE pairing window** (or indefinite if `0` bonds) |
+| **Hold `B1 + B4` together** *(`5 seconds`, Idle / E-Stop / Calibration)* | Clear all stored BLE phone bonds (flashes `3×`, then stays in **indefinite** pairing mode) |
+| **Hold `B1 + B3 + B4` together** *(`10 seconds`, Idle / E-Stop / Calibration)* | **Full Factory Reset** (restores presets, wipes BLE bonds, homes servos — pairing reopens indefinitely until the first phone bonds) |
 
 </div>
 
@@ -86,14 +87,14 @@ To change any button's sequence, name, or color — or to include spare channels
 
 | Pattern | Meaning |
 |---|---|
-| **Soft Heartbeat** (0.5 Hz, 10% duty) | Idle — ready for garment |
+| **Soft Heartbeat** (0.5 Hz, 5% duty: 100 ms ON / 1.9 s OFF) | Idle — ready for garment |
 | **Solid ON** | Folding routine actively running |
 | **Solid ON (1.0 s pulse)** | Phone connected & bonded |
 | **Solid ON (2.0 s pulse)** | Custom preset saved to NVS flash |
 | **Fast Double-Blink** | BLE Pairing Mode active |
 | **Fast Double-Blink (3.0 s)** | Visual Robot Locator (`0x0E`) |
 | **3 Fast Flashes** | Input error (empty preset or invalid command) |
-| **5 Rapid Flashes** | Emergency Stop latched |
+| **5 Rapid Flashes** | Emergency Stop triggered (then reverts to idle heartbeat while E-Stop stays latched) |
 
 </div>
 

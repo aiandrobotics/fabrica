@@ -17,7 +17,10 @@ from params import (
     PIVOT_Z,
     DRIVE_SHAFT_DIAMETER,
     SQUARE_DRIVE_SIZE,
+    SQUARE_DRIVE_BASE_SIZE,
+    SQUARE_DRIVE_TIP_SIZE,
     SQUARE_DRIVE_SOCKET_DEPTH,
+    SQUARE_DRIVE_CORNER_CLIP,
     TEXTURE_HEIGHT,
     HOLE_CHAMFER,
     ACCENT_BEVEL_DEPTH,
@@ -37,13 +40,53 @@ def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
     ]
     return Part.makePolygon(pts)
 
+def make_tapered_diamond_peg(y_start, direction, straight_len, taper_len, pivot_z):
+    """Builds a corner-relieved 45° diamond tapered square peg with a 45° nose chamfer."""
+    chamf_len = 1.0
+    y_taper_start = y_start + direction * straight_len
+    y_chamf_start = y_taper_start + direction * (taper_len - chamf_len)
+    y_tip = y_taper_start + direction * taper_len
+
+    parts = []
+    if straight_len > 0.0:
+        w0 = make_diamond_square_wire(SQUARE_DRIVE_BASE_SIZE, 0, pivot_z, y_start)
+        parts.append(Part.Face(w0).extrude(App.Vector(0, direction * straight_len, 0)))
+
+    taper_body = Part.makeLoft([
+        make_diamond_square_wire(SQUARE_DRIVE_BASE_SIZE, 0, pivot_z, y_taper_start),
+        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE, 0, pivot_z, y_chamf_start),
+    ], True, True)
+    nose_chamf = Part.makeLoft([
+        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE, 0, pivot_z, y_chamf_start),
+        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE - 1.6, 0, pivot_z, y_tip),
+    ], True, True)
+    parts.extend([taper_body, nose_chamf])
+
+    peg = parts[0]
+    for p in parts[1:]:
+        peg = peg.fuse(p)
+    peg = peg.removeSplitter()
+
+    # Clip the 4 sharp outer corners slightly so FDM seam blobs never bind in socket corners
+    r_clip = (SQUARE_DRIVE_BASE_SIZE / 2.0) * math.sqrt(2.0) - SQUARE_DRIVE_CORNER_CLIP
+    total_len = straight_len + taper_len
+    clip_cyl = Part.makeCylinder(
+        r_clip,
+        total_len + 0.2,
+        App.Vector(0, y_start - direction * 0.1, pivot_z),
+        App.Vector(0, direction, 0),
+    )
+    return peg.common(clip_cyl).removeSplitter()
+
 def construct_motorized_flap():
     """
     Constructs the Active Folding Flap (Part 7) with smooth under-flap axle gusset transition.
     Features:
       1. Solid cylindrical drive axle (Ø12.8mm) centered at Z_pivot=15.0mm spanning Y=18.0 to 150.0mm.
       2. Smooth under-flap structural reinforcing gusset blending axle into blade.
-      3. Driven Top End (Y=150.0mm): 6.50mm 45° diamond female square socket (14.0mm deep) receiving the motorized_servo_adapter peg.
+      3. Driven Top End (Y=150.0mm): extended male 45° diamond tapered square peg (6.35 -> 5.90mm, 9.8mm long:
+         2.0mm free span + 7.8mm tapered engagement) mating into the P3 female through-socket servo adapter.
+         Includes a 1.0mm x 45° conical root shoulder inside the axle gap for bending/shear strength.
       4. Output Bottom End (Y=18.0mm): 6.50mm 45° diamond female square socket (14.0mm deep) transmitting column torque via drive_coupler.
       5. Full-size blade with organic circular cutouts (~45% mass reduction) and diamond micro-grip knurling matching follower_flap.
     """
@@ -153,7 +196,7 @@ def construct_motorized_flap():
     axle_mid_full = Part.makeCylinder(shaft_r, axle_top_y - y_knuckle_bot, App.Vector(0, y_knuckle_bot, pivot_z), App.Vector(0, 1, 0))
     flap = flap.fuse(axle_mid_full).removeSplitter()
 
-    # 5. Output Female 45° Diamond Square Sockets (Bottom: Y=18.0mm, Top: Y=150.0mm) with 0.8mm x 45° entry bevel
+    # 5. Output Female 45° Diamond Square Socket (Bottom: Y=18.0mm) with 0.8mm x 45° entry bevel
     socket_d = SQUARE_DRIVE_SOCKET_DEPTH
     sq_bot_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_knuckle_bot - 0.1)
     sq_bot_cutter = Part.Face(sq_bot_wire).extrude(App.Vector(0, socket_d + 0.1, 0))
@@ -162,14 +205,16 @@ def construct_motorized_flap():
         make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_knuckle_bot + 0.8),
     ], True, True)
 
-    sq_top_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, axle_top_y + 0.1)
-    sq_top_cutter = Part.Face(sq_top_wire).extrude(App.Vector(0, -socket_d - 0.1, 0))
-    sq_top_bevel = Part.makeLoft([
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.6, 0, pivot_z, axle_top_y + 0.1),
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, axle_top_y - 0.8),
-    ], True, True)
+    flap = flap.cut(Part.makeCompound([sq_bot_cutter, sq_bot_bevel])).removeSplitter()
 
-    flap = flap.cut(Part.makeCompound([sq_bot_cutter, sq_bot_bevel, sq_top_cutter, sq_top_bevel])).removeSplitter()
+    # 5b. Driven Top End (Y=150.0mm): Extended Male 45° Diamond Tapered Square Peg (9.8mm total:
+    #     2.0mm free span across flap-to-adapter gap + 7.8mm tapered engagement into P3 female through-socket,
+    #     stopping at Y=159.8mm to clear the center horn screw head & rear relief at Y>=161.2mm).
+    r_peg_clip = (SQUARE_DRIVE_BASE_SIZE / 2.0) * math.sqrt(2.0) - SQUARE_DRIVE_CORNER_CLIP
+    root_cone_h = 1.0  # Stays inside Y in [150.0, 151.0mm], clear of P3 front face at Y=152.0mm
+    root_cone = Part.makeCone(r_peg_clip + root_cone_h, r_peg_clip, root_cone_h, App.Vector(0, axle_top_y, pivot_z), App.Vector(0, 1, 0))
+    top_male_peg = make_tapered_diamond_peg(axle_top_y, 1.0, 2.0, 7.8, pivot_z)
+    flap = flap.fuse([root_cone, top_male_peg]).removeSplitter()
 
     # 6. Multi-Tiered Organic Gradient Circular Cutouts (~45% mass reduction)
     mid_blade_w = x_max - (-shaft_r)

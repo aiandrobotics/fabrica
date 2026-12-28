@@ -174,7 +174,7 @@
   <line class="coupler-line" x1="527" y1="484" x2="527" y2="523"/>
   <circle class="coupler-dot" cx="527" cy="503.5" r="5"/>
 
-  <!-- Interface Module (bottom center, freestanding ~20 mm gap) -->
+  <!-- Interface Module (bottom center, freestanding ~25 mm gap) -->
   <g transform="translate(361,654)">
     <rect width="108" height="62" rx="10" fill="#2d9cdb" stroke="#1b6fa0" stroke-width="1.5"/>
     <circle cx="54" cy="14" r="3.5" fill="#fef08a" stroke="#1b6fa0" stroke-width="1"/>
@@ -184,7 +184,7 @@
     <circle cx="84" cy="34" r="7" fill="#dc2626" stroke="#0f172a" stroke-width="1"/>
     <text x="54" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Interface (P11/P12)</text>
   </g>
-  <text class="subtitle" x="482" y="690" text-anchor="start">~20 mm gap (freestanding)</text>
+  <text class="subtitle" x="482" y="690" text-anchor="start">~25 mm gap (freestanding)</text>
 
   <!-- Legend -->
   <g transform="translate(88,738)">

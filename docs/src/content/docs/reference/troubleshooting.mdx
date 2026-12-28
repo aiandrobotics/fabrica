@@ -17,8 +17,8 @@ The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status L
 | Symptom | Cause & Fix |
 |---|---|
 | **PCA9685 power LED dark / servos have no power** | **Cause:** No power on the servo `V+` rail (supply off, tripped/blown fuse, loose terminal). **Fix:** Verify the `5 V` supply is on, the `MF-R500` PTC fuse has cooled/reset, and `V+`/`GND` reach the PCA9685 terminal; check the `2200 µF` / `470 µF` caps on the power rail. |
-| **ESP32 reboots mid-fold** | **Cause:** Brown-out — servos dragging the logic rail down, or weak power supply. **Fix:** Use a regulated **`5 V, 3 A`** external supply (never a 1 A phone charger); keep the ESP32 logic rail diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins. |
-| **Servos don't move at all** | **Cause:** `OE` not tied to `GND` on PCA9685, or `V+` / `SDA` / `SCL` swapped. **Fix:** Bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC`. |
+| **ESP32 reboots mid-fold** | **Cause:** Brown-out — servos dragging the logic rail down, or weak power supply. **Fix:** Use a regulated **`5 V, 5 A`** external supply (UL/CE-listed; *`5 V, 3 A` works for bench testing and light fabrics, but `5 A` prevents brownouts under heavy garments or stalled flaps*); never use a 1 A phone charger; keep the ESP32 logic rail diode-isolated from the servo rail with its own `2200 µF` hold-up capacitor — never power servos from the ESP32 `5V`/`3V3` pins. |
+| **Servos don't move at all** | **Cause:** `OE` floating on a clone PCA9685 board without the onboard `10 kΩ` pull-down, or `V+` / `SDA` / `SCL` swapped. **Fix:** If using a bare clone without a pull-down, bridge `OE` → `GND`; verify `GPIO 1` → `SCL`, `GPIO 2` → `SDA`, `3V3` → `VCC`. |
 | **Status LED stays off** | **Cause:** LED reversed or missing `GND`. **Fix:** Longer leg (`+`) via `220 Ω` to `GPIO 15`; shorter leg (`−`) to `GND`. |
 | **Status LED flashes 3 times** | **Cause:** Input error — button preset is empty or invalid command. **Fix:** Save a valid routine to that button in the app or run **Restore Factory Presets**. |
 | **Status LED flashes 5 times** | **Cause:** Emergency Stop (`E-Stop`) latched. **Fix:** Tap any physical button once or send BLE `0x02` to clear E-Stop and return to Idle. |
@@ -73,7 +73,7 @@ The pinout is `SCL = GPIO 1`, `SDA = GPIO 2`, buttons `GPIO 4–7`, and status L
 | Symptom | Cause & Fix |
 |---|---|
 | **Garment slides off flap** | **Cause:** Slick fabric or fast flip. **Fix:** Add thin silicone grip strips on flaps (the Sequencer has no speed setting). |
-| **Heavy hoodies don't crease cleanly** | **Cause:** Hold time at `150°` too brief for thick fabric. **Fix:** Firmware returns from `150°` immediately — press the crease lightly by hand after the fold. |
+| **Heavy hoodies don't crease cleanly** | **Cause:** Hold time at `150°` too brief for thick fabric. **Fix:** Firmware holds `150°` for **`100 ms`** before returning — press the crease lightly by hand after the fold. |
 
 </div>
 

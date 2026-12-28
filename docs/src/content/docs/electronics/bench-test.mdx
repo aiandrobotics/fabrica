@@ -17,30 +17,30 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 3. Plug all servos for your grid into the PCA9685 — **with NO horns or adapters attached** — checking plug orientation (**Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**):
    - **`Ch 0`** (`R4C1` Left Bot), **`Ch 1`** (`R2C1` Left Top), **`Ch 2`** (`R3C3` Right Bot), **`Ch 3`** (`R1C3` Right Top), **`Ch 4`** (`R1C2` Top), **`Ch 5`** (`R2C2` Mid), **`Ch 6`** (`R4C2` Bottom) — or any subset for your grid.
 4. Stick a small **masking-tape flag** onto each bare brass spline so you can clearly see which direction it turns.
-5. Plug in your regulated **`5 V, 3 A` DC power supply** through the XT30 / JST-VH input.
+5. Plug in your regulated **`5 V, 5 A` DC power supply** *(`3 A` min for bench testing/light fabrics)* using insulated temporary test leads (or through the female XT30/JST-VH socket if you already threaded `P11`'s `Ø7.0 mm` hole).
 
 ## 2. Zero every servo spline to `0°` (canonical procedure)
 
-1. The instant `5 V` power turns on, the firmware homes **all 16 channels (`Ch 0–15`) to `0°` (`500 µs` pulse)**. Every plugged-in servo will twitch briefly to its `0°` home stop and hold there.
+1. The instant `5 V` power turns on, the firmware homes **all 16 channels (`Ch 0–15`) to `0°` (`500 µs` pulse)** with a **`500 ms` settle**, then **de-energizes** the outputs (not continuously held at boot). Every plugged-in servo will briefly move to its `0°` home stop and go quiet.
 2. Confirm the **Status LED** is doing a **fast double-blink** (zero-bond pairing mode) or a **soft `0.5 Hz` heartbeat** (if already paired).
 3. Wait 2 seconds for all splines to stop moving. **Do not turn the splines by hand** — back-driving an MG996R can strip metal gears and moves the spline off `0°`.
 4. **Re-zero anytime:** Press the **`RST` (Reset)** button on the ESP32-S3 to reboot the firmware and re-home **all 16 channels (`Ch 0–15`) back to `0°`**. *(Do not press `BOOT` — `BOOT` is only for flashing firmware.)*
 
-## 3. Test physical buttons & `< 50 ms` Emergency Stop
+## 3. Test physical buttons & Emergency Stop (`~100 ms` debounce path)
 
 1. **Tap Button 1 (`B1`):** *(always fun seeing your electronics move for the first time!)*
    - The Status LED turns **Solid ON**.
-   - **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)** each sweep `0° → 150° → 30° → 0°` in turn (2 seconds per step).
-   - *(Any unpopulated channel passes silently with a brief 2 s pause; `Ch 5` is used by `B4`, and spare channels **`Ch 7–15`** stay at `0°` until programmed in the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/) — that is expected, not a fault.)*
+   - **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)** each sweep `0° → 150° → 30° → 0°` in turn (`2.00 s` per single-motor step; **`2.08 s`** for dual-motor steps due to the `80 ms` stagger).
+   - *(Any unpopulated channel passes silently with a brief ~2 s pause; `Ch 5` is used by `B4`, and spare channels **`Ch 7–15`** stay at `0°` until programmed in the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/) — that is expected, not a fault.)*
    - When the sequence finishes, the Status LED returns to idle and **all servos are sitting back at `0°`**.
 2. **Test Emergency Stop:**
    - Tap **`B1`** again, then immediately tap **any button (`B1–B4`)** while `Ch 0` is moving.
-   - The servo must abort and snap back to **`0°`** within **`50 ms`**, and the Status LED will flash **5 rapid bursts**.
+   - The firmware must abort and **command return to `0°` within `~100 ms`** *(tap-and-release debounce path; BLE `0x02`/`0x03` is `< 50 ms`; mechanical MG996R return takes `~0.35–0.5 s`, and servos stay **actively powered holding `0°`** while E-Stop is latched)*, and the Status LED will flash **5 rapid bursts**.
    - Tap **any button** once more to clear E-Stop.
 
 ### What each fold step does
 
-1. **Forward soft-start ramp (`0° → 150°`, `900 ms`):** `40 frames × 20 ms` (`+3.75°/frame`, `800 ms` ramp) + `100 ms` hold. For 2 parallel motors, the 2nd motor starts `80 ms` (4 frames) later to prevent overlapping startup current spikes.
+1. **Forward soft-start ramp (`0° → 150°`, `900 ms` single / `980 ms` dual):** `40 frames × 20 ms` (`+3.75°/frame`, `800 ms` ramp) + `100 ms` hold. For 2 parallel motors, the 2nd motor starts `80 ms` (4 frames) later to prevent overlapping startup current spikes, making the forward ramp **`980 ms`** (**`2.08 s`** total step time).
 2. **Return ramp & brake (`150° → 30°`, `600 ms`):** `25 frames × 20 ms` (`-4.8°/frame`, `500 ms` ramp) + `100 ms` hold so momentum settles mid-air.
 3. **Linear landing ramp (`30° → 0°`, `500 ms`):** `25 frames × 20 ms` (`-1.2°/frame`, `60°/s`) for a controlled return to flat home, followed immediately by PCA9685 `FULL_OFF` (zero idle hum).
 
@@ -57,22 +57,22 @@ On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`
 ## Bench test troubleshooting
 
 **LED turns Solid ON when tapping `B1`, but NO servos move?**  
-Check for missing `5 V` on PCA9685 `V+`, missing `3.3 V` on `VCC`, swapped `SCL`/`SDA` (`GPIO 1`/`2`), or bridged `A0–A5` address pads. Measure `4.90–5.20 V` directly across the PCA9685 green `V+ / GND` screw terminals and `3.3 V` on `VCC`. To verify I²C detection (`0x40`), **unplug external 5 V**, plug in **USB-C alone**, and check `idf.py monitor` for `PCA9685 driver ready` (not `ESP_ERR_TIMEOUT`).
+Check for missing `5 V` on PCA9685 `V+`, missing `3.3 V` on `VCC`, swapped `SCL`/`SDA` (`GPIO 1`/`2`), or bridged `A0–A5` address pads. Measure `4.90–5.20 V` directly across the PCA9685 green `V+ / GND` screw terminals and `3.3 V` on `VCC`. To verify I²C detection (`0x40`), **unplug external 5 V**, plug in **USB-C alone**, and check `idf.py monitor` for `PCA9685 driver ready` (not `ESP_ERR_NOT_FOUND`, which logs `PCA9685 not detected at I2C address 0x40! Check wiring.`).
 
 **Servos twitch once and the ESP32-S3 immediately reboots?**  
-`D2` (`1N5819`) may be bypassed, `C3` (`2200 µF`) missing/reversed, or the power supply under-spec (`< 3 A`). Verify Branch B drops `~0.25 V` across `D2` (`4.50–4.85 V`), confirm `C3` polarity (`−` on Star GND), and use a regulated **`5 V, 3 A`** supply.
+`D2` (`1N5819`) may be bypassed, `C3` (`2200 µF`) missing/reversed, or the power supply under-spec (`< 3 A`). Verify Branch B drops `~0.25 V` across `D2` (`4.50–4.85 V`), confirm `C3` polarity (`−` on Star GND), and use a regulated **`5 V, 5 A`** supply (`3 A` min for bench testing/light fabrics).
 
 **One servo buzzes, gets warm, or fails to move?**  
 **Unplug 5 V immediately.** The 3-pin plug is likely inserted backwards or into a channel that stays idle under factory `B1` (`Ch 5` or `Ch 7–15`). Verify **Yellow/Orange → Yellow `PWM`**, **Red → Red `V+`**, **Brown/Black → Black `GND`**, and test on `Ch 0`.
 
 **E-Stop does not trigger mid-sweep?**  
-Check for a loose button `GND` return or a button wired to a normally-closed (NC) terminal — re-check [PCA9685 & Servo Motors → Verification](../servo-wiring/#verification) Test #6 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed).
+Check for a loose button `GND` return or a button wired to a normally-closed (NC) terminal — re-check [Buttons & LED → Power-OFF multimeter check](../controller-wiring/#power-off-multimeter-check-harness-unplugged-from-perfboard) step #2 (`Pin 1 ↔ Pins 2–5` beeps *only* while pressed).
 
 ## Verification
 
 Before moving to **[5 · Assemble](../../assemble/prepare/)**, confirm:
 
-- [ ] **Power-up home:** Every plugged-in servo twitches cleanly to `0°` on boot with no buzzing, heating, or ESP32-S3 reboot.
+- [ ] **Power-up home:** Every plugged-in servo briefly moves to `0°` on boot (`500 ms` settle, then de-energizes) with no buzzing, heating, or ESP32-S3 reboot.
 - [ ] **`B1` sequence:** `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` each sweep `0° → 150° → 30° → 0°` and return flat to `0°` (any unpopulated channel passes silently).
-- [ ] **Emergency Stop:** Tapping any button (`B1–B4`) mid-sweep stops and returns to `0°` within `< 50 ms` with **5 rapid LED flashes**, and tapping once more clears E-Stop.
+- [ ] **Emergency Stop:** Tapping any button (`B1–B4`) mid-sweep aborts and commands return to `0°` within `~100 ms` *(tap-and-release debounce path; BLE `0x02`/`0x03` is `< 50 ms`; mechanical return `~0.35–0.5 s`; actively held at `0°` while latched)* with **5 rapid LED flashes**, and tapping once more clears E-Stop.
 - [ ] **Zeroed & labeled:** `5 V` unplugged with all servos at `0°`, tape flags removed, no spline rotated by hand, and every servo cable labeled (`CH 0 — ZEROED`, `CH 1 — ZEROED`, etc.).

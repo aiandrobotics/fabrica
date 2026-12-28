@@ -19,15 +19,20 @@ If you complete this page, **skip Option 2 and Option 3** and move straight to *
 
 ## 2. Flash with ESP Web Tools
 
-<Aside type="caution" title="Put the ESP32-S3 in download mode if it is not detected">
-Most new **ESP32-S3-DevKitC-1** boards ship with a default LED-blink sketch running. **If the browser does not detect the board, hold `BOOT`, tap `RST`, release `BOOT`, and try again.**
+<Aside type="caution" title="Flashing wipes NVS (saved routines & BLE pairings)">
+Because `fabrica-firmware-v1.bin` is a full merged image flashed at offset **`0x0`**, it overwrites the NVS partition (`0x9000–0xEFFF`, plus `phy_init` at `0xF000–0xFFFF`) — **wiping any custom saved button routines and BLE pairings** without showing an erase prompt (`manifest.json` sets `new_install_prompt_erase: false`). Back up custom routines in the app before reflashing an already-configured robot.
 </Aside>
 
-Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 3 steps:
+<Aside type="caution" title="Put the ESP32-S3 in download mode if it is not detected">
+Most new **ESP32-S3-DevKitC-1** boards ship with a default LED-blink sketch running. **If the browser does not detect the board, hold `BOOT`, tap `RST` (or `EN`), release `BOOT`, and try again.**
+</Aside>
+
+Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 4 steps:
 
 1. Click **Install Fabrica Firmware (v1)** below.
-2. Select your ESP32-S3 serial port (e.g., `CP210x`, `CH343`, `USB JTAG/serial`, `ttyUSB0`, or `COM3`).
-3. Click **Install** and wait ~30 seconds until installation completes.
+2. Select your ESP32-S3 serial port (e.g., `CP210x`, `CH343`, `USB JTAG/serial`, `ttyUSB0`, or `COM3`) and click **Connect**.
+3. In the 2-item dialog menu (**Install Fabrica Firmware** / **Logs & Console**), click **Install Fabrica Firmware**, confirm **Install**, and wait ~30 seconds until installation completes.
+4. On the *Installation complete!* screen, click **Next** to return to that 2-item menu, where you can click **Logs & Console** to verify boot output.
 
 <EspWebFlasher manifest="/firmware/manifest.json" label="Install Fabrica Firmware (v1)" />
 
@@ -40,6 +45,7 @@ Open this page in **Chrome, Edge, or Brave** on desktop, then follow these 3 ste
     ```bash
     ls /dev/ttyUSB* /dev/ttyACM*
     ```
+    *If permission is denied, add your user to the `dialout` group once (`sudo usermod -a -G dialout $USER`) and log out and back in. Note: Snap-packaged Chrome/Brave on Ubuntu can block Web Serial access to `/dev/tty*` — use a `.deb`/native build or **[Option 2: Flash Prebuilt Binary](../flash-binary/)** if the port fails to open.*
   - **macOS:**
     ```bash
     ls /dev/cu.*
@@ -68,9 +74,9 @@ Because Fabrica's status LED is an external LED on **`GPIO 15`** (wired in Stage
 
 To confirm the firmware is running:
 - **In the [AIR Robotics mobile app](../../app/download/) (or any BLE scanner/debug app like nRF Connect / LightBlue):** Open the app on your phone and scan for **`Fabrica-XXXX`** over Bluetooth LE.
-- **Or in ESP Web Tools:** Click **Next** on the *Installation complete!* screen to open **Logs & Console**. Because the board already booted during the *Installation complete!* screen, the console will start blank — click **Reset Device** at the bottom right *(or tap the physical **`RST`** button on the ESP32-S3)* to reboot and replay the full startup log (`BLE GATT Server ready (Fabrica-XXXX)` and `System initialization complete`). *(Seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal.)*
+- **Or in ESP Web Tools:** Click **Next** on the *Installation complete!* screen to return to the 2-item menu, then click **Logs & Console**. Because the board already booted during the *Installation complete!* screen, the console will start blank — click **Reset Device** at the bottom right *(or tap the physical **`RST` (or `EN`)** button on the ESP32-S3)* to reboot and replay the full startup log (`BLE GATT Server ready (Fabrica-XXXX)` and `System initialization complete`). *(The **`UART`** USB-C port is more reliable for boot logs than native **`USB`** (`ttyACM*`), which can briefly disconnect on reset. Seeing `PCA9685 not detected at I2C address 0x40` on a bare board is completely normal.)*
 
-<Img src="photos/firmware/esp-web-logs.jpg" alt="ESP Web Tools Logs window after clicking Reset Device showing Fabrica-F446 boot logs and System initialization complete" caption="ESP Web Tools Logs after clicking Reset Device (or pressing RST on the ESP32-S3): presets loaded, BLE GATT Server ready (Fabrica-F446), and System initialization complete." />
+<Img src="photos/firmware/esp-web-logs.jpg" alt="ESP Web Tools Logs window after clicking Reset Device showing Fabrica-F446 boot logs and System initialization complete" caption="ESP Web Tools Logs after clicking Reset Device (or pressing RST / EN on the ESP32-S3): presets loaded, BLE GATT Server ready (Fabrica-F446), and System initialization complete. Note: screenshot captured from an earlier firmware revision; current v1.13.0 factory preset CRC32s are P1=0xAE17D248, P2=0x7CBAC84E, P3=0xF4454642, P4=0x9E5765EE." />
 
 <Img src="photos/firmware/app-discovered-fabrica.png" alt="AIR Robotics mobile app auto-discovering Fabrica-F446 over Bluetooth LE" caption="Verified in the AIR Robotics mobile app: Fabrica-XXXX appears automatically under Auto Discovered Robot ready to pair." />
 

@@ -7,6 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import Video from '@components/Video.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 Your **PCA9685** and **`18 AWG` Branch A (`V+ / GND`)** power rails are already mounted and soldered from **[Mount ESP32-S3 & PCA9685](../mount-boards/)** and **[Power Distribution](../power-board/)**. This page covers soldering the **4 I²C & `3.3 V` logic wires** (`GND`, `SCL`, `SDA`, `VCC`), checking servo polarity, and **connecting one bare MG996R servo to test**.
 
@@ -21,7 +22,7 @@ Always keep **servo horns, adapters, and flaps OFF** until you bench-zero every 
 | Part & Code | Qty | Notes |
 |---|---|---|
 | **Assembled `90 × 70 mm` perfboard** *(from previous steps)* | 1 | With **ESP32-S3**, **PCA9685**, **[Power Distribution](../power-board/)**, and **[Buttons & LED](../controller-wiring/)** completed |
-| **MG996R metal-gear servo** (`FAB-E03`) | `1` *(for bench test)* | **180°** (not 360°), horn **off** — full count depends on your grid config *(extension cables & heat-shrink are done in [5 · Assemble](../../assemble/base-and-grid/))* |
+| **MG996R metal-gear servo** (`FAB-E03`) | `1` *(for bench test)* | **180°** (not 360°), horn **off** — full count depends on your grid config *(extension cables & heat-shrink are attached and taped in [5 · Assemble](../../assemble/base-and-grid/))* |
 
 </div>
 
@@ -48,7 +49,7 @@ The PCA9685 has an onboard `10 kΩ` pull-down on **`OE`**, so leaving it open au
 
 ## 2. Servo channels (`Ch 0–15`) & 3-pin polarity
 
-With the PCA9685 mounted vertically on the right side of the perfboard, the 3 coloured pin columns run **left-to-right** as **Yellow (`PWM`)**, **Red (`V+`)**, and **Black (`GND`)**:
+With the PCA9685 mounted vertically on the right side of the perfboard, the 3 pin columns typically run **left-to-right** as **Yellow (`PWM`)**, **Red (`V+`)**, and **Black (`GND`)** — **always verify the PCB silkscreen labels (`PWM`, `V+`, `GND`)** directly on your board in addition to plastic header colours, since some PCA9685 clones differ:
 
 <div class="fab-plain-table fab-pin-table">
 
@@ -79,8 +80,8 @@ There is no fixed wiring order between panels and PCA9685 channels — assign wh
 ### Live single-servo test (horn OFF!)
 
 1. **Plug ONE bare `MG996R` servo into `Ch 0`** (power **unplugged**), matching **Yellow/Orange → PWM**, **Red → V+**, **Brown/Black → GND**, with **no horn attached**.
-2. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 3 A` DC supply**.
-3. Tap **`B1`** on **Interface Panel (P12)** *(or test `Ch 0` in the **[Fabrica mobile app](../../app/pair-and-control/)**)* — the bare spline should rotate smoothly with **no twitching, buzzing, or ESP32-S3 resets**.
+2. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 5 A` DC supply** *(`3 A` min bench/light)* using insulated temporary test leads (or the female XT30/JST-VH socket if you already threaded `P11`'s `Ø7.0 mm` hole).
+3. Tap **`B1`** on <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> *(or test `Ch 0` in the **[Fabrica mobile app](../../app/pair-and-control/)**)* — the bare spline should rotate smoothly with **no twitching, buzzing, or ESP32-S3 resets**.
 4. **Unplug `5 V`** and wait 5 seconds before continuing to **[Bench Test & Zero Servos](../bench-test/)**.
 
 <Video youtube="https://youtu.be/d1KcWZWP1JA" title="PCA9685 & single servo verification test" caption="Verification: single bare MG996R servo connected to Ch 0 (horn OFF), sweeping smoothly via the PCA9685 with no ESP32-S3 resets." />

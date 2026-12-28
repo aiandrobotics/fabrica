@@ -6,10 +6,11 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 Mounting both large boards — the **ESP32-S3-DevKitC-1** and the **PCA9685** 16-channel servo driver — first gives you exact physical landmarks for every pin (`GPIO 1`, `GPIO 2`, `GPIO 4–7`, `GPIO 15`, `3V3`, `5V`, `GND`, the 6-pin logic header, and the green `V+ / GND` screw terminal) before you place power components or route a single jumper around them.
 
-Keep **[Parts, Layout, Pinout & System Limits](../parts-and-layout/)** open so you can match the placement zones on our example `90 × 70 mm` layout.
+Keep **[Perfboard Layout, Pinout & System Limits](../parts-and-layout/)** open so you can match the placement zones on our example `90 × 70 mm` layout.
 
 <Aside type="caution" title="Keep USB-C and 5 V disconnected">
 All mounting and soldering on this page is done completely **unpowered**. Never connect USB-C and external `5 V` at the same time.
@@ -27,7 +28,7 @@ Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../p
 | **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | 16 MB flash, 8 MB PSRAM, dual USB-C |
 | **PCA9685 16-ch PWM/servo driver** (`FAB-E02`) | 1 | I²C (`0x40`), 6-pin logic header + green `V+` terminal |
 | **2.54 mm male pin header strip (22-pin)** (`FAB-E24`) | 2 | *Only if ESP32-S3 ships without soldered pins* |
-| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 2 | *Only if PCA9685 ships without soldered pins* |
+| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 2 | *Only needed if your PCA9685 does not include a loose straight 6-pin header* |
 
 </div>
 
@@ -54,7 +55,7 @@ Trying to solder loose header pins straight onto the perfboard first can leave w
 
 1. Place the prepared **ESP32-S3-DevKitC-1** into the **center-left** zone of the `90 × 70 mm` perfboard — **dual USB-C ports facing bottom**, **PCB antenna facing top**, leaving room on the **right** for the PCA9685 and on the **left** for the power components and JST-XH header.
 2. Flip the board over carefully, tack-solder **2 opposite corner pins**, confirm the board sits flat and square from the top, then solder all remaining pins (`44` total).
-3. **Once soldered, cut off the extra header pin lengths** flush on the underside with flush cutters so all joints stay **under `4 mm` tall** and clear the standoffs inside **Interface Case (P11)**.
+3. **Once soldered, cut off the extra header pin lengths** flush on the underside with flush cutters so all joints stay **under `4 mm` tall** and clear the standoffs inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />.
 
 <div class="fab-img-pair">
 <Img src="photos/electronics/esp32-s3-perfboard-top.jpg" alt="ESP32-S3-DevKitC-1 soldered onto the center-left of the 90 × 70 mm perfboard, dual USB-C ports facing bottom" caption="Top view: ESP32-S3-DevKitC-1 seated flat on the perfboard with dual USB-C facing bottom." />
@@ -63,7 +64,7 @@ Trying to solder loose header pins straight onto the perfboard first can leave w
 
 ## 3. Prepare the PCA9685 (solder 6-pin header)
 
-The **PCA9685** comes with a pre-soldered right-angle (`90°`) 6-pin header on one side. **Solder the straight 6-pin male header directly to the opposite side** (black plastic spacer on the **top** side, long pins pointing straight down through the board — the same way you did for the ESP32-S3).
+Many **PCA9685** boards come with a pre-soldered right-angle (`90°`) 6-pin header on one side *(some variants ship completely bare — check yours first)*. **Solder the straight 6-pin male header directly to the opposite side** (black plastic spacer on the **top** side, long pins pointing straight down through the board — the same way you did for the ESP32-S3).
 
 1. Insert the **6-pin male header strip** from the **top** side into the empty 6-pin row (`GND`, `OE`, `SCL`, `SDA`, `VCC`, `V+`) with the **long pins** extending downward underneath.
 2. Keep the strip straight and flush, flip the board over, tack-solder **1 outer pin**, check alignment, and solder the remaining 5 pins.
@@ -76,9 +77,10 @@ The **PCA9685** comes with a pre-soldered right-angle (`90°`) 6-pin header on o
 
 ## 4. Solder the PCA9685 to the perfboard
 
-1. Place the **PCA9685** on the **right** side of the perfboard — **green `V+ / GND` screw terminal facing inward** toward the ESP32-S3, **16 servo headers (`Ch 0–15`)** along the right edge, and the straight 6-pin male header inserted through the perfboard at the **top-right**.
-2. Flip the board over, tack-solder **1 outer pin** of the 6-pin header, check alignment from the top, then solder all remaining 5 pins and **cut off the extra pin lengths** flush on the underside (`< 4 mm`).
-3. **Secure the opposite end:** Because this PCA9685 shipped with a pre-soldered right-angle header on the bottom edge, only the top 6-pin side is soldered to the perfboard. A **small bolt and nut** is used on the bottom corner hole so the board sits firmly and flat. *(If your PCA9685 ships without pre-soldered headers, soldering straight 6-pin headers on **both** ends like the ESP32-S3 is recommended — this bolt/nut is not in the BOM.)*
+1. **Insulate the PCA9685 underside before mounting:** Cover the **entire underside and all exposed solder pads** of the PCA9685 with **Kapton tape** (or **electrical tape**), leaving only the 6-pin header holes and corner mounting holes clear so nothing can short against the perfboard below.
+2. Place the **PCA9685** on the **right** side of the perfboard — **green `V+ / GND` screw terminal facing inward** toward the ESP32-S3, **16 servo headers (`Ch 0–15`)** along the right edge, and the straight 6-pin male header inserted through the perfboard at the **top-right**.
+3. Flip the board over, tack-solder **1 outer pin** of the 6-pin header, check alignment from the top, then solder all remaining 5 pins and **cut off the extra pin lengths** flush on the underside (`< 4 mm`).
+4. **Secure the opposite end:** If your PCA9685 shipped with a pre-soldered right-angle header on the bottom edge, only the top 6-pin side is soldered to the perfboard. Use an **`M2` or `M2.5 × 8 mm` nylon screw/nut or standoff** on the bottom corner hole so the board sits firmly and flat without risking a short *(if using metal hardware, insulate it from nearby traces and trim the tail to **`< 4 mm`** so it clears the `5.5 mm` standoff inside P11)*. *(If your PCA9685 ships without pre-soldered headers, soldering straight 6-pin headers on **both** ends like the ESP32-S3 is recommended — this bolt/nut is not in the BOM.)*
 
 <div class="fab-img-pair">
 <Img src="photos/electronics/pca9685-perfboard-top.jpg" alt="Top view of both ESP32-S3-DevKitC-1 and PCA9685 mounted on the 90 × 70 mm perfboard" caption="Top view: PCA9685 mounted on the right with green screw terminal facing inward and servo headers along the right edge." />
@@ -92,7 +94,7 @@ Complete every check below **with power OFF** before moving to **[Power Distribu
 1. **Orientation & footprint (Visual):**
    - **ESP32-S3:** dual USB-C ports face front/bottom, PCB antenna faces rear, all `44` pins aligned with zero bent/shifted pins.
    - **PCA9685:** green `V+ / GND` screw terminal faces **inward** toward the space for `C2` (`470 µF`); `Ch 0–15` servo pins face outward down the right edge; `A0–A5` pads are all **open** (`0x40`).
-   - All **4 corner M2 holes** are clear and underside solder joints/tails are **under `4 mm` tall** (`5.5 mm` standoff clearance in **Interface Case P11**).
+   - All **4 corner M2 holes** are clear and underside solder joints/tails are **under `4 mm` tall** (`5.5 mm` standoff clearance in **Interface Case <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />**).
 2. **Insulation & mechanical security (Visual + gentle tug):**
    - Entire PCA9685 underside is insulated with **Kapton or electrical tape**; spacers/tape hold the board firmly with no wobble.
 3. **Solder joint & short checks (Multimeter — Continuity / Ω mode):**

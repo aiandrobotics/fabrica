@@ -13,7 +13,7 @@ Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../p
 
 | Part & Code | Qty | Notes |
 |---|---|---|
-| **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports) |
+| **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports). *The firmware uses a `4 MB` / no-PSRAM layout, so any `ESP32-S3-DevKitC-1` with ≥ 4 MB flash works (`N16R8` is the recommended SKU; extra flash/PSRAM is currently unused).* |
 | **USB-C data cable** (`FAB-E17`) | 1 | **Data-capable** (not charge-only) for flashing and serial monitor logs |
 
 </div>
@@ -23,8 +23,8 @@ Matching **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../p
 Matching **[Bill of Materials & Tools → Tools required](../../plan/bill-of-materials/#tools-required)**:
 
 - **Computer:** Linux, macOS, or Windows (`x86_64` or `arm64`) with an available USB port
-- **Disk space:** `~3 GB` free for `ESP-IDF v6+` and its ESP32-S3 toolchain
-- **Internet connection:** Needed once to download ESP-IDF and clone the `fabrica` repository
+- **Disk space (Option 3: Build from Source only):** `~6–10 GB` free for `ESP-IDF v6+` and its ESP32-S3 toolchain *(not needed for Option 1 or Option 2)*
+- **Internet connection:** Required to load ESP Web Tools (Option 1), download the binary / `esptool` (Option 2), or download `ESP-IDF` and clone the `fabrica` repository (**Option 3: Build from Source** only)
 
 <Img src="photos/firmware/esp32-s3-usb-parts.jpg" alt="Bare ESP32-S3-DevKitC-1 connected to a laptop over a USB-C data cable, with unsoldered yellow 22-pin header strips aside" caption="Everything needed for 3 · Firmware: bare ESP32-S3-DevKitC-1-N16R8 connected to your computer over a USB-C data cable (optional 22-pin header strips stay unsoldered until 4 · Build Electronics)." />
 

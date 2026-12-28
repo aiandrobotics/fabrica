@@ -10,9 +10,9 @@ import Img from '@components/Img.astro';
 import StepFlow from '@components/StepFlow.astro';
 import Video from '@components/Video.astro';
 
-**Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `rows × columns` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
+**Fabrica** is an open-source, modular cloth folding robot. Hinged 3D-printed panels are driven by MG996R servos from an ESP32-S3 + PCA9685 controller supporting up to **16 servo channels**. Build a compact **`3 × 2`** starter table, a full **`3 × 4`** shirt-folding grid, or any custom `columns × rows` arrangement you need — see [What You Are Building](./plan/what-you-are-building/) and the [Bill of Materials](./plan/bill-of-materials/) for part counts, servo cable lengths, and power sizing — and run **4 programmable folding routines** from the physical buttons or [AIR Robotics mobile app](./app/download/).
 
-<Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid" />
+<Video src="fabrica-folding-demo.mp4" autoplay caption="5-step retail T-shirt fold on a 3 × 4 Fabrica grid (custom app routine — firmware factory Preset 1 is 4 steps)" />
 
 Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Folding Demos](./folding-demos/)** page.
 
@@ -70,10 +70,10 @@ Watch **Dress Shirt**, **Denim Jeans**, and **Bath Towel** demos on the **[Foldi
 | | |
 |---|---|
 | **Skills Learned** | Soldering & electronics, I²C & servo wiring, 3D printing & mechanical assembly, embedded C / FreeRTOS (ESP-IDF), Bluetooth LE (GATT), and Flutter setup ([AIR Robotics mobile app](./app/download/)) |
-| **Cost** | DIY parts ~\$65–\$145 (scales with grid — see [Bill of Materials](./plan/bill-of-materials/)); kit prices — [Store, Kits & Support](./reference/store-and-support/) |
-| **3D Printed Parts** | Pre-3D-printed kit, print service, or DIY — **small panels (`180 mm` bed)** or **large panels (`256 mm` bed)**; print from [**Bambu Studio**](https://makerworld.com/) / [**Creality**](https://www.crealitycloud.com/) / [**Printables**](https://www.printables.com/) profiles or [download STLs](./print/parts-and-downloads/) |
+| **Cost** | DIY `3 × 4` required parts ~\$148–\$218 *(~\$152–\$226 with optional headers & mounting; scales with grid — see [Bill of Materials](./plan/bill-of-materials/))*; kit prices — [Store, Kits & Support](./reference/store-and-support/) |
+| **3D Printed Parts** | Pre-3D-printed kit, print service, or DIY — **small panels (`180 mm` bed)** or **large panels (`256 mm` bed)**; print from [**Bambu Studio**](./coming-soon/?item=makerworld) / [**Creality**](./coming-soon/?item=creality) / [**Printables**](./coming-soon/?item=printables) profiles or [download STLs](./print/parts-and-downloads/) |
 | **Build Time** | 4–6 h electronics & assembly (plus ~1–3 days if 3D printing yourself) |
-| **Power** | `5 V DC, 3 A` regulated external supply *(to run two motors in parallel)* |
+| **Power** | **`5 V, 5 A` regulated DC** (UL/CE-listed) external supply *(`5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps)* |
 | **Controller** | ESP32-S3-DevKitC-1, PCA9685 (up to 16 servos), ESP-IDF firmware |
 | **Control** | 4 programmable physical buttons + Bluetooth LE [AIR Robotics mobile app](./app/download/) |
 | **License** | **Completely free for non-commercial use** (**CC BY-NC-SA 4.0**); selling commercially requires a paid [commercial license](./reference/store-and-support/#commercial-licensing) — source at [github.com/aiandrobotics/fabrica](https://github.com/aiandrobotics/fabrica) |

@@ -11,7 +11,6 @@ from params import EXPORT_DIR, PART_IDS, SCALED_PARTS
 
 SCALE_256 = 1.0
 SCALE_180 = 180.0 / 256.0
-CLEAN_EXTENSIONS = {".stl", ".step", ".stp"}
 
 
 def find_freecad_cmd():
@@ -37,10 +36,9 @@ def clear_exports():
         full_path = os.path.join(EXPORT_DIR, entry)
         if os.path.isdir(full_path):
             shutil.rmtree(full_path)
-            removed += 1
-        elif os.path.splitext(entry)[1].lower() in CLEAN_EXTENSIONS:
+        else:
             os.remove(full_path)
-            removed += 1
+        removed += 1
     print(f"Cleared {removed} old export item(s) from: {EXPORT_DIR}")
 
 

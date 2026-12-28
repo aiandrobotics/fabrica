@@ -48,7 +48,7 @@ Any change to BLE characteristics or opcodes must stay in sync across:
 
 ### Quick protocol summary (`FAB0`)
 
-- **`FAB1` (Control Point)**: Write opcodes `0x00`–`0x1F` (run preset, raw sequence preview, stop, E-Stop, save button, jog servo, identify, telemetry toggle, factory reset).
+- **`FAB1` (Control Point)**: Write opcodes `0x00–0x03`, `0x0A–0x0E`, `0x10–0x11`, `0x1F` (run preset, raw sequence preview, stop, E-Stop, save button, jog servo, identify, telemetry toggle, factory reset).
 - **`FAB2` (Telemetry)**: 31-byte packed notifications (`10 Hz` active / `1 Hz` idle) with angles `CH 0`–`CH 15`, step progress, and LED state.
 - **`FAB3` (Button Table)**: 212-byte (`4 × 53 B`) read/write/notify configuration for physical Buttons 1–4.
 

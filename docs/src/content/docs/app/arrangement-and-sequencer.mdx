@@ -13,6 +13,10 @@ import Img from '@components/Img.astro';
 The built-in factory default presets target **`Ch 0–6`** matching the standard **`3 × 4` grid** (`R4C1=Ch 0`, `R2C1=Ch 1`, `R3C3=Ch 2`, `R1C3=Ch 3`, `R1C2=Ch 4`, `R2C2=Ch 5`, `R4C2=Ch 6`). Extra channels (`Ch 7–15`) stay flat until you program them in the **Routines** tab.
 </Aside>
 
+<Aside type="note" title="Channel numbering: App 1–16 ↔ Firmware / PCA9685 0–15">
+The app displays 1-indexed channels (**`Channel 1`–`Channel 16`**), while the PCA9685 silkscreen and firmware protocol are 0-indexed (**`Ch 0`–`Ch 15`**): **`App Channel N = Ch N−1`** (e.g. `Channel 1` = `Ch 0`, `Channel 7` = `Ch 6`).
+</Aside>
+
 Use the **Routines** tab (2nd bottom tab) to build custom folding routines and save them directly to NVS flash on Buttons 1–4 (so they work offline with no phone needed):
 
 <Img src="app/app-sequencer.png" caption="Routines tab: 1×4 button selector (Routine 1–4) with Edit Button N pill, interactive compact flap map, step list, Preview on Robot, and 1-tap Save to Button N." />
@@ -20,10 +24,11 @@ Use the **Routines** tab (2nd bottom tab) to build custom folding routines and s
 1. **Select a button (`1–4`):** Tap one of the 4 button tiles at the top (**`Routine 1`–`Routine 4`** by default) to load its current routine.
    - **Rename or recolor a button:** Tap **Edit Button N** in the top-right header (or **long-press** any of the 4 button tiles) to set a custom subtitle (e.g. *Quick Shirts*) and button color. Changes sync to the **Control** tab.
    - **Starter templates:** Tap the **`⋮`** menu next to **Edit Button N** to load a starter template (**Adult T-Shirt**, **Long Sleeve**, or **Dual Sweep**) onto the selected button.
+   - *(Note: Button names/colors, starter templates, and your **Layout** stay strictly on your phone — they are not synced to the robot's NVS flash.)*
 2. **Edit or add steps (up to `16` steps per routine):**
    - Tap any step in the list to select it, then **tap `1` or `2` Motorized panels** on the compact flap map above to assign which servo(s) move in that step (2 panels = simultaneous dual motion).
    - Tap **+ ADD STEP (n/16)** to append another step, or tap `×` on a step to remove it.
-   - Step timing is fixed in firmware (`0° → 150°` soft-start ramp in `900 ms` with `80 ms` parallel stagger, return ramp `150° → 30°` in `600 ms`, landing ramp `30° → 0°` in `500 ms`, plus idle `FULL_OFF`).
+   - Step timing is fixed in firmware (`0° → 150°`: `800 ms` ramp + `100 ms` hold = `900 ms`, or `980 ms` for 2-motor steps with `80 ms` stagger; return `150° → 30°`: `500 ms` ramp + `100 ms` brake hold = `600 ms`; landing `30° → 0°`: `500 ms`; `10 ms` inter-step delay; plus idle `FULL_OFF`).
 3. **Preview safely:** Tap **PREVIEW ON ROBOT** to run your sequence live on the hardware *without* overwriting the button's saved routine yet.
 4. **Save to robot flash:** Tap **SAVE TO BUTTON N** to write the sequence to NVS flash (Status LED glows **Solid ON for `2.0 s`** to confirm). You can now trigger it anytime from that physical button with no phone needed.
 

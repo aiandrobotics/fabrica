@@ -5,6 +5,7 @@ sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
+import View3DButton from '@components/View3DButton.astro';
 
 All of Fabrica's board-level electronics fit on **one `90 × 70 mm` perfboard** (`2.54 mm` pitch). Gather every component from the **[Bill of Materials → 3–4 · Firmware & Build Electronics](../../plan/bill-of-materials/#34--firmware--build-electronics)** (already grouped by circuit block) before heating your soldering iron.
 
@@ -21,12 +22,12 @@ Complete list matching **[Bill of Materials & Tools → 3–4 · Firmware & Buil
 | **ESP32-S3-DevKitC-1-N16R8** (`FAB-E01`) | 1 | Espressif **N16R8** (16 MB flash, 8 MB PSRAM, dual USB-C ports) |
 | **PCA9685 16-ch PWM/servo driver** (`FAB-E02`) | 1 | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+` screw terminal |
 | **2.54 mm male pin header strip (22-pin)** (`FAB-E24`) | 2 | *Only if ESP32-S3 ships without soldered pins* |
-| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 2 | *Only if PCA9685 ships without soldered pins* |
+| **2.54 mm male pin header strip (6-pin)** (`FAB-E25`) | 2 | *Only if your PCA9685 does not include a loose straight 6-pin header* |
 | **Power Distribution** | | |
-| **5 V DC regulated power supply** (`FAB-E04`) | 1 | **`5 V, 3 A`** regulated DC, UL/CE-listed *(runs up to 2 motors in parallel)* |
+| **5 V DC regulated power supply** (`FAB-E04`) | 1 | **`5 V, 5 A`** regulated DC, UL/CE-listed *(`5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps)* |
 | **XT30 or JST-VH power connector pair** (`FAB-E22`) | 1 pair | XT30 (`30 A`) or JST-VH (`10 A`) — **no barrel jack, no JST-XH for power** |
-| **PTC resettable fuse `MF-R500`** (`FAB-E18`) | 1 | `5 A` hold / `10 A` trip, radial (`F1`) — over-current protection |
-| **P-channel MOSFET `IRF4905`** (`FAB-E19`) | 1 | TO-220 (`Q1`) — reverse-polarity protection |
+| **PTC resettable fuse `MF-R500`** (`FAB-E18`) | 1 | `5 A` hold / `10 A` trip, radial (`F1`) — short-circuit backup (not single-servo stall protection) |
+| **P-channel MOSFET `IRF4905`** (`FAB-E19`) | 1 | TO-220 (`Q1`) — reverse-polarity protection *(standard-level; `SUP90P06-09L` / `NDP6020P` logic-level recommended — see substitutions below)* |
 | **TVS diode `P6KE6.8A`** (`FAB-E20`) | 1 | `6.8 V` unidirectional clamp (`D1`) |
 | **Schottky diode `1N5819`** (`FAB-E08`) | 1 | `1 A, 40 V`, DO-41 (`D2`, logic rail isolator) |
 | **Electrolytic capacitor `2200 µF`** (`FAB-E09`) | 2 | `≥ 10 V` (`16 V` ideal), low-ESR radial (`C1` servo bulk + `C3` logic hold-up) |
@@ -35,12 +36,12 @@ Complete list matching **[Bill of Materials & Tools → 3–4 · Firmware & Buil
 | **Buttons & Status LED** | | |
 | **Interface Panel (`P12`)** *(3D printed)* | 1 | Must be ready **before** soldering — buttons & LED mount into the lid first |
 | **16 mm momentary push button** (`FAB-E05`) | 4 | Ø16 mm panel hole, **non-illuminated 2-pin**, normally-open (NO) |
-| **5 mm LED** (`FAB-E06`) | 1 | Any colour, diffused or clear (standard `20 mA`) |
+| **5 mm LED** (`FAB-E06`) | 1 | Any colour, diffused or clear (standard `20 mA`). *Red/green/yellow are brightest with `220 Ω`; blue/white are dimmer and may read `OL` in multimeter diode mode.* |
 | **220 Ω resistor** (`FAB-E07`) | 1 | `1/4 W` through-hole, axial (series with LED) |
 | **6-pin JST-XH header + pigtail** (`FAB-E23`) | 1 set | 1 × 6-pin vertical PCB header + 1 × pre-crimped `~200 mm` female pigtail |
 | **PCA9685 & Servo Motors** | | |
-| **MG996R metal-gear servo ★** (`FAB-E03`) | 7 | **180°** (not 360°), metal gear, `4.8–7.2 V`, `~10 kg·cm`, round horn + spline screw |
-| **3-pin servo extension cables ★** (`FAB-E13`) | 7 | `22 AWG` F–M: `3 × 1000 mm` (top) + `3 × 600 mm` (mid) + `1 × 300 mm` (front) |
+| **MG996R metal-gear servo ★** (`FAB-E03`) | 7 | **180°** (not 360°), metal gear, `4.8–7.2 V`, `~10 kg·cm`, round horn + spline screw *(metal 25T round horn preferred for durability)* |
+| **3-pin servo extension cables ★** (`FAB-E13`) | 7 | `22 AWG` F–M: `2 × 1000 mm` (Row 1) + `3 × 600 mm` (Rows 2–3) + `2 × 300 mm` (Row 4) |
 | **Shared Wire & Insulation** | | |
 | **18 AWG silicone hook-up wire** (`FAB-E15`) | `1 m` red + `1 m` black | Stranded silicone for Branch A `+5V` & Star GND buses (`16 AWG` also ok) |
 | **24 AWG silicone hook-up wire** (`FAB-E26`) | `3 m` *(assorted)* | Stranded silicone for I²C, button, and LED signals (`22–26 AWG` ok) |
@@ -56,17 +57,18 @@ Matching **[Bill of Materials & Tools → Tools required](../../plan/bill-of-mat
 
 - Temperature-controlled **soldering iron** (`~350 °C`), rosin-core solder (`0.6–0.8 mm`) + flux
 - **Multimeter** with **Continuity / Ω**, **DC Volts (`V⎓`)**, and **Diode (`→|`)** modes *(mandatory!)*
-- Wire strippers, flush cutters, heat source for heat-shrink, **electrical tape**, masking tape, permanent marker, and safety glasses
+- **Insulated temporary test / alligator clip leads** for bench-testing the `5 V` supply before soldering the adapter-side XT30/JST-VH in **5 · Assemble** *(keep clips insulated so they cannot short together)*
+- Wire strippers, flush cutters, heat source for heat-shrink, **Kapton tape** (or **electrical tape**) for PCA9685 underside insulation, masking tape, permanent marker, and safety glasses *(hot glue or superglue optional for securing the Status LED/wires)*
 
 ## Safe part substitutions
 
-Building from your own parts bin or designing a custom PCB? These equivalents keep full compatibility with **Interface Case (P11)** and the firmware:
+Building from your own parts bin or designing a custom PCB? These equivalents keep full compatibility with <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> and the firmware:
 
-- **Power supply:** Any regulated **`5 V, 3 A – 5 A`** DC supply works (`MF-R500` still protects the rail at `5 A` hold / `10 A` trip).
-- **PTC fuse (`F1`):** `MF-R500`, `RGEF500`, or any radial `5 A` hold / `10 A` trip resettable PTC.
-- **Reverse-polarity P-FET (`Q1`):** `IRF4905` or any low-`Rds(on)` P-channel MOSFET with `|Vgs(th)| ≤ 3.5 V` and `Id ≥ 10 A` (e.g. `FQP27P06`, `SUP90P06`).
+- **Power supply:** Any UL/CE-listed regulated **`5 V, 5 A`** DC supply *(`5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps)*. Note that `MF-R500` holds at `5 A` and trips at `10 A` — it is short-circuit backup protection, not single-servo stall protection.
+- **PTC fuse (`F1`):** `MF-R500`, `RGEF500`, or any radial `5 A` hold / `10 A` trip resettable PTC *(short-circuit backup, not single-servo stall protection)*.
+- **Reverse-polarity P-FET (`Q1`):** `IRF4905` (or `FQP27P06`) works, **however both are standard-level MOSFETs** (`Vgs(th)` up to `-4.0 V`, `Rds(on)` rated at `-10 V`, not `-5 V`). **Recommended:** use a true logic-level P-FET such as **`SUP90P06-09L`** or **`NDP6020P`**. If using `IRF4905` or `FQP27P06`, verify the `D→S` voltage drop and check for excessive heat under load.
 - **TVS (`D1`) & Schottky (`D2`):** `D1` = `P6KE6.8A` or `1.5KE6.8A` (unidirectional); `D2` = `1N5819`, `1N5817`, `1N5818`, `1N5822`, or `SB140` (`≥ 1 A`, low `Vf` so Branch B stays `≥ 4.5 V`).
-- **Capacitors (`C1–C3`):** `1000–3300 µF` low-ESR radial, `≥ 10 V` (`16 V` or `25 V` fine if height fits).
+- **Capacitors (`C1–C3`):** `1000–3300 µF` low-ESR radial, `≥ 10 V` (`16 V` or `25 V` fine if height fits). Keep `C1–C3` **`≤ 30 mm`** tall in open areas and **under `~9–16 mm`** (or lay tall `2200 µF` caps flat) anywhere directly beneath the `16 mm` button bodies (`B1–B4`).
 - **Wire gauge:** `16–18 AWG` for Branch A & Star GND buses (both fit PCA9685 screw terminals); `22–26 AWG` for I²C and lid signals.
 
 ## Verification

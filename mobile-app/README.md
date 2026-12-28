@@ -35,7 +35,7 @@ The robot firmware exposes an Apache NimBLE GATT server conforming to Apple Acce
 
 ### Device Identification & Advertising
 
-- **Device Name**: `Fabrica-XXXX` (where `XXXX` is derived from the last 2 bytes of the ESP32 MAC address).
+- **Device Name**: `Fabrica-XXXX` (where `XXXX` is derived from the last 2 bytes of the ESP32-S3 Bluetooth MAC (`ESP_MAC_BT`), uppercase hex).
 - **Advertising Payload**: Split 31-byte advertising packets — 128-bit Primary Service UUID in initial advertisement (for iOS background discovery) and device name in scan response.
 - **Device Information Service (DIS)** (`0x180A`):
   - Model Number (`0x2A24`): `Fabrica-DevKit-v1`
@@ -50,7 +50,7 @@ The robot firmware exposes an Apache NimBLE GATT server conforming to Apple Acce
 |---|---|---|---|---|
 | **Control Point (`FAB1`)** | `0000FAB1-0000-1000-8000-00805F9B34FB` | Write, Write Without Response | 1 to 55 Bytes | Remote execution, stop, E-Stop, jog, identify, telemetry rate, factory reset |
 | **Telemetry (`FAB2`)** | `0000FAB2-0000-1000-8000-00805F9B34FB` | Read, Notify | 31 Bytes (Packed) | Live motor angles (Ch 0–15), step progress %, elapsed time, LED state, error codes |
-| **Button Table (`FAB3`)** | `0000FAB3-0000-1000-8000-00805F9B34FB` | Read, Write, Notify | 212 Bytes (4 × 53B) | Read, configure, and synchronize routine sequences for Buttons 1–4 |
+| **Button Table (`FAB3`)** | `0000FAB3-0000-1000-8000-00805F9B34FB` | Read, Write, Notify | Read/Notify: `212 B` (`4 × 53 B`); Write: `212 B`, `54 B` (`[id][53 B]`), or `5–50 B` compact (`[id][count][3 B × count]`) | Read, configure, and synchronize routine sequences for Buttons 1–4 |
 
 ### Common Wire Opcodes on `FAB1`
 
@@ -61,7 +61,7 @@ The robot firmware exposes an Apache NimBLE GATT server conforming to Apple Acce
 | `2` | `0x02` | `CMD_STOP_SEQUENCE` | `[0x02]` | Stop currently active folding sequence |
 | `3` | `0x03` | `CMD_EMERGENCY_STOP` | `[0x03]` | Fast-path hardware abort (<50ms) and latch E-Stop |
 | `10` | `0x0A` | `CMD_SET_BUTTON_SEQUENCE` | `[0x0A][preset_id][routine / steps]` | Program and persist custom sequence to Button 1, 2, 3, or 4 |
-| `11` | `0x0B` | `CMD_GET_BUTTON_CONFIG` | `[0x0B]` | Query current button configuration table |
+| `11` | `0x0B` | `BLE_OP_GET_BUTTON_CONFIG` *(internal `CMD_SYNC_PRESETS`)* | `[0x0B]` | Query current button configuration table |
 | `12` | `0x0C` | `CMD_RESTORE_FACTORY_PRESETS` | `[0x0C]` | Reset physical buttons 1–4 to factory default folding routines |
 | `13` | `0x0D` | `CMD_JOG_MOTOR_ANGLE` | `[0x0D][channel 0..15][angle 0..180]` | Live angle jog for servo alignment and calibration |
 | `14` | `0x0E` | `CMD_IDENTIFY_ROBOT` | `[0x0E]` | Pulse status LED train for physical robot identification |
@@ -80,7 +80,7 @@ sequenceDiagram
     participant Robot as Fabrica Robot (ESP32)
     participant App as AIR Robotics App (Phone)
 
-    opt If adding subsequent device (or after wipe)
+    opt If adding subsequent device (1+ bonds already stored)
         User->>Robot: Hold any Button (B1–B4) for 3 seconds
     end
     Robot->>Robot: Enters BLE Pairing Mode (indefinite on 0 bonds, 120s for multi-device)
@@ -90,7 +90,7 @@ sequenceDiagram
     App->>Robot: Connect & Negotiate MTU (up to 512 bytes)
     App->>Robot: SMP "Just Works" LE Secure Connection Pairing
     Robot->>Robot: Store Bond in NVS (up to 4 bonded devices)
-    Robot->>Robot: LED transitions to Solid Blue (Connected)
+    Robot->>Robot: LED stays Solid ON for 1.0 s, then returns to Idle heartbeat
     App->>Robot: Subscribe to FAB2 (Telemetry) & FAB3 (Button Table)
     Robot-->>App: Adaptive 10 Hz / 1 Hz Telemetry Stream
 ```
@@ -104,7 +104,7 @@ The Fabrica BLE GATT service can also be tested using generic, off-the-shelf App
 - **nRF Connect for Mobile** (Nordic Semiconductor) — Available on [Google Play](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp) and [Apple App Store](https://apps.apple.com/app/nrf-connect-for-mobile/id1054362403).
 - **LightBlue** (Punch Through) — Available on iOS and Android.
 
-For step-by-step generic scanner playbooks and ready-to-paste hexadecimal payloads, refer to the [Firmware BLE Playbook](../firmware/README.md#app-store-ble-test-app-playbook).
+For step-by-step generic scanner playbooks and ready-to-paste hexadecimal payloads, refer to the [Firmware BLE Playbook](../firmware/README.md#ble-wireless-interface--app-store-test-app-playbook).
 
 ---
 

@@ -41,10 +41,10 @@ All mechanical parts in `cad-designs/` are pure **FreeCAD Python** (`Part` B-Rep
 | `params.py`<br/>*(config module)* | Single source of truth for `SCALE`, `PANEL_WIDTH`/`HEIGHT`, `PIVOT_Z = 15.0 mm`, `DOVETAIL_CLEARANCE = 0.20 mm`, `BEARING_ROTATING_CLEARANCE = 0.45 mm`, `PERFBOARD_WIDTH/HEIGHT = 90×70 mm`, and canonical `P1`–`P12` export naming (`export_stem()`) |
 | `motorized_frame.py`<br/>`P1_motorized_frame_<bed>.{stl,step}` | Hinge axis at `(X=0, Z=15.0)`; rear slide-in MG996R bay at `Y in [h-46.8, h]`; **3 female dovetail pockets** (Front `Y=0`, Back `Y=h`, Right `X=w`) with wire pass-through conduits |
 | `follower_frame.py`<br/>`P5_follower_frame_<bed>.{stl,step}` | Matching `(X=0, Z=15.0)` dual 360° bearing knuckles (`Ø13.7 mm` bore) + 3 female dovetail pockets |
-| `motorized_flap.py`, `follower_flap.py`<br/>`P2_motorized_flap_<bed>.{stl,step}`, `P6_follower_flap_<bed>.{stl,step}` | `Ø12.80 mm` axle, `6.50 mm` 45° self-supporting diamond female sockets (`14.0 mm` deep), `2.4 mm` blade |
-| `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `drive_coupler.py`, `end_pivot_pin.py`<br/>`P3`, `P4`, `P9`, `P10` `.{stl,step}` | `6.35 → 5.90 mm` tapered diamond pegs (`0.35 mm` corner relief clips) for zero-backlash hand insertion + snap-on servo cover |
-| `base_module.py`, `frame_joiner.py`<br/>`P7_base_module_<bed>.{stl,step}`, `P8_frame_joiner.{stl,step}` | 4-sided dovetail pockets with `3.0 mm` bottom drop stops, `Ø6.0 mm` push-out holes, and `6.8 × 8.6 mm` internal cable raceways |
-| `interface_case.py`, `interface_panel.py`<br/>`P11_interface_case.{stl,step}`, `P12_interface_panel.{stl,step}` | `140 × 120 × 44 mm` rounded chassis (`R=12 mm`), open flat `90 × 70 mm` perfboard deck (no raised corner walls; `5.5 mm` standoffs with 4 × universal `45°` diagonal M2 corner slots and zero-support stepped-bridge underside nut pockets), front-wall dual USB-C rounded slot (`30 × 10 mm`, `R=3.5 mm`, `X=64 mm`, `Z=10.5..20.5 mm`), `Ø7.0 mm` left-wall power-cord entry, `3.0 mm` rear divider wall (`Y=92..95 mm`, `Z=3..33 mm`, open `18.4 mm` at PCA9685 end), 16 rear wire slots, 4 hidden snap-lock lid pockets |
+| `motorized_flap.py`, `follower_flap.py`<br/>`P2_motorized_flap_<bed>.{stl,step}`, `P6_follower_flap_<bed>.{stl,step}` | `Ø12.80 mm` axle, `2.4 mm` blade; **`P2`** has an extended male `6.35 → 5.90 mm` `◇` tapered peg (`9.8 mm`) on the motor end + `6.50 mm` `◇` female socket (`14.0 mm` deep) at the bottom; **`P6`** has dual `6.50 mm` `◇` female sockets |
+| `motorized_servo_adapter.py`, `motorized_servo_cover.py`, `drive_coupler.py`, `end_pivot_pin.py`<br/>`P3`, `P4`, `P9`, `P10` `.{stl,step}` | **`P3`**: `Ø22.0 × 11.8 mm` female `6.50 mm` `◇` through-socket (center horn screw accessible), `4 × M3` `±9°` arc slots (`5.9 × 4.5 mm` counterbores, `7.3 mm` flange), 12 o'clock tick. **`P9`/`P10`**: `6.35 → 5.90 mm` tapered `◇` pegs (`0.35 mm` corner relief) |
+| `base_module.py`, `frame_joiner.py`<br/>`P7_base_module_<bed>.{stl,step}`, `P8_frame_joiner.{stl,step}` | **`P7`**: 4-sided dovetail pockets with `3.0 mm` drop stops and `8.0 × 8.6 mm` wall conduits (**no** push-out holes). **`P8`**: `6.8 × 8.6 mm` internal cable raceway |
+| `interface_case.py`, `interface_panel.py`<br/>`P11_interface_case.{stl,step}`, `P12_interface_panel.{stl,step}` | `140 × 120 × 44 mm` body (`141.8 mm` deep incl. rear male dovetail), rounded chassis (`R=12 mm`), open flat `90 × 70 mm` perfboard deck (no raised corner walls; `5.5 mm` standoffs with 4 × universal `45°` diagonal M2 corner slots and zero-support stepped-bridge underside nut pockets), front-wall dual USB-C rounded slot (`30 × 10 mm`, `R=3.5 mm`, `X=64 mm`, `Z=10.5..20.5 mm`), `Ø7.0 mm` left-wall power-cord entry, `3.0 mm` rear divider wall (`Y=92..95 mm`, `Z=3..33 mm`, open `18.4 mm` at PCA9685 end), 16 rear wire slots, 4 hidden snap-lock lid pockets |
 | `*_assembly.py`, `assembly.py`<br/>*(on-demand only)* | Visual reference assemblies — skipped by `export_all.py`; run directly via `./run.sh <script>` when inspecting fit (`interface_assembly.py` uses unified `90 × 70 mm` perfboard; `assembly.py` builds the 6-module `3 × 2` reference layout) |
 
 </div>
@@ -68,19 +68,20 @@ cd cad-designs
 **3. Inspect fit and clearances in the FreeCAD GUI**
 ```bash
 cd cad-designs
-./run.sh open interface_assembly
+./run.sh interface_assembly.py
 ```
+*(Note: `./run.sh open <name>` only opens pre-exported `exports/<name>.step` files.)*
 
-**4. Sync updated individual part STL meshes (`P1–P12`) to the Docs interactive 3D viewers**
+**4. Sync updated individual part STL meshes (`P1–P12`, `256mm` + universal — 12 files) to the Docs interactive 3D viewers**
 ```bash
 cd cad-designs
-cp exports/P*.stl ../docs/public/models/
+cp exports/P*256mm.stl exports/P3_*.stl exports/P4_*.stl exports/P8_*.stl exports/P9_*.stl exports/P1[0-2]_*.stl ../docs/public/models/
 ```
 
 <Aside type="caution" title="CAD PR verification checklist">
 Before opening a PR that modifies `cad-designs/`:
 1. Keep shared tolerances parameterized in `params.py` — never hardcode magic offsets inside part scripts.
 2. Verify `shape.isValid()` and clean `BoundBox` / `Volume` output with zero Boolean failures on every touched script.
-3. Re-export matching `.stl` and `.step` files in `cad-designs/exports/` and copy updated individual part `.stl` files into `docs/public/models/`.
+3. Re-export matching `.stl` and `.step` files in `cad-designs/exports/` and copy updated `256mm` + universal `.stl` files (12 total) into `docs/public/models/` (excluding `180mm` variants).
 4. Verify `180°` kinematic flap clearance (`PIVOT_Z - PADDLE_THICKNESS - 0.5 mm`) and `0.20 mm` dovetail sliding clearance whenever touching frames or flaps.
 </Aside>

@@ -7,6 +7,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import ModuleGrid from '@components/ModuleGrid.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 Fabrica is built from **12 unique 3D-printable part designs** organized into **four modular units**. Every part prints on a standard FDM printer (`256 × 256 mm` recommended; smaller panel files are also available for `180 × 180 mm` beds).
 
@@ -20,28 +21,28 @@ Print as many **Motorized**, **Follower**, and **Base** modules as your layout r
   items={[
     {
       title: '1. Motorized Module',
-      description: 'Servo-driven active folding flap (5 unique parts) — 3D preview & print notes.',
+      description: 'Servo-driven active folding flap (4 core parts + shared P8/P9/P10) — 3D preview & print notes.',
       href: '../motorized-module/',
       src: 'cad/motorized-module-callout.png',
       alt: 'Motorized Module labeled part breakdown',
     },
     {
       title: '2. Follower Module',
-      description: 'Passive coupled folding flap (4 unique parts) — 3D preview & print notes.',
+      description: 'Passive coupled folding flap (2 core parts + shared P8/P9/P10) — 3D preview & print notes.',
       href: '../follower-module/',
       src: 'cad/follower-module-callout.png',
       alt: 'Follower Module labeled part breakdown',
     },
     {
       title: '3. Base Module',
-      description: 'Stationary center deck & universal dovetail joiners (2 unique parts) — parts & fit checks.',
+      description: 'Stationary center deck & shared dovetail joiner (P7 + P8) — parts & fit checks.',
       href: '../base-module/',
       src: 'cad/base-module-callout.png',
       alt: 'Base Module and Frame Joiners labeled breakdown',
     },
     {
       title: '4. Interface Module',
-      description: 'Front control enclosure for the 90 × 70 mm perfboard (2 unique parts) — parts & print notes.',
+      description: 'Front control enclosure for the 90 × 70 mm perfboard (P11 + P12) — parts & print notes.',
       href: '../interface-module/',
       src: 'cad/interface-module-callout.png',
       alt: 'Interface and Control Module labeled part breakdown',
@@ -53,18 +54,18 @@ Print as many **Motorized**, **Follower**, and **Base** modules as your layout r
 
 Every module clicks together to form any grid layout (such as the `3 × 4` example below):
 
-- **Frames:** Adjacent module frames lock together with drop-in **frame joiners (P8)**.
-- **Motorized to Follower flaps:** Each **motorized flap (P2)** is driven by its servo via a **servo drive adapter (P3)**, then connects inline to a **follower flap (P6)** with a **drive coupler pin (P9)** so both flaps fold together as one.
-- **Outer end:** An **end pivot pin (P10)** snaps into the outer hinge knuckle to hold the free end of the flap in place.
+- **Frames:** Adjacent module frames lock together with drop-in <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline />.
+- **Motorized to Follower flaps:** Each <View3DButton model="/models/P2_motorized_flap_256mm.stl" title="Motorized Flap (P2)" label="Motorized Flap (P2)" inline /> is driven by its servo via a <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="Servo Drive Adapter (P3)" inline />, then connects inline to a <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline /> with a <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> so both flaps fold together as one.
+- **Outer end:** An <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" label="End Pivot Pin (P10)" inline /> snaps into the outer hinge knuckle to hold the free end of the flap in place.
 
 <Img src="cad/fabrica-overview.png" caption="Full 3 × 4 inward-folding Fabrica assembly: 7 motorized modules (red), 4 follower modules (orange), 1 stationary center base module (slate), and the front interface module (sky blue)." />
 
 ## Workflow
 
-1. **[Parts & 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for all 12 unique parts, or print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/).
+1. **[Parts & 3D Downloads](../parts-and-downloads/)** — Download the `.stl` / `.step` files for all 12 unique parts, or print directly from ready-to-print profiles on [**Bambu Studio (MakerWorld)**](../../coming-soon/?item=makerworld), [**Creality Cloud**](../../coming-soon/?item=creality), and [**Printables**](../../coming-soon/?item=printables).
 2. **[3D Print Settings & Slicing](../settings-and-slicing/)** — Slice with `0.20 mm` layers, `2` walls, `15%` infill, auto supports for overhangs (blocked out of dovetails/nut pockets), and a `5 mm` brim on tall flaps.
 3. **Move to [3 · Firmware](../../firmware/overview/)** and **[4 · Build Electronics](../../electronics/overview/)** *(you can flash the bare ESP32-S3 and solder the perfboard in parallel while your printer runs!)*
 
 <Aside type="tip" title="No 3D printer?">
-Buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)), or upload the free [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, 0.20 mm layers, 15% infill, 2 walls**).
+Buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)), or upload the free [STL files](../parts-and-downloads/) to an online print service or local makerspace (request **PLA, `0.20 mm` layers, `15%` grid infill, `2` walls**, **standing-on-edge orientation** and a mandatory **`5 mm` outer brim** on `P2`/`P6` flaps, and **support blockers inside dovetail pockets** — see [3D Print Settings & Slicing](../settings-and-slicing/)).
 </Aside>

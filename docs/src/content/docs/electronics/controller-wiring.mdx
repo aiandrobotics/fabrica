@@ -9,9 +9,9 @@ import Img from '@components/Img.astro';
 import Video from '@components/Video.astro';
 import View3DButton from '@components/View3DButton.astro';
 
-The **Buttons & LED** module connects the ESP32-S3 controller to the top snap-fit lid **Interface Panel (P12)** <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> through **one removable 6-pin JST-XH harness** (recommended so you can pop the lid open anytime for USB-C flashing or maintenance — or you can solder the 6 wires directly to the perfboard).
+The **Buttons & LED** module connects the ESP32-S3 controller to the top snap-fit lid <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> through **one removable 6-pin JST-XH harness** (recommended so you can pop the lid open anytime for USB-C flashing or maintenance — or you can solder the 6 wires directly to the perfboard).
 
-Keep **[Parts, Layout, Pinout & System Limits](../parts-and-layout/)** open if you want to reference our example `90 × 70 mm` perfboard layout while soldering the jumpers.
+Keep **[Perfboard Layout, Pinout & System Limits](../parts-and-layout/)** open if you want to reference our example `90 × 70 mm` perfboard layout while soldering the jumpers.
 
 <Img src="circuits/buttons_led_harness.png" caption="Lid control wiring for Interface Panel (P12): 4 × 16 mm momentary buttons (B1–B4) and 5 mm Status LED (with the 220 Ω series resistor inline on its + Long leg inside P12) wired through the 6-pin JST-XH harness to the ESP32-S3." />
 
@@ -56,7 +56,7 @@ See the full ESP32-S3-DevKitC-1 pinout diagram on **[Pinouts → ESP32-S3-DevKit
 
 <Aside type="note" title="Button gestures built into firmware">
 No external pull-up resistors are needed — [`firmware/main/buttons.c`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/buttons.c) enables internal pull-ups on `GPIO 4–7` with `50 ms` debounce:
-- **Short tap (`< 500 ms`):** Runs Preset `1–4` when idle, or triggers **`< 50 ms` Emergency Stop** if tapped while any flap is moving.
+- **Short tap (`< 500 ms`):** Runs Preset `1–4` when idle, or triggers **Emergency Stop** (`~100 ms` tap-and-release debounce path; BLE `0x02`/`0x03` is `< 50 ms`) if tapped while any flap is moving.
 - **Hold any button `≥ 3 s`:** Enters `120 s` BLE pairing mode (fast double-blink on LED).
 - **Hold `B1 + B4` for `5 s`:** Clears stored BLE phone bonds.
 - **Hold `B1 + B3 + B4` for `10 s`:** Factory resets all presets and BLE bonds.
@@ -69,7 +69,7 @@ No external pull-up resistors are needed — [`firmware/main/buttons.c`](https:/
    - `JST Pin 3` (`B2`) → **`GPIO 5`**
    - `JST Pin 4` (`B3`) → **`GPIO 6`**
    - `JST Pin 5` (`B4`) → **`GPIO 7`**
-   - `JST Pin 6` (`LED`) → **`GPIO 15`** *(straight jumper; the **`220 Ω` resistor** goes inline at the Status LED `+` leg inside P12, limiting current to `~6–7 mA` from `3.3 V`)*
+   - `JST Pin 6` (`LED`) → **`GPIO 15`** *(straight jumper; the **`220 Ω` resistor** goes inline at the Status LED `+` leg inside <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline />, limiting current to `~6–7 mA` from `3.3 V`. Red/green/yellow LEDs are brightest with `220 Ω`; blue/white LEDs are dimmer.)*
    *(Pin 1 `GND` is already tied to Star GND from Power Distribution.)*
 
 <Img src="photos/electronics/jst-xh-header-mounted.jpg" alt="6-pin JST-XH vertical header soldered on the 90 × 70 mm perfboard right beside the ESP32-S3-DevKitC-1 left header" caption="6-pin JST-XH header mounted on the perfboard right beside the ESP32-S3 left header (GPIO 4–7, GPIO 15, and Star GND)." />
@@ -77,18 +77,18 @@ No external pull-up resistors are needed — [`firmware/main/buttons.c`](https:/
 ## 2. Mount & wire the 4 buttons and Status LED inside Interface Panel (P12)
 
 <Aside type="caution" title="Mount buttons & LED into P12 BEFORE soldering the Common GND bus">
-Install all **4 buttons** and the **5 mm Status LED** into **Interface Panel (P12)** and tighten the button retaining nuts **first**. Once the buttons are daisy-chained together with Common GND, they cannot be threaded through the panel holes or have their nuts tightened afterward.
+Install all **4 buttons** and the **5 mm Status LED** into <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> and tighten the button retaining nuts **first**. Once the buttons are daisy-chained together with Common GND, they cannot be threaded through the panel holes or have their nuts tightened afterward.
 </Aside>
 
 <Aside type="caution" title="Using 4-pin illuminated buttons instead of 2-pin buttons?">
 Buy **2-pin non-illuminated normally-open (NO)** `16 mm` momentary buttons (`FAB-E05`). If your buttons have 4 terminals (2 for the switch + 2 for a built-in LED marked `+`/`−`), wire **only the 2 unlabelled switch terminals** (test in continuity mode: they beep *only while pressed*) and leave the built-in LED terminals unused.
 </Aside>
 
-1. **Mount the 4 × `16 mm` push buttons into Interface Panel (P12):**
-   - Looking at the **top** of **Interface Panel (P12)** (centered LED hole at top/rear, 4 button holes at bottom/front): insert the 4 buttons left-to-right as **`B1`, `B2`, `B3`, `B4`** and snug their rear retaining nuts.
+1. **Mount the 4 × `16 mm` push buttons into <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline />:**
+   - Looking at the **top** of <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> (centered LED hole at top/rear, 4 button holes at bottom/front): insert the 4 buttons left-to-right as **`B1`, `B2`, `B3`, `B4`** and snug their rear retaining nuts.
    - **Flip the lid upside down to solder:** When flipped left-to-right, **`B1` is now on your RIGHT** and **`B4` is on your LEFT**! Mark `B1`, `B2`, `B3`, `B4` on the underside beside each switch with a permanent marker so you don't reverse the preset order.
 2. **Snap the `5 mm` Status LED into its built-in collet:**
-   - **Interface Panel (P12)** has a precision **`Ø5.3 mm` dome pass-through** and an underside **4-petal flexible snap-in collet** sized for a standard `5 mm` LED (`Ø5.9 mm` bottom flange).
+   - <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> has a precision **`Ø5.3 mm` dome pass-through** and an underside **4-petal flexible snap-in collet** sized for a standard `5 mm` LED (`Ø5.9 mm` bottom flange).
    - Push the `5 mm` LED straight up into the collet from underneath until its flange **clicks** past the 4 retention barbs. If possible, add a **small dab of hot glue (or superglue)** around the LED flange on the underside so it stays firmly seated and doesn't wiggle loose over time.
    - Check polarity before bending legs: **longer leg = Anode (`+`)**, **shorter leg / flat side = Cathode (`−`)**.
 
@@ -103,7 +103,7 @@ Buy **2-pin non-illuminated normally-open (NO)** `16 mm` momentary buttons (`FAB
    - Solder the remaining terminal of each button to its matching labeled pigtail wire: **Pin 2 → `B1`**, **Pin 3 → `B2`**, **Pin 4 → `B3`**, **Pin 5 → `B4`**. Insulate every joint with heat-shrink tubing.
 6. **Wire the LED Anode (`Pin 6`) with the `220 Ω` series resistor:**
    - Trim the **LED Anode (`+`, longer leg)** to `~10 mm`, solder the **`220 Ω` resistor** directly in series between the **LED `+` leg** and **Pin 6 (`LED`)** of the pigtail, and insulate the entire joint with **heat-shrink tubing**. *(If you prefer to put the `220 Ω` resistor on the perfboard between `GPIO 15` and `JST Pin 6` instead, that is electrically identical — just never omit it!)*
-7. **Keep `~150–200 mm` of harness slack** so **Interface Panel (P12)** opens comfortably beside **Interface Case (P11)** without straining any joints.
+7. **Keep `~150–200 mm` of harness slack** so <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> opens comfortably beside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> without straining any joints.
 
 <div class="fab-img-pair">
 <Img src="photos/electronics/p12-buttons-led-wired.jpg" alt="Underside of Interface Panel (P12) fully wired: insulated black Common GND daisy-chain linking all 4 buttons and the LED cathode, 220 Ω resistor inline on the LED anode with heat-shrink, and 6-pin JST-XH pigtail" caption="Underside wired: insulated black Common GND bus across all 4 buttons + LED cathode, inline 220 Ω resistor with heat-shrink on the LED anode, and labeled 6-pin JST-XH pigtail." />
@@ -116,19 +116,19 @@ Buy **2-pin non-illuminated normally-open (NO)** `16 mm` momentary buttons (`FAB
 
 1. **Board traces (Continuity / Ω mode):** Probe the 6-pin JST-XH header Pins `1–6` on the perfboard — confirm they beep **only** to `Star GND`, `GPIO 4`, `GPIO 5`, `GPIO 6`, `GPIO 7`, and `GPIO 15` respectively (no adjacent shorts). *(The `220 Ω` resistor is inline on the LED `+` leg inside P12.)*
 2. **Lid buttons (Continuity mode):** On the unplugged JST-XH pigtail, probe **Pin 1 (`GND`)** ↔ **Pin 2 (`B1`)**. Confirm open (`OL`) at rest and **beep ONLY while pressing `B1`** (leftmost button from top). Repeat for `B2` (`Pin 3`), `B3` (`Pin 4`), and `B4` (`Pin 5`).
-3. **Status LED (Diode mode `→|`):** Touch **red probe to Pin 6 (`LED`)** and **black probe to Pin 1 (`GND`)** — expect a faint glow and `~1.6–2.8 V` forward drop (`OL` when reversed).
+3. **Status LED (Diode mode `→|`):** Touch **red probe to Pin 6 (`LED`)** and **black probe to Pin 1 (`GND`)** — expect a faint glow and `~1.6–2.8 V` forward drop (`OL` when reversed). *(**Note:** blue or white LEDs are dimmer with `220 Ω` and have a higher forward voltage, so they may read **`OL`** in some multimeters' diode mode even when wired correctly — confirm them in the live bench test below.)*
 4. **Plug the 6-pin JST-XH harness into the perfboard header**, verifying **Pin 1 (`GND`)** aligns with the board's `GND` end.
 
 ### Live bench test (with your flashed ESP32-S3!)
 
-Because you already flashed your ESP32-S3 in **[3 · Firmware](../../firmware/flash/)**, verify your Status LED and all 4 buttons live right now:
+Because you already flashed your ESP32-S3 in **[3 · Firmware](../../firmware/overview/)**, verify your Status LED and all 4 buttons live right now:
 
-1. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 3 A` DC supply** via XT30 / JST-VH.
+1. Confirm **USB-C is unplugged**, then plug in your regulated **`5 V, 5 A` DC supply** *(`3 A` min bench/light)* using insulated temporary test leads (or the female XT30/JST-VH socket if you already threaded `P11`'s `Ø7.0 mm` hole).
 2. **Status LED check:** Within 1 second, the `5 mm` Status LED starts a **fast double-blink** (zero-bond BLE pairing mode) or a **soft `0.5 Hz` heartbeat** (if you already bonded a phone during firmware verification).
    - **If the LED doesn't blink right away:** Press the **`RST` (reset)** button on the ESP32-S3 to reboot the firmware cleanly.
 3. **Mobile app check (optional alternative):** Open the **[Fabrica mobile app](../../app/pair-and-control/)**, connect over BLE, and tap **LED Identify** to blink the Status LED on demand and confirm `GPIO 15` wiring and polarity.
 4. **Button check (`B1–B4`):**
-   - Short-tap **`B1`** — the Status LED turns **Solid ON** while the firmware steps through the preset *(this works even without the PCA9685 wired yet)*, then returns to its blink pattern.
+   - Short-tap **`B1`** — the Status LED turns **Solid ON** while the firmware steps through the preset *(this works even without the PCA9685 wired yet)*. When it finishes, the LED returns to the **slow `0.5 Hz` heartbeat** *(not the fast double-blink — running a preset exits zero-bond pairing until you press `RST` or hold any button for `3 s`)*.
    - Tap any button **mid-run** to trigger **Emergency Stop** (**5 rapid LED flashes**), then tap once more to clear.
    - Repeat quick taps on **`B2`, `B3`, and `B4`** to confirm every button responds cleanly.
 5. **Unplug the 5 V supply** and wait 5 seconds before wiring the PCA9685 in **[PCA9685 & Servo Motors](../servo-wiring/)**.

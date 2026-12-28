@@ -86,8 +86,15 @@ Flash over the **UART port** — it is the reliable choice. Under the current pi
 
 You can also build, flash, and monitor from VS Code using the official **ESP-IDF** extension (`espressif.esp-idf-extension`):
 
-1. **Open the `firmware/` folder** in VS Code (`File → Open Folder...` → select `fabrica/firmware/`) so VS Code picks up `firmware/.vscode/settings.json` (which pre-configures `IDF_TARGET = esp32s3`, `idf.flashType = UART`, and `clangd` IntelliSense).
-2. **Verify your ESP-IDF path & port** in the bottom status bar (or update `"idf.currentSetup"` and `"idf.port"` in `firmware/.vscode/settings.json` to match your machine, e.g. `/dev/ttyUSB0` or `/dev/ttyACM0`):
+1. **Open the `firmware/` folder** in VS Code (`File → Open Folder...` → select `fabrica/firmware/`). *(Note: `firmware/.vscode/settings.json` is gitignored, so fresh clones don't include it — create it locally if you want pre-configured settings.)*
+   ```json
+   {
+     "idf.adapterTargetName": "esp32s3",
+     "idf.flashType": "UART",
+     "idf.port": "/dev/ttyUSB0"
+   }
+   ```
+2. **Verify your ESP-IDF path & port** in the bottom status bar (or update your local `firmware/.vscode/settings.json` to match your machine, e.g. `"idf.currentSetup"` and `"idf.port"` such as `/dev/ttyUSB0` or `/dev/ttyACM0`):
    - **ESP-IDF version/setup** icon — select your local ESP-IDF installation (e.g. `v6.1`).
    - **Port** (plug icon) — select `/dev/ttyUSB0` or `/dev/ttyACM0`.
    - **Target** (`esp32s3`) — confirm `esp32s3` is selected.
@@ -124,5 +131,5 @@ routine->steps[1].motor_ids[1] = SERVO_CH_R1C3_RIGHT_TOP; /* Ch 3 */
 ```
 
 <Aside type="caution" title="Firmware PR requirements">
-All code must compile cleanly with zero warnings under `make test` (`-Wall -Wextra -Werror`) and `idf.py build`. Do not commit `firmware/build/` or local `sdkconfig` overrides unrelated to your change.
+All code must compile cleanly with zero warnings under `make test` (`-Wall -Wextra -Werror`) and `idf.py build`. Do not commit `firmware/build/` or unrelated changes to `firmware/sdkconfig.defaults` (`sdkconfig` is already gitignored).
 </Aside>

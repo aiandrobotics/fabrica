@@ -7,12 +7,13 @@ sidebar:
 ---
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
+import View3DButton from '@components/View3DButton.astro';
 
 These settings come from the verified reference slicer project (Bambu Lab P2S, `256 mm` bed). Any well-tuned FDM printer (minimum `180 × 180 mm` bed) works with the same profile.
 
 ## 6-plate slicer layout (`256 × 256 mm` bed)
 
-For **`256 × 256 mm` print beds** (such as Bambu Lab P2S / P1 / X1 / A1), arrange all 12 unique parts cleanly across **6 build plates**, then repeat plates as needed for your layout (see [Parts & 3D Downloads](../parts-and-downloads/#3d-printed-module-counts--print-budget) for reference counts and filament/time estimates). *(Using a `180 × 180 mm` bed? See [Smaller printers (`180 mm` bed)](#smaller-printers-180-mm-bed) below.)*
+For **`256 × 256 mm` print beds** (such as Bambu Lab P2S / P1 / X1 / A1), arrange all 12 unique parts cleanly across **6 build plates**, then repeat plates as needed for your layout (see [Parts & 3D Downloads](../parts-and-downloads/#3d-printed-module-counts--print-budget) for reference counts and filament/time estimates). A starter Bambu Studio / OrcaSlicer project file is included at [`cad-designs/3d-print/fabrica-bambu-lab-256.3mf`](https://github.com/aiandrobotics/fabrica/blob/main/cad-designs/3d-print/fabrica-bambu-lab-256.3mf) — double-check plates against the latest individual STLs on [Parts & 3D Downloads](../parts-and-downloads/) (prefer individual STLs if you want the freshest CAD revision until the 3MF is refreshed). *(Using a `180 × 180 mm` bed? See [Smaller printers (`180 mm` bed)](#smaller-printers-180-mm-bed) below.)*
 
 <Img src="photos/print/slicer-6-plates.jpg" alt="6-plate slicer layout for a 256 × 256 mm print bed" caption="6-plate slicer layout (256 × 256 mm bed): 01 Motorized frame, 02 Motorized flap, 03 Follower frame, 04 Follower flap, 05 Base module, and 06 Interface." />
 
@@ -20,18 +21,23 @@ For **`256 × 256 mm` print beds** (such as Bambu Lab P2S / P1 / X1 / A1), arran
 
 | Plate | Parts on plate |
 |---|---|
-| **01 — Motorized frame** | Motorized Frame (P1), Servo Drive Adapter (P3), Servo Cover (P4), End Pivot Pin (P10), Frame Joiner (P8) |
-| **02 — Motorized flap** | Motorized Flap (P2) |
-| **03 — Follower frame** | Follower Frame (P5), Frame Joiner (P8) (×2), End Pivot Pin (P10), Drive Coupler Pin (P9) |
-| **04 — Follower flap** | Follower Flap (P6) |
-| **05 — Base module** | Base Module (P7) |
-| **06 — Interface** | Interface Case (P11), Interface Panel (P12) |
+| **01 — Motorized frame** | <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" label="Motorized Frame (P1)" inline />, <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="Servo Drive Adapter (P3)" inline />, <View3DButton model="/models/P4_motorized_servo_cover.stl" title="Servo Cover (P4)" label="Servo Cover (P4)" inline />, <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" label="End Pivot Pin (P10)" inline />, <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline /> |
+| **02 — Motorized flap** | <View3DButton model="/models/P2_motorized_flap_256mm.stl" title="Motorized Flap (P2)" label="Motorized Flap (P2)" inline /> |
+| **03 — Follower frame** | <View3DButton model="/models/P5_follower_frame_256mm.stl" title="Follower Frame (P5)" label="Follower Frame (P5)" inline />, <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline /> (×2), <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" label="End Pivot Pin (P10)" inline />, <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> |
+| **04 — Follower flap** | <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline /> |
+| **05 — Base module** | <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" label="Base Module (P7)" inline /> |
+| **06 — Interface** | <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />, <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> |
 
 </div>
 
+<Aside type="caution" title="Print count note for 3 × 4 (P8 joiners, P10 pins & .3mf sync)">
+- **Using the table above** (`7 ×` Plate 01 + `4 ×` Plate 03) gives **`15 × P8`** (plenty for the **`6` matching dovetail seams** on the inward-hinging `3 × 4` grid, with spares), **`4 × P9`**, and **`11 × P10`** (`4` extra over the `7` needed — keep as spares).
+- **If opening the older `cad-designs/3d-print/fabrica-bambu-lab-256.3mf` (Dec 25):** Plate 1 currently contains `P9` instead of `P8`, and Plate 3 contains `3 × P8` (`7×` P1 + `4×` P3 yields `12 × P8`, `11 × P9`, `11 × P10`). Prefer the individual latest `.stl` exports above until the `.3mf` is regenerated.
+</Aside>
+
 ## Smaller printers (`180 mm` bed)
 
-Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as well as direct [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/) profiles — are ready on **[Parts & 3D Downloads](../parts-and-downloads/)**. Fixed hardware cutouts (`MG996R` bay, screws, and Interface Case (P11)) stay full size so off-the-shelf electronics still fit cleanly. *(For custom sizes, see [Core Developers → CAD Designs](../../developers/cad-designs/).)*
+Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as well as direct [**Bambu Studio (MakerWorld)**](../../coming-soon/?item=makerworld), [**Creality Cloud**](../../coming-soon/?item=creality), and [**Printables**](../../coming-soon/?item=printables) profiles — are ready on **[Parts & 3D Downloads](../parts-and-downloads/)**. Fixed hardware cutouts (`MG996R` bay, screws, and <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />) stay full size so off-the-shelf electronics still fit cleanly. *(For custom sizes, see [Core Developers → CAD Designs](../../developers/cad-designs/).)*
 
 ## Verified slicer settings
 
@@ -40,7 +46,7 @@ Pre-exported **`180 mm` (small panel, `~155 × 155 mm`)** STL/STEP files — as 
 | Group | Settings |
 |---|---|
 | **Printer & Quality** | **Nozzle:** `0.4 mm` (`256 mm` bed recommended; `180 mm` for small panels) · **Profile:** `0.20 mm` Standard (`0.20 mm` first layer) · **Walls:** `2` perimeters · **Top / bottom:** `5` / `3` layers · **Infill:** `15%`, grid · **Seam:** Aligned · **Ironing:** Off |
-| **Filament & Temperatures** | **Material:** **PLA** (Bambu PLA Basic used; PLA+ or PETG also fine) · **Nozzle:** `200–220 °C` · **Bed:** `55–60 °C` textured PEI (clean with IPA before tall flaps) · **Elephant-foot comp:** `0.15 mm` · **XY contour comp:** **`0.00 mm`** (keeps dovetails & sockets exact) |
-| **Supports & Brim** | **Supports:** **Auto (tree/normal)** on overhang bays (e.g. Motorized Frame (P1) servo bay & wall cutouts); **add support blockers inside dovetail pockets and M3 nut traps** so supports never clog tight tolerances · **Brim:** **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
+| **Filament & Temperatures** | **Material:** **PLA** (Bambu PLA Basic used; PLA+ or PETG also fine) · **PLA Nozzle / Bed:** `200–220 °C` / `55–60 °C` *(**PETG Nozzle / Bed:** `230–250 °C` / `70–80 °C`)* textured PEI (clean with IPA before tall flaps) · **Elephant-foot comp:** `0.15 mm` · **XY contour comp:** **`0.00 mm`** (keeps dovetails & sockets exact) |
+| **Supports & Brim** | **Supports:** **Auto (tree/normal)** on overhang bays (e.g. <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" label="Motorized Frame (P1)" inline /> servo bay & wall cutouts); **add support blockers inside dovetail pockets** (and `P11` underside M2 nut pockets if supporting) so supports never clog tight tolerances · **Brim:** **Outer brim (`5 mm`)** — **mandatory on tall flaps** |
 
 </div>

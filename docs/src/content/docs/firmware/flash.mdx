@@ -1,6 +1,6 @@
 ---
 title: "Option 3: Build from Source"
-description: Clone the repository, install ESP-IDF v6.0.2+, compile Fabrica firmware from C source, and flash your ESP32-S3-DevKitC-1 over USB-C.
+description: Clone the repository, install ESP-IDF v6.0.2+ (tested on v6.1), compile Fabrica firmware from C source, and flash your ESP32-S3-DevKitC-1 over USB-C.
 sidebar:
   order: 5
 ---
@@ -30,7 +30,7 @@ cd fabrica
 
 ## 2. Install ESP-IDF v6+
 
-Install **ESP-IDF v6+** using Espressif's official installer for your OS (stick to `v6+` — older `v4`/`v5` releases use incompatible APIs):
+Install **ESP-IDF v6.0.2+** *(tested on **`v6.1`**)* using Espressif's official installer for your OS (select **`v6.1`** during installation — older `v4`/`v5` releases use incompatible APIs):
 
 - **Linux / macOS:** [ESP-IDF Get Started (Linux / macOS)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/linux-macos-setup.html)
 - **Windows:** [ESP-IDF Windows Installer](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/windows-setup.html) *(creates an "ESP-IDF PowerShell / CMD" shortcut with the environment pre-loaded)*
@@ -38,8 +38,11 @@ Install **ESP-IDF v6+** using Espressif's official installer for your OS (stick 
 In every new Linux/macOS terminal session, activate the ESP-IDF environment before running `idf.py`:
 
 ```bash
-# Linux / macOS (adjust path if you installed elsewhere)
+# Standard ESP-IDF installation (adjust path if you installed elsewhere):
 . $HOME/esp/esp-idf/export.sh
+
+# Or, if installed via ESP-IDF Installation Manager (EIM):
+. ~/.espressif/tools/activate_idf_v6.1.sh
 ```
 
 ```bat
@@ -53,15 +56,15 @@ Verify the toolchain:
 idf.py --version
 ```
 
-Expect output showing **`ESP-IDF v6.0.2`** *(or any compatible newer `v6+` version)*. *(The compiled firmware uses the default GPIO pinout summarized in [Firmware Overview](../overview/#what-the-esp32-s3-interfaces-with) and [Perfboard Layout, Pinout & System Limits](../../electronics/parts-and-layout/); to customize pin assignments in C, see [Core Developers → Firmware](../../developers/firmware/).)*
+Expect output showing **`ESP-IDF v6.1`** *(or compatible `v6.0.2+` version)*. *(The compiled firmware uses the default GPIO pinout summarized in [Firmware Overview](../overview/#what-the-esp32-s3-interfaces-with) and [Perfboard Layout, Pinout & System Limits](../../electronics/parts-and-layout/); to customize pin assignments in C, see [Core Developers → Firmware](../../developers/firmware/).)*
 
 <Aside type="tip" title="Having trouble installing ESP-IDF?">
-Search online for your exact error message — ESP-IDF is widely used, so there are plenty of step-by-step guides, forum answers, and YouTube tutorials for Linux, macOS, and Windows. Keep troubleshooting until **`idf.py --version`** prints **`ESP-IDF v6.0.2`** *(or any compatible newer `v6+` version)* before moving to the next step.
+Search online for your exact error message — ESP-IDF is widely used, so there are plenty of step-by-step guides, forum answers, and YouTube tutorials for Linux, macOS, and Windows. Keep troubleshooting until **`idf.py --version`** prints **`ESP-IDF v6.1`** *(or compatible `v6.0.2+` version)* before moving to the next step.
 </Aside>
 
 ## 3. Optional: run the host unit test suite
 
-**Optional, but good to run to verify your setup** *(requires `gcc` or `clang`)*:
+**Optional, but good to run to verify your setup** *(requires **`gcc`** and `make`; on Windows, use Git Bash, WSL, or MinGW with `gcc` and `make`)*:
 
 ```bash
 cd firmware
@@ -88,16 +91,16 @@ Then log out and back in.
 
 ## 5. Build, flash & monitor
 
-From `fabrica/firmware/` (with ESP-IDF active in your terminal):
+From `fabrica/firmware/` *(if you skipped Step 3, run `cd firmware` first; if you already ran Step 3, you're already in `firmware/`)* with ESP-IDF active in your terminal:
 
 ```bash
-cd firmware
+cd firmware   # skip if you already ran Step 3
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-*(Replace `/dev/ttyUSB0` with your actual port. Tap **`RST`** on the board to replay the startup log; press **`Ctrl + ]`** to exit the monitor.)*
+*(Replace `/dev/ttyUSB0` with your actual port. If flashing fails to connect, hold **`BOOT`**, tap **`RST` (or `EN`)**, release **`BOOT`**, and retry. Tap **`RST` (or `EN`)** on the board to replay the startup log; press **`Ctrl + ]`** to exit the monitor.)*
 
 ## 6. Verify the flash
 
@@ -113,7 +116,7 @@ In the `idf.py monitor` boot log, confirm these 5 things:
 5. **`Zero bonded devices in NVS ... Auto-starting indefinite BLE pairing mode`** followed by **`System initialization complete`**
 
 <Aside type="note" title="The PCA9685 I²C error is expected on a bare board">
-On a bare ESP32-S3, nothing is wired to `GPIO 1` / `GPIO 2` yet, so seeing `PCA9685 not detected at I2C address 0x40` / `ESP_ERR_NOT_FOUND` is **completely normal**. Once you wire the PCA9685 in **[4 · Build Electronics](../../electronics/servo-wiring/)**, it changes to `PCA9685 driver ready. All 16 channels initialized to home position (0 deg).`
+On a bare ESP32-S3, nothing is wired to `GPIO 1` / `GPIO 2` yet, so seeing `PCA9685 not detected at I2C address 0x40` / `ESP_ERR_NOT_FOUND` is **completely normal**. Once you wire the PCA9685 in **[4 · Build Electronics](../../electronics/servo-wiring/)**, it changes to `PCA9685 driver ready. All 16 channels homed to 0 deg; settling 500ms then de-energizing...`
 </Aside>
 
 ### Method B: AIR Robotics mobile app *(or any BLE scanner app)*

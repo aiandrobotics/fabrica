@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 If your ESP32-S3 came **pre-flashed with Fabrica firmware** from a kit, skip **3 · Firmware** and go straight to **[4 · Build Electronics](../../electronics/overview/)** *(or [5 · Assemble](../../assemble/prepare/) if your electronics are pre-wired and servos are already zeroed)*.
 </Aside>
 
-Fabrica is powered by an **ESP32-S3-DevKitC-1** development board running custom dual-core **C / FreeRTOS** firmware built on **ESP-IDF v6+** ([`firmware/main/`](https://github.com/aiandrobotics/fabrica/tree/main/firmware/main)). **Core 0** executes deterministic servo motion, PCA9685 I²C PWM (`50 Hz`), and `< 50 ms` Emergency Stop; **Core 1** handles the 4 physical buttons, status LED sequencer, NimBLE Bluetooth LE GATT server, and `10 Hz` telemetry.
+Fabrica is powered by an **ESP32-S3-DevKitC-1** development board running custom dual-core **C / FreeRTOS** firmware built on **ESP-IDF v6+** ([`firmware/main/`](https://github.com/aiandrobotics/fabrica/tree/main/firmware/main)). **Core 0** executes deterministic servo motion and PCA9685 I²C PWM (`50 Hz`); **Core 1** handles the 4 physical buttons (including tap-and-release E-Stop in `< 500 ms`, `~100 ms` debounce path; BLE `0x02`/`0x03` is the `< 50 ms` path), status LED sequencer, NimBLE Bluetooth LE GATT server, and adaptive telemetry (`10 Hz` active / `1 Hz` idle). E-Stop actively commands and holds all servos at `0°` (not `FULL_OFF`) and flashes the LED 5× before reverting to the idle heartbeat while latched.
 
 **Why flash BEFORE building electronics?**
 1. **Zero double-power risk:** Flashing your **bare `ESP32-S3-DevKitC-1`** straight out of the bag over USB-C means no external 5 V supply is attached yet.

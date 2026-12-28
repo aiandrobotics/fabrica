@@ -2,7 +2,7 @@
 title: Bill of Materials & Tools
 description: Reference Bill of Materials and workshop tools for a 3×4 Fabrica build organized by build step (scales up or down with grid size) with specs, quantities, cable lengths, and estimated prices.
 sidebar:
-  order: 4
+  order: 3
 ---
 import { Aside } from '@astrojs/starlight/components';
 import PrintAllButton from '@components/PrintAllButton.astro';
@@ -32,7 +32,7 @@ Buy **Complete Kits**, **3D Parts Kits**, and **Electronics Kits** from the **AI
 See **[Parts & 3D Downloads](../../print/parts-and-downloads/)** for exact `3 × 4` part quantities and per-module filament/time estimates.
 
 <Aside type="tip" title="Don't own a 3D printer?">
-Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, 0.20 mm layers, 15% grid infill, 2 walls**), or buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)).
+Upload the free [STL files](../../print/parts-and-downloads/) to a local makerspace or online print service (request **PLA, `0.20 mm` layers, `15%` grid infill, `2` walls**, **standing-on-edge orientation** and a mandatory **`5 mm` outer brim** on `P2`/`P6` flaps, and **support blockers inside dovetail pockets** — see [3D Print Settings & Slicing](../../print/settings-and-slicing/)), or buy pre-printed **3D Parts Kits** from the **AIR Robotics Store** ([Store, Kits & Support](../../reference/store-and-support/)).
 </Aside>
 
 ## 3–4 · Firmware & Build Electronics
@@ -46,10 +46,10 @@ Upload the free [STL files](../../print/parts-and-downloads/) to a local makersp
 | **ESP32-S3-DevKitC-1-N16R8**<br/>`FAB-E01` · Qty **1** · \$8–\$12 | Espressif **N16R8** variant (16 MB flash, 8 MB PSRAM, dual USB-C ports) |
 | **USB-C data cable**<br/>`FAB-E17` · Qty **1** · \$4 | Data-capable (not charge-only) for flashing the ESP32-S3 |
 | **Power Distribution** | |
-| **5 V DC regulated power supply**<br/>`FAB-E04` · Qty **1** · \$10–\$16 | **5 V, 3 A** regulated DC supply *(runs up to 2 motors in parallel on any grid)*, UL/CE-listed |
+| **5 V DC regulated power supply**<br/>`FAB-E04` · Qty **1** · \$10–\$16 | **`5 V, 5 A` regulated DC** (UL/CE-listed) — *`5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps* |
 | **XT30 or JST-VH power connector pair**<br/>`FAB-E22` · Qty **1 pair** · \$2–\$4 | Male + female pair (XT30 rated 30 A; JST-VH rated 10 A) — **no barrel jack, no JST-XH for power** |
-| **PTC resettable fuse MF-R500**<br/>`FAB-E18` · Qty **1** · ~\$0.80 | 5 A hold / 10 A trip, radial (`F1`) — over-current protection |
-| **P-channel MOSFET IRF4905**<br/>`FAB-E19` · Qty **1** · ~\$1.50 | TO-220 (`Q1`), reverse-polarity protection |
+| **PTC resettable fuse MF-R500**<br/>`FAB-E18` · Qty **1** · ~\$0.80 | `5 A` hold / `10 A` trip, radial (`F1`) — **backup short protection** *(not single-servo stall protection)* |
+| **P-channel MOSFET IRF4905**<br/>`FAB-E19` · Qty **1** · ~\$1.50 | TO-220 (`Q1`), reverse-polarity protection. *Note: `IRF4905` / `FQP27P06` are standard-level (`Vgs(th)` up to `-4.0 V`, rated at `-10 V`); true logic-level P-FETs (`SUP90P06-09L`, `NDP6020P`) are recommended — otherwise check `D→S` drop and temperature under load.* |
 | **TVS diode P6KE6.8A**<br/>`FAB-E20` · Qty **1** · ~\$0.50 | 6.8 V unidirectional transient voltage suppressor (`D1`) |
 | **Schottky diode 1N5819**<br/>`FAB-E08` · Qty **1** · \$0.30 | 1 A, 40 V, DO-41 (`D2`, logic rail isolator) |
 | **Electrolytic capacitor 2200 µF**<br/>`FAB-E09` · Qty **2** · \$1 ea | ≥ 10 V (`16 V` ideal), low-ESR, radial (`C1` servo bulk + `C3` logic hold-up) |
@@ -62,8 +62,8 @@ Upload the free [STL files](../../print/parts-and-downloads/) to a local makersp
 | **6-pin JST-XH connector + pre-crimped pigtail**<br/>`FAB-E23` · Qty **1 set** · \$2–\$4 | 1 × 6-pin vertical PCB header + 1 × pre-crimped 6-pin female pigtail (~200 mm) for lid buttons & LED |
 | **PCA9685 & Servo Motors** | |
 | **PCA9685 16-ch PWM/servo driver**<br/>`FAB-E02` · Qty **1** · \$5–\$8 | I²C (`0x40`), 12-bit, 6-pin logic header + green `V+` screw terminal |
-| **MG996R metal-gear servo ★**<br/>`FAB-E03` · Qty **7** · \$7–\$10 ea | **180°** (not 360° continuous), metal gear, 4.8–7.2 V, ~10 kg·cm, with round horn + spline screw |
-| **3-pin servo extension cables ★**<br/>`FAB-E13` · Qty **7** *(by row)* · \$8–\$12 set | 22 AWG female–male, **row-matched lengths**: `3 × 1000 mm` (top row) + `3 × 600 mm` (middle rows) + `1 × 300 mm` (front row) |
+| **MG996R metal-gear servo ★**<br/>`FAB-E03` · Qty **7** · \$7–\$10 ea | **180°** (not 360° continuous), metal gear, 4.8–7.2 V, ~10 kg·cm, with spline screw *(standard boxes only include plastic horns that won't accept `M3` screws — order CNC aluminum 25T horns `FAB-H10` below)* |
+| **3-pin servo extension cables ★**<br/>`FAB-E13` · Qty **7** *(by row)* · \$8–\$12 set | 22 AWG female–male, **row-matched lengths** (see [3 × 4 channel map](../../assemble/base-and-grid/#3-connect-servos-to-the-pca9685-power-unplugged)): **`2 × 1000 mm`** (Row 1: `R1C2`, `R1C3`) + **`3 × 600 mm`** (Rows 2–3: `R2C1`, `R2C2`, `R3C3`) + **`2 × 300 mm`** (Row 4: `R4C1`, `R4C2`) — *buy `1 × 1000 mm` as a universal spare* |
 | **Shared Board & Wiring** | |
 | **Double-sided perfboard**<br/>`FAB-E11` · Qty **1** · \$2 | **90 × 70 mm**, 2.54 mm pitch (unified board for power + ESP32-S3 + PCA9685) |
 | **2.54 mm male pin header strip (22-pin)** *(if not shipped with ESP32-S3)*<br/>`FAB-E24` · Qty **2** · \$1–\$2 | 2 × 22-pin straight male headers — **only needed if your ESP32-S3 ships without soldered pins** |
@@ -76,7 +76,7 @@ Upload the free [STL files](../../print/parts-and-downloads/) to a local makersp
 </PrintableTable>
 
 <Aside type="caution" title="Servo extension cable lengths (FAB-E13) — do not buy all 300 mm!">
-An MG996R servo's built-in lead is only **~300 mm**. On a `3 × 4` grid, routing neatly through the under-grid conduits to the front enclosure requires mixed `FAB-E13` lengths: **300 mm** for the front row, **600 mm** *(or 2 × 300 mm joined)* for middle rows, and **1000 mm** *(or 600 + 300 mm joined)* for the top row.
+An MG996R servo's built-in lead is only **~300 mm**. On a `3 × 4` grid, routing neatly through the under-grid conduits to the front enclosure requires mixed `FAB-E13` lengths: **`2 × 300 mm`** for Row 4 (`R4C1`, `R4C2`), **`3 × 600 mm`** *(or 2 × 300 mm joined)* for Rows 2–3 (`R2C1`, `R2C2`, `R3C3`), and **`2 × 1000 mm`** *(or 600 + 300 mm joined)* for Row 1 (`R1C2`, `R1C3`).
 </Aside>
 
 ## 5 · Assemble
@@ -89,17 +89,18 @@ An MG996R servo's built-in lead is only **~300 mm**. On a `3 × 4` grid, routing
 | Part | Specs |
 |---|---|
 | **Motorized Modules** | |
-| **M3 × 16 mm Phillips pan-head screw ★**<br/>`FAB-H01` · Qty **14–28** *(2–4/servo)* · \$3 | Stainless/steel — servo mounting. *US / imperial alternative: `#4-40 × 1/2"` machine screws (use with matching `#4-40` nuts).* |
-| **M3 hex nut ★**<br/>`FAB-H02` · Qty **14–28** *(2–4/servo)* · \$2 | Standard, 5.5 mm across flats (fits the 5.8 mm 3D-printed captive pockets). *US / imperial alternative: `#4-40` hex nuts (only if using `#4-40` screws — do not mix threads).* |
-| **M2 × 8 mm pan-head self-tapping screw (sharp tip) ★** *(generally ships with the servo motor)*<br/>`FAB-H03` · Qty **14** *(2/servo)* · \$1–\$2 | Pointed/sharp-tip self-tapping screw; bolts <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="Servo Drive Adapter (P3)" inline /> to MG996R round horn. **Generally ships with the servo motor** — only buy separately if your servo pack doesn't include them. |
+| **M3 × 16 mm Phillips pan-head screw ★**<br/>`FAB-H01` · Qty **28** *(4/servo)* · \$3 | Stainless/steel — servo mounting (`P1` has `Ø3.4 mm` through-holes). *US / imperial alternative: `#4-40 × 1/2"` machine screws (use with matching `#4-40` nuts).* |
+| **M3 hex nut ★**<br/>`FAB-H02` · Qty **28** *(4/servo)* · \$2 | Standard, 5.5 mm across flats — sits directly against the back of the MG996R servo ears (no captive nut pockets in `P1`). *US / imperial alternative: `#4-40` hex nuts (only if using `#4-40` screws — do not mix threads).* |
+| **CNC aluminum 25T round servo horn**<br/>`FAB-H10` · Qty **7** *(1/servo)* · \$1–\$2 ea *(\$7–\$14)* | `Ø20 mm`, `Ø14 mm` PCD, tapped **M3** mounting holes — required for <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="P3" inline /> *(standard MG996R boxes only include plastic horns that won't accept `M3` screws)* |
+| **M3 × 10–12 mm socket/button-head screw**<br/>`FAB-H03M` · Qty **28** *(4/servo)* · \$3–\$5 | Bolts <View3DButton model="/models/P3_motorized_servo_adapter.stl" title="Servo Drive Adapter (P3)" label="P3" inline /> to the **CNC aluminum 25T round horn** (`FAB-H10`; `4.5 mm` counterbore, `7.3 mm` flange). |
 | **Base & Grid Mounting** *(optional — pick one)* | |
 | **Double-sided foam mounting tape** *(optional)*<br/>`FAB-H09` · Qty **1–2 rolls** · \$3–\$5 | Apply under **every module** (<View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" label="Base Module (P7)" inline />, Motorized, Follower, and Interface Case) so motors don't lift panels during a fold — **best for preventing lift without drilling** |
-| **Adhesive rubber feet** *(optional)*<br/>`FAB-H07` · Qty **1 pack** *(28–48 pcs)* · \$4 | Ø20 mm, 2 mm tall (`4` on Base Module + `4` on Interface Case + `2–4` per outer module so the grid sits level) — **best if you want to move the board around** *(prevents sliding, though doesn't hold down against upward lift)* |
+| **Adhesive rubber feet** *(optional)*<br/>`FAB-H07` · Qty **1 pack** *(28–48 pcs)* · \$4 | `Ø10–12 mm` fit neatly on `P7` corner pads *(no recesses in `P7`; `Ø20 mm` feet work too but slightly overhang the `8 mm` rails)* — `4` on Base Module + `4` on Interface Case + `2–4` per outer module — **best if you want to move the board around** *(prevents sliding, though doesn't hold down against upward lift)* |
 | **Flat-head M3 screws** *(optional)*<br/>`FAB-H08` · Qty **4–8** · \$2 | Fix <View3DButton model="/models/P7_base_module_256mm.stl" title="Base Module (P7)" label="Base Module (P7)" inline /> to a table via the Ø3.5 mm corner countersinks — **best for bolting permanently to a workbench** |
 | **Interface Enclosure & Cabling** | |
 | **Nylon cable ties**<br/>`FAB-H06` · Qty **20** · \$2 | 100 mm — secures under-grid servo cabling clear of hinges |
-| **M2 × 8 mm (or 10 mm) pan-head screw**<br/>`FAB-H04` · Qty **4** · \$1–\$2 | Secures the `90 × 70 mm` perfboard to <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> universal `45°` diagonal corner slots (fits variable corner hole spacing across vendors) |
-| **M2 hex nut**<br/>`FAB-H05` · Qty **4** · \$1 | Seats flush inside the recessed underside nut pockets in <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> *(optional `Ø5 mm` M2 washers recommended)* |
+| **M2 × 10 mm pan-head screw**<br/>`FAB-H04` · Qty **4** · \$1–\$2 | `10 mm` length required for full nut engagement in <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> `45°` diagonal corner slots (fits variable corner hole spacing across `90 × 70 mm` perfboards) |
+| **M2 hex nut** *(+ `Ø5 mm` M2 washers)*<br/>`FAB-H05` · Qty **4** · \$1 | Seats flush inside the recessed underside nut pockets in <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> — *optional `Ø5 mm` M2 washers sit inside the recessed underside nut pockets (between nut and floor)* |
 
 </div>
 </PrintableTable>
@@ -112,19 +113,19 @@ Estimated cost for a **`3 × 4` build** *(smaller or larger grids cost proportio
 
 <div class="fab-plain-table fab-qty-table">
 
-| Group | Est. Cost (`3 × 4`) |
-|---|---|
-| 2 · 3D Print (`FAB-F01` filament) | \$20–\$30 |
-| 3–4 · Firmware & Build Electronics (`FAB-E01`–`FAB-E26`) | \$65–\$100 |
-| 5 · Assemble (`FAB-H01`–`FAB-H09`) | \$10–\$16 |
-| **Estimated DIY total** | **~\$95–\$145** |
+| Group | Required (`3 × 4`) | Optional add-ons |
+|---|---|---|
+| 2 · 3D Print (`FAB-F01` filament) | \$20.00–\$30.00 | — |
+| 3–4 · Firmware & Build Electronics (`FAB-E01`–`FAB-E26`) | \$109.20–\$159.20 | `FAB-E24`/`E25` headers *(if unsoldered)*: +\$2.00–\$3.00 → \$111.20–\$162.20 |
+| 5 · Assemble (`FAB-H01`–`H06`, `FAB-H10` CNC horns) | \$19.00–\$29.00 | Pick 1 mount (`FAB-H07`/`H08`/`H09`): +\$2.00–\$5.00 → \$21.00–\$34.00 |
+| **Estimated DIY total (`3 × 4`)** | **\$148.20–\$218.20** *(~\$148–\$218)* | **\$152.20–\$226.20** *(~\$152–\$226)* |
 
 </div>
 
 ## Tools required
 
 <Aside type="tip" title="You only need tools for your steps">
-If you buy pre-printed parts from [Store, Kits & Support](../../reference/store-and-support/) or use a 3D printing service, you do **not** need a 3D printer. If you start with a pre-wired **Electronics Kit**, you do **not** need a soldering iron or multimeter.
+If you buy pre-printed parts from [Store, Kits & Support](../../reference/store-and-support/) or use a 3D printing service, you do **not** need a 3D printer. If you start with a pre-wired **Electronics Kit**, you do **not** need a soldering iron or multimeter *unless you still need to terminate the `5 V` adapter lead with the female XT30/JST-VH socket after threading it through `P11`'s `Ø7.0 mm` hole in **5 · Assemble***.
 </Aside>
 
 <PrintableTable title="Tools Required — All Stages (2–6)">
@@ -141,12 +142,13 @@ If you buy pre-printed parts from [Store, Kits & Support](../../reference/store-
 | **4 · Build Electronics** | |
 | **Soldering iron** *(temperature-controlled, ~350 °C)* | Soldering the power protection section, pin headers, XT30/JST-VH leads, buttons, and LED on the `90 × 70 mm` perfboard. |
 | **Solder & flux** | `60/40` or lead-free rosin-core electronics solder (`0.6–0.8 mm`) + flux for clean joints on `18 AWG` buses. |
-| **Wire strippers & cutters** *(+ masking tape & heat-shrink heat source)* | Stripping `18 AWG` power / `24 AWG` signal leads, shrinking tubing, and labeling `CH 0`–`CH 6` servo cables. |
-| **Multimeter** *(continuity/ohms + DC volts)* | **Mandatory safety check:** continuity test for `+5V / GND` shorts *before* applying power, then verifying `5.0 V` and `~4.75 V` rails. |
-| **Electrical tape** | Securing servo extension plug joints against vibration (alternative to heat-shrink) and insulating PCA9685 underside. |
+| **Wire strippers & cutters** *(+ masking tape, permanent marker & heat-shrink heat source)* | Stripping `18 AWG` power / `24 AWG` signal leads, shrinking tubing, and labeling `CH 0`–`CH 6` servo cables. |
+| **Multimeter** *(continuity/ohms + DC volts)* | **Mandatory safety check:** continuity test for `+5V / GND` shorts *before* applying power, then verifying `5.0 V` and `~4.75 V` rails *(plus insulated temporary test/alligator clip leads for bench testing before attaching the adapter-side XT30/JST-VH)*. |
+| **Kapton or electrical tape** | Securing servo extension plug joints against vibration (alternative to heat-shrink) and insulating the PCA9685 underside (Kapton tape preferred for heat resistance near solder joints). |
 | **5 · Assemble** | |
-| **Precision Phillips screwdriver** | Tightening `M3 × 16 mm` servo screws (or `#4-40 × 1/2"`), `M2 × 8 mm` horn screws, and `M2` perfboard screws. |
-| **Fine-tip tweezers** | Holding `M3` (or `#4-40`) hex nuts inside **Motorized Frame (P1)** captive pockets while tightening screws. |
+| **Precision Phillips screwdriver + hex keys (`2.5 mm` & `2.0 mm`)** | Tightening `M3 × 16 mm` servo screws (`#4-40 × 1/2"` alt), center horn screw, and `M2 × 10 mm` perfboard screws, plus **`2.5 mm`** (for `M3` socket-head horn screws) / **`2.0 mm`** (for button-head) hex keys. |
+| **Fine-tip tweezers + blue threadlocker** | Holding `M3` (or `#4-40`) hex nuts behind the MG996R servo ears on <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" label="Motorized Frame (P1)" inline /> while tightening screws, and keeping horn/spline screws from backing out (blue medium-strength threadlocker — never red). |
+| **Rubber mallet + scrap wood block, small flathead screwdriver, electrical tape & ruler/tape measure** | Gently seating `P8` dovetail bridges, flexing stiff `P4` snap tabs, wrapping servo extension plug joints, and verifying outer grid dimensions (`680 × 910 mm`). |
 | **6 · Mobile App** | |
 | **Phone with Bluetooth LE** *(`iOS 14+` or `Android 8+`)* | Pairing over BLE, live-jogging servos, calibrating `0° / 150°` endpoints, and programming custom routines. |
 

@@ -22,10 +22,10 @@ There is **no separate motion task** — routines run synchronously from the sta
 
 Each fold step runs a `2000 ms` (`2080 ms` for 2 parallel motors), three-phase ramped profile:
 
-1. **Forward soft-start ramp: `0° → 150°` in `900 ms`.** Steps smoothly in **`40 frames × 20 ms`** (`+3.75°/frame`, `800 ms` ramp) plus a `100 ms` hold at `150°`. For 2 parallel motors, the second motor is **staggered by `4 frames` (`80 ms`)** so breakaway startup spikes never overlap on the `5 V, 3 A` supply.
+1. **Forward soft-start ramp: `0° → 150°` in `900 ms`.** Steps smoothly in **`40 frames × 20 ms`** (`+3.75°/frame`, `800 ms` ramp) plus a `100 ms` hold at `150°`. For 2 parallel motors, the second motor is **staggered by `4 frames` (`80 ms`)** so breakaway startup spikes never overlap on the `5 V, 5 A` regulated DC supply (`3 A` min for bench/light fabrics).
 2. **Return ramp & brake: `150° → 30°` in `600 ms`.** Steps smoothly in **`25 frames × 20 ms`** (`−4.8°/frame`, `500 ms` ramp) plus a `100 ms` brake hold at `30°`.
 3. **Landing ramp: `30° → 0°` in `500 ms`.** Steps linearly down in **`25 frames × 20 ms`** (`−1.2°/frame`, `60°/s`) for a controlled return to flat home.
-4. **Per-channel auto-disable (`FULL_OFF`):** Only the active step's 1–2 motors receive `50 Hz` PWM. Every motor is switched to PCA9685 `FULL_OFF` (`0 V` steady LOW, zero hum/heat) `500 ms` after boot homing, immediately after each step lands at `0°`, and on routine completion.
+4. **Per-channel auto-disable (`FULL_OFF`) vs. active hold:** During normal motion, only the active step's 1–2 motors receive `50 Hz` PWM, and every motor is switched to PCA9685 `FULL_OFF` (`0 V` steady LOW, zero hum/heat) `500 ms` after boot homing, immediately after each step lands at `0°`, and on routine completion. By contrast, non-`FULL_OFF` homing paths — E-Stop, calibration exit, preset restore, and full factory reset — call `pca9685_home_all()`, which leaves PWM active at `0°`. During live calibration, a `10 s` stationary idle cutoff uses `pca9685_sleep(true)` (putting the PCA9685 oscillator to sleep until the next jog or the `15 s` auto-home exit).
 5. **Sequencing:** steps run one at a time (or in synchronized pairs, at most 2 motors per step) so peak current stays within the `5 V` supply budget, and every step ends back at `0°` home before the next flap starts.
 6. **Calibration:** there are **no stored per-channel calibration offsets** in the firmware. Calibration is a live jog from the app's Calibrator tab (see [Bench Test & Zero Servos](../../electronics/bench-test/)): you verify each servo sits flat at `0°` and reaches `150°` without collision, and fix errors mechanically by re-seating the horn on a different spline tooth (one tooth = `14.4°`).
 
@@ -33,7 +33,8 @@ Each fold step runs a `2000 ms` (`2080 ms` for 2 parallel motors), three-phase r
 
 All user-configured data is stored in the ESP32-S3's **Non-Volatile Storage (NVS)** partition so your setup survives power cycles:
 
-- **4 Button routines** — the exact sequence of flap steps (channel, angle, and hold/pause delays) bound to Buttons 1–4. The factory presets are seeded into NVS on first boot matching the standard **`3 × 4` grid** (`Ch 0` = `R4C1` Left Bot, `Ch 1` = `R2C1` Left Top, `Ch 2` = `R3C3` Right Bot, `Ch 3` = `R1C3` Right Top, `Ch 4` = `R1C2` Top, `Ch 5` = `R2C2` Mid, `Ch 6` = `R4C2` Bottom): **Preset 1** = 4 steps (`Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4`), **Preset 2** = 5 steps (`Ch 1+3 → Ch 4 → Ch 0+1 → Ch 2+3 → Ch 6`), **Preset 3** = 3 steps (`Ch 0+1 → Ch 6 → Ch 4`), **Preset 4** = 4 steps (`Ch 0+1 → Ch 2+3 → Ch 6 → Ch 5+4`). Any unpopulated channel passes silently.
+- **4 Button routines** — each step (`fold_step_t`) stores **only** the active motor count (`1–2`) and `1–2` servo channel IDs per step (angles `0° → 150° → 30° → 0°` and timings are fixed in firmware). The factory presets are seeded into NVS on first boot matching the standard **`3 × 4` grid** (`Ch 0` = `R4C1` Left Bot, `Ch 1` = `R2C1` Left Top, `Ch 2` = `R3C3` Right Bot, `Ch 3` = `R1C3` Right Top, `Ch 4` = `R1C2` Top, `Ch 5` = `R2C2` Mid, `Ch 6` = `R4C2` Bottom): **Preset 1** = 4 steps (`Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4`), **Preset 2** = 5 steps (`Ch 1+3 → Ch 4 → Ch 0+1 → Ch 2+3 → Ch 6`), **Preset 3** = 3 steps (`Ch 0+1 → Ch 6 → Ch 4`), **Preset 4** = 4 steps (`Ch 0+1 → Ch 2+3 → Ch 6 → Ch 5+4`). Any unpopulated channel passes silently.
+- **BLE peer bonds** — up to **`4` bonded BLE peer identities** are persisted in NVS (NimBLE FIFO eviction when full).
 - **Routine integrity** — every stored routine carries an IEEE 802.3 CRC32 checksum; a routine that fails its checksum falls back to the factory default.
 
 What is **not** stored: per-channel calibration offsets (the firmware has none — calibration is mechanical, see above), and panel arrangement (channel-to-flap mapping lives in the routines themselves).
@@ -42,8 +43,8 @@ What is **not** stored: per-channel calibration offsets (the firmware has none �
 
 If you want to customize pins, default servo pulse widths, or debug over serial:
 
-- **Pin assignments:** See [Parts, Layout, Pinout & System Limits](../../electronics/parts-and-layout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. To customize pin assignments or firmware behavior in C, see [Core Developers → Firmware](../../developers/firmware/).
-- **Build & flash:** see [Build & Flash Firmware](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
+- **Pin assignments:** See [Perfboard Layout, Pinout & System Limits](../../electronics/parts-and-layout/) for the exact I²C (`SDA`/`SCL`), button, and LED GPIOs. To customize pin assignments or firmware behavior in C, see [Core Developers → Firmware](../../developers/firmware/).
+- **Build & flash:** see [Option 3: Build from Source](../flash/) — that page is the canonical build/flash command block. (The command there uses `/dev/ttyUSB0` as the example port; `/dev/ttyACM0` is equally normal — use whichever device appears when you plug the board in.)
 
 <Aside type="note" title="Extending routines without reflashing">
 You rarely need to edit C code to change folding behavior — use the [AIR Robotics mobile app](../../app/download/)'s **Sequencer** tab over BLE to program **all 16 channels (`Ch 0–15`)** onto **Buttons 1–4** (up to **16 steps** per routine, max **2 motors per step**). Out of the box, factory presets target **`Ch 0–6`** (`3 × 4` grid), so spare channels `Ch 7–15` home to `0°` on power-on and stay flat until you assign them in the app (or customize the compiled-in defaults in [Core Developers → Firmware](../../developers/firmware/)).

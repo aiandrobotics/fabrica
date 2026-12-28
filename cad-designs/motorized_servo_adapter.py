@@ -1,9 +1,12 @@
 """
-motorized_servo_adapter.py — Modular Circular Servo Horn Drive Adapter
+motorized_servo_adapter.py — Modular Circular Servo Horn Drive Adapter (Through-Socket + Arc Slots)
 Parametric FreeCAD Python script for Fabrica Cloth Folding Robot.
 
-Bolts directly onto the standard circular servo horn disk (Ø20mm) included with MG996R,
-and extends a male 45° diamond tapered square drive peg to anchor into the motorized folding flap shaft.
+Bolts directly onto a standard Ø20mm aluminum 25T round servo horn (Ø14mm PCD, M3 tapped holes),
+with a central through-hole 6.50mm 45° diamond female square socket so the MG996R center horn screw
+is fully accessible straight through the adapter during assembly.
+Four ±9° counterbored arc slots (4.5mm deep) on the Ø14mm bolt circle allow fine stepless 0.0°
+flap alignment using M3 × 10mm or M3 × 12mm screws.
 """
 
 import os
@@ -18,10 +21,7 @@ if SCRIPT_DIR not in sys.path:
 
 from params import (
     PIVOT_Z,
-    SQUARE_DRIVE_BASE_SIZE,
-    SQUARE_DRIVE_TIP_SIZE,
-    SQUARE_DRIVE_PEG_DEPTH,
-    SQUARE_DRIVE_CORNER_CLIP,
+    SQUARE_DRIVE_SIZE,
     EXPORT_DIR,
     export_stem,
 )
@@ -38,86 +38,121 @@ def make_diamond_square_wire(size_af, center_x, center_z, y_pos):
     ]
     return Part.makePolygon(pts)
 
-def make_tapered_diamond_peg(y_start, direction, straight_len, taper_len, pivot_z):
-    """Builds a corner-relieved 45° diamond tapered square peg with a 45° nose chamfer."""
-    chamf_len = 1.2
-    y_taper_start = y_start + direction * straight_len
-    y_chamf_start = y_taper_start + direction * (taper_len - chamf_len)
-    y_tip = y_taper_start + direction * taper_len
+def make_arc_slot_cutter(pcd_r, slot_r, angle_center_deg, half_span_deg, y_start, length, pivot_z):
+    """Builds a curved stadium/arc slot extruded along +Y in the XZ plane."""
+    steps = 12
+    a0 = math.radians(angle_center_deg - half_span_deg)
+    a1 = math.radians(angle_center_deg + half_span_deg)
 
-    parts = []
-    if straight_len > 0.0:
-        w0 = make_diamond_square_wire(SQUARE_DRIVE_BASE_SIZE, 0, pivot_z, y_start)
-        parts.append(Part.Face(w0).extrude(App.Vector(0, direction * straight_len, 0)))
+    # Outer arc (a0 -> a1) and inner arc (a1 -> a0)
+    outer_pts = []
+    inner_pts = []
+    for i in range(steps + 1):
+        t = i / float(steps)
+        ang = a0 + (a1 - a0) * t
+        outer_pts.append(App.Vector((pcd_r + slot_r) * math.cos(ang), y_start, pivot_z + (pcd_r + slot_r) * math.sin(ang)))
+        inner_pts.append(App.Vector((pcd_r - slot_r) * math.cos(ang), y_start, pivot_z + (pcd_r - slot_r) * math.sin(ang)))
 
-    taper_body = Part.makeLoft([
-        make_diamond_square_wire(SQUARE_DRIVE_BASE_SIZE, 0, pivot_z, y_taper_start),
-        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE, 0, pivot_z, y_chamf_start),
-    ], True, True)
-    nose_chamf = Part.makeLoft([
-        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE, 0, pivot_z, y_chamf_start),
-        make_diamond_square_wire(SQUARE_DRIVE_TIP_SIZE - 2.0, 0, pivot_z, y_tip),
-    ], True, True)
-    parts.extend([taper_body, nose_chamf])
+    e_outer = Part.Arc(outer_pts[0], outer_pts[steps // 2], outer_pts[-1]).toShape()
+    e_inner = Part.Arc(inner_pts[-1], inner_pts[steps // 2], inner_pts[0]).toShape()
 
-    peg = parts[0]
-    for p in parts[1:]:
-        peg = peg.fuse(p)
-    peg = peg.removeSplitter()
-
-    # Clip the 4 sharp outer corners slightly so FDM seam blobs never bind in socket corners
-    r_clip = (SQUARE_DRIVE_BASE_SIZE / 2.0) * math.sqrt(2.0) - SQUARE_DRIVE_CORNER_CLIP
-    total_len = straight_len + taper_len
-    clip_cyl = Part.makeCylinder(
-        r_clip,
-        total_len + 0.2,
-        App.Vector(0, y_start - direction * 0.1, pivot_z),
-        App.Vector(0, direction, 0),
+    # Rounded end caps
+    mid_end1 = App.Vector(
+        pcd_r * math.cos(a1) + slot_r * (-math.sin(a1)),
+        y_start,
+        pivot_z + pcd_r * math.sin(a1) + slot_r * math.cos(a1),
     )
-    return peg.common(clip_cyl).removeSplitter()
+    mid_end0 = App.Vector(
+        pcd_r * math.cos(a0) - slot_r * (-math.sin(a0)),
+        y_start,
+        pivot_z + pcd_r * math.sin(a0) - slot_r * math.cos(a0),
+    )
+    e_cap1 = Part.Arc(outer_pts[-1], mid_end1, inner_pts[-1]).toShape()
+    e_cap0 = Part.Arc(inner_pts[0], mid_end0, outer_pts[0]).toShape()
+
+    wire = Part.Wire([e_outer, e_cap1, e_inner, e_cap0])
+    face = Part.Face(wire)
+    return face.extrude(App.Vector(0, length, 0))
 
 def construct_motorized_servo_adapter():
     """
-    Constructs the 3D-printed Servo Horn to Square Drive Adapter (Part 12).
+    Constructs the 3D-printed Female Through-Socket Servo Horn Adapter (P3) for Ø20mm aluminum 25T round horns.
     Features:
-      1. Ø20.0mm Circular Flange Disk (7.5mm thickness spanning Y=156.3 to 163.8mm, centered at Z_pivot=15.0mm).
-      2. 4x M2/M2.5 screw clearance through-holes (Ø2.5mm) on Ø14.0mm PCD for bolting to the standard round metal/plastic horn.
-      3. 100% Solid Continuous Central Core for maximum torsional fatigue resistance under servo torque.
-      4. Male 45° Diamond Tapered Square Drive Peg (6.35 -> 5.90mm flat-to-flat, 6.3mm straight span + 12.0mm tapered engagement)
-         passing through frame top knuckle and engaging 12.0mm into flap shaft square socket (Y in [138.0, 150.0mm])
-         with corner relief and a 1.2mm x 45° self-aligning lead-in nose chamfer.
+      1. Ø22.0mm Circular Flange Disk (11.8mm thickness spanning Y=152.0 to 163.8mm, centered at Z_pivot=15.0mm),
+         leaving 2.0mm axial gap to flap end (Y=150.0mm) and 1.5mm to frame knuckle pocket face (Y=150.5mm).
+      2. Through-hole 6.50mm 45° diamond female square socket (full depth) so the MG996R center horn screw
+         and screwdriver pass straight through from the front during assembly.
+      3. Rear central boss / screw-head relief pocket (Ø8.0mm x 2.6mm deep at Y in [161.2, 163.8mm]),
+         leaving 9.2mm of clean diamond socket engagement depth ahead of the screw head.
+      4. 4x M3 counterbored curved arc slots (±9° sweep = 18° total on Ø14.0mm PCD): 3.4mm through-slot
+         and 5.9mm × 4.5mm deep front counterbore (leaving 7.3mm clamping flange for M3 × 10–12mm screws).
+      5. 0.6mm x 45° front socket entry bevel, outer rim chamfers, and a 12 o'clock (+Z) V-notch alignment tick
+         visible from both the top pocket and front face for instant 0° orientation.
     """
     pivot_z = PIVOT_Z                          # 15.0mm
-    disk_r = 10.0                              # 10.0mm radius (Ø20.0mm circular flange matching round horn)
-    y_front = 156.3                            # Front face at Y = 156.3mm (6.3mm span to flap top face at Y = 150.0mm)
-    y_rear = 163.8                             # Rear face at Y = 163.8mm (seats flush against MG996R round horn)
-    disk_t = y_rear - y_front                  # 7.5mm thickness (+2.0mm thicker so horn screws stay recessed)
-    knuckle_span = 6.3                         # 6.3mm straight span from flange (156.3) to flap entry (150.0)
-    taper_len = SQUARE_DRIVE_PEG_DEPTH         # 12.0mm tapered square engagement inside flap (150.0 -> 138.0mm)
+    disk_r = 11.0                              # Ø22.0mm circular flange (clears X=±13mm, Z=3mm frame pocket)
+    y_front = 152.0                            # 2.0mm axial gap to flap end (Y=150.0mm), 1.5mm to frame pocket (150.5mm)
+    y_rear = 163.8                             # Seats flush against MG996R round horn front face
+    disk_t = y_rear - y_front                  # 11.8mm total thickness
 
-    # 1. Main Circular Flange Disk (Y in [156.3, 163.8mm])
-    flange = Part.makeCylinder(disk_r, disk_t, App.Vector(0, y_front, pivot_z), App.Vector(0, 1, 0))
+    # 1. Main Circular Flange Disk (Y in [152.0, 163.8mm])
+    adapter = Part.makeCylinder(disk_r, disk_t, App.Vector(0, y_front, pivot_z), App.Vector(0, 1, 0))
 
-    # 2. Male 45° Diamond Tapered Square Drive Peg (18.3mm total: 6.3mm span + 12.0mm tapered engagement)
-    sq_peg = make_tapered_diamond_peg(y_front, -1.0, knuckle_span, taper_len, pivot_z)
+    # Outer front/rear edge chamfers (0.5mm x 45°)
+    c_rim = 0.5
+    front_bound = Part.makeCylinder(disk_r + 0.1, c_rim + 0.05, App.Vector(0, y_front - 0.05, pivot_z), App.Vector(0, 1, 0))
+    front_keep = Part.makeCone(disk_r - c_rim, disk_r, c_rim + 0.05, App.Vector(0, y_front - 0.05, pivot_z), App.Vector(0, 1, 0))
+    rear_bound = Part.makeCylinder(disk_r + 0.1, c_rim + 0.05, App.Vector(0, y_rear - c_rim, pivot_z), App.Vector(0, 1, 0))
+    rear_keep = Part.makeCone(disk_r, disk_r - c_rim, c_rim + 0.05, App.Vector(0, y_rear - c_rim, pivot_z), App.Vector(0, 1, 0))
+    adapter = adapter.cut(Part.makeCompound([front_bound.cut(front_keep), rear_bound.cut(rear_keep)])).removeSplitter()
 
-    adapter = flange.fuse(sq_peg).removeSplitter()
+    # 2. Central Through-Hole 6.50mm 45° Diamond Female Square Socket (access for MG996R center screw)
+    sq_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_front - 0.2)
+    sq_through = Part.Face(sq_wire).extrude(App.Vector(0, disk_t + 0.4, 0))
 
-    # 3. 4x M2/M2.5 Mounting Screw Clearance Holes (Ø2.5mm) on Ø14.0mm PCD (R = 7.0mm)
+    # Front socket entry lead-in bevel (0.6mm x 45°)
+    sq_bevel = Part.makeLoft([
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.2, 0, pivot_z, y_front - 0.1),
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_front + 0.6),
+    ], True, True)
+
+    # 3. Rear Central Horn Boss / Screw Head Relief Pocket (Ø8.0mm x 2.6mm deep at Y in [161.2, 163.8mm])
+    center_relief = Part.makeCylinder(4.0, 2.8, App.Vector(0, y_rear - 2.6, pivot_z), App.Vector(0, 1, 0))
+
+    # 4. 4x M3 Curved Arc Slots (±9° = 18° total adjustment on Ø14.0mm PCD) with front counterbores
     pcd_r = 7.0
-    screw_r = 1.25
-    screw_holes = []
+    slot_r = 1.7          # 3.4mm slot width (M3 clearance for aluminum 25T horn)
+    cbore_r = 2.95        # 5.9mm counterbore width (M3 socket/button head Ø5.5-5.7mm)
+    cbore_depth = 4.5     # 4.5mm deep (7.3mm flange beneath screw head; use M3 × 10–12mm)
+    half_span_deg = 9.0   # ±9° (18° total > 14.4° 25T spline tooth pitch)
+
+    slot_cutters = []
     for i in range(4):
-        ang = math.radians(90.0 * i + 45.0)
-        sx = pcd_r * math.cos(ang)
-        sz = pivot_z + pcd_r * math.sin(ang)
-        sh = Part.makeCylinder(screw_r, disk_t + 2.0, App.Vector(sx, y_front - 1.0, sz), App.Vector(0, 1, 0))
-        screw_holes.append(sh)
+        ang_deg = 90.0 * i + 45.0
+        slot_cutters.append(make_arc_slot_cutter(pcd_r, slot_r, ang_deg, half_span_deg, y_front - 0.2, disk_t + 0.4, pivot_z))
+        slot_cutters.append(make_arc_slot_cutter(pcd_r, cbore_r, ang_deg, half_span_deg, y_front - 0.2, cbore_depth + 0.2, pivot_z))
 
-    # 4. Central Horn Boss / Screw Head Relief Pocket on Rear Face (Ø8.0mm x 2.0mm deep at Y in [161.8, 163.8mm])
-    center_relief = Part.makeCylinder(4.0, 2.5, App.Vector(0, y_rear - 2.0, pivot_z), App.Vector(0, 1, 0))
+    # 5. 12 o'clock (+Z) Alignment Tick (V-notch along outer rim + short radial front tick)
+    tick_w = 1.2
+    tick_d = 0.7
+    rim_top_z = pivot_z + disk_r
+    tick_v_pts = [
+        App.Vector(-tick_w / 2.0, y_front - 0.1, rim_top_z + 0.1),
+        App.Vector(tick_w / 2.0,  y_front - 0.1, rim_top_z + 0.1),
+        App.Vector(0.0,           y_front - 0.1, rim_top_z - tick_d),
+        App.Vector(-tick_w / 2.0, y_front - 0.1, rim_top_z + 0.1),
+    ]
+    tick_rim = Part.Face(Part.makePolygon(tick_v_pts)).extrude(App.Vector(0, disk_t + 0.2, 0))
 
-    adapter = adapter.cut(Part.makeCompound(screw_holes + [center_relief])).removeSplitter()
+    tick_front_pts = [
+        App.Vector(-tick_w / 2.0, y_front - 0.1, rim_top_z + 0.1),
+        App.Vector(tick_w / 2.0,  y_front - 0.1, rim_top_z + 0.1),
+        App.Vector(0.0,           y_front - 0.1, rim_top_z - 3.2),
+        App.Vector(-tick_w / 2.0, y_front - 0.1, rim_top_z + 0.1),
+    ]
+    tick_front = Part.Face(Part.makePolygon(tick_front_pts)).extrude(App.Vector(0, 0.7, 0))
+
+    adapter = adapter.cut(Part.makeCompound([sq_through, sq_bevel, center_relief, tick_rim, tick_front] + slot_cutters)).removeSplitter()
 
     # Export STEP and STL
     stem = export_stem("motorized_servo_adapter")

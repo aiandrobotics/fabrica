@@ -5,6 +5,7 @@ sidebar:
   order: 2
 ---
 import { Aside } from '@astrojs/starlight/components';
+import View3DButton from '@components/View3DButton.astro';
 
 <Aside type="tip" title="Debugging a build issue?">
 Have a hardware fault, LED flash error, wiring issue, or BLE connection problem? Jump straight to the diagnostic tables in **[Troubleshooting & Diagnostics](../troubleshooting/)**.
@@ -22,7 +23,7 @@ Printing all parts for the standard `3 × 4` build takes roughly **32–48 hours
 The `3 × 4` grid (`680 × 910 mm`) handles adult T-shirts, polo shirts, tank tops, light sweaters, towels, and folded trousers. The `3 × 2` starter grid (`680 × 450 mm`) folds side panels cleanly with the hem finished by hand. You can also scale to compact `3 × 3` desk setups or larger `4 × 4` hoodie grids — see [Folding Demos](../../folding-demos/) and [Arrangement & Sequencer](../../app/arrangement-and-sequencer/).
 
 **Can I build a different grid size than `3 × 4`?**  
-Yes. Every module interlocks with identical sliding dovetails and the PCA9685 drives up to **16 servos (`Ch 0–15`)**, so you can build any `rows × columns` layout (such as `3 × 2`, `3 × 3`, `3 × 4`, or `4 × 4`) and map it in the app's **Arrangement** tab.
+Yes. Every module interlocks with identical sliding dovetails and the PCA9685 drives up to **16 servos (`Ch 0–15`)**, so you can build any `columns × rows` layout (such as `3 × 2`, `3 × 3`, `3 × 4`, or `4 × 4`) and map it in the app's **Arrangement** tab.
 
 ## Hardware & electronics
 
@@ -35,22 +36,22 @@ No — micro-servos lack the torque and metal gears needed to lift `220 mm` pane
 **Should I worry about counterfeit MG996R servos?**  
 Yes — cheap plastic-gear clones strip easily. Buy from reputable suppliers listed in the [Bill of Materials](../../plan/bill-of-materials/) and verify each servo has metal gears and a full 180° travel range during bench testing.
 
-**Why is a 5 V, 3 A supply required instead of a 1 A USB charger?**  
-Each MG996R servo draws `~1.5 A` under load, and firmware runs at most **2 motors in parallel** on any grid size. A regulated **`5 V, 3 A`** external supply handles dual-motor folds cleanly without browning out the ESP32-S3, while the `MF-R500` PTC fuse (`5 A` hold / `10 A` trip) protects against stalled servos and shorts.
+**Why is a `5 V, 5 A` supply required instead of a `1 A` USB charger?**  
+Each MG996R servo draws `~1.5 A` under load, and firmware runs at most **2 motors in parallel** on any grid size. A regulated **`5 V, 5 A`** external supply (UL/CE-listed) prevents brownouts under heavy garments or stalled flaps (*`5 V, 3 A` works for bench testing and light fabrics*). The `MF-R500` PTC fuse (`5 A` hold / `10 A` trip) provides **backup short protection**, not single-servo stall protection.
 
 **Why do I need `600 mm` and `1000 mm` servo extension cables instead of all `300 mm`?**  
-An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center **Interface Case (P11)** takes `~1100–1250 mm` of total cable length — see `FAB-E13` in [Bill of Materials](../../plan/bill-of-materials/#34--firmware--build-electronics).
+An MG996R's built-in lead is only `~300 mm`. On a `680 × 910 mm` (`3 × 4`) grid, routing cleanly through the under-grid conduits from the top row to the front-center <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> takes `~1100–1250 mm` of total cable length — see `FAB-E13` in [Bill of Materials](../../plan/bill-of-materials/#34--firmware--build-electronics).
 
 ## Software, app & expansion
 
 **Does Fabrica work without the [AIR Robotics mobile app](../../app/download/)?**  
 Yes. All 4 physical buttons (`B1–B4`) run stored presets from ESP32-S3 NVS flash with zero phone needed. Installing the [AIR Robotics mobile app](../../app/download/) is completely optional.
 
-**Why don't the extra motorized channels (`Ch 4–6`) move out of the box?**  
-Out of the box, the **factory default presets** target **`Ch 0–6`** matching the standard `3 × 4` grid (`R4C1=Ch 0`, `R2C1=Ch 1`, `R3C3=Ch 2`, `R1C3=Ch 3`, `R1C2=Ch 4`, `R2C2=Ch 5`, `R4C2=Ch 6`). Spare channels (`Ch 7–15`) home to `0°` on boot and stay flat until you program them onto Buttons 1–4 in the **[AIR Robotics mobile app](../../app/download/)** (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/#customizing-servo-channels-ch-015-in-factory-presets).
+**Why don't the extra motorized channels (`Ch 7–15`) move out of the box?**  
+Out of the box, the **factory default presets** target **`Ch 0–6`** matching the standard `3 × 4` grid (`R4C1=Ch 0`, `R2C1=Ch 1`, `R3C3=Ch 2`, `R1C3=Ch 3`, `R1C2=Ch 4`, `R2C2=Ch 5`, `R4C2=Ch 6` — note `Ch 5` / `R2C2` moves in **Preset 4 Step 4** alongside `Ch 4` / `R1C2`). Spare channels (`Ch 7–15`) home to `0°` on boot and stay flat until you program them onto Buttons 1–4 in the **[AIR Robotics mobile app](../../app/download/)** (all **16 channels `Ch 0–15`** are supported, up to 16 steps per routine and 2 motors per step). To change the compiled-in factory defaults in C, see [Core Developers → Firmware](../../developers/firmware/#customizing-servo-channels-ch-015-in-factory-presets).
 
 **Can I print Fabrica on a `180 mm` bed (like a Prusa MINI or Bambu A1 mini)?**  
-Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files — plus ready-to-print [**Bambu Studio (MakerWorld)**](https://makerworld.com/), [**Creality Cloud**](https://www.crealitycloud.com/), and [**Printables**](https://www.printables.com/) profiles — on [Parts & Downloads](../../print/parts-and-downloads/). You can also generate custom sizes using the parametric CAD scripts in [Core Developers → CAD Designs](../../developers/cad-designs/).
+Yes! Pre-exported **`180 mm` small-panel STL/STEP files** (`~155 × 155 mm`) are available alongside the `256 mm` large-panel files — plus ready-to-print [**Bambu Studio (MakerWorld)**](../../coming-soon/?item=makerworld), [**Creality Cloud**](../../coming-soon/?item=creality), and [**Printables**](../../coming-soon/?item=printables) profiles — on [Parts & Downloads](../../print/parts-and-downloads/). You can also generate custom sizes using the parametric CAD scripts in [Core Developers → CAD Designs](../../developers/cad-designs/).
 
 **Still need help?**  
 Check **[Troubleshooting & Diagnostics](../troubleshooting/)**, book a **[1-Hour Video / Phone Call Support (\$79)](../video-call-support/)**, or open an issue on **[Fabrica on GitHub](../github/)**.

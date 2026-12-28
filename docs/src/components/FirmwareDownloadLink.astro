@@ -1,0 +1,24 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+}
+const {
+  href = '/firmware/fabrica-firmware-v1.bin',
+  label = 'Download fabrica-firmware-v1.bin',
+} = Astro.props;
+---
+
+<a href={href} data-fab-fw-dl download>{label}</a>
+
+<script>
+  // air-robotics.ai serves docs under /docs/fabrica/ and public/ assets under /robots/fabrica/.
+  if (window.location.pathname.startsWith('/docs/fabrica/')) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-fab-fw-dl]').forEach((el) => {
+      const h = el.getAttribute('href');
+      if (h && h.startsWith('/firmware/')) {
+        el.setAttribute('href', `/robots/fabrica${h}`);
+      }
+    });
+  }
+</script>

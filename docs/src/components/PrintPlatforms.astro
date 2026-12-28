@@ -12,7 +12,7 @@ const platforms: Platform[] = [
   {
     name: 'Bambu Lab MakerWorld',
     subtitle: 'Ready-to-print 3MF profiles for Bambu Studio and Bambu Handy — pre-oriented plates with verified supports and brims for 256 mm and 180 mm beds.',
-    href: 'https://makerworld.com/', // TODO: replace with published Fabrica MakerWorld URL
+    href: '../../coming-soon/?item=makerworld', // TODO: replace with published Fabrica MakerWorld URL and restore target="_blank" rel="noopener noreferrer"
     image: '/platforms/bambu-makerworld.svg',
     cta: 'Open on MakerWorld →',
     accent: '#00AE42',
@@ -20,7 +20,7 @@ const platforms: Platform[] = [
   {
     name: 'Creality Cloud',
     subtitle: 'Cloud-ready print profiles and sliced plates for Creality Print and Creality Cloud mobile printing — verified orientations and PLA settings.',
-    href: 'https://www.crealitycloud.com/', // TODO: replace with published Fabrica Creality Cloud URL
+    href: '../../coming-soon/?item=creality', // TODO: replace with published Fabrica Creality Cloud URL and restore target="_blank" rel="noopener noreferrer"
     image: '/platforms/creality-cloud.svg',
     cta: 'Open on Creality Cloud →',
     accent: '#10B981',
@@ -28,7 +28,7 @@ const platforms: Platform[] = [
   {
     name: 'Prusa Printables',
     subtitle: 'Complete project listing with STL/STEP files, 6-plate slicing notes, and community makes for PrusaSlicer and any FDM printer.',
-    href: 'https://www.printables.com/', // TODO: replace with published Fabrica Printables URL
+    href: '../../coming-soon/?item=printables', // TODO: replace with published Fabrica Printables URL and restore target="_blank" rel="noopener noreferrer"
     image: '/platforms/prusa-printables.svg',
     cta: 'Open on Printables →',
     accent: '#FA6831',
@@ -43,8 +43,6 @@ const platforms: Platform[] = [
         class="print-platform-card"
         style={`--platform-accent: ${p.accent};`}
         href={p.href}
-        target="_blank"
-        rel="noopener noreferrer"
       >
         <img class="print-platform-logo" src={p.image} alt={p.name} width="220" height="56" loading="lazy" />
         <p class="print-platform-desc">{p.subtitle}</p>

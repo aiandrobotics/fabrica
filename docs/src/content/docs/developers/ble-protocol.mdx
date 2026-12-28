@@ -14,11 +14,20 @@ sidebar:
 
 | Characteristic | UUID, properties, payload & purpose |
 |---|---|
-| **Control Point (`FAB1`)** | `0000FAB1-...` · *Write, Write No Resp* · `1–55 B` — Run presets, preview, stop/E-Stop, jog, identify, factory reset |
-| **Telemetry (`FAB2`)** | `0000FAB2-...` · *Read, Notify* · `31 B` — Live angles (Ch 0–15), progress %, LED state, heap, RSSI, errors |
-| **Button Table (`FAB3`)** | `0000FAB3-...` · *Read, Write, Notify* · `212 B` — Read/write all 4 preset routines (`4 × 53 B` with CRC32) |
+| **Control Point (`FAB1`)** | `0000FAB1-...` · *Write, Write No Resp* · `1–55 B` · `0x2901` User Desc — Run presets, preview, stop/E-Stop, jog, identify, factory reset |
+| **Telemetry (`FAB2`)** | `0000FAB2-...` · *Read, Notify* · `31 B` · `0x2901` User Desc + `0x2902` CCCD — Live angles (Ch 0–15), progress %, LED state, heap, RSSI, errors (`10 Hz` active / `1 Hz` idle or E-Stop) |
+| **Button Table (`FAB3`)** | `0000FAB3-...` · *Read, Write, Notify* · `212 B` read/notify (`212 B`, `54 B`, or `5–50 B` write) · `0x2901` User Desc + `0x2902` CCCD — Read/write preset routines for Buttons 1–4 |
 
 </div>
+
+## Link, Security & Timing Parameters
+
+- **Advertising (`100 ms` interval, split legacy packets):** Primary Adv (`21 B`) = Flags (`0x06`, `3 B`) + Complete 128-bit `FAB0` UUID (`18 B`); Scan Response (`17 B`) = Complete Local Name `Fabrica-XXXX` (`14 B`, last 2 bytes of `ESP_MAC_BT` uppercase hex) + TX Power (`3 dBm`, `3 B`).
+- **Connection & MTU:** `MAX_CONNECTIONS = 1`; preferred ATT MTU **`512 B`** (`247 B` min for single-packet `212 B` `FAB3` transfers, default `23 B` before exchange). Connection params requested after **`1500 ms`**: **`15–30 ms`** interval (`12–24 × 1.25 ms`), slave latency **`0`**, supervision timeout **`4000 ms`** (`400 × 10 ms`).
+- **Pairing & Bonding (SMP Just Works LE SC):** `NO_INPUT_OUTPUT`, `bonding = 1`, `MITM = 0`, `SC = 1`, key distribution `ENC | ID` (both sides), NimBLE host-based privacy for **RPA resolution**. Pairing window is **indefinite** when `0` bonds are stored, or **`120 s`** via 3 s button hold when `≥1` bond exists. **`MAX_BONDS = 4`** (pairing a 5th peer silently evicts the oldest bond, FIFO).
+- **Descriptors:** `0x2901` User Description on `FAB1` (`"Fabrica Control Point (FAB1)"`), `FAB2` (`"Fabrica Status & Telemetry (FAB2)"`), and `FAB3` (`"Fabrica Button Sequences 1-4 (FAB3)"`); auto-generated `0x2902` CCCD on `FAB2` and `FAB3`.
+- **Telemetry stream rate:** `10 Hz` (`100 ms`) during `STATE_RUNNING_MOTION` or `STATE_CALIBRATING`; `1 Hz` (`1000 ms`) during `STATE_IDLE_RUN` or `STATE_ESTOP`.
+- **Calibration watchdogs:** `10 s` inactivity sleeps PCA9685 (thermal cutoff, wakes on next jog); `15 s` inactivity auto-homes all flaps to `0°` and exits to Idle; **BLE disconnect** immediately auto-homes all flaps and exits Calibration mode.
 
 ## Control Point (`FAB1`) hex cheat sheet
 
@@ -26,20 +35,40 @@ sidebar:
 
 | Action & format | Example hex & behavior |
 |---|---|
-| **Run Preset 1–4**<br/>`[0x00][id]` | `0001` … `0004` — Execute stored button routine |
-| **Preview Raw Routine**<br/>`[0x01][steps][...]` | `0102010000010100` — Stateless 2-step preview (Ch 0, then Ch 1) |
-| **Stop / Clear E-Stop**<br/>`[0x02]` | `02` — Clean stop, exit calibration, or clear E-Stop |
-| **Emergency Stop**<br/>`[0x03]` | `03` — `<50 ms` abort, home all to `0°`, latch E-Stop |
-| **Save Preset (Compact)**<br/>`[0x0A][id][steps][...]` | `0A0102010000010100` — Burn routine to Preset 1–4 (auto-CRC32) |
-| **Sync Presets (`FAB3`)**<br/>`[0x0B]` | `0B` — Trigger 212-byte `FAB3` notification |
-| **Restore Default Presets**<br/>`[0x0C]` | `0C` — Reset Presets 1–4 to factory defaults |
-| **Jog Servo Angle**<br/>`[0x0D][ch][deg]` | `0D005A` — Move Ch 0 to `90°` (`0x5A`); `0D0000` = `0°`, `0D00B4` = `180°` |
-| **Identify Robot**<br/>`[0x0E]` | `0E` — Fast double-blink Status LED for `3.0 s` |
-| **Request Telemetry**<br/>`[0x10]` | `10` — Immediate single-shot `FAB2` packet |
-| **Pause / Resume Telemetry**<br/>`[0x11][0/1]` | `1100` / `1101` — Pause or resume periodic `FAB2` stream |
-| **Full Factory Reset**<br/>`[0x1F]` | `1F` — Wipe presets + BLE bonds, home servos, restart pairing |
+| **Run Preset 1–4**<br/>`[0x00][id]` (`2 B`) | `0001` … `0004` — Execute stored button routine |
+| **Preview Raw Routine**<br/>`[0x01][53 B routine \| compact]` (`54 B` or `5–50 B`) | `0102010000010100` — Stateless 2-step preview (Ch 0, then Ch 1) |
+| **Stop / Clear E-Stop**<br/>`[0x02]` (`1 B`) | `02` — Clean stop, exit calibration, or clear E-Stop |
+| **Emergency Stop**<br/>`[0x03]` (`1 B`) | `03` — `<50 ms` abort, home all to `0°`, latch E-Stop |
+| **Save Preset**<br/>`[0x0A][id][53 B routine \| compact]` (`55 B` or `6–51 B`) | `0A0102010000010100` — Burn routine to Preset 1–4 (auto-CRC32 when compact or `checksum == 0`) |
+| **Sync Presets (`FAB3`)**<br/>`[0x0B]` (`1 B`) | `0B` — Trigger 212-byte `FAB3` notification (`BLE_OP_GET_BUTTON_CONFIG`) |
+| **Restore Default Presets**<br/>`[0x0C]` (`1 B`) | `0C` — Reset Presets 1–4 to factory defaults |
+| **Jog Servo Angle**<br/>`[0x0D][ch][deg]` (`3 B`) | `0D005A` — Move Ch 0 to `90°` (`0x5A`); `0D0000` = `0°`, `0D0096` = `150°` *(max fold target; `0xB4` = `180°` raw electrical limit)* |
+| **Identify Robot**<br/>`[0x0E]` (`1 B`) | `0E` — Fast double-blink Status LED for `3.0 s` |
+| **Request Telemetry**<br/>`[0x10]` (`1 B`) | `10` — Immediate single-shot `FAB2` packet |
+| **Pause / Resume Telemetry**<br/>`[0x11][0/1]` (`2 B`) | `1100` / `1101` — Pause or resume periodic `FAB2` stream |
+| **Full Factory Reset**<br/>`[0x1F]` (`1 B`) | `1F` — Wipe presets + BLE bonds, home servos, restart indefinite pairing |
 
 </div>
+
+### Busy / E-Stop interlock & ATT errors
+
+- **Accepted anytime (Idle, Running, Calibrating, E-Stop):** `0x02`, `0x03`, `0x0B`, `0x0E`, `0x10`, `0x11`.
+- **Rejected with `CMD_STATUS_ERR_BUSY` (`1`) in Running or E-Stop:** `0x00`, `0x01`, `0x0A`, `0x0C`, `0x0D`, `0x1F`, and all `FAB3` writes.
+- **ATT error responses:** Writes with `len == 0` or `len > 512` return `BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN`. Rejected `FAB1`/`FAB3` writes return `BLE_ATT_ERR_VALUE_NOT_ALLOWED` and immediately push a `FAB2` notify with the corresponding `last_cmd_status`. Accepted `FAB1` writes return ATT OK and update `last_cmd_status = 0` **without** pushing an immediate `FAB2` notify (the queued handler or periodic stream notifies).
+
+## Button Table (`FAB3`) write formats & routine layout
+
+`FAB3` accepts **3 write formats** (all validated atomically before committing to NVS, followed by a `212 B` `FAB3` notify on success):
+
+1. **Full 4-button table (`212 B`):** `4 × 53 B` `fold_routine_t` (Presets 1–4).
+2. **Single-button full (`54 B`):** `[preset_id 1..4][53 B fold_routine_t]`.
+3. **Single-button compact (`5–50 B`):** `[preset_id 1..4][step_count 1..16][3 B × step_count]` (firmware zero-pads unused steps and computes CRC32).
+
+### Packed wire structs (Little-Endian)
+
+- **`fold_step_t` (`3 B`):** `offset 0` = `motor_count` (`1..2`, `1 B`); `offset 1–2` = `motor_ids[2]` (0-indexed `0..15`, unused slot zeroed).
+- **`fold_routine_t` (`53 B`):** `offset 0` = `step_count` (`1..16`, `1 B`); `offset 1–48` = `steps[16]` (`48 B`); `offset 49–52` = `checksum` (`uint32` LE, `4 B`).
+- **CRC32:** Standard IEEE 802.3 (polynomial `0xEDB88320`, reversed `0x04C11DB7`) computed over the **first `49` bytes** (`offsetof(fold_routine_t, checksum)`). Passing `checksum = 0` instructs firmware to zero-pad unused steps and auto-compute CRC32.
 
 ## 31-Byte Telemetry Packet (`FAB2`, Little-Endian)
 
@@ -50,9 +79,11 @@ sidebar:
 | `0` (`1 B`) · `system_state` | `0` Idle, `1` Running, `2` E-Stop, `3` Reserved, `4` Calibrating |
 | `1` (`1 B`) · `led_state` | `0` Idle, `1` Running, `2` Saved, `3` Input Err, `4` E-Stop, `5` Pairing, `6` Connected, `7` Identify |
 | `2` (`1 B`) · `active_button_id` | `1–4` or `0` (raw/idle) |
-| `3–5` (`3 B`) · `step_idx`, `total_steps`, `progress_pct` | 0-based step index, total steps (`0–16`), sweep % (`0–100`) |
+| `3` (`1 B`) · `current_step_idx` | 0-based active step index (`0–15`) |
+| `4` (`1 B`) · `total_steps` | Total steps in active routine (`0–16`) |
+| `5` (`1 B`) · `step_progress_pct` | Current step completion (`0–100%`) |
 | `6–7` (`2 B`) · `elapsed_step_time_ms` | `uint16` LE |
-| `8–23` (`16 B`) · `channel_angles[16]` | `uint8` (`0°–180°`) for Channels 0–15 |
+| `8–23` (`16 B`) · `channel_angles[16]` | `uint8` (`0°–180°`) commanded angle for Channels 0–15 |
 | `24` (`1 B`) · `last_cmd_status` | `0` OK, `1` Busy, `2` Invalid Step, `3` Bounds, `4` Full, `5` CRC, `6` Arg |
 | `25–26` (`2 B`) · `free_heap_kb` | `uint16` LE (~190–220 KB) |
 | `27` (`1 B`) · `ble_rssi_dbm` | `int8` (`-128` when disconnected) |

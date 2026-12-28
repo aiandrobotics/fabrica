@@ -26,15 +26,15 @@ from params import (
 
 def construct_frame_joiner():
     """
-    Constructs a 100% Rigid True Sliding Dovetail 20mm Bridge Frame Joiner.
+    Constructs a 100% Rigid True Sliding Dovetail 10mm Bridge Frame Joiner.
     
     Key Engineering Features:
-    1. True Flared Dovetail Keys (Y in [+10.0, +22.0] & [-10.0, -22.0] mm):
-       - 11.7mm neck at frame seam flaring outward to 17.7mm deep inside the pocket.
+    1. True Flared Dovetail Keys (Y in [+5.0, +16.8] & [-5.0, -16.8] mm):
+       - 11.6mm neck at frame seam flaring outward to 17.6mm deep inside the pocket.
        - Mechanically impossible to pull apart horizontally (indestructible X/Y lock).
-       - Deep 12.0mm pocket insertion delivers massive bending stiffness against servo torque.
-    2. 20mm Inter-Module Fabric Relief Bridge (Y in [-10.0, +10.0] mm):
-       - 100% completely flat and flush top bridge deck across the inter-module gap.
+       - 11.8mm pocket insertion depth (12.0mm pocket - 0.20mm clearance) delivers high bending stiffness against servo torque.
+    2. 10mm Inter-Module Fabric Relief Bridge (Y in [-5.0, +5.0] mm):
+       - 100% completely flat and flush top bridge deck across the inter-module gap (33.6mm total length).
        - Clothes glide across smoothly with zero snagging.
     3. 3-Servo High-Capacity Wire Raceway (6.8mm x 8.6mm with 1.0mm Fillets):
        - Straight filleted conduit fits 3 full servo motor harnesses (9 wires + connectors).
@@ -43,16 +43,16 @@ def construct_frame_joiner():
     5. 100% Supportless FDM Printability:
        - Prints flat with 0.4mm Elephant's foot relief and zero supports.
     """
-    clearance = DOVETAIL_CLEARANCE  # 0.15mm per side
-    gap_half  = MODULE_GAP / 2.0     # 10.0mm
+    clearance = DOVETAIL_CLEARANCE  # 0.20mm per side
+    gap_half  = MODULE_GAP / 2.0     # 5.0mm
     
-    neck_w    = DOVETAIL_NECK_WIDTH - (2.0 * clearance)   # 11.7mm at frame seam
-    flare_w   = DOVETAIL_FLARE_WIDTH - (2.0 * clearance)  # 17.7mm at deepest tip
-    dt_depth  = DOVETAIL_DEPTH - clearance                # 11.85mm insertion depth
+    neck_w    = DOVETAIL_NECK_WIDTH - (2.0 * clearance)   # 11.6mm at frame seam
+    flare_w   = DOVETAIL_FLARE_WIDTH - (2.0 * clearance)  # 17.6mm at deepest tip
+    dt_depth  = DOVETAIL_DEPTH - clearance                # 11.8mm insertion depth
     dt_height = DOVETAIL_HEIGHT                           # Exactly 12.0mm height (seats at Z=3.0 to Z=15.0 flush)
     bridge_w  = DOVETAIL_FLARE_WIDTH                      # 18.0mm wide bridge deck
     
-    total_tip_y = gap_half + dt_depth                     # 21.85mm from center
+    total_tip_y = gap_half + dt_depth                     # 16.8mm from center (33.6mm total)
     center_z    = dt_height / 2.0
 
     # 1. Fully Symmetrical Double Flared Dovetail Body (XY Polygon)

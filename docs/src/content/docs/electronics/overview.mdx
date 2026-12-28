@@ -13,7 +13,7 @@ import View3DButton from '@components/View3DButton.astro';
 If your kit includes a pre-wired controller/power board and an ESP32-S3 **pre-flashed with Fabrica firmware**, you can skip **3 · Firmware** and **4 · Build Electronics** and go straight to [5 · Assemble](../../assemble/prepare/).
 </Aside>
 
-Fabrica's electronics are organized into **four build steps** centered on **one unified `90 × 70 mm` perfboard** inside **Interface Case (P11)** (`140 × 120 × 44 mm`) <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, plus the snap-fit lid controls in **Interface Panel (P12)** <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> connected by a single **6-pin JST-XH harness**.
+Fabrica's electronics are organized into **four build steps** centered on **one unified `90 × 70 mm` perfboard** inside <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline /> (`140 × 120 × 44 mm`) <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="View P11 in 3D" />, plus the snap-fit lid controls in <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="View P12 in 3D" /> connected by a single **6-pin JST-XH harness**.
 
 **Build and test in order (`Mount Boards → Power → Buttons & LED → PCA9685 & Servos → Bench Test`):** mounting the two big boards (**ESP32-S3** and **PCA9685**) first fixes every pin landmark so routing power and signals around them is straightforward. Because your ESP32-S3 is already flashed from **[3 · Firmware](../../firmware/overview/)**, every page ends with a quick verification check before you move on.
 
@@ -45,7 +45,7 @@ Fabrica's electronics are organized into **four build steps** centered on **one 
     },
     {
       title: '4. PCA9685 & Servo Motors',
-      description: 'Wire I²C and Branch A to the 16-channel PWM servo driver (Ch 0–15), prepare row-matched extension cables, and verify 3-pin servo polarity.',
+      description: 'Wire I²C and Branch A to the 16-channel PWM servo driver (Ch 0–15), verify 3-pin servo polarity, and test one bare servo (extension cables & heat-shrink are attached in 5 · Assemble).',
       href: '../servo-wiring/',
       src: 'circuits/servo_channels_and_polarity.png',
       alt: 'PCA9685 servo channel map, extension cable lengths, and 3-pin header polarity',
@@ -57,11 +57,11 @@ Fabrica's electronics are organized into **four build steps** centered on **one 
 
 All four steps connect together into one isolated, noise-tolerant system capable of driving up to **16 MG996R servos** (`Ch 0–15`):
 
-- **Branch A (`+5.0 V` Servo Rail, `18 AWG`):** Feeds the PCA9685 `V+` screw terminal directly from the protected external `5 V, 3 A` DC supply. Firmware (`MAX_MOTORS_PER_STEP = 2` in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h)) drives at most 2 servos simultaneously on any grid size, while the `MF-R500` PTC (`5 A` hold / `10 A` trip) protects against stalls or shorts.
+- **Branch A (`+5.0 V` Servo Rail, `18 AWG`):** Feeds the PCA9685 `V+` screw terminal directly from the protected external **`5 V, 5 A` regulated DC supply** *(UL/CE-listed; `5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps)*. Firmware (`MAX_MOTORS_PER_STEP = 2` in [`firmware/main/config.h`](https://github.com/aiandrobotics/fabrica/blob/main/firmware/main/config.h)) drives at most 2 servos simultaneously on any grid size, while the `MF-R500` PTC (`5 A` hold / `10 A` trip) acts as short-circuit backup protection.
 - **Branch B (`~4.75 V` Isolated Logic Rail, `22–24 AWG`):** The `1N5819` Schottky diode + `2200 µF` + `100 nF` capacitors isolate the ESP32-S3 `5V` pin so high-current servo startup surges cannot brown out or reset the microcontroller.
 - **Star Ground (`18 AWG`):** Every ground return (supply `−`, protection ground, capacitors, PCA9685 `GND`, ESP32-S3 `GND`, and lid harness `GND`) meets on one common Star GND bus.
 - **ESP32-S3 ↔ PCA9685 I²C Control (`3.3 V` Logic):** Four wires link the controller to the servo driver (`GND → GND`, `GPIO 1 → SCL`, `GPIO 2 → SDA`, `3V3 → VCC`) at I²C address `0x40` (`50 Hz` servo PWM). On the PCA9685 6-pin logic header, `OE` and `V+` stay unconnected.
-- **Interface Panel (P12) ↔ ESP32-S3 Lid Controls (`6-Pin JST-XH`):** A single detachable 6-pin harness connects `B1–B4` (`GPIO 4–7`, active-low with internal pull-ups), the status `LED` (`GPIO 15` through a `220 Ω` series resistor), and the lid's common `GND` bus (`Pin 1`).
+- **<View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> ↔ ESP32-S3 Lid Controls (`6-Pin JST-XH`):** A single detachable 6-pin harness connects `B1–B4` (`GPIO 4–7`, active-low with internal pull-ups), the status `LED` (`GPIO 15` through a `220 Ω` series resistor), and the lid's common `GND` bus (`Pin 1`).
 - **PCA9685 ↔ MG996R Servos (`Ch 0–6`, expandable to `Ch 15`):** Each servo connects to its 3-pin PCA9685 channel (`Yellow/Orange = PWM`, `Red = V+ 5 V`, `Brown/Black = GND`), driving the 7 motorized panels in the standard `3 × 4` grid with `Ch 7–15` free for expansion.
 
 <Img src="circuits/complete_wiring_schematic.png" caption="Complete wiring schematic: protected 5 V power split into Branch A (servo rail) and Branch B (isolated ESP32-S3 logic), Star GND, 6-pin JST-XH lid controls with 220 Ω LED resistor, 3.3 V I²C bus to the PCA9685 (OE and V+ unconnected), and MG996R servos (Ch 0–6, expandable to Ch 15)." />
@@ -86,14 +86,14 @@ Do not attach horns, adapters, or flaps during electronics wiring. First complet
 2. **[Perfboard Layout, Pinout & System Limits](../parts-and-layout/)** — Review our `90 × 70 mm` Front/Back reference layouts, GPIO pinout, and firmware operational limits.
 3. **[Mount ESP32-S3 & PCA9685](../mount-boards/)** — Dry-fit, insulate, and mount/solder both big boards first to fix every pin landmark, then verify alignment, clearance, and continuity.
 4. **[Power Distribution](../power-board/)** — Build protected dual-rail `5 V` power (Branch A + Branch B + Star GND) around the mounted boards and pass the multimeter gate test.
-5. **[Buttons & LED](../controller-wiring/)** — Wire the 6-pin JST-XH lid harness and Interface Panel (P12) controls, then live-test your LED and buttons.
-6. **[PCA9685 & Servo Motors](../servo-wiring/)** — Wire I²C + `18 AWG` Branch A screw terminal, prepare row-matched servo cables, and run the final pre-power verification sign-off.
-7. **[Bench Test & Zero Servos](../bench-test/)** — Power from `5 V`, test `B1` + `< 50 ms` E-Stop, and zero every bare MG996R servo spline to `0°` before **[5 · Assemble](../../assemble/prepare/)**.
+5. **[Buttons & LED](../controller-wiring/)** — Wire the 6-pin JST-XH lid harness and <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> controls, then live-test your LED and buttons.
+6. **[PCA9685 & Servo Motors](../servo-wiring/)** — Wire I²C + `18 AWG` Branch A screw terminal, verify 3-pin servo polarity, and test one bare servo *(extension cables & heat-shrink are attached in **[5 · Assemble](../../assemble/base-and-grid/)**)*.
+7. **[Bench Test & Zero Servos](../bench-test/)** — Power from `5 V`, test `B1` + E-Stop (`~100 ms` tap-and-release debounce path; BLE `0x02`/`0x03` is `< 50 ms`), and zero every bare MG996R servo spline to `0°` before **[5 · Assemble](../../assemble/prepare/)**.
 
 ## Verification
 
-Before opening **[Parts, Layout, Pinout & System Limits](../parts-and-layout/)**, confirm:
+Before opening **[Parts & Tools](../parts-and-tools/)** (and reviewing **[Perfboard Layout, Pinout & System Limits](../parts-and-layout/)**), confirm:
 
 - [ ] Your **ESP32-S3-DevKitC-1** is flashed with Fabrica firmware (from **[3 · Firmware](../../firmware/overview/)**) — or you have confirmed it came pre-flashed.
-- [ ] **USB-C cable is unplugged** from the ESP32-S3 and your external **`5 V, 3 A`** supply is disconnected while soldering.
+- [ ] **USB-C cable is unplugged** from the ESP32-S3 and your external **`5 V, 5 A`** regulated DC supply (`3 A` min for bench testing/light fabrics) is disconnected while soldering.
 - [ ] All **servo horns, adapters, and flaps** are set aside off the bare MG996R splines.

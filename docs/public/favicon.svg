@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Air Robotics">
+  <defs>
+    <linearGradient id="ar-arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19d3ff" />
+      <stop offset="100%" stop-color="#0292d4" />
+    </linearGradient>
+    <radialGradient id="ar-core" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#33e6ff" />
+      <stop offset="100%" stop-color="#00b4f0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Three segmented outer arcs matching favicon-32x32.png -->
+  <g fill="none" stroke="url(#ar-arc)" stroke-width="6.5" stroke-linecap="round">
+    <!-- Left arc -->
+    <path d="M 11.4 42.2 A 23 23 0 0 1 11.4 21.8" />
+    <!-- Top-right arc -->
+    <path d="M 21.4 11.6 A 23 23 0 0 1 51.9 20.5" />
+    <!-- Bottom-right arc -->
+    <path d="M 51.9 43.5 A 23 23 0 0 1 21.4 52.4" />
+  </g>
+
+  <!-- Dark navy center ring & glowing cyan dot -->
+  <circle cx="32" cy="32" r="11.5" fill="#081226" />
+  <circle cx="32" cy="32" r="4.6" fill="url(#ar-core)" />
+</svg>

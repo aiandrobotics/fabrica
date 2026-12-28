@@ -20,7 +20,7 @@
   <!-- ==================== 5 V DC SUPPLY BOX ==================== -->
   <rect x="32" y="102" width="212" height="116" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
   <text x="138" y="148" text-anchor="middle" class="t b" font-size="21" fill="#dc2626">5 V DC Supply</text>
-  <text x="138" y="180" text-anchor="middle" class="t b" font-size="16" fill="#0f172a">5 V, 3 A Regulated</text>
+  <text x="138" y="180" text-anchor="middle" class="t b" font-size="16" fill="#0f172a">5 V, 3–5 A Regulated</text>
 
   <!-- Supply (−) GND symbol -->
   <line x1="138" y1="218" x2="138" y2="262" stroke="#0f172a" stroke-width="2.8"/>

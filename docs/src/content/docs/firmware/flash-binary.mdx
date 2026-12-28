@@ -5,10 +5,15 @@ sidebar:
   order: 4
 ---
 import { Aside } from '@astrojs/starlight/components';
+import FirmwareDownloadLink from '@components/FirmwareDownloadLink.astro';
 import Img from '@components/Img.astro';
 
 <Aside type="tip" title="Pick only ONE flashing option">
 If you complete this page, **skip Option 1 and Option 3** and move straight to **[4 · Build Electronics](../../electronics/overview/)**. *(Want a 1-click browser install with no terminal? Use **[Option 1: Flash in Browser](../flash-web/)**.)*
+</Aside>
+
+<Aside type="caution" title="Flashing wipes NVS (saved routines & BLE pairings)">
+Because `fabrica-firmware-v1.bin` is a full merged image flashed at offset **`0x0`**, it overwrites the NVS partition (`0x9000–0xEFFF`, plus `phy_init` at `0xF000–0xFFFF`) — **wiping any custom saved button routines and BLE bonds**. Back up custom routines in the app before reflashing an already-configured robot.
 </Aside>
 
 ## 1. Create a folder & download the binary
@@ -21,13 +26,13 @@ mkdir -p fabrica-flash && cd fabrica-flash
 
 Then download **`fabrica-firmware-v1.bin`** (`588 KB` — bootloader + partition table + app merged for offset `0x0`) and save it inside `fabrica-flash/`:
 
-- **[Download `fabrica-firmware-v1.bin`](/robots/fabrica/firmware/fabrica-firmware-v1.bin)**
+- **<FirmwareDownloadLink href="/firmware/fabrica-firmware-v1.bin" label="Download fabrica-firmware-v1.bin" />**
 
 *(Move the file into `fabrica-flash/` if your browser saved it to `Downloads`.)*
 
 ## 2. Install `esptool` in a virtual environment
 
-Requires Python 3. Keep the virtual environment inside the same `fabrica-flash` folder so you can delete the whole folder when you're done:
+Requires Python 3 *(on Debian/Ubuntu, install `sudo apt install python3-venv` if `venv` is missing)*. Keep the virtual environment inside the same `fabrica-flash` folder so you can delete the whole folder when you're done:
 
 **Linux / macOS**
 ```bash
@@ -42,6 +47,8 @@ python -m venv esptool-env
 esptool-env\Scripts\activate
 pip install esptool
 ```
+
+*(When you're finished flashing, run `deactivate` to exit the virtual environment.)*
 
 ## 3. Plug in the ESP32-S3 & find your port
 
@@ -65,10 +72,10 @@ sudo usermod -a -G dialout $USER
 Flash **`fabrica-firmware-v1.bin`** at offset **`0x0`** *(replace `<port>` with your actual port, e.g. `/dev/ttyUSB0` or `COM3`)*:
 
 ```bash
-esptool --chip esp32s3 -p <port> write_flash 0x0 fabrica-firmware-v1.bin
+esptool --chip esp32s3 -p <port> write-flash 0x0 fabrica-firmware-v1.bin
 ```
 
-*(If `write_flash` reports a connection timeout, hold **`BOOT`**, tap **`RST`**, release **`BOOT`**, and re-run the command.)*
+*(If `write-flash` reports a connection timeout, hold **`BOOT`**, tap **`RST` (or `EN`)**, release **`BOOT`**, and re-run the command.)*
 
 ## 5. Verify the flash
 

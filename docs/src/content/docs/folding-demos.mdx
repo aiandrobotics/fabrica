@@ -7,11 +7,15 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Video from '@components/Video.astro';
 
-Watch how Fabrica's modular 3D-printed flaps fold different garments into compact, shelf-ready **`220 × 220 mm`** stacks. Because every module interlocks with sliding dovetails and supports up to **16 servo channels**, you can run different routines on the same grid or scale the grid to match your laundry.
+Watch how Fabrica's modular 3D-printed flaps fold different garments into compact, shelf-ready **`220 × 220 mm`** stacks (`450 × 220 mm` on `4 × 4`). Because every module interlocks with sliding dovetails and supports up to **16 servo channels**, you can run different routines on the same grid or scale the grid to match your laundry.
+
+<Aside type="note" title="Custom app routines vs. factory firmware presets">
+The demo videos below showcase **custom routines created in the AIR Robotics mobile app**. Out of the box, the compiled-in firmware factory defaults are: **Preset 1 (T-Shirt) = 4 steps**, **Preset 2 (Long-Sleeve) = 5 steps**, **Preset 3 (Trousers/Jeans) = 3 steps**, and **Preset 4 (Towel) = 4 steps** (Step 4 runs `R2C2 + R1C2`, `Ch 5 + Ch 4`).
+</Aside>
 
 ## `3 × 4` Grid — Garment Demos
 
-The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modules + `1` stationary Center-Front Base Module at Row 1 + front Interface Module) handles both full-size adult garments (`712 × 942 mm` footprint) and smaller items like kids' clothes or hand towels on the **exact same grid** — small items simply run a 3-step lower-half routine while the top two rows stay flat and idle.
+The **`3 × 4` Bidirectional layout** (`7` Motorized Modules + `4` Follower Modules + `1` stationary Base Module at `R3C2` + front Interface Module) handles both full-size adult garments (`680 × 910 mm` nominal grid; `~712 × 942 mm` incl. outer overhangs) and smaller items like kids' clothes or hand towels on the **exact same grid** — small items simply run a 3-step lower-half routine while the top two rows stay flat and idle.
 
 <div class="fab-video-grid">
   <div>
@@ -108,7 +112,7 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-3x2-compact-towel.mp4"
       title="3 x 2 Compact Salon Towel folding demo"
       loop
-      caption="3-servo starter build (712 × 466 mm) folding into a 220 × 220 mm stack."
+      caption="3-servo starter build (680 × 450 mm nominal; ~712 × 466 mm incl. overhangs) folding into a 220 × 220 mm stack."
     />
   </div>
   <div>
@@ -117,7 +121,7 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-3x3-desk-polo.mp4"
       title="3 x 3 Desk Size Adult M Polo Shirt folding demo"
       loop
-      caption="6-servo desk build (712 × 712 mm) folding collar and placket face-up."
+      caption="6-servo desk build (680 × 680 mm nominal; ~712 × 712 mm incl. overhangs) folding collar and placket face-up."
     />
   </div>
   <div>
@@ -126,11 +130,11 @@ Fabrica's sliding dovetail frames let you build smaller desk-friendly grids or e
       src="fabrica-4x4-large-hoodie.mp4"
       title="4 x 4 Large Oversized Hoodie folding demo"
       loop
-      caption="10-servo 16-tile build (942 × 958 mm) folding bulky hoodies into a 450 × 220 mm stack."
+      caption="10-servo 16-tile build (910 × 910 mm nominal; ~942 × 958 mm incl. overhangs) folding bulky hoodies into a 450 × 220 mm stack."
     />
   </div>
 </div>
 
 <Aside type="tip" title="Build your own custom layout">
-Every layout above uses the exact same `P1`–`P12` parts and the same `5 V, 3 A` power supply (up to 2 servos move at once) — and there's nothing quite like watching your first shirt fold itself cleanly. See **[Parts & 3D Downloads](../print/parts-and-downloads/#3d-printed-module-counts--print-budget)** and **[Routines & Layout](../app/arrangement-and-sequencer/)** for per-module print budgets, placement tips, and custom 16-channel routines.
+Every layout above uses the exact same `P1`–`P12` parts and the same **`5 V, 5 A` regulated DC** power supply (UL/CE-listed; *`5 V, 3 A` works for bench testing and light fabrics, but `5 A` is recommended to prevent brownouts under heavy garments or stalled flaps*) — up to 2 servos move at once — and there's nothing quite like watching your first shirt fold itself cleanly. See **[Parts & 3D Downloads](../print/parts-and-downloads/#3d-printed-module-counts--print-budget)** and **[Routines & Layout](../app/arrangement-and-sequencer/)** for per-module print budgets, placement tips, and custom 16-channel routines.
 </Aside>

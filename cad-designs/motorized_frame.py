@@ -91,7 +91,7 @@ def construct_motorized_frame():
     # 2. Main Open Cavity, Bores, and Cradle Trough
 
     # Semi-Circular Cradle Trough between knuckles (supports half-cylinder axle from below)
-    cradle_trough = Part.makeCylinder(bore_r, k_top_start_y - knuckle_len + 0.2, App.Vector(0, knuckle_len - 0.1, pivot_z), App.Vector(0, 1, 0))
+    cradle_trough = Part.makeCylinder(bore_r, k_top_start_y - knuckle_len + 0.1, App.Vector(0, knuckle_len - 0.1, pivot_z), App.Vector(0, 1, 0))
 
     # Unified L-Shaped Main Cavity (continuous along right rail from Y=15 to Y=205mm without split line notches)
     cav_pts = [
@@ -313,16 +313,15 @@ def construct_motorized_frame():
     cone_bot_bore = Part.makeCone(bore_r + 0.8, bore_r, 0.85, App.Vector(0, -0.05, pivot_z), App.Vector(0, 1, 0))
     chamfer_cutters.append(cone_bot_bore)
 
-    # Top Knuckle (Y = 150.0mm) Output Bore Entry Chamfer (0.8mm x 45°)
-    cone_top_bore = Part.makeCone(bore_r + 0.8, bore_r, 0.85, App.Vector(0, k_top_start_y - 0.05, pivot_z), App.Vector(0, 1, 0))
+    # Top Knuckle (Y = 143.0mm) Output Bore Entry Chamfer (0.8mm x 45°, strictly crosses bore wall to avoid OCC sliver)
+    cone_top_bore = Part.makeCone(bore_r + 0.85, bore_r - 0.05, 0.90, App.Vector(0, k_top_start_y - 0.05, pivot_z), App.Vector(0, 1, 0))
     chamfer_cutters.append(cone_top_bore)
 
     for cutter in [corner_trim1, corner_trim2, corner_trim3] + chamfer_cutters:
         frame = frame.cut(cutter).removeSplitter()
 
-    # Re-apply bores and planar bottom trim to ensure 100% open bore channels
-    frame = frame.cut(bot_bore).removeSplitter()
-    frame = frame.cut(top_bore).removeSplitter()
+    # Re-apply bottom trim to ensure 100% planar base at Z=0.0mm (bores already cleanly cut above;
+    # re-cutting top_bore after cone_top_bore creates a stray OCC solid inside the bore)
     frame = frame.cut(trim_bot_flat).removeSplitter()
 
     # Export STEP and STL

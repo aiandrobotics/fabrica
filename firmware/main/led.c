@@ -48,7 +48,7 @@ static const led_pattern_def_t s_patterns[] = {
     [LED_STATE_IDLE] = {
         .segment_count = 2,
         .is_transient = false,
-        .segments = { {1, 100}, {0, 1900} } /* Soft heartbeat: 10% duty cycle @ 0.5Hz */
+        .segments = { {1, 100}, {0, 1900} } /* Soft heartbeat: 5% duty cycle @ 0.5Hz */
     },
     [LED_STATE_RUNNING] = {
         .segment_count = 1,

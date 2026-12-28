@@ -7,52 +7,53 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 import Img from '@components/Img.astro';
 import Video from '@components/Video.astro';
+import View3DButton from '@components/View3DButton.astro';
 
-Each **Follower Module** sits inline with a Motorized Module and moves in exact lockstep via a double-male **Drive Coupler Pin (P9)** — extending folding length without a second servo. Repeat the steps below for every follower in your grid (`4` followers for `3 × 4`; `2` followers for `3 × 2`).
+Each **Follower Module** sits inline with a Motorized Module and moves in exact lockstep via a double-male <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> — extending folding length without a second servo. Repeat the steps below for every follower in your grid (`4` followers for `3 × 4`; `2` followers for `3 × 2`).
 
 <Img src="cad/follower-exploded.png" caption="Follower module exploded: Follower Frame (P5), Follower Flap (P6), End Pivot Pin (P10), Drive Coupler Pin (P9), and Frame Joiner (P8)." />
 
 ## Parts per follower module
 
-- `1 ×` **Follower Frame (P5)**, `1 ×` **Follower Flap (P6)**, `1 ×` **End Pivot Pin (P10)**, `1 ×` **Frame Joiner (P8)**
-- `1 ×` assembled **Motorized Module** with **Drive Coupler Pin (P9)** already seated in its bottom knuckle/socket
-- **Table mounting** *(pick **one**)*: **double-sided foam mounting tape** (`FAB-H09`), **adhesive rubber feet** (`FAB-H07`), or **flat-head `M3` screws** (`FAB-H08`)
+- `1 ×` <View3DButton model="/models/P5_follower_frame_256mm.stl" title="Follower Frame (P5)" label="Follower Frame (P5)" inline />, `1 ×` <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline />, `1 ×` <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" label="End Pivot Pin (P10)" inline />, `1 ×` <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline />
+- `1 ×` assembled **Motorized Module** with <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> already seated in its bottom knuckle/socket
+- **Temporary bench-test hold-down:** **painter's / masking tape** or a **non-slip mat** *(save permanent double-sided foam mounting tape `FAB-H09` or adhesive rubber feet `FAB-H07` for final grid assembly — `P5` does not have corner screw-mounting holes)*
 
-<Img src="photos/assemble/follower-parts-laid-out.jpg" caption="3D-printed parts for one Follower Module: Follower Frame (P5), Follower Flap (P6), Drive Coupler Pin (P9), End Pivot Pin (P10), and Frame Joiners (P8)." />
+<Img src="photos/assemble/follower-parts-laid-out.jpg" caption="3D-printed parts for one Follower Module: Follower Frame (P5), Follower Flap (P6), Drive Coupler Pin (P9), End Pivot Pin (P10), and Frame Joiners (P8) — 1 × P8 joins the follower to its motorized partner (the 2nd joiner shown is for staging)." />
 
 ## 1. Assemble the Follower Module
 
-1. Lay **Follower Frame (P5)** flat on your workbench and drop **Follower Flap (P6)** flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
-2. Push **End Pivot Pin (P10)** through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
+1. Lay <View3DButton model="/models/P5_follower_frame_256mm.stl" title="Follower Frame (P5)" label="Follower Frame (P5)" inline /> flat on your workbench and drop <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline /> flat (`0°`) onto the frame rails so its axle seats cleanly inside the semi-circular bearing cradle.
+2. Orient <View3DButton model="/models/P10_end_pivot_pin.stl" title="End Pivot Pin (P10)" label="End Pivot Pin (P10)" inline />'s **outer-cap alignment notch toward the flap blade side**, then push it through the **outer bearing knuckle** (the end away from the motorized module) into the follower flap's diamond socket until the snap barb **clicks** flush behind the knuckle face.
 3. **Hand-swing test (before coupling):** Swing the uncoupled follower flap smoothly by hand from **`0° → 180°`**. It must rotate effortlessly with zero binding. *(Once coupled to the motorized flap, powered folds stop at `150°`.)*
 
 <div class="fab-img-pair">
-  <Img src="photos/assemble/follower-swing-test.jpg" caption="Hand-swing test: Follower Flap (P6) swung open 180° with End Pivot Pin (P10) locked on the outer knuckle and Drive Coupler Pin (P9) seated on the inner side." />
-  <Img src="photos/assemble/follower-flat-coupled-ready.jpg" caption="Follower Module lying dead flat at 0° with End Pivot Pin (P10) flush on the outer knuckle and Drive Coupler Pin (P9) ready to slide into the matching Motorized Flap (P2)." />
+  <Img src="photos/assemble/follower-swing-test.jpg" caption="Hand-swing test: Follower Flap (P6) swung open 180° with End Pivot Pin (P10) locked on the outer knuckle and Drive Coupler Pin (P9) started on the inner side (P9 can be started from either half as long as the opposite flap is dead flat at 0° when coupled)." />
+  <Img src="photos/assemble/follower-flat-coupled-ready.jpg" caption="Follower Module lying dead flat at 0° with End Pivot Pin (P10) flush on the outer knuckle and Drive Coupler Pin (P9) ready to slide into the matching Motorized Flap (P2) (any extra P8 joiner shown is for staging)." />
 </div>
 
 ## 2. Couple, fix to your table & test on the Interface Module
 
-1. Lay both the **Follower Module** and its matching **Motorized Module** (with **Drive Coupler Pin (P9)** already seated in its bottom socket) **dead flat at `0°`** inline on your workbench.
-2. Guide the exposed end of **Drive Coupler Pin (P9)** **fully home — never halfway** — into the **inner diamond socket** of **Follower Flap (P6)** until the coupler's round journal shoulder bridges the gap cleanly between the two frames.
-3. Drop **1 × Frame Joiner (P8)** from the top into the dovetail pocket bridging **Motorized Frame (P1)** and **Follower Frame (P5)** until flush.
+1. Lay both the **Follower Module** and its matching **Motorized Module** (with <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> already seated in its bottom socket) **dead flat at `0°`** inline on your workbench.
+2. Guide the exposed end of <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> **fully home — never halfway** — into the **inner diamond socket** of <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline /> until the coupler's round journal shoulder bridges the gap cleanly between the two frames.
+3. Drop **1 × <View3DButton model="/models/P8_frame_joiner.stl" title="Frame Joiner (P8)" label="Frame Joiner (P8)" inline /> from the top into the dovetail pocket bridging <View3DButton model="/models/P1_motorized_frame_256mm.stl" title="Motorized Frame (P1)" label="Motorized Frame (P1)" inline /> and <View3DButton model="/models/P5_follower_frame_256mm.stl" title="Follower Frame (P5)" label="Follower Frame (P5)" inline /> until flush.
 
 <Aside type="caution" title="Keep BOTH flaps 100% flat (0°) while coupling">
-Both the motorized flap (P2) (zeroed at `0°`) and the follower flap (P6) must lie **dead flat at `0°`** as you slide **Drive Coupler Pin (P9)** home. Do not lift either flap by hand once coupled (moving the follower back-drives the servo gears). If the follower sits tilted, pull apart and re-seat **P9** with both flaps flat; if the *motorized* flap sits tilted, adjust its horn by 1 spline tooth (`14.4°`) on **[Motorized Modules](../motorized-modules/)**.
+Both the <View3DButton model="/models/P2_motorized_flap_256mm.stl" title="Motorized Flap (P2)" label="Motorized Flap (P2)" inline /> (zeroed at `0°`) and the <View3DButton model="/models/P6_follower_flap_256mm.stl" title="Follower Flap (P6)" label="Follower Flap (P6)" inline /> must lie **dead flat at `0°`** as you slide <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> home. Do not lift either flap by hand once coupled (moving the follower back-drives the servo gears). If the follower sits tilted, pull apart and re-seat <View3DButton model="/models/P9_drive_coupler.stl" title="Drive Coupler Pin (P9)" label="Drive Coupler Pin (P9)" inline /> with both flaps flat; if the *motorized* flap sits tilted, unbolt the servo from `P1` and nudge **`P3`'s `±9°` arc slots** for tilts `≤ 9°` — or shift the horn by 1 spline tooth (`14.4°`) for larger tilts — on **[Motorized Modules](../motorized-modules/)**.
 </Aside>
 
-4. **Secure both frames to your table** *(pick **one** option)* so the servo doesn't lift the panels during a fold:
-   - **Double-sided foam mounting tape** *(recommended — prevents lift without drilling; for bench testing before final grid assembly, peel lightly or tape just 2 corners so you can reposition panels when joining the full grid)*
-   - **Adhesive rubber feet** *(prevents sliding if you want to move the board around)*
-   - **Flat-head `M3` screws** *(permanent mount)*
+4. **Hold both frames flat to your table** so the servo doesn't lift the panels during a fold:
+   - **Temporary painter's tape or a non-slip mat** *(recommended during bench tests so you don't stick and peel permanent foam tape repeatedly)*
+   - **Double-sided foam mounting tape** *(apply full strips during final grid assembly)*
+   - **Adhesive rubber feet** *(prevents sliding if you want to move the board around; apply during final grid assembly)*
 
    <div class="fab-img-pair">
      <Img src="photos/assemble/follower-coupled-flat-test.jpg" caption="Coupled Follower + Motorized pair resting dead flat at 0° with Frame Joiner (P8) locked in place, plugged into Interface Case (P11) for bench testing." />
      <Img src="photos/assemble/follower-coupled-open.jpg" caption="Coupled pair opened flat showing Drive Coupler Pin (P9) bridging both flaps in lockstep, Frame Joiner (P8) securing the seam, and End Pivot Pin (P10) locked on the outer knuckle." />
    </div>
 
-5. With **`5 V` power unplugged**, plug the coupled Motorized Module's servo cable into **`Ch 0`** *(match **Yellow/Orange → PWM**, **Red → V+**, **Brown/Black → GND**)* on the PCA9685 inside the open **Interface Case (P11)**. Test each pair on **`Ch 0`** here so it fires on Step 1 of factory **`B1`**, then label the module's final channel.
-6. Confirm both coupled flaps have clear space to swing, plug in **`5 V` power**, and press the **1st button** on the **Interface Panel (P12)** — confirm **both flaps** rotate smoothly together in lockstep from **`0°`** and return flat to **`0°`** without hitting the frame or binding.
+5. With **`5 V` power unplugged**, plug the coupled Motorized Module's servo cable into **`Ch 0`** *(match **Yellow/Orange → PWM**, **Red → V+**, **Brown/Black → GND**)* on the PCA9685 inside the open <View3DButton model="/models/P11_interface_case.stl" title="Interface Case (P11)" label="Interface Case (P11)" inline />. Test each pair on **`Ch 0`** here so it fires on Step 1 of factory **`B1`**, then label the module's final channel.
+6. Confirm both coupled flaps have clear space to swing, plug in **`5 V` power**, and press **`B1` (leftmost button when the lid faces upright)** on the <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> — confirm **both flaps** rotate smoothly together in lockstep from **`0°`** and return flat to **`0°`** without hitting the frame or binding.
 7. **Unplug `5 V` power** and disconnect the servo cable before moving on.
 
 <Video youtube="https://youtube.com/shorts/TlOb_9rNyME" title="Coupled Follower + Motorized Module Ch 0 fold test" caption="Verification: coupled Follower + Motorized pair driven from PCA9685 Ch 0, rotating together smoothly in lockstep from 0° and returning flat with zero binding or frame lift." />
