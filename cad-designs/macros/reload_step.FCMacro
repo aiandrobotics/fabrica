@@ -1,0 +1,126 @@
+"""
+reload_step.FCMacro — Dynamic 1-click STEP reloader for FreeCAD.
+
+Reloads the STEP file associated with the active document in place,
+preserving your current camera angle, zoom, and view orientation.
+
+Resolution order:
+  1. Remembered path stored on the object (SourceStepPath property)
+  2. Active document FileName (if it is a .step / .stp file)
+  3. Matching <Label>.step / <Label>.stp in cad-designs/exports/
+  4. File picker dialog (remembers your choice for future reloads)
+"""
+
+import os
+import re
+import FreeCAD as App
+import Part
+
+
+def _find_exports_dir():
+    try:
+        macro_dir = os.path.dirname(os.path.abspath(__file__))
+        candidate = os.path.normpath(os.path.join(macro_dir, "..", "exports"))
+        if os.path.isdir(candidate):
+            return candidate
+    except Exception:
+        pass
+    return os.path.expanduser("~")
+
+
+def _match_in_dir(directory, names):
+    for name in names:
+        if not name:
+            continue
+        cleaned = [name, re.sub(r"\d+$", "", name)]
+        for stem in cleaned:
+            for ext in (".step", ".stp", ".STEP", ".STP"):
+                path = os.path.join(directory, stem + ext)
+                if os.path.isfile(path):
+                    return path
+    return None
+
+
+def _resolve_step_path(doc, exports_dir):
+    # 1. Previously stored path on any object in the document
+    for obj in doc.Objects:
+        if hasattr(obj, "SourceStepPath") and obj.SourceStepPath:
+            if os.path.isfile(obj.SourceStepPath):
+                return obj.SourceStepPath
+
+    # 2. Active document FileName (if opened directly as a STEP)
+    if doc.FileName and doc.FileName.lower().endswith((".step", ".stp")):
+        if os.path.isfile(doc.FileName):
+            return doc.FileName
+
+    # 3. Match document or object label inside cad-designs/exports/
+    candidate_names = [doc.Label, doc.Name] + [
+        obj.Label for obj in doc.Objects if hasattr(obj, "Shape")
+    ]
+    matched = _match_in_dir(exports_dir, candidate_names)
+    if matched:
+        return matched
+
+    # 4. Ask the user once via file dialog
+    try:
+        from PySide import QtGui
+        path, _ = QtGui.QFileDialog.getOpenFileName(
+            None,
+            "Select STEP file to reload",
+            exports_dir,
+            "STEP Files (*.step *.stp *.STEP *.STP)",
+        )
+        if path and os.path.isfile(path):
+            return path
+    except Exception:
+        try:
+            from PySide2 import QtWidgets
+            path, _ = QtWidgets.QFileDialog.getOpenFileName(
+                None,
+                "Select STEP file to reload",
+                exports_dir,
+                "STEP Files (*.step *.stp *.STEP *.STP)",
+            )
+            if path and os.path.isfile(path):
+                return path
+        except Exception:
+            pass
+
+    return None
+
+
+def reload_active_step():
+    exports_dir = _find_exports_dir()
+    doc = App.ActiveDocument or App.newDocument("StepPreview")
+
+    step_path = _resolve_step_path(doc, exports_dir)
+    if not step_path:
+        App.Console.PrintWarning("Reload STEP: no STEP file found or selected.\n")
+        return
+
+    shape = Part.Shape()
+    shape.read(step_path)
+
+    # Prefer updating a single existing Part::Feature in place (keeps camera & color)
+    shape_objs = [o for o in doc.Objects if hasattr(o, "Shape") and o.isDerivedFrom("Part::Feature")]
+
+    if len(shape_objs) == 1:
+        obj = shape_objs[0]
+        obj.Shape = shape
+    else:
+        for o in list(shape_objs):
+            doc.removeObject(o.Name)
+        obj = doc.addObject("Part::Feature", "ReloadedStep")
+        obj.Shape = shape
+        obj.Label = os.path.splitext(os.path.basename(step_path))[0]
+
+    # Store path on the object so future clicks always reload instantly
+    if not hasattr(obj, "SourceStepPath"):
+        obj.addProperty("App::PropertyFile", "SourceStepPath", "Reload", "Linked STEP file path")
+    obj.SourceStepPath = step_path
+
+    doc.recompute()
+    App.Console.PrintMessage(f"Reloaded: {step_path}\n")
+
+
+reload_active_step()

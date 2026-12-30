@@ -21,8 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import FreeCAD as App
 import Part
 import params
-from interface_case import construct_interface_case
-from interface_panel import construct_interface_panel
+from P11_interface_case import construct_interface_case
+from P12_interface_panel import construct_interface_panel
 
 importlib.reload(params)
 

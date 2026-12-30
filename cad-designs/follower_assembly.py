@@ -16,28 +16,25 @@ from params import (
     MODULE_GAP,
     EXPORT_DIR,
 )
-from follower_frame import construct_follower_frame
-from follower_flap import construct_follower_flap
-from frame_joiner import construct_frame_joiner
-from drive_coupler import construct_drive_coupler
-from end_pivot_pin import construct_end_pivot_pin
+from P5_follower_frame import construct_follower_frame
+from P6_follower_flap import construct_follower_flap
+from P9_drive_coupler import construct_drive_coupler
+from P10_end_pivot_pin import construct_end_pivot_pin
 
 def build_follower_assembly():
     """
-    Assembles the Passive Follower Module:
+    Assembles the Universal Square Passive Follower Module ([0, CELL_SIZE] x [0, CELL_SIZE]):
     1. Follower Chassis Frame (Green #2ecc71).
-    2. Modular Drop-In Follower Flap (Orange #e67e22) seated along hinge axis (X=0).
-    3. Outside-Headed Click-Lock End Pivot Pin (Cyan #1abc9c) at bottom hinge port (Y=0).
-    4. 2x Frame Joiners (Blue #3498db) attached to outer Front (Y=0) and Right (X=220) dovetails.
-    5. Modular Double-Male Drive Coupler Pin (Purple #9b59b6) at top hinge port (Y=220).
+    2. Modular Drop-In Follower Flap (Orange #e67e22) seated along hinge axis (X = HINGE_INSET_X).
+    3. Outside-Headed Click-Lock End Pivot Pin (Cyan #1abc9c) at bottom hinge port (Y = 0).
+    4. Modular Double-Male Drive Coupler Pin (Purple #9b59b6) at top hinge port (Y = h + MODULE_GAP/2).
     """
     for doc_name in list(App.listDocuments().keys()):
         App.closeDocument(doc_name)
     doc = App.newDocument("FollowerAssembly")
     import params
-    w = params.PANEL_WIDTH
-    h = params.PANEL_HEIGHT
-    bottom_thick = 3.0
+    h = params.CELL_SIZE
+    x_hinge = params.HINGE_INSET_X
 
     # 1. Base Follower Chassis Frame (Color: Green #2ecc71)
     frame_shape = construct_follower_frame()
@@ -47,7 +44,6 @@ def build_follower_assembly():
         frame_obj.ViewObject.ShapeColor = (0.18, 0.8, 0.44)
 
     # 2. Modular Drop-In Follower Flap (Color: Orange #e67e22)
-    # Flap rests flush on top deck at Z = 15.00mm, Y in [16.0, 204.0mm]
     flap_shape = construct_follower_flap()
     flap_obj = doc.addObject("Part::Feature", "FollowerFlap")
     flap_obj.Shape = flap_shape
@@ -60,32 +56,15 @@ def build_follower_assembly():
 
     # 3. Outside-Headed Click-Lock End Pivot Pin (Color: Cyan #1abc9c at bottom Y=0)
     pin_shape = construct_end_pivot_pin()
+    pin_shape.translate(App.Vector(x_hinge, 0, 0))
     pin_obj = doc.addObject("Part::Feature", "EndPivotPin")
     pin_obj.Shape = pin_shape
     if hasattr(pin_obj, "ViewObject") and pin_obj.ViewObject:
         pin_obj.ViewObject.ShapeColor = (0.1, 0.74, 0.61)
 
-    # 4. Front Interlocking Bridge Joiner (Color: Blue #3498db)
-    joiner_shape = construct_frame_joiner()
-    joiner_front_shape = joiner_shape.copy()
-    joiner_front_shape.translate(App.Vector(w / 2.0, - (MODULE_GAP / 2.0), bottom_thick))
-    joiner_front = doc.addObject("Part::Feature", "FrameJoiner_Front")
-    joiner_front.Shape = joiner_front_shape
-    if hasattr(joiner_front, "ViewObject") and joiner_front.ViewObject:
-        joiner_front.ViewObject.ShapeColor = (0.2, 0.6, 0.86)
-
-    # 5. Right Interlocking Bridge Joiner (Color: Blue #3498db)
-    joiner_right_shape = joiner_shape.copy()
-    joiner_right_shape.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 90)
-    joiner_right_shape.translate(App.Vector(w + (MODULE_GAP / 2.0), h / 2.0, bottom_thick))
-    joiner_right = doc.addObject("Part::Feature", "FrameJoiner_Right")
-    joiner_right.Shape = joiner_right_shape
-    if hasattr(joiner_right, "ViewObject") and joiner_right.ViewObject:
-        joiner_right.ViewObject.ShapeColor = (0.2, 0.6, 0.86)
-
-    # 6. Modular Double-Male Drive Coupler Pin (Color: Purple #9b59b6 at top seam Y=225)
+    # 4. Modular Double-Male Drive Coupler Pin (Color: Purple #9b59b6 at top seam)
     coupler_shape = construct_drive_coupler()
-    coupler_shape.translate(App.Vector(0, h + (MODULE_GAP / 2.0), 0)) # Centered on inter-module seam gap at Y=225.0mm
+    coupler_shape.translate(App.Vector(x_hinge, h + (MODULE_GAP / 2.0), 0))
     coupler_obj = doc.addObject("Part::Feature", "DriveCoupler")
     coupler_obj.Shape = coupler_shape
     if hasattr(coupler_obj, "ViewObject") and coupler_obj.ViewObject:

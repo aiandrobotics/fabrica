@@ -13,27 +13,23 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 from params import (
-    PANEL_HEIGHT,
-    MODULE_GAP,
     PIVOT_Z,
     EXPORT_DIR,
 )
 
-from motorized_frame import construct_motorized_frame
-from motorized_flap import construct_motorized_flap
-from motorized_servo_adapter import construct_motorized_servo_adapter
-from motorized_servo_cover import construct_motorized_servo_cover
-from frame_joiner import construct_frame_joiner
-from end_pivot_pin import construct_end_pivot_pin
+from P1_motorized_frame import construct_motorized_frame
+from P2_motorized_flap import construct_motorized_flap
+from P3_motorized_servo_adapter import construct_motorized_servo_adapter
+from P4_motorized_servo_cover import construct_motorized_servo_cover
+from P10_end_pivot_pin import construct_end_pivot_pin
 
 def construct_servo_cad_reference():
     """
     Loads and positions the real MG996R STEP solid reference model in horizontal orientation.
-    Spline output aligns directly with flap hinge axis at (X=0, Z=PIVOT_Z), protruding into adapter at Y=185.0mm.
+    Spline output aligns directly with flap hinge axis at (X=0, Z=PIVOT_Z) in canonical 220mm coords.
     """
     step_file = os.path.join(SCRIPT_DIR, "3d-print", "MG996R.step")
 
-    h = PANEL_HEIGHT
     raw_servo = Part.Shape()
     if os.path.exists(step_file):
         raw_servo.read(step_file)
@@ -49,28 +45,27 @@ def construct_servo_cad_reference():
     else:
         # Fallback to parametric box if file missing
         body = Part.makeBox(36.0, 40.5, 16.8)
-        body.translate(App.Vector(4.5, h - 47.5, -2.0))
+        body.translate(App.Vector(4.5, 220.0 - 47.5, -2.0))
         return body
 
 def build_motorized_assembly():
     """
-    Assembles the Active Motorized Module:
+    Assembles the Universal Square Active Motorized Module ([0, CELL_SIZE] x [0, CELL_SIZE]):
     1. Motorized Frame (Gold/Amber)
     2. Full-Size Active Flap (Crimson Red)
     3. Modular Circular Servo Horn Drive Adapter (Orange)
     4. Flush Slide-In Servo Cover (Purple/Slate)
     5. Captive Inner-Flanged Shoulder Pivot Pin (Cyan) at bottom port (Y=0)
-    6. 2x Frame Joiners (Blue)
-    7. MG996R Horizontal Servo Motor Solid (Cyan)
+    6. MG996R Horizontal Servo Motor Solid (Cyan)
     """
     for doc_name in list(App.listDocuments().keys()):
         App.closeDocument(doc_name)
     doc = App.newDocument("MotorizedAssembly")
 
     import params
-    w = params.PANEL_WIDTH
-    h = params.PANEL_HEIGHT
-    bottom_thick = 3.0
+    h = params.CELL_SIZE
+    x_hinge = params.HINGE_INSET_X
+    dy_motor = h - 220.0  # Offset canonical Y=220 motor hardware to cell back edge
 
     # 1. Base Motorized Chassis Frame
     frame_shape = construct_motorized_frame()
@@ -88,6 +83,7 @@ def build_motorized_assembly():
 
     # 3. Modular Circular Servo Horn Drive Adapter (Orange)
     adapter_shape = construct_motorized_servo_adapter()
+    adapter_shape.translate(App.Vector(x_hinge, dy_motor, 0.0))
     adapter_obj = doc.addObject("Part::Feature", "ServoDriveAdapter")
     adapter_obj.Shape = adapter_shape
     if hasattr(adapter_obj, "ViewObject") and adapter_obj.ViewObject:
@@ -95,6 +91,7 @@ def build_motorized_assembly():
 
     # 4. Flush Low-Profile Servo Cover (Purple/Slate)
     cover_shape = construct_motorized_servo_cover()
+    cover_shape.translate(App.Vector(x_hinge, dy_motor, 0.0))
     cover_obj = doc.addObject("Part::Feature", "MotorizedServoCover")
     cover_obj.Shape = cover_shape
     if hasattr(cover_obj, "ViewObject") and cover_obj.ViewObject:
@@ -102,31 +99,15 @@ def build_motorized_assembly():
 
     # 5. Captive Inner-Flanged Shoulder Pivot Pin (Color: Cyan #1abc9c at bottom Y=0)
     pin_shape = construct_end_pivot_pin()
+    pin_shape.translate(App.Vector(x_hinge, 0.0, 0.0))
     pin_obj = doc.addObject("Part::Feature", "EndPivotPin")
     pin_obj.Shape = pin_shape
     if hasattr(pin_obj, "ViewObject") and pin_obj.ViewObject:
         pin_obj.ViewObject.ShapeColor = (0.1, 0.74, 0.61)
 
-    # 6. Front Interlocking Bridge Joiner (Blue)
-    joiner_shape = construct_frame_joiner()
-    joiner_front_shape = joiner_shape.copy()
-    joiner_front_shape.translate(App.Vector(w / 2.0, - (MODULE_GAP / 2.0), bottom_thick))
-    joiner_front = doc.addObject("Part::Feature", "FrameJoiner_Front")
-    joiner_front.Shape = joiner_front_shape
-    if hasattr(joiner_front, "ViewObject") and joiner_front.ViewObject:
-        joiner_front.ViewObject.ShapeColor = (0.20, 0.40, 0.85)
-
-    # 7. Right Interlocking Bridge Joiner (Blue)
-    joiner_right_shape = joiner_shape.copy()
-    joiner_right_shape.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 90)
-    joiner_right_shape.translate(App.Vector(w + (MODULE_GAP / 2.0), h / 2.0, bottom_thick))
-    joiner_right = doc.addObject("Part::Feature", "FrameJoiner_Right")
-    joiner_right.Shape = joiner_right_shape
-    if hasattr(joiner_right, "ViewObject") and joiner_right.ViewObject:
-        joiner_right.ViewObject.ShapeColor = (0.20, 0.40, 0.85)
-
-    # 8. ServoMotor Reference Solid (Cyan)
+    # 6. ServoMotor Reference Solid (Cyan)
     servo_shape = construct_servo_cad_reference()
+    servo_shape.translate(App.Vector(x_hinge, dy_motor, 0.0))
     servo_obj = doc.addObject("Part::Feature", "ServoMotor")
     servo_obj.Shape = servo_shape
     if hasattr(servo_obj, "ViewObject") and servo_obj.ViewObject:
@@ -139,8 +120,6 @@ def build_motorized_assembly():
         adapter_shape,
         cover_shape,
         pin_shape,
-        joiner_front_shape,
-        joiner_right_shape,
         servo_shape
     ])
     step_path = os.path.join(EXPORT_DIR, "motorized_assembly.step")

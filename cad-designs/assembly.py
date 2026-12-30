@@ -37,16 +37,15 @@ from params import (
     EXPORT_DIR,
 )
 
-from motorized_frame import construct_motorized_frame
-from motorized_flap import construct_motorized_flap
-from motorized_servo_adapter import construct_motorized_servo_adapter
-from motorized_servo_cover import construct_motorized_servo_cover
-from follower_frame import construct_follower_frame
-from follower_flap import construct_follower_flap
-from base_module import construct_base_module
-from frame_joiner import construct_frame_joiner
-from drive_coupler import construct_drive_coupler
-from end_pivot_pin import construct_end_pivot_pin
+from P1_motorized_frame import construct_motorized_frame
+from P2_motorized_flap import construct_motorized_flap
+from P3_motorized_servo_adapter import construct_motorized_servo_adapter
+from P4_motorized_servo_cover import construct_motorized_servo_cover
+from P5_follower_frame import construct_follower_frame
+from P6_follower_flap import construct_follower_flap
+from P7_base_module import construct_base_module
+from P9_drive_coupler import construct_drive_coupler
+from P10_end_pivot_pin import construct_end_pivot_pin
 
 
 def construct_servo_cad_reference(h=220.0):
@@ -116,7 +115,6 @@ def build_universal_folding_robot_assembly():
     proto_fol_frame   = construct_follower_frame()
     proto_fol_flap    = construct_follower_flap()
     proto_base        = construct_base_module()
-    proto_joiner      = construct_frame_joiner()
     proto_coupler     = construct_drive_coupler()
     proto_pin         = construct_end_pivot_pin()
 
@@ -139,13 +137,6 @@ def build_universal_folding_robot_assembly():
         c = proto_coupler.copy()
         c.translate(App.Vector(hinge_x, seam_y, 0.0))
         add_shape(name, c, (0.90, 0.85, 0.20))
-
-    def add_joiner(name, pos_x, pos_y, rotate_deg=0.0):
-        j = proto_joiner.copy()
-        if rotate_deg != 0.0:
-            j.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), rotate_deg)
-        j.translate(App.Vector(pos_x, pos_y, bottom_thick))
-        add_shape(name, j, (0.20, 0.40, 0.85))
 
     # ==========================================================
     # 1. LEFT FOLDING WING (Col 1, X in [0, 220], hinge at X=w)
@@ -180,16 +171,7 @@ def build_universal_folding_robot_assembly():
     add_coupler("Coupler_Right_Bottom", 2 * pitch_x, h + (gap / 2.0))                  # R3C3 <-> R4C3
 
     # ==========================================================
-    # 4. INTER-MODULE FRAME DOVETAIL JOINERS (6x Joiners)
-    #    Horizontal row seams on Left & Right wings (non-hinge rails)
-    # ==========================================================
-    for row_idx, label in [(0, "R3_R4"), (1, "R2_R3"), (2, "R1_R2")]:
-        seam_y = (row_idx * pitch_y) + h + (gap / 2.0)
-        add_joiner(f"Joiner_Left_{label}",  w / 2.0, seam_y, rotate_deg=0.0)
-        add_joiner(f"Joiner_Right_{label}", (2 * pitch_x) + (w / 2.0), seam_y, rotate_deg=0.0)
-
-    # ==========================================================
-    # 5. STEP and STL Export
+    # 4. STEP and STL Export
     # ==========================================================
     comp = Part.makeCompound(export_shapes)
     os.makedirs(EXPORT_DIR, exist_ok=True)

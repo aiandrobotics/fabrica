@@ -87,11 +87,12 @@ def main():
     print(f"Export directory: {EXPORT_DIR}")
     print(f"FreeCAD command:  {FREECAD_CMD}")
 
-    all_parts = [f"{name}.py" for name in PART_IDS]
-    scaled_parts = [f"{name}.py" for name in PART_IDS if name in SCALED_PARTS]
+    all_parts = [f"{prefix}_{name}.py" for name, prefix in PART_IDS.items()]
+    scaled_parts = [f"{prefix}_{name}.py" for name, prefix in PART_IDS.items() if name in SCALED_PARTS]
     assembly_scripts = [
         "motorized_assembly.py",
         "follower_assembly.py",
+        "motor_follower_assembly.py",
         "interface_assembly.py",
         "assembly.py",
     ]

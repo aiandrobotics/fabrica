@@ -17,6 +17,11 @@ PANEL_HEIGHT         = 220.0 * SCALE  # 220mm True Square at SCALE=1.0
 BASE_PANEL_THICKNESS = 19.4  # Matches top-mounted blade underside (PIVOT_Z + 6.4 - 2.0) for solid 0° rest
 PADDLE_THICKNESS     = 2.0
 
+# Universal Square Cell (auto-scales to any build plate; zero overhangs past [0, CELL_SIZE])
+BED_MARGIN    = 10.0  # Safe skirt/brim/clip margin (256 -> 246mm, 180 -> 170mm)
+CELL_SIZE     = min(BUILD_PLATE_X, BUILD_PLATE_Y) - BED_MARGIN
+HINGE_INSET_X = 24.0  # Fixed universal hinge-axis X inset inside cell (absorbs P1 motor overhang)
+
 INTERFACE_PANEL_WIDTH  = 140.0
 INTERFACE_PANEL_HEIGHT = 120.0
 INTERFACE_CASE_HEIGHT  = 44.0
@@ -116,7 +121,7 @@ PART_IDS = {
     "follower_frame":          "P5",
     "follower_flap":           "P6",
     "base_module":             "P7",
-    "frame_joiner":            "P8",
+    "fold_hinge":              "P8",
     "drive_coupler":           "P9",
     "end_pivot_pin":           "P10",
     "interface_case":          "P11",

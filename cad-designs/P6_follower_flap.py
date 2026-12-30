@@ -51,8 +51,9 @@ def construct_follower_flap():
     8. 100% Supportless FDM Printability.
     """
     import params
-    w = params.PANEL_WIDTH
-    h = params.PANEL_HEIGHT
+    w = params.CELL_SIZE
+    h = params.CELL_SIZE
+    x_hinge = params.HINGE_INSET_X    # 24.0mm fixed universal hinge centerline inside cell
     t = params.PADDLE_THICKNESS       # 2.0mm
     pivot_z = PIVOT_Z                 # 15.00mm (hinge axle centerline)
     shaft_r = DRIVE_SHAFT_DIAMETER / 2.0  # 6.4mm
@@ -63,34 +64,34 @@ def construct_follower_flap():
 
     knuckle_r = shaft_r + 3.0             # 9.4mm
 
-    # Full Frame Coverage Span: Covers frame top deck from Y=0.5 to Y=219.5mm (219.0mm length)
+    # Full Frame Coverage Span: Covers frame top deck from Y=0.5 to Y=h-0.5
     y_min_blade = gap_axial                       # 0.5mm
-    y_max_blade = h - gap_axial                   # 219.5mm
-    total_blade_len = y_max_blade - y_min_blade   # 219.0mm
+    y_max_blade = h - gap_axial                   # h - 0.5mm
+    total_blade_len = y_max_blade - y_min_blade
 
     # v2 Knuckle-Hidden Socket Layout:
     # Both axle ends sit inside P5's closed 360° rings (Y=0..15 & h-15..h) so the entire visible axle is flat!
     y_axle_bot = gap_axial                        # 0.5mm (inside bottom ring)
-    y_axle_top = h - gap_axial                    # 219.5mm (inside top ring)
+    y_axle_top = h - gap_axial                    # h - 0.5mm (inside top ring)
     y_ring_bot = 15.0                             # Bottom ring inner face
-    y_ring_top = h - rail_w                       # Top ring inner face (205.0mm on 256mm)
+    y_ring_top = h - rail_w                       # Top ring inner face
     y_knuckle_bot = 30.0                          # 15mm hinge-neck relief so End A slides through bottom ring on install
-    y_knuckle_top = h - rail_w - gap_axial        # 204.5mm (0.5mm clear of top ring inner face)
-    mid_len = y_knuckle_top - y_knuckle_bot       # 174.5mm (256mm) / 109.2mm (180mm)
+    y_knuckle_top = h - rail_w - gap_axial        # h - 15.5mm (0.5mm clear of top ring inner face)
+    mid_len = y_knuckle_top - y_knuckle_bot
 
-    x_min = -shaft_r                              # -6.4mm
-    x_wing_start = knuckle_r + 0.5                # 9.9mm (radial clearance around 360° knuckles)
-    x_max = w - gap_axial                         # 219.5mm
-    total_w = x_max - x_min                       # 225.9mm
-    full_wing_w = x_max - x_wing_start            # 209.6mm
+    x_min = x_hinge - shaft_r                     # 17.6mm
+    x_wing_start = x_hinge + knuckle_r + 0.5      # 33.9mm (radial clearance around 360° knuckles)
+    x_max = w - gap_axial                         # w - 0.5mm
+    total_w = x_max - x_min
+    full_wing_w = x_max - x_wing_start
 
     # 1. Main outer slab spanning X in [x_wing_start, x_max], Y in [y_min_blade, y_max_blade]
     slab_outer = Part.makeBox(full_wing_w, total_blade_len, t)
     slab_outer.translate(App.Vector(x_wing_start, y_min_blade, panel_z_min))
 
-    # 2. Hinge extension between knuckles spanning Y in [16.0, 204.0mm], X in [0.0, 9.9mm]
-    slab_hinge = Part.makeBox(x_wing_start, mid_len, t)
-    slab_hinge.translate(App.Vector(0.0, y_knuckle_bot, panel_z_min))
+    # 2. Hinge extension between knuckles spanning Y in [y_knuckle_bot, y_knuckle_top], X in [x_hinge, x_wing_start]
+    slab_hinge = Part.makeBox(x_wing_start - x_hinge, mid_len, t)
+    slab_hinge.translate(App.Vector(x_hinge, y_knuckle_bot, panel_z_min))
 
     blade = slab_outer.fuse(slab_hinge).removeSplitter()
 
@@ -118,20 +119,20 @@ def construct_follower_flap():
     flap = blade
 
     # 4. Continuous Full Cylindrical Hinge Spine (Ø12.8mm spanning Y=0.5..h-0.5 inside BOTH closed 360° rings)
-    axle_full = Part.makeCylinder(shaft_r, y_axle_top - y_axle_bot, App.Vector(0, y_axle_bot, pivot_z), App.Vector(0, 1, 0))
+    axle_full = Part.makeCylinder(shaft_r, y_axle_top - y_axle_bot, App.Vector(x_hinge, y_axle_bot, pivot_z), App.Vector(0, 1, 0))
     flap = flap.fuse(axle_full).removeSplitter()
 
     # 4b. Gradual under-flap root gusset blending the full Ø12.8mm axle smoothly up into the blade underside
-    #     Starts at X=5.20mm (outside the 4.60mm diamond socket corner) and runs BEFORE socket cuts so sockets stay 100% clear.
+    #     Starts at x_hinge + 5.20mm (outside the 4.60mm diamond socket corner) and runs BEFORE socket cuts so sockets stay 100% clear.
     scale_geo = min(full_wing_w, total_blade_len) / 200.0
     border_w = 8.0 * scale_geo
-    g_x_end = x_wing_start + border_w                          # 17.9mm (256mm) / 15.7mm (180mm)
+    g_x_end = x_wing_start + border_w
     gusset_pts = [
-        App.Vector(5.2, y_knuckle_bot, panel_z_min),
-        App.Vector(5.2, y_knuckle_bot, pivot_z),
-        App.Vector(shaft_r, y_knuckle_bot, pivot_z),
+        App.Vector(x_hinge + 5.2, y_knuckle_bot, panel_z_min),
+        App.Vector(x_hinge + 5.2, y_knuckle_bot, pivot_z),
+        App.Vector(x_hinge + shaft_r, y_knuckle_bot, pivot_z),
         App.Vector(g_x_end, y_knuckle_bot, panel_z_min),
-        App.Vector(5.2, y_knuckle_bot, panel_z_min),
+        App.Vector(x_hinge + 5.2, y_knuckle_bot, panel_z_min),
     ]
     gusset = Part.Face(Part.makePolygon(gusset_pts)).extrude(App.Vector(0, mid_len, 0))
     flap = flap.fuse(gusset).removeSplitter()
@@ -142,24 +143,24 @@ def construct_follower_flap():
     catch_d = 3.5
     catch_r = 4.30  # Opens 1.05mm snap ledge beyond 3.25mm diamond flats while keeping >=1.80mm outer axle wall
 
-    sq_top_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_axle_top + 0.1)
+    sq_top_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, x_hinge, pivot_z, y_axle_top + 0.1)
     sq_top_cutter = Part.Face(sq_top_wire).extrude(App.Vector(0, -socket_d - 0.1, 0))
     sq_top_bevel = Part.makeLoft([
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.6, 0, pivot_z, y_axle_top + 0.1),
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_axle_top - 0.8),
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.6, x_hinge, pivot_z, y_axle_top + 0.1),
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE, x_hinge, pivot_z, y_axle_top - 0.8),
     ], True, True)
     sq_top_catch = Part.makeCylinder(
-        catch_r, catch_d, App.Vector(0, y_axle_top - socket_d - catch_d, pivot_z), App.Vector(0, 1, 0)
+        catch_r, catch_d, App.Vector(x_hinge, y_axle_top - socket_d - catch_d, pivot_z), App.Vector(0, 1, 0)
     )
 
-    sq_bot_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_axle_bot - 0.1)
+    sq_bot_wire = make_diamond_square_wire(SQUARE_DRIVE_SIZE, x_hinge, pivot_z, y_axle_bot - 0.1)
     sq_bot_cutter = Part.Face(sq_bot_wire).extrude(App.Vector(0, socket_d + 0.1, 0))
     sq_bot_bevel = Part.makeLoft([
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.6, 0, pivot_z, y_axle_bot - 0.1),
-        make_diamond_square_wire(SQUARE_DRIVE_SIZE, 0, pivot_z, y_axle_bot + 0.8),
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE + 1.6, x_hinge, pivot_z, y_axle_bot - 0.1),
+        make_diamond_square_wire(SQUARE_DRIVE_SIZE, x_hinge, pivot_z, y_axle_bot + 0.8),
     ], True, True)
     sq_bot_catch = Part.makeCylinder(
-        catch_r, catch_d, App.Vector(0, y_axle_bot + socket_d, pivot_z), App.Vector(0, 1, 0)
+        catch_r, catch_d, App.Vector(x_hinge, y_axle_bot + socket_d, pivot_z), App.Vector(0, 1, 0)
     )
 
     flap = flap.cut(Part.makeCompound([
