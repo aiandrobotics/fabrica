@@ -13,7 +13,7 @@ The Fabrica firmware coordinates the physical user interface, non-volatile seque
 * **User Interface**: 4 Push Buttons (`B1–B4` on `GPIO 4–7`) + 1 External Multi-Pattern Status LED (`GPIO 15`)
 * **Operating Architecture**: Dual-Core FreeRTOS (Core 0: Motion Engine, I2C Bus & primary NVS writes / Core 1: UI, Buttons, NimBLE Wireless, Telemetry & read-only NVS pre-checks)
 * **Operating Modes**:
-  1. **Daily Run Mode (Physical Buttons B1–B4)**: Instant 1-touch execution of Presets 1–4 (pre-seeded with 4 factory defaults out of the box), synchronized single and parallel dual-servo ramped fold sweeps (`0° -> 150°` soft-start ramp in 900ms with `80ms` parallel stagger, `150° -> 30°` return ramp & mid-air brake in 600ms, and uniform `-1.2°/20ms` soft-landing `30° -> 0°` in 500ms = 2000ms/step, 2080ms parallel), per-channel `FULL_OFF` de-energizing when idle, 10ms inter-step delay, and Emergency Stop preemption on any button short-tap (`<500 ms` release, `~100 ms` debounce path; ignored if held `>=500 ms`; BLE `0x02`/`0x03` is the `<50 ms` path).
+  1. **Daily Run Mode (Physical Buttons B1–B4)**: Instant 1-touch execution of Presets 1–4 (pre-seeded with 4 factory defaults out of the box), synchronized single and parallel dual-servo ramped fold sweeps (`0° -> 165°` soft-start ramp in 900ms, `165° -> 30°` return ramp & mid-air brake in 600ms, and uniform `-1.2°/20ms` soft-landing `30° -> 0°` in 500ms = 2000ms/step), per-channel `FULL_OFF` de-energizing when idle, 10ms inter-step delay, and Emergency Stop preemption on any button short-tap (`<500 ms` release, `~100 ms` debounce path; ignored if held `>=500 ms`; BLE `0x02`/`0x03` is the `<50 ms` path).
   2. **Wireless Mobile Programming & Control (BLE)**: Custom sequence creation, live servo calibration jogging, stateless sequence previewing, real-time 10 Hz / 1 Hz adaptive telemetry streaming, and assigning custom sequences to Buttons 1–4 are handled visually over Bluetooth Low Energy.
 
 ---
@@ -73,14 +73,14 @@ To achieve a **zero-crossover, single-row-aligned perfboard layout** with the **
 
 | Channel | Identifier | Description | Home Angle | Brake Angle | Fold Target | Max Mechanical Range |
 |---|---|---|---|---|---|---|
-| **0** | `SERVO_CH_R4C1_LEFT_BOT` | `R4C1` Bottom-left wing (+ `R3C1` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **1** | `SERVO_CH_R2C1_LEFT_TOP` | `R2C1` Top-left wing (+ `R1C1` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **2** | `SERVO_CH_R3C3_RIGHT_BOT` | `R3C3` Bottom-right wing (+ `R4C3` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **3** | `SERVO_CH_R1C3_RIGHT_TOP` | `R1C3` Top-right wing (+ `R2C3` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **4** | `SERVO_CH_R1C2_TOP` | `R1C2` Top-center / collar flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **5** | `SERVO_CH_R2C2_MID` | `R2C2` Mid-center flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **6** | `SERVO_CH_R4C2_BOTTOM` | `R4C2` Bottom-center / hem flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
-| **7–15** | Expansion Channels | Auxiliary folding modules | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $150.0^\circ$ ($2167\,\mu\text{s}$ / 444 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **0** | `SERVO_CH_R4C1_LEFT_BOT` | `R4C1` Bottom-left wing (+ `R3C1` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **1** | `SERVO_CH_R2C1_LEFT_TOP` | `R2C1` Top-left wing (+ `R1C1` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **2** | `SERVO_CH_R3C3_RIGHT_BOT` | `R3C3` Bottom-right wing (+ `R4C3` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **3** | `SERVO_CH_R1C3_RIGHT_TOP` | `R1C3` Top-right wing (+ `R2C3` follower) | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **4** | `SERVO_CH_R1C2_TOP` | `R1C2` Top-center / collar flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **5** | `SERVO_CH_R2C2_MID` | `R2C2` Mid-center flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **6** | `SERVO_CH_R4C2_BOTTOM` | `R4C2` Bottom-center / hem flap | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
+| **7–15** | Expansion Channels | Auxiliary folding modules | $0.0^\circ$ ($500\,\mu\text{s}$ / 102 counts) | $30.0^\circ$ ($833\,\mu\text{s}$ / 171 counts) | $165.0^\circ$ ($2333\,\mu\text{s}$ / 478 counts) | $180.0^\circ$ ($2500\,\mu\text{s}$ / 512 counts) |
 
 ---
 
@@ -233,7 +233,7 @@ Tap `FAB1` (`0000FAB1-...`), select **Write**, choose format **Byte Array** (or 
 | **Ch 0** | $0^\circ$ (Flat) | `0D0000` | `R4C1` Bottom-left wing flat |
 | **Ch 0** | $45^\circ$ | `0D002D` | `R4C1` Bottom-left wing $45^\circ$ |
 | **Ch 0** | $90^\circ$ | `0D005A` | `R4C1` Bottom-left wing vertical |
-| **Ch 0** | $150^\circ$ (Fold target) | `0D0096` | `R4C1` Bottom-left wing fold target *(`180°` / `0xB4` is the raw electrical limit)* |
+| **Ch 0** | $165^\circ$ (Fold target) | `0D00A5` | `R4C1` Bottom-left wing fold target *(`180°` / `0xB4` is the raw electrical limit)* |
 | **Ch 1** | $90^\circ$ | `0D015A` | `R2C1` Top-left wing vertical |
 | **Ch 2** | $90^\circ$ | `0D025A` | `R3C3` Bottom-right wing vertical |
 | **Ch 3** | $90^\circ$ | `0D035A` | `R1C3` Top-right wing vertical |

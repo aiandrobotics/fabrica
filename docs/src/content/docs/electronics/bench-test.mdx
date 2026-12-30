@@ -30,7 +30,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 
 1. **Tap Button 1 (`B1`):** *(always fun seeing your electronics move for the first time!)*
    - The Status LED turns **Solid ON**.
-   - **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)** each sweep `0° → 150° → 30° → 0°` in turn (`2.00 s` per single-motor step; **`2.08 s`** for dual-motor steps due to the `80 ms` stagger).
+   - **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)** each sweep `0° → 165° → 30° → 0°` in turn (`2.00 s` per single-motor step; **`2.08 s`** for dual-motor steps due to the `80 ms` stagger).
    - *(Any unpopulated channel passes silently with a brief ~2 s pause; `Ch 5` is used by `B4`, and spare channels **`Ch 7–15`** stay at `0°` until programmed in the [AIR Robotics mobile app](../../app/arrangement-and-sequencer/) — that is expected, not a fault.)*
    - When the sequence finishes, the Status LED returns to idle and **all servos are sitting back at `0°`**.
 2. **Test Emergency Stop:**
@@ -40,8 +40,8 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 
 ### What each fold step does
 
-1. **Forward soft-start ramp (`0° → 150°`, `900 ms` single / `980 ms` dual):** `40 frames × 20 ms` (`+3.75°/frame`, `800 ms` ramp) + `100 ms` hold. For 2 parallel motors, the 2nd motor starts `80 ms` (4 frames) later to prevent overlapping startup current spikes, making the forward ramp **`980 ms`** (**`2.08 s`** total step time).
-2. **Return ramp & brake (`150° → 30°`, `600 ms`):** `25 frames × 20 ms` (`-4.8°/frame`, `500 ms` ramp) + `100 ms` hold so momentum settles mid-air.
+1. **Forward soft-start ramp (`0° → 165°`, `900 ms` single / `980 ms` dual):** `40 frames × 20 ms` (`+4.125°/frame`, `800 ms` ramp) + `100 ms` hold. For 2 parallel motors, the 2nd motor starts `80 ms` (4 frames) later to prevent overlapping startup current spikes, making the forward ramp **`980 ms`** (**`2.08 s`** total step time).
+2. **Return ramp & brake (`165° → 30°`, `600 ms`):** `25 frames × 20 ms` (`-5.4°/frame`, `500 ms` ramp) + `100 ms` hold so momentum settles mid-air.
 3. **Linear landing ramp (`30° → 0°`, `500 ms`):** `25 frames × 20 ms` (`-1.2°/frame`, `60°/s`) for a controlled return to flat home, followed immediately by PCA9685 `FULL_OFF` (zero idle hum).
 
 ## 4. Power off at `0°` & label your zeroed servos
@@ -51,7 +51,7 @@ You **must** command every MG996R servo to **`0°` (home)** on your workbench *b
 3. Unplug the servos from the PCA9685 temporarily so you can bolt them cleanly into your frames in **[5 · Assemble](../../assemble/prepare/)**.
 
 <Aside type="note" title="Optional: jog individual channels (Ch 0–15) with the AIR Robotics mobile app">
-On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`, while factory `B1` sweeps `Ch 0+1`, `Ch 2+3`, `Ch 6`, and `Ch 4`. If you want to test any channel (such as `Ch 5` or `Ch 7–15`) individually on the bench before assembly, you can optionally pair the [**AIR Robotics mobile app**](../../app/download/) and jog each channel in **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**. Fine angle checks (`0°` flat / `150°` fold) happen *after* the flaps are mounted in **[5 · Assemble](../../assemble/motorized-modules/)** and **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**.
+On boot, firmware automatically zeros **all 16 channels (`Ch 0–15`)** to `0°`, while factory `B1` sweeps `Ch 0+1`, `Ch 2+3`, `Ch 6`, and `Ch 4`. If you want to test any channel (such as `Ch 5` or `Ch 7–15`) individually on the bench before assembly, you can optionally pair the [**AIR Robotics mobile app**](../../app/download/) and jog each channel in **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**. Fine angle checks (`0°` flat / `165°` fold) happen *after* the flaps are mounted in **[5 · Assemble](../../assemble/motorized-modules/)** and **[Calibrator & Diagnostics](../../app/debug-and-calibrator/)**.
 </Aside>
 
 ## Bench test troubleshooting
@@ -73,6 +73,6 @@ Check for a loose button `GND` return or a button wired to a normally-closed (NC
 Before moving to **[5 · Assemble](../../assemble/prepare/)**, confirm:
 
 - [ ] **Power-up home:** Every plugged-in servo briefly moves to `0°` on boot (`500 ms` settle, then de-energizes) with no buzzing, heating, or ESP32-S3 reboot.
-- [ ] **`B1` sequence:** `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` each sweep `0° → 150° → 30° → 0°` and return flat to `0°` (any unpopulated channel passes silently).
+- [ ] **`B1` sequence:** `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` each sweep `0° → 165° → 30° → 0°` and return flat to `0°` (any unpopulated channel passes silently).
 - [ ] **Emergency Stop:** Tapping any button (`B1–B4`) mid-sweep aborts and commands return to `0°` within `~100 ms` *(tap-and-release debounce path; BLE `0x02`/`0x03` is `< 50 ms`; mechanical return `~0.35–0.5 s`; actively held at `0°` while latched)* with **5 rapid LED flashes**, and tapping once more clears E-Stop.
 - [ ] **Zeroed & labeled:** `5 V` unplugged with all servos at `0°`, tape flags removed, no spline rotated by hand, and every servo cable labeled (`CH 0 — ZEROED`, `CH 1 — ZEROED`, etc.).

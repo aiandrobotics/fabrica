@@ -42,7 +42,7 @@ sidebar:
 | **Save Preset**<br/>`[0x0A][id][53 B routine \| compact]` (`55 B` or `6–51 B`) | `0A0102010000010100` — Burn routine to Preset 1–4 (auto-CRC32 when compact or `checksum == 0`) |
 | **Sync Presets (`FAB3`)**<br/>`[0x0B]` (`1 B`) | `0B` — Trigger 212-byte `FAB3` notification (`BLE_OP_GET_BUTTON_CONFIG`) |
 | **Restore Default Presets**<br/>`[0x0C]` (`1 B`) | `0C` — Reset Presets 1–4 to factory defaults |
-| **Jog Servo Angle**<br/>`[0x0D][ch][deg]` (`3 B`) | `0D005A` — Move Ch 0 to `90°` (`0x5A`); `0D0000` = `0°`, `0D0096` = `150°` *(max fold target; `0xB4` = `180°` raw electrical limit)* |
+| **Jog Servo Angle**<br/>`[0x0D][ch][deg]` (`3 B`) | `0D005A` — Move Ch 0 to `90°` (`0x5A`); `0D0000` = `0°`, `0D00A5` = `165°` *(max fold target; `0xB4` = `180°` raw electrical limit)* |
 | **Identify Robot**<br/>`[0x0E]` (`1 B`) | `0E` — Fast double-blink Status LED for `3.0 s` |
 | **Request Telemetry**<br/>`[0x10]` (`1 B`) | `10` — Immediate single-shot `FAB2` packet |
 | **Pause / Resume Telemetry**<br/>`[0x11][0/1]` (`2 B`) | `1100` / `1101` — Pause or resume periodic `FAB2` stream |

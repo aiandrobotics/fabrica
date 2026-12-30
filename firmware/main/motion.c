@@ -210,9 +210,9 @@ static bool is_step_valid(const fold_step_t *step)
 /**
  * @brief Execute a single folding step (single servo or parallel dual servos).
  *
- * Articulation Profile (Staggered Soft-Start + Return Ramp + Linear Landing, 0° -> 150° -> 30° -> 0°):
- *   1. Forward Ramp: 0° -> 150° (40 frames x 20ms = 800ms + 100ms hold = 900ms; 80ms stagger for 2 motors)
- *   2. Return Ramp & Brake Hold: 150° -> 30° (25 frames x 20ms = 500ms + 100ms hold = 600ms)
+ * Articulation Profile (Soft-Start + Return Ramp + Linear Landing, 0° -> 165° -> 30° -> 0°):
+ *   1. Forward Ramp: 0° -> 165° (40 frames x 20ms = 800ms + 100ms hold = 900ms; simultaneous for 2 motors)
+ *   2. Return Ramp & Brake Hold: 165° -> 30° (25 frames x 20ms = 500ms + 100ms hold = 600ms)
  *   3. Linear Soft-Landing: 30° -> 0° (25 frames x 20ms = 500ms, -1.2°/frame, 60°/s)
  *   4. Per-channel FULL_OFF immediately after landing at 0° (zero idle hum/heat)
  *
@@ -242,39 +242,25 @@ esp_err_t motion_execute_step(const fold_step_t *step)
     }
 #endif
 
-    /* 1. Staggered Soft-Start Forward Ramp (0° -> 150°, 40 frames x 20ms = 800ms + 100ms hold = 900ms)
-     * Staggers motor_ids[1] by 4 frames (80ms) so breakaway current spikes never overlap. */
+    /* 1. Soft-Start Forward Ramp (0° -> 165°, 40 frames x 20ms = 800ms + 100ms hold = 900ms) */
 #define FORWARD_RAMP_FRAMES     40U
-#define PARALLEL_STAGGER_FRAMES 4U
 #define FORWARD_HOLD_MS         100U
 #ifdef ESP_PLATFORM
     ESP_LOGD(TAG, "[Phase 1] Forward ramp 0 -> %.0f deg (%lu frames)",
              FOLD_TARGET_ANGLE_DEG, (unsigned long)FORWARD_RAMP_FRAMES);
 #endif
-    {
-        uint32_t total_fwd = (step->motor_count == 2)
-                             ? (FORWARD_RAMP_FRAMES + PARALLEL_STAGGER_FRAMES)
-                             : FORWARD_RAMP_FRAMES;
-        for (uint32_t frame = 1; frame <= total_fwd; frame++) {
-            for (uint8_t m = 0; m < step->motor_count; m++) {
-                uint32_t offset = (m == 1) ? PARALLEL_STAGGER_FRAMES : 0U;
-                if (frame > offset) {
-                    uint32_t mf = frame - offset;
-                    if (mf > FORWARD_RAMP_FRAMES) mf = FORWARD_RAMP_FRAMES;
-                    float angle = FOLD_TARGET_ANGLE_DEG * ((float)mf / (float)FORWARD_RAMP_FRAMES);
-                    pca9685_set_servo_angle(step->motor_ids[m], angle);
-                }
-            }
-            if (motion_delay_ms(LANDING_STEP_MS, true)) {
-                goto abort_step;
-            }
+    for (uint32_t frame = 1; frame <= FORWARD_RAMP_FRAMES; frame++) {
+        float angle = FOLD_TARGET_ANGLE_DEG * ((float)frame / (float)FORWARD_RAMP_FRAMES);
+        set_step_servo_angle(step, angle);
+        if (motion_delay_ms(LANDING_STEP_MS, true)) {
+            goto abort_step;
         }
     }
     if (motion_delay_ms(FORWARD_HOLD_MS, true)) {
         goto abort_step;
     }
 
-    /* 2. Return Ramp & Mid-Air Brake Hold (150° -> 30°, 25 frames x 20ms = 500ms + 100ms hold = 600ms) */
+    /* 2. Return Ramp & Mid-Air Brake Hold (165° -> 30°, 25 frames x 20ms = 500ms + 100ms hold = 600ms) */
 #define RETURN_RAMP_FRAMES      25U
 #define RETURN_HOLD_MS          100U
 #ifdef ESP_PLATFORM
@@ -293,7 +279,7 @@ esp_err_t motion_execute_step(const fold_step_t *step)
         goto abort_step;
     }
 
-    /* 3. Linear Soft-Landing (30° -> 0°, 25 frames x 20ms = 500ms) -> 2000ms total per 1-motor step */
+    /* 3. Linear Soft-Landing (30° -> 0°, 25 frames x 20ms = 500ms) -> 2000ms total per step */
 #ifdef ESP_PLATFORM
     ESP_LOGD(TAG, "[Phase 3] Soft-landing %.0f -> 0 deg (%dms, %lu frames)",
              LANDING_START_ANGLE_DEG, LANDING_RAMP_MS, (unsigned long)LANDING_RAMP_FRAMES);

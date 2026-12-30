@@ -20,7 +20,7 @@ The **Test** tab labels channels 1-indexed (**`Channel 1`–`Channel 16`**), whi
 </Aside>
 
 - Lists all **16 servo channels (`Channel 1`–`Channel 16`)** in order regardless of your **Layout**, with commanded vs. firmware-echoed angle readouts (`0° (0°)`) and a **HOME ALL** button at the top. *(MG996R servos have no physical position feedback sensor — firmware only echoes the last commanded angle.)*
-- Drag any channel's slider to verify **`0°` flat rest** and **`150°` full fold clearance** with zero frame or panel collision.
+- Drag any channel's slider to verify **`0°` flat rest** and **`165°` full fold clearance** with zero frame or panel collision.
 - Firmware has no stored per-channel trim offsets — if a flap sits tilted at `0°`, unplug `5 V`, pop off <View3DButton model="/models/P4_motorized_servo_cover.stl" title="Servo Cover (P4)" label="Servo Cover (P4)" inline />, and use **`P3`'s `±9°` stepless arc slots** for fine `0.0°` alignment (unbolt the servo from `P1` to access the horn adapter screws; jump 1 spline tooth = `14.4°` only for larger offsets) on **[Motorized Modules](../../assemble/motorized-modules/)**.
 
 <Aside type="note" title="Calibration safety timeouts">
@@ -50,7 +50,7 @@ Tap the **Debug** button at the top of the **Test** tab for:
 | Check | Pass Criteria |
 |---|---|
 | **Resting flatness (`0°`)** | Every flap lies 100% flat on its frame rails at power-on (fine-tune via `P3`'s `±9°` arc slots; jump 1 horn tooth = `14.4°` only for larger offsets). |
-| **Full fold clearance (`150°`)** | Each populated channel reaches `150°` without hitting adjacent frames or panels. |
+| **Full fold clearance (`165°`)** | Each populated channel reaches `165°` without hitting adjacent frames or panels. |
 | **Landing & E-Stop** | Flaps return smoothly (`30° → 0°` over `500 ms`) with no hinge binding; any button triggers `< 50 ms` E-Stop. |
 
 </div>

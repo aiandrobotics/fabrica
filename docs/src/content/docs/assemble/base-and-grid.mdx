@@ -129,7 +129,7 @@ Power the board from **one source only** — external 5 V for operation, or USB-
 
 3. **Tap Button 1 (`B1`)** (short tap `< 500 ms`):
    - Runs the 4-step factory preset: **`Ch 0 + Ch 1` (Left)** → **`Ch 2 + Ch 3` (Right)** → **`Ch 6` (Bottom)** → **`Ch 4` (Top)**. *(Any unpopulated channel passes silently with a 2 s pause; `Ch 5` is used by `B4`.)*
-   - Each moving flap ramps smoothly **`0° → 150°`** (`900 ms`, or `980 ms` for 2-motor steps with `80 ms` stagger), returns **`150° → 30°`** (`600 ms`), and lands **`30° → 0°`** (`500 ms`), then de-energizes (`FULL_OFF`) so resting panels stay silent.
+   - Each moving flap ramps smoothly **`0° → 165°`** (`900 ms`, or `980 ms` for 2-motor steps with `80 ms` stagger), returns **`165° → 30°`** (`600 ms`), and lands **`30° → 0°`** (`500 ms`), then de-energizes (`FULL_OFF`) so resting panels stay silent.
    - Listen for smooth, even gear sound and confirm flaps sweep cleanly without hitting adjacent panels. If a flap sits crooked at `0°` or slams hard, unbolt the servo from `P1` and nudge **`P3`'s `±9°` arc slots** for small tilts (`≤ 9°`) — or shift its horn by 1 spline tooth (`14.4°`) for larger tilts — on **[Motorized Modules](../motorized-modules/)**.
 4. **Verify `Ch 5` (`R2C2`):** Because `B1` skips `Ch 5`, tap **`B4`** *(or jog `Ch 5` in the AIR Robotics mobile app)* so the mid-center panel is verified under power as well.
 5. **Test Emergency Stop (`< 50 ms`):** Tap **`B1`** to start a fold, then immediately tap **any button (`B1–B4`)** while a flap is moving. All flaps must abort and return flat to `0°` within `50 ms`, and the Status LED flashes **5 rapid bursts**. Tap any button once more to clear E-Stop.
@@ -146,7 +146,7 @@ Power the board from **one source only** — external 5 V for operation, or USB-
 | Check | Pass Criteria |
 |---|---|
 | **Resting flatness (`0°`)** | Every motorized and coupled follower flap lies 100% flat on its frame rails at power-on. |
-| **Dry-run sweep (`B1` + `B4`)** | `B1` sweeps `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` cleanly, and `B4` *(or app jog)* verifies **`Ch 5` (`R2C2`)**, all `0° → 150° → 30° → 0°` with zero panel collision or cable snag. |
+| **Dry-run sweep (`B1` + `B4`)** | `B1` sweeps `Ch 0+1 → Ch 2+3 → Ch 6 → Ch 4` cleanly, and `B4` *(or app jog)* verifies **`Ch 5` (`R2C2`)**, all `0° → 165° → 30° → 0°` with zero panel collision or cable snag. |
 | **Emergency Stop** | Tapping any button mid-sweep aborts and returns flaps to `0°` in `< 50 ms` with 5 rapid LED flashes. |
 | **Enclosure lid & cables** | <View3DButton model="/models/P12_interface_panel.stl" title="Interface Panel (P12)" label="Interface Panel (P12)" inline /> is clicked flush on all 4 snap legs; zero wires cross moving hinge lines. |
 
