@@ -1,0 +1,321 @@
+"""
+swing_tester.FCMacro — Interactive Mouse-Slider + Exact B-Rep Clearance Checker for Fabrica CAD
+Open inside FreeCAD 1.1:
+  Macro -> Macros... -> select swing_tester.FCMacro -> Execute
+
+Features:
+  - Dropdown to load Motorized Module, Follower Module, or Full 6-Module Robot
+  - Smooth draggable mouse slider(s) (0..180 deg) keeping linked pins/couplers/adapters synced
+  - Play / Pause auto-sweep button
+  - Exact OCC B-rep interference check button (prints overlap volume in mm^3 per pair)
+"""
+
+import os
+import sys
+
+# Locate cad-designs/ directory (parent of macros/ where this macro lives)
+try:
+    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    SCRIPT_DIR = os.getcwd()
+
+if not os.path.exists(os.path.join(SCRIPT_DIR, "params.py")):
+    for cand in [
+        os.path.dirname(SCRIPT_DIR),
+        "/home/vikram/Documents/workspace/fabrica/fabrica/cad-designs",
+        os.getcwd(),
+    ]:
+        if os.path.exists(os.path.join(cand, "params.py")):
+            SCRIPT_DIR = cand
+            break
+
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import params
+
+try:
+    from PySide6 import QtCore, QtWidgets
+except ImportError:
+    from PySide2 import QtCore, QtWidgets
+
+
+def _bake_to_pivot(obj, px, pz):
+    """Shifts shape vertices so Placement(Base=(px,0,pz), Rotation) rotates cleanly around (px, pz)."""
+    m = App.Matrix()
+    m.move(App.Vector(-px, 0.0, -pz))
+    obj.Shape = obj.Shape.transformGeometry(m)
+    obj.Placement = App.Placement(App.Vector(px, 0.0, pz), App.Rotation(App.Vector(0, -1, 0), 0.0))
+
+
+def _load_mode(mode_name):
+    """Builds the requested module/full assembly in FreeCAD and returns (doc, groups, check_pairs)."""
+    pz = params.PIVOT_Z
+    w = params.PANEL_WIDTH
+    gap = params.MODULE_GAP
+    total_w = (3.0 * w) + (2.0 * gap)
+
+    groups = {"left": [], "right": []}
+    check_pairs = []
+
+    if mode_name == "Motorized Module":
+        import motorized_assembly
+        doc = motorized_assembly.build_motorized_assembly()
+        moving_names = ["MotorizedFlap", "ServoDriveAdapter", "EndPivotPin"]
+        for nm in moving_names:
+            o = doc.getObject(nm)
+            if o:
+                _bake_to_pivot(o, 0.0, pz)
+                groups["left"].append((o, 0.0, pz, -1.0))
+        check_pairs = [
+            ("MotorizedFlap", "MotorizedFrame"),
+            ("MotorizedFlap", "MotorizedServoCover"),
+            ("MotorizedFlap", "ServoMotor"),
+            ("ServoDriveAdapter", "MotorizedFrame"),
+            ("EndPivotPin", "MotorizedFrame"),
+        ]
+
+    elif mode_name == "Follower Module":
+        import follower_assembly
+        doc = follower_assembly.build_follower_assembly()
+        moving_names = ["FollowerFlap", "DriveCoupler", "EndPivotPin"]
+        for nm in moving_names:
+            o = doc.getObject(nm)
+            if o:
+                _bake_to_pivot(o, 0.0, pz)
+                groups["left"].append((o, 0.0, pz, -1.0))
+        check_pairs = [
+            ("FollowerFlap", "FollowerFrame"),
+            ("DriveCoupler", "FollowerFrame"),
+            ("EndPivotPin", "FollowerFrame"),
+        ]
+
+    else:  # Full 6-Module Robot
+        import assembly
+        doc = assembly.build_universal_folding_robot_assembly()
+        left_names = [
+            "Left_Motorized_Flap", "Left_Servo_Adapter",
+            "Left_Follower_Flap", "Left_End_Pivot_Pin", "Left_Drive_Coupler",
+        ]
+        right_names = [
+            "Right_Motorized_Flap", "Right_Servo_Adapter",
+            "Right_Follower_Flap", "Right_End_Pivot_Pin", "Right_Drive_Coupler",
+        ]
+        for nm in left_names:
+            o = doc.getObject(nm)
+            if o:
+                _bake_to_pivot(o, 0.0, pz)
+                groups["left"].append((o, 0.0, pz, -1.0))
+        for nm in right_names:
+            o = doc.getObject(nm)
+            if o:
+                _bake_to_pivot(o, total_w, pz)
+                groups["right"].append((o, total_w, pz, 1.0))
+        check_pairs = [
+            ("Left_Motorized_Flap", "Left_Motorized_Frame"),
+            ("Left_Motorized_Flap", "Left_Servo_Cover"),
+            ("Left_Motorized_Flap", "Left_Servo_Motor"),
+            ("Left_Follower_Flap", "Left_Follower_Frame"),
+            ("Left_Follower_Flap", "Center_Bottom_Base"),
+            ("Left_Motorized_Flap", "Center_Top_Base"),
+            ("Right_Motorized_Flap", "Right_Motorized_Frame"),
+            ("Right_Follower_Flap", "Right_Follower_Frame"),
+            ("Right_Follower_Flap", "Center_Bottom_Base"),
+            ("Right_Motorized_Flap", "Center_Top_Base"),
+            ("Left_Follower_Flap", "Right_Follower_Flap"),
+            ("Left_Motorized_Flap", "Right_Motorized_Flap"),
+        ]
+
+    doc.recompute()
+    try:
+        Gui.SendMsgToActiveView("ViewFit")
+        Gui.activeDocument().activeView().viewIsometric()
+    except Exception:
+        pass
+    return doc, groups, check_pairs
+
+
+class SwingTesterDialog(QtWidgets.QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Fabrica Swing & Clearance Tester")
+        self.setMinimumWidth(420)
+        self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowStaysOnTopHint)
+
+        self.doc = None
+        self.groups = {"left": [], "right": []}
+        self.check_pairs = []
+        self.anim_dir = 1
+
+        layout = QtWidgets.QVBoxLayout(self)
+
+        # Assembly selector
+        row_top = QtWidgets.QHBoxLayout()
+        row_top.addWidget(QtWidgets.QLabel("Assembly:"))
+        self.combo = QtWidgets.QComboBox()
+        self.combo.addItems(["Motorized Module", "Follower Module", "Full 6-Module Robot"])
+        row_top.addWidget(self.combo, 1)
+        self.btn_load = QtWidgets.QPushButton("Load")
+        row_top.addWidget(self.btn_load)
+        layout.addLayout(row_top)
+
+        # Left / Primary slider
+        self.lbl_left = QtWidgets.QLabel("Swing Angle: 0°")
+        layout.addWidget(self.lbl_left)
+        self.slider_left = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_left.setRange(0, 180)
+        self.slider_left.setValue(0)
+        layout.addWidget(self.slider_left)
+
+        # Right slider (used in Full Robot mode)
+        self.lbl_right = QtWidgets.QLabel("Right Wing Angle: 0°")
+        self.slider_right = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_right.setRange(0, 180)
+        self.slider_right.setValue(0)
+        self.chk_sync = QtWidgets.QCheckBox("Sync Left & Right wings")
+        self.chk_sync.setChecked(True)
+        layout.addWidget(self.lbl_right)
+        layout.addWidget(self.slider_right)
+        layout.addWidget(self.chk_sync)
+
+        # Controls row
+        row_btn = QtWidgets.QHBoxLayout()
+        self.btn_play = QtWidgets.QPushButton("Play Swing")
+        self.btn_zero = QtWidgets.QPushButton("Reset 0°")
+        self.btn_check = QtWidgets.QPushButton("Check Clearance (mm³)")
+        row_btn.addWidget(self.btn_play)
+        row_btn.addWidget(self.btn_zero)
+        row_btn.addWidget(self.btn_check)
+        layout.addLayout(row_btn)
+
+        # Clearance report box
+        self.report = QtWidgets.QPlainTextEdit()
+        self.report.setReadOnly(True)
+        self.report.setMinimumHeight(180)
+        layout.addWidget(self.report)
+
+        # Animation timer (~30 fps)
+        self.timer = QtCore.QTimer(self)
+        self.timer.setInterval(33)
+        self.timer.timeout.connect(self._tick)
+
+        # Connections
+        self.btn_load.clicked.connect(self.load_selected)
+        self.slider_left.valueChanged.connect(self._on_left_changed)
+        self.slider_right.valueChanged.connect(self._on_right_changed)
+        self.btn_play.clicked.connect(self._toggle_play)
+        self.btn_zero.clicked.connect(self._reset_zero)
+        self.btn_check.clicked.connect(self.run_clearance_check)
+
+        # Auto-load on launch
+        self.load_selected()
+
+    def load_selected(self):
+        self.timer.stop()
+        self.btn_play.setText("Play Swing")
+        mode = self.combo.currentText()
+        self.report.setPlainText(f"Loading {mode}...")
+        QtWidgets.QApplication.processEvents()
+        self.doc, self.groups, self.check_pairs = _load_mode(mode)
+
+        is_full = (mode == "Full 6-Module Robot")
+        self.lbl_right.setVisible(is_full)
+        self.slider_right.setVisible(is_full)
+        self.chk_sync.setVisible(is_full)
+
+        self.slider_left.blockSignals(True)
+        self.slider_right.blockSignals(True)
+        self.slider_left.setValue(0)
+        self.slider_right.setValue(0)
+        self.slider_left.blockSignals(False)
+        self.slider_right.blockSignals(False)
+        self.lbl_left.setText("Left Wing Angle: 0°" if is_full else "Swing Angle: 0°")
+        self.lbl_right.setText("Right Wing Angle: 0°")
+        self.report.setPlainText(
+            f"Loaded: {mode}\n"
+            "Drag the slider with your mouse to swing.\n"
+            "Click 'Check Clearance (mm³)' at any angle for exact B-rep overlap."
+        )
+
+    def _apply_angle(self, key, deg):
+        if self.doc is None:
+            return
+        for obj, px, pz, sign_y in self.groups.get(key, []):
+            obj.Placement = App.Placement(
+                App.Vector(px, 0.0, pz),
+                App.Rotation(App.Vector(0, sign_y, 0), float(deg)),
+            )
+        self.doc.recompute()
+
+    def _on_left_changed(self, val):
+        is_full = (self.combo.currentText() == "Full 6-Module Robot")
+        self.lbl_left.setText(f"Left Wing Angle: {val}°" if is_full else f"Swing Angle: {val}°")
+        self._apply_angle("left", val)
+        if is_full and self.chk_sync.isChecked():
+            self.slider_right.blockSignals(True)
+            self.slider_right.setValue(val)
+            self.slider_right.blockSignals(False)
+            self.lbl_right.setText(f"Right Wing Angle: {val}°")
+            self._apply_angle("right", val)
+
+    def _on_right_changed(self, val):
+        self.lbl_right.setText(f"Right Wing Angle: {val}°")
+        self._apply_angle("right", val)
+
+    def _toggle_play(self):
+        if self.timer.isActive():
+            self.timer.stop()
+            self.btn_play.setText("Play Swing")
+        else:
+            self.timer.start()
+            self.btn_play.setText("Pause")
+
+    def _tick(self):
+        v = self.slider_left.value() + (self.anim_dir * 2)
+        if v >= 180:
+            v = 180
+            self.anim_dir = -1
+        elif v <= 0:
+            v = 0
+            self.anim_dir = 1
+        self.slider_left.setValue(v)
+
+    def _reset_zero(self):
+        self.timer.stop()
+        self.btn_play.setText("Play Swing")
+        self.slider_left.setValue(0)
+        self.slider_right.setValue(0)
+
+    def run_clearance_check(self):
+        if self.doc is None:
+            return
+        self.doc.recompute()
+        lines = [f"=== Exact B-Rep Clearance @ L={self.slider_left.value()}°"
+                 + (f", R={self.slider_right.value()}° ===" if self.slider_right.isVisible() else " ===")]
+        hits = 0
+        for a_name, b_name in self.check_pairs:
+            oa = self.doc.getObject(a_name)
+            ob = self.doc.getObject(b_name)
+            if not oa or not ob:
+                continue
+            try:
+                vol = oa.Shape.common(ob.Shape).Volume
+            except Exception as e:
+                lines.append(f"  ERR  {a_name} <-> {b_name}: {e}")
+                continue
+            ok = vol <= 1e-3
+            if not ok:
+                hits += 1
+            icon = "OK  " if ok else "HIT "
+            lines.append(f"  {icon} {a_name} <-> {b_name}: {vol:.4f} mm³")
+        lines.append("")
+        lines.append("PASS — 0 interferences." if hits == 0 else f"FAIL — {hits} interfering pair(s).")
+        self.report.setPlainText("\n".join(lines))
+
+
+# Keep a module-level reference so Qt doesn't garbage-collect the dialog
+_SWING_TESTER_DLG = SwingTesterDialog(Gui.getMainWindow())
+_SWING_TESTER_DLG.show()
