@@ -93,7 +93,6 @@ def main():
         "motorized_assembly.py",
         "follower_assembly.py",
         "motor_follower_assembly.py",
-        "interface_assembly.py",
         "assembly.py",
     ]
 

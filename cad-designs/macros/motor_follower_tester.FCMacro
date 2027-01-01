@@ -1,0 +1,518 @@
+"""
+motor_follower_tester.FCMacro — Full 3x4 Grid Motor Swing & Z-Fold Tester
+Run inside FreeCAD 1.1:
+  Macro -> Macros... -> select motor_follower_tester.FCMacro -> Execute
+
+Standard 3x4 Grid Layout (matches cad-designs/assembly.py):
+  Facing front Interface Module (Row 1 = top/collar at +Y, Row 4 = bottom/hem at Y=0):
+    Row 1: R1C1 Follower (Ch 1, 180°) | R1C2 Motorized (Ch 4, +90°) | R1C3 Motorized (Ch 3, 0°)
+    Row 2: R2C1 Motorized (Ch 1, 180°)| R2C2 Motorized (Ch 5, +90°) | R2C3 Follower (Ch 3, 0°)
+    Row 3: R3C1 Follower (Ch 0, 180°) | R3C2 Motorized (Ch 6, -90°)  | R3C3 Motorized (Ch 2, 0°)
+    Row 4: R4C1 Motorized (Ch 0, 180°)| R4C2 Base Module (P7, fixed) | R4C3 Follower (Ch 2, 0°)
+
+Column Fold Setup (P8 Twin-Pin Telescoping Hinges, animated per knuckle L / Mid / R):
+  - Left Column  (C1) -> folds DOWN (BOTTOM) via P8_fold_hinge_down (L=8.1mm, 0.0mm flush close)
+  - Right Column (C3) -> folds UP   (TOP)    via P8_fold_hinge_up   (L=42.0mm, 3.5mm motor-lid clear)
+"""
+
+import os
+import sys
+import importlib
+
+try:
+    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    SCRIPT_DIR = os.getcwd()
+
+if not os.path.exists(os.path.join(SCRIPT_DIR, "params.py")):
+    for cand in [
+        os.path.dirname(SCRIPT_DIR),
+        "/home/vikram/Documents/workspace/fabrica/fabrica/cad-designs",
+        os.getcwd(),
+    ]:
+        if os.path.exists(os.path.join(cand, "params.py")):
+            SCRIPT_DIR = cand
+            break
+
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+# Never overwrite exported .step/.stl files when running interactively in FreeCAD GUI
+os.environ["FABRICA_NO_AUTO_EXPORT"] = "1"
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+import params
+importlib.reload(params)
+for _m in (
+    "P1_motorized_frame",
+    "P2_motorized_flap",
+    "P3_motorized_servo_adapter",
+    "P4_motorized_servo_cover",
+    "P5_follower_frame",
+    "P6_follower_flap",
+    "P7_base_module",
+    "P7b_base_electronics_cover",
+    "P8_fold_hinge",
+    "P9_drive_coupler",
+    "P10_end_pivot_pin",
+):
+    if _m in sys.modules:
+        importlib.reload(sys.modules[_m])
+
+from P1_motorized_frame import construct_motorized_frame
+from P2_motorized_flap import construct_motorized_flap
+from P3_motorized_servo_adapter import construct_motorized_servo_adapter
+from P4_motorized_servo_cover import construct_motorized_servo_cover
+from P5_follower_frame import construct_follower_frame
+from P6_follower_flap import construct_follower_flap
+from P7_base_module import construct_base_module
+from P7b_base_electronics_cover import construct_base_electronics_cover
+import P8_fold_hinge
+from P9_drive_coupler import construct_drive_coupler
+from P10_end_pivot_pin import construct_end_pivot_pin
+
+try:
+    from PySide6 import QtCore, QtWidgets
+except ImportError:
+    from PySide2 import QtCore, QtWidgets
+
+
+MOTOR_LABELS = [
+    ("Ch 0 (Left Bottom: R3C1+R4C1)", "Ch0"),
+    ("Ch 1 (Left Top: R1C1+R2C1)",    "Ch1"),
+    ("Ch 2 (Right Bottom: R3C3+R4C3)","Ch2"),
+    ("Ch 3 (Right Top: R1C3+R2C3)",   "Ch3"),
+    ("Ch 4 (Center Collar: R1C2)",    "Ch4"),
+    ("Ch 5 (Center Mid: R2C2)",       "Ch5"),
+    ("Ch 6 (Center Lower: R3C2)",     "Ch6"),
+    ("All Motors (Ch 0–6)",           "ALL"),
+]
+
+FOLD_LABELS = [
+    ("Left Column (C1) → Fold DOWN (bottom)", "C1"),
+    ("Right Column (C3) → Fold UP (top)",     "C3"),
+    ("Both Columns (Z-Fold)",                 "BOTH"),
+]
+
+
+def _rot_about_y(px, pz, axis_y_sign, angle_deg):
+    """Returns App.Placement rotating around line (x=px, z=pz) parallel to Y."""
+    t_to = App.Placement(App.Vector(-px, 0.0, -pz), App.Rotation())
+    rot = App.Placement(App.Vector(0.0, 0.0, 0.0), App.Rotation(App.Vector(0.0, axis_y_sign, 0.0), float(angle_deg)))
+    t_back = App.Placement(App.Vector(px, 0.0, pz), App.Rotation())
+    return t_back.multiply(rot).multiply(t_to)
+
+
+def _load_servo_ref():
+    step_file = os.path.join(SCRIPT_DIR, "3d-print", "MG996R.step")
+    raw = Part.Shape()
+    if os.path.exists(step_file):
+        raw.read(step_file)
+        p1 = App.Placement(App.Vector(-30.25, -9.75, 0.0), App.Rotation(0, 0, 0, 1))
+        r1 = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(1, 0, 0), 90))
+        r2 = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(0, 1, 0), 180))
+        p2 = App.Placement(App.Vector(params.HINGE_INSET_X, 182.0, params.PIVOT_Z), App.Rotation(0, 0, 0, 1))
+        s = raw.copy()
+        s.Placement = p2.multiply(r2).multiply(r1).multiply(p1)
+        return s
+    body = Part.makeBox(36.0, 40.5, 16.8)
+    body.translate(App.Vector(params.HINGE_INSET_X + 4.5, params.CELL_SIZE - 47.5, -2.0))
+    return body
+
+
+def _cell_placement(w, h, col_x, row_y, rot_deg):
+    """Placement that rotates a [0..w, 0..h] local module around its center and places it at (col_x, row_y)."""
+    t_c = App.Placement(App.Vector(-w / 2.0, -h / 2.0, 0.0), App.Rotation())
+    rot = App.Placement(App.Vector(0.0, 0.0, 0.0), App.Rotation(App.Vector(0.0, 0.0, 1.0), float(rot_deg)))
+    t_b = App.Placement(App.Vector(col_x + w / 2.0, row_y + h / 2.0, 0.0), App.Rotation())
+    return t_b.multiply(rot).multiply(t_c)
+
+
+class Grid3x4TesterDialog(QtWidgets.QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Fabrica 3×4 Motor Swing & Z-Fold Tester")
+        self.setMinimumWidth(480)
+        self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowStaysOnTopHint)
+
+        self.doc = None
+        self.items = []         # (obj, col_tag, ch_tag_or_None, cell_pl, is_flap)
+        self.hinge_objs = {"C1_C2": {}, "C2_C3": {}}
+
+        self.w = params.CELL_SIZE
+        self.h = params.CELL_SIZE
+        self.gap_y = 0.0  # Default attached flush together (0.0mm gap in X and Y)
+        self.pitch_y = self.h + self.gap_y
+        self.x_hinge = params.HINGE_INSET_X
+        self.pz = params.PIVOT_Z
+
+        # Column fold setup: C1 -> DOWN (8.1mm hinge), C3 -> UP (42.0mm hinge)
+        self.pin_clear_out = params.FOLD_HINGE_PIN_CLEAR_OUT         # 3.5mm
+        self.link_len_down = P8_fold_hinge.LINK_LEN_DOWN             # 8.1mm
+        self.link_len_up = P8_fold_hinge.LINK_LEN_UP                 # 42.0mm
+        self.ext_gap_down = self.link_len_down + (2.0 * self.pin_clear_out)  # 15.1mm
+        self.ext_gap_up = self.link_len_up + (2.0 * self.pin_clear_out)      # 49.0mm
+        self.z_pin = P8_fold_hinge.Z_PIN                             # 4.05mm
+
+        self.c1_x = 0.0
+        self.c2_x = self.w + self.ext_gap_down
+        self.c3_x = self.c2_x + self.w + self.ext_gap_up
+        self.col_xs = {"C1": self.c1_x, "C2": self.c2_x, "C3": self.c3_x}
+
+        self.c1_pin_x = self.c1_x + self.w + self.pin_clear_out
+        self.c2_left_pin_x = self.c2_x - self.pin_clear_out
+        self.c2_right_pin_x = self.c2_x + self.w + self.pin_clear_out
+        self.c3_pin_x = self.c3_x - self.pin_clear_out
+
+        # Per-channel and per-column state
+        self.motor_angles = {f"Ch{i}": 0 for i in range(7)}
+        self.fold_angles = {"C1": 0, "C3": 0}
+        self.anim_mode = None
+        self.anim_dir = 1
+
+        layout = QtWidgets.QVBoxLayout(self)
+
+        # Seam extend slider (0% = flush 0mm attached, 100% = knuckles outside walls for folding)
+        self.lbl_gap = QtWidgets.QLabel("Seam Extend (0%): C1_C2 0.0mm / C2_C3 0.0mm")
+        layout.addWidget(self.lbl_gap)
+        self.slider_gap = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_gap.setRange(0, 100)
+        self.slider_gap.setValue(0)
+        layout.addWidget(self.slider_gap)
+
+        # Motor swing dropdown + slider
+        row_m = QtWidgets.QHBoxLayout()
+        row_m.addWidget(QtWidgets.QLabel("Motor:"))
+        self.combo_motor = QtWidgets.QComboBox()
+        for label, key in MOTOR_LABELS:
+            self.combo_motor.addItem(label, key)
+        row_m.addWidget(self.combo_motor, 1)
+        layout.addLayout(row_m)
+
+        self.lbl_motor = QtWidgets.QLabel("Motor Swing Angle: 0°")
+        layout.addWidget(self.lbl_motor)
+        self.slider_motor = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_motor.setRange(0, 180)
+        self.slider_motor.setValue(0)
+        layout.addWidget(self.slider_motor)
+
+        # Column fold dropdown + slider
+        row_f = QtWidgets.QHBoxLayout()
+        row_f.addWidget(QtWidgets.QLabel("Fold:"))
+        self.combo_fold = QtWidgets.QComboBox()
+        for label, key in FOLD_LABELS:
+            self.combo_fold.addItem(label, key)
+        row_f.addWidget(self.combo_fold, 1)
+        layout.addLayout(row_f)
+
+        self.lbl_fold = QtWidgets.QLabel("Column Fold Angle: 0°")
+        layout.addWidget(self.lbl_fold)
+        self.slider_fold = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_fold.setRange(0, 180)
+        self.slider_fold.setValue(0)
+        layout.addWidget(self.slider_fold)
+
+        # Buttons
+        row_btn = QtWidgets.QHBoxLayout()
+        self.btn_reload = QtWidgets.QPushButton("Reload 3×4")
+        self.btn_play_m = QtWidgets.QPushButton("Play Motor")
+        self.btn_play_f = QtWidgets.QPushButton("Play Fold")
+        self.btn_reset = QtWidgets.QPushButton("Reset")
+        row_btn.addWidget(self.btn_reload)
+        row_btn.addWidget(self.btn_play_m)
+        row_btn.addWidget(self.btn_play_f)
+        row_btn.addWidget(self.btn_reset)
+        layout.addLayout(row_btn)
+
+        # Status box
+        self.report = QtWidgets.QPlainTextEdit()
+        self.report.setReadOnly(True)
+        self.report.setMinimumHeight(130)
+        layout.addWidget(self.report)
+
+        self.timer = QtCore.QTimer(self)
+        self.timer.setInterval(33)
+        self.timer.timeout.connect(self._tick)
+
+        # Connections
+        self.btn_reload.clicked.connect(self.build_grid)
+        self.slider_gap.valueChanged.connect(self._on_gap_changed)
+        self.combo_motor.currentIndexChanged.connect(self._sync_motor_slider)
+        self.slider_motor.valueChanged.connect(self._on_motor_changed)
+        self.combo_fold.currentIndexChanged.connect(self._sync_fold_slider)
+        self.slider_fold.valueChanged.connect(self._on_fold_changed)
+        self.btn_play_m.clicked.connect(lambda: self._toggle_play("motor"))
+        self.btn_play_f.clicked.connect(lambda: self._toggle_play("fold"))
+        self.btn_reset.clicked.connect(self._reset)
+
+        self.build_grid()
+
+    def build_grid(self):
+        self._stop_anim()
+        self.report.setPlainText("Building 3×4 Fabrica assembly...")
+        QtWidgets.QApplication.processEvents()
+
+        for dn in list(App.listDocuments().keys()):
+            App.closeDocument(dn)
+        self.doc = App.newDocument("Fabrica3x4Tester")
+        self.items = []
+        self.hinge_objs = {"C1_C2": {}, "C2_C3": {}}
+
+        w, h = self.w, self.h
+        py = self.pitch_y
+
+        p_mot_frame = construct_motorized_frame()
+        p_mot_flap = construct_motorized_flap()
+        p_mot_ad = construct_motorized_servo_adapter()
+        p_mot_cv = construct_motorized_servo_cover()
+        p_servo = _load_servo_ref()
+        p_fol_frame = construct_follower_frame()
+        p_fol_flap = construct_follower_flap()
+        p_base = construct_base_module()
+        p_base_cover = construct_base_electronics_cover()
+        p_coupler = construct_drive_coupler()
+        p_pin = construct_end_pivot_pin()
+        p_hinge_down = P8_fold_hinge.construct_fold_hinge(self.link_len_down)
+        p_hinge_up = P8_fold_hinge.construct_fold_hinge(self.link_len_up)
+
+        def add_obj(name, shape, color, col_tag, ch_tag, cell_pl, is_flap):
+            obj = self.doc.addObject("Part::Feature", name)
+            obj.Shape = shape
+            obj.Placement = cell_pl
+            if hasattr(obj, "ViewObject") and obj.ViewObject:
+                obj.ViewObject.ShapeColor = color
+            self.items.append((obj, col_tag, ch_tag, cell_pl, is_flap))
+
+        def add_motorized(tag, col_tag, row_idx, rot_deg, ch_tag, with_pin=False):
+            pl = _cell_placement(w, h, self.col_xs[col_tag], row_idx * py, rot_deg)
+            add_obj(f"{tag}_MotFrame", p_mot_frame, (0.20, 0.55, 0.40), col_tag, ch_tag, pl, False)
+            add_obj(f"{tag}_MotFlap",  p_mot_flap,  (0.85, 0.50, 0.20), col_tag, ch_tag, pl, True)
+            ad_pl = pl.multiply(App.Placement(App.Vector(self.x_hinge, h - 220.0, 0.0), App.Rotation()))
+            add_obj(f"{tag}_Adapter",  p_mot_ad,    (0.75, 0.25, 0.75), col_tag, ch_tag, ad_pl, True)
+            add_obj(f"{tag}_Cover",    p_mot_cv,    (0.75, 0.25, 0.35), col_tag, ch_tag, ad_pl, False)
+            sv_pl = pl.multiply(App.Placement(App.Vector(0.0, h - 220.0, 0.0), App.Rotation()))
+            add_obj(f"{tag}_Servo",    p_servo,     (0.20, 0.75, 0.85), col_tag, ch_tag, sv_pl, False)
+            if with_pin:
+                pin_pl = pl.multiply(App.Placement(App.Vector(self.x_hinge, 0.0, 0.0), App.Rotation()))
+                add_obj(f"{tag}_EndPin", p_pin, (0.10, 0.74, 0.61), col_tag, ch_tag, pin_pl, True)
+
+        def add_follower(tag, col_tag, row_idx, rot_deg, ch_tag, with_pin=True):
+            pl = _cell_placement(w, h, self.col_xs[col_tag], row_idx * py, rot_deg)
+            add_obj(f"{tag}_FolFrame", p_fol_frame, (0.20, 0.55, 0.40), col_tag, ch_tag, pl, False)
+            add_obj(f"{tag}_FolFlap",  p_fol_flap,  (0.85, 0.50, 0.20), col_tag, ch_tag, pl, True)
+            if with_pin:
+                pin_pl = pl.multiply(App.Placement(App.Vector(self.x_hinge, 0.0, 0.0), App.Rotation()))
+                add_obj(f"{tag}_EndPin", p_pin, (0.10, 0.74, 0.61), col_tag, ch_tag, pin_pl, True)
+
+        # Standard 3x4 Grid (documented in assembly.py)
+        # Left Wing (C1, rot 180°)
+        add_follower("R1C1",  "C1", 3, 180.0, "Ch1", with_pin=True)
+        add_motorized("R2C1", "C1", 2, 180.0, "Ch1", with_pin=False)
+        add_follower("R3C1",  "C1", 1, 180.0, "Ch0", with_pin=True)
+        add_motorized("R4C1", "C1", 0, 180.0, "Ch0", with_pin=False)
+
+        # Center Column (C2) — R4C2 Base Module (P7), R3C2 Motorized (Ch 6)
+        add_motorized("R1C2", "C2", 3,  90.0, "Ch4", with_pin=True)
+        add_motorized("R2C2", "C2", 2,  90.0, "Ch5", with_pin=True)
+        add_motorized("R3C2", "C2", 1, -90.0, "Ch6", with_pin=True)
+        base_pl = _cell_placement(w, h, self.col_xs["C2"], 0 * py, 0.0)
+        add_obj("R4C2_Base", p_base, (0.30, 0.45, 0.60), "C2", None, base_pl, False)
+        add_obj("R4C2_BaseCover", p_base_cover, (0.18, 0.25, 0.35), "C2", None, base_pl, False)
+
+        # Right Wing (C3, rot 0°)
+        add_motorized("R1C3", "C3", 3, 0.0, "Ch3", with_pin=False)
+        add_follower("R2C3",  "C3", 2, 0.0, "Ch3", with_pin=True)
+        add_motorized("R3C3", "C3", 1, 0.0, "Ch2", with_pin=False)
+        add_follower("R4C3",  "C3", 0, 0.0, "Ch2", with_pin=True)
+
+        # Seam Fold Hinges: C1_C2 uses DOWN (8.1mm), C2_C3 uses UP (42.0mm)
+        for seam_tag, seam_x, hg in [
+            ("C1_C2", self.c2_x - (self.ext_gap_down / 2.0), p_hinge_down),
+            ("C2_C3", self.c3_x - (self.ext_gap_up / 2.0),   p_hinge_up),
+        ]:
+            for part_tag, sub in [("L", hg.SubShapes[0]), ("Mid", hg.SubShapes[1]), ("R", hg.SubShapes[2])]:
+                self.hinge_objs[seam_tag][part_tag] = []
+                for row_idx in range(4):
+                    obj = self.doc.addObject("Part::Feature", f"Hinge_{seam_tag}_R{4 - row_idx}_{part_tag}")
+                    obj.Shape = sub.copy()
+                    pl = App.Placement(App.Vector(seam_x, (row_idx * py) + (h / 2.0), 0.0), App.Rotation())
+                    obj.Placement = pl
+                    if hasattr(obj, "ViewObject") and obj.ViewObject:
+                        obj.ViewObject.ShapeColor = (0.20, 0.55, 0.90) if seam_tag == "C2_C3" else (0.20, 0.78, 0.55)
+                    self.hinge_objs[seam_tag][part_tag].append((obj, pl))
+
+        self.doc.recompute()
+        try:
+            Gui.SendMsgToActiveView("ViewFit")
+            Gui.activeDocument().activeView().viewIsometric()
+        except Exception:
+            pass
+
+        self._reset()
+        self.report.setPlainText(
+            "Loaded 3×4 Fabrica grid (Ch 0–Ch 6 per assembly.py).\n"
+            "• Left  (C1) folds DOWN via P8_fold_hinge_down (L=8.1mm, 0.0mm gap)\n"
+            "• Right (C3) folds UP   via P8_fold_hinge_up   (L=42.0mm, 3.5mm clear)\n"
+            "Use dropdowns above to swing any motor or fold either column."
+        )
+
+    def _sync_motor_slider(self):
+        key = self.combo_motor.currentData()
+        val = self.motor_angles["Ch0"] if key == "ALL" else self.motor_angles[key]
+        self.slider_motor.blockSignals(True)
+        self.slider_motor.setValue(val)
+        self.slider_motor.blockSignals(False)
+        self.lbl_motor.setText(f"Motor Swing Angle ({key}): {val}°")
+
+    def _on_motor_changed(self, val):
+        key = self.combo_motor.currentData()
+        if key == "ALL":
+            for k in self.motor_angles:
+                self.motor_angles[k] = val
+        else:
+            self.motor_angles[key] = val
+        self.lbl_motor.setText(f"Motor Swing Angle ({key}): {val}°")
+        self._apply_all()
+
+    def _sync_fold_slider(self):
+        key = self.combo_fold.currentData()
+        val = self.fold_angles["C1"] if key in ("C1", "BOTH") else self.fold_angles["C3"]
+        self.slider_fold.blockSignals(True)
+        self.slider_fold.setValue(val)
+        self.slider_fold.blockSignals(False)
+        self.lbl_fold.setText(f"Column Fold Angle ({key}): {val}°")
+
+    def _on_fold_changed(self, val):
+        key = self.combo_fold.currentData()
+        if key == "BOTH":
+            self.fold_angles["C1"] = val
+            self.fold_angles["C3"] = val
+        else:
+            self.fold_angles[key] = val
+        if val > 0 and self.slider_gap.value() < 100:
+            self.slider_gap.blockSignals(True)
+            self.slider_gap.setValue(100)
+            self.slider_gap.blockSignals(False)
+        self.lbl_fold.setText(f"Column Fold Angle ({key}): {val}°")
+        self._apply_all()
+
+    def _on_gap_changed(self, val):
+        if val < 100 and (self.fold_angles["C1"] > 0 or self.fold_angles["C3"] > 0):
+            self.fold_angles["C1"] = 0
+            self.fold_angles["C3"] = 0
+            self.slider_fold.blockSignals(True)
+            self.slider_fold.setValue(0)
+            self.slider_fold.blockSignals(False)
+        self._apply_all()
+
+    def _twin_pin_fold(self, pivot_fixed_x, pivot_outer_x, axis_y_sign, total_deg):
+        if total_deg <= 0:
+            return App.Placement()
+        bar_deg = min(90.0, float(total_deg))
+        leaf_deg = max(0.0, float(total_deg) - 90.0)
+        p_bar = _rot_about_y(pivot_fixed_x, self.z_pin, axis_y_sign, bar_deg)
+        p_leaf = _rot_about_y(pivot_outer_x, self.z_pin, axis_y_sign, leaf_deg)
+        return p_bar.multiply(p_leaf)
+
+    def _apply_all(self):
+        if self.doc is None:
+            return
+        pct = self.slider_gap.value()
+        gap_dn = self.ext_gap_down * (pct / 100.0)
+        gap_up = self.ext_gap_up * (pct / 100.0)
+        self.lbl_gap.setText(f"Seam Extend ({pct}%): C1_C2 {gap_dn:.1f}mm / C2_C3 {gap_up:.1f}mm")
+
+        retract_dn = self.ext_gap_down - gap_dn
+        retract_up = self.ext_gap_up - gap_up
+
+        # Both C1->DOWN and C3->UP rotate around (0, -1, 0) per right-hand rule!
+        p_c1 = self._twin_pin_fold(self.c2_left_pin_x, self.c1_pin_x, -1.0, self.fold_angles["C1"]).multiply(
+            App.Placement(App.Vector(+retract_dn, 0.0, 0.0), App.Rotation())
+        )
+        p_c2 = App.Placement()
+        p_c3 = self._twin_pin_fold(self.c2_right_pin_x, self.c3_pin_x, -1.0, self.fold_angles["C3"]).multiply(
+            App.Placement(App.Vector(-retract_up, 0.0, 0.0), App.Rotation())
+        )
+        col_pl = {"C1": p_c1, "C2": p_c2, "C3": p_c3}
+
+        for obj, col_tag, ch_tag, cell_pl, is_flap in self.items:
+            deg = self.motor_angles.get(ch_tag, 0) if (is_flap and ch_tag) else 0
+            if deg:
+                p_flap = _rot_about_y(self.x_hinge, self.pz, -1.0, deg)
+                obj.Placement = col_pl[col_tag].multiply(cell_pl).multiply(p_flap)
+            else:
+                obj.Placement = col_pl[col_tag].multiply(cell_pl)
+
+        # Animate hinges per knuckle (L, Mid, R)
+        bar_c1 = min(90.0, float(self.fold_angles["C1"]))
+        bar_c3 = min(90.0, float(self.fold_angles["C3"]))
+        p_bar_c1 = _rot_about_y(self.c2_left_pin_x, self.z_pin, -1.0, bar_c1) if bar_c1 > 0 else App.Placement()
+        p_bar_c3 = _rot_about_y(self.c2_right_pin_x, self.z_pin, -1.0, bar_c3) if bar_c3 > 0 else App.Placement()
+
+        for obj, pl in self.hinge_objs["C1_C2"].get("R", []):
+            obj.Placement = p_c2.multiply(pl)
+        for obj, pl in self.hinge_objs["C1_C2"].get("Mid", []):
+            obj.Placement = p_c2.multiply(p_bar_c1).multiply(pl)
+        for obj, pl in self.hinge_objs["C1_C2"].get("L", []):
+            obj.Placement = p_c1.multiply(pl)
+
+        for obj, pl in self.hinge_objs["C2_C3"].get("L", []):
+            obj.Placement = p_c2.multiply(pl)
+        for obj, pl in self.hinge_objs["C2_C3"].get("Mid", []):
+            obj.Placement = p_c2.multiply(p_bar_c3).multiply(pl)
+        for obj, pl in self.hinge_objs["C2_C3"].get("R", []):
+            obj.Placement = p_c3.multiply(pl)
+
+        self.doc.recompute()
+
+    def _stop_anim(self):
+        self.timer.stop()
+        self.anim_mode = None
+        self.btn_play_m.setText("Play Motor")
+        self.btn_play_f.setText("Play Fold")
+
+    def _toggle_play(self, mode):
+        if self.anim_mode == mode:
+            self._stop_anim()
+            return
+        self._stop_anim()
+        self.anim_mode = mode
+        self.anim_dir = 1
+        (self.btn_play_m if mode == "motor" else self.btn_play_f).setText("Pause")
+        self.timer.start()
+
+    def _tick(self):
+        slider = self.slider_motor if self.anim_mode == "motor" else self.slider_fold
+        v = slider.value() + (self.anim_dir * 3)
+        if v >= 180:
+            v = 180
+            self.anim_dir = -1
+        elif v <= 0:
+            v = 0
+            self.anim_dir = 1
+        slider.setValue(v)
+
+    def _reset(self):
+        self._stop_anim()
+        for k in self.motor_angles:
+            self.motor_angles[k] = 0
+        self.fold_angles = {"C1": 0, "C3": 0}
+        self.slider_gap.blockSignals(True)
+        self.slider_gap.setValue(0)
+        self.slider_gap.blockSignals(False)
+        self.slider_motor.blockSignals(True)
+        self.slider_motor.setValue(0)
+        self.slider_motor.blockSignals(False)
+        self.slider_fold.blockSignals(True)
+        self.slider_fold.setValue(0)
+        self.slider_fold.blockSignals(False)
+        self.lbl_motor.setText(f"Motor Swing Angle ({self.combo_motor.currentData()}): 0°")
+        self.lbl_fold.setText(f"Column Fold Angle ({self.combo_fold.currentData()}): 0°")
+        self._apply_all()
+
+
+_MF_TESTER_DLG = Grid3x4TesterDialog(Gui.getMainWindow())
+_MF_TESTER_DLG.show()

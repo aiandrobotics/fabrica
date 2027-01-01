@@ -75,7 +75,7 @@ def construct_follower_flap():
     y_axle_top = h - gap_axial                    # h - 0.5mm (inside top ring)
     y_ring_bot = 15.0                             # Bottom ring inner face
     y_ring_top = h - rail_w                       # Top ring inner face
-    y_knuckle_bot = 30.0                          # 15mm hinge-neck relief so End A slides through bottom ring on install
+    y_knuckle_bot = 38.0                          # 23mm hinge-neck relief (+8mm) so End A slides easily through bottom ring on install
     y_knuckle_top = h - rail_w - gap_axial        # h - 15.5mm (0.5mm clear of top ring inner face)
     mid_len = y_knuckle_top - y_knuckle_bot
 
@@ -96,7 +96,7 @@ def construct_follower_flap():
     blade = slab_outer.fuse(slab_hinge).removeSplitter()
 
     scale_geo = min(full_wing_w, total_blade_len) / 200.0
-    outer_r = 16.0 * scale_geo
+    outer_r = max(3.0 - gap_axial, 1.0)  # Concentric with P5 frame R=3.0mm outer corner (0.5mm uniform inset)
 
     # Outer corner fillets (large rounded outer corners to cut high-r^2 tip mass)
     corner_box1 = Part.makeBox(outer_r, outer_r, t + 2.0)
@@ -113,7 +113,7 @@ def construct_follower_flap():
 
     # No extra horizontal notch into the blade: x_wing_start (9.90mm) already provides
     # 3.50mm clearance from the axle surface (0.45mm rotating + 2.55mm ring wall + 0.50mm air gap).
-    # Axial slide-in relief is preserved along the shaft (slab_hinge spans Y=30.0..y_knuckle_top).
+    # Axial slide-in relief is preserved along the shaft (slab_hinge spans Y=38.0..y_knuckle_top).
 
     # 3. Uniform full-thickness edge (no recessed perimeter shadow bevel)
     flap = blade
@@ -272,18 +272,19 @@ def construct_follower_flap():
 
     # 7. Smooth 2.0mm blade face (no diagonal surface grooves — preserves full bending stiffness)
 
-    # Export STEP and STL
-    stem = export_stem("follower_flap")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    for path in (step_path, stl_path):
-        if os.path.exists(path):
-            os.remove(path)
+    # Export STEP and STL (skip when imported by interactive GUI macro)
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        stem = export_stem("follower_flap")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        for path in (step_path, stl_path):
+            if os.path.exists(path):
+                os.remove(path)
 
-    flap.exportStep(step_path)
-    flap.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+        flap.exportStep(step_path)
+        flap.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return flap
 
 def export_part():

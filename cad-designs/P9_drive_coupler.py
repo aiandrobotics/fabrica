@@ -105,13 +105,14 @@ def construct_drive_coupler():
 
     coupler = spacer.fuse([flare_pos, flare_neg, peg_pos, peg_neg]).removeSplitter()
 
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    stem = export_stem("drive_coupler")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    coupler.exportStep(step_path)
-    coupler.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        stem = export_stem("drive_coupler")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        coupler.exportStep(step_path)
+        coupler.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return coupler
 
 

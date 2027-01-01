@@ -154,14 +154,15 @@ def construct_motorized_servo_adapter():
 
     adapter = adapter.cut(Part.makeCompound([sq_through, sq_bevel, center_relief, tick_rim, tick_front] + slot_cutters)).removeSplitter()
 
-    # Export STEP and STL
-    stem = export_stem("motorized_servo_adapter")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    adapter.exportStep(step_path)
-    adapter.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+    # Export STEP and STL (skip when imported by interactive GUI macro)
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        stem = export_stem("motorized_servo_adapter")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        adapter.exportStep(step_path)
+        adapter.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return adapter
 
 def main():

@@ -112,7 +112,7 @@ def construct_motorized_flap():
     # v2 Knuckle-Hidden Socket Layout:
     y_axle_bot = gap_axial                        # 0.5mm (inside Y=0..15mm bottom ring)
     y_ring_bot = 15.0                             # Bottom ring inner face
-    y_knuckle_bot = 30.0                          # 15mm hinge-neck relief so End A slides through bottom ring on install
+    y_knuckle_bot = 38.0                          # 23mm hinge-neck relief (+8mm) so End A slides easily through bottom ring on install
     y_knuckle_mot_top = h - 77.0 - gap_axial
     mid_len = y_knuckle_mot_top - y_knuckle_bot
 
@@ -120,17 +120,26 @@ def construct_motorized_flap():
     x_max = w - gap_axial                            # w - 0.5mm
     full_wing_w = x_max - x_wing_start
 
-    # Motor module notch boundary (motor housing spans X in [0.0, 72.0mm], Y in [h-77.0, h])
-    x_mot_notch = x_hinge + 50.5                     # 74.5mm
+    # Motor module notch boundary (motor housing spans X in [0.0, 72.0mm], Y in [h-46.8, h])
+    # Match 2.5mm clearance padding on both +X (side) and -Y (front) faces of the motor housing
+    mot_housing_pad = 2.5
+    x_mot_notch = x_hinge + 48.0 + mot_housing_pad   # 74.5mm (2.5mm padding past X=72.0mm housing wall)
+    y_mot_housing_front = h - 46.8 - mot_housing_pad # h - 49.3mm (2.5mm padding past Y=h-46.8mm housing front wall)
+    x_mot_bay_clear = x_hinge + 11.0 + gap_radial    # 35.5mm (0.5mm radial clearance past Ø22mm P3 adapter)
 
     # 1. Main outer slab spanning X in [x_wing_start, x_max], Y in [y_min_blade, y_max_blade]
     slab_base = Part.makeBox(full_wing_w, total_blade_len, t)
     slab_base.translate(App.Vector(x_wing_start, y_min_blade, panel_z_min))
 
-    # Cut away the motor module notch from slab_base
-    cut_motor_bay = Part.makeBox(x_mot_notch - x_wing_start + 1.0, (h - 70.0 - gap_axial) + 72.0, t + 2.0)
-    cut_motor_bay.translate(App.Vector(x_wing_start - 0.5, y_knuckle_mot_top, panel_z_min - 1.0))
+    # Cut away the motor module housing notch (Y >= h - 47.3mm) from slab_base
+    cut_motor_bay = Part.makeBox(x_mot_notch - x_wing_start + 1.0, (y_max_blade - y_mot_housing_front) + 1.0, t + 2.0)
+    cut_motor_bay.translate(App.Vector(x_wing_start - 0.5, y_mot_housing_front, panel_z_min - 1.0))
     slab_outer = slab_base.cut(cut_motor_bay)
+
+    # Radial clearance cut beside the top knuckle / P3 servo adapter (X in [33.9, 35.5], Y >= y_knuckle_mot_top)
+    cut_adapter_clear = Part.makeBox(x_mot_bay_clear - x_wing_start + 0.5, (y_max_blade - y_knuckle_mot_top) + 1.0, t + 2.0)
+    cut_adapter_clear.translate(App.Vector(x_wing_start - 0.5, y_knuckle_mot_top, panel_z_min - 1.0))
+    slab_outer = slab_outer.cut(cut_adapter_clear)
 
     # 2. Hinge extension between knuckles spanning Y in [y_knuckle_bot, y_knuckle_mot_top], X in [x_hinge, x_wing_start]
     slab_hinge = Part.makeBox(x_wing_start - x_hinge, mid_len, t)
@@ -139,7 +148,7 @@ def construct_motorized_flap():
     blade = slab_outer.fuse(slab_hinge).removeSplitter()
 
     scale_geo = min(full_wing_w, total_blade_len) / 200.0
-    outer_r = 16.0 * scale_geo
+    outer_r = max(3.0 - gap_axial, 1.0)  # Concentric with P1 frame R=3.0mm outer corner (0.5mm uniform inset)
 
     # Outer corner fillets (large rounded outer corners to cut high-r^2 tip mass)
     corner_box1 = Part.makeBox(outer_r, outer_r, t + 2.0)
@@ -156,7 +165,7 @@ def construct_motorized_flap():
 
     # No extra horizontal notch into the blade: x_wing_start (9.90mm) already provides
     # 3.50mm clearance from the axle surface (0.45mm rotating + 2.55mm ring wall + 0.50mm air gap).
-    # Axial slide-in relief is preserved along the shaft (slab_hinge spans Y=30.0..y_knuckle_mot_top).
+    # Axial slide-in relief is preserved along the shaft (slab_hinge spans Y=38.0..y_knuckle_mot_top).
 
     # 3. Uniform full-thickness edge (no recessed perimeter shadow bevel)
     flap = blade
@@ -226,11 +235,17 @@ def construct_motorized_flap():
     inner_outer = inner_outer.cut(Part.makeCompound([ic1.cut(icy1), ic2.cut(icy2)]))
     mot_keepout = Part.makeBox(
         (x_mot_notch + border_w) - (x_wing_start - 1.0),
+        (y_max_blade + 1.0) - (y_mot_housing_front - border_w),
+        t + 4.0,
+    )
+    mot_keepout.translate(App.Vector(x_wing_start - 1.0, y_mot_housing_front - border_w, panel_z_min - 2.0))
+    adapter_keepout = Part.makeBox(
+        (x_mot_bay_clear + border_w) - (x_wing_start - 1.0),
         (y_max_blade + 1.0) - (y_knuckle_mot_top - border_w),
         t + 4.0,
     )
-    mot_keepout.translate(App.Vector(x_wing_start - 1.0, y_knuckle_mot_top - border_w, panel_z_min - 2.0))
-    hex_bound = inner_outer.cut(mot_keepout).removeSplitter()
+    adapter_keepout.translate(App.Vector(x_wing_start - 1.0, y_knuckle_mot_top - border_w, panel_z_min - 2.0))
+    hex_bound = inner_outer.cut(Part.makeCompound([mot_keepout, adapter_keepout])).removeSplitter()
 
     # Pointy-along-X regular hex grid (staggered honeycombs with exact uniform rib_w)
     col_step = (1.5 * hex_r) + (0.8660254 * rib_w)
@@ -312,14 +327,15 @@ def construct_motorized_flap():
 
     # 7. Smooth 2.0mm blade face (no diagonal surface grooves — preserves full bending stiffness)
 
-    # Export STEP and STL
-    stem = export_stem("motorized_flap")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    flap.exportStep(step_path)
-    flap.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+    # Export STEP and STL (skip when imported by interactive GUI macro)
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        stem = export_stem("motorized_flap")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        flap.exportStep(step_path)
+        flap.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return flap
 
 def main():

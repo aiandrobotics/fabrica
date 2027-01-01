@@ -100,6 +100,30 @@ SQUARE_DRIVE_PEG_DEPTH     = 12.00 # 12.0mm male tapered square peg engagement d
 SQUARE_DRIVE_CORNER_CLIP   = 0.35  # 0.35mm corner relief clip on male peg (prevents FDM seam blob binding)
 BEARING_ROTATING_CLEARANCE = 0.45  # 0.45mm radial clearance (Ø13.7mm frame knuckle bore for friction-free FDM 3D printing rotation)
 
+# Flush Twin-Pin Telescoping Fold Hinge (P8) — closed rectangular slide stations on all 4 walls
+FOLD_HINGE_WALL_H   = 8.10  # Uniform perimeter wall height of P1 / P5
+FOLD_HINGE_SLOT_W   = 30.00 # Broad closed tunnel width for wide, easy-to-print hinge joints
+FOLD_HINGE_SLOT_H   = 6.00  # Closed tunnel height (Z in [1.05, 7.05mm]; 1.05mm solid floor & ceiling)
+FOLD_HINGE_SLEEVE_D = 15.00 # Sleeve outer depth inward from wall face (supports sliding arm)
+FOLD_HINGE_SLEEVE_W = 34.00 # Sleeve outer width (2.0mm side walls around 30.0mm tunnel)
+FOLD_HINGE_CLEAR    = 0.20  # Per-side sliding clearance (bar = 29.60 x 6.70mm)
+FOLD_HINGE_ARM_LEN  = 24.50 # Twin snap-prong arm length (clears 15.0mm sleeve + 3.5mm outside wall for knuckle swing)
+FOLD_HINGE_LINK_LEN = 42.00 # Center-to-center UP pin spacing (3.5mm margin over motor lid, clears full swing)
+FOLD_HINGE_PIN_CLEAR_OUT = 3.50 # Distance pin center sits outside frame wall when pulled out (BARREL_R=2.45 + 1.05mm)
+
+# Integrated Base Module (P7) Electronics Enclosure & Snap-On Bottom Cover (P7b)
+BASE_ENC_WALL_T      = 3.00   # Enclosure inner wall thickness (Z = 0..17.4mm under hex deck)
+BASE_ENC_INNER_W_MAX = 104.00 # Fits 90mm perfboard (clamped on 180mm bed to clear P8 pockets)
+BASE_ENC_INNER_D     = 90.00  # Fits 79mm perfboard (Y in [8.0, 98.0mm] behind front HMI wall)
+BASE_COVER_THICKNESS = 2.80   # Flush bottom cover plate thickness (Z = 0..2.8mm)
+BASE_COVER_CLEAR     = 0.30   # Per-side hand-fit clearance inside enclosure opening
+BASE_COVER_TAB_W     = 16.00  # Rear slide-in tongue tab width (2x tabs)
+BASE_COVER_TAB_D     = 2.50   # Rear slide-in tongue tab engagement depth
+BASE_COVER_TAB_H     = 1.60   # Rear slide-in tongue tab thickness (Z = 0.6..2.2mm)
+BASE_COVER_SNAP_Y    = 24.00  # Side snap-latch center Y (from outer front wall)
+BASE_COVER_SNAP_W    = 12.00  # Side snap-latch detent pocket width along Y
+BASE_COVER_SNAP_PROTRUDE = 1.20 # Outward snap barb protrusion per side
+
 # Standard 4x3 Folding Grid Assembly Layout & Inter-Module Gap
 MODULE_GAP        = 10.0 * SCALE  # 10mm fabric relief and cable raceway bridge gap
 GRID_ROWS         = 4
@@ -121,11 +145,10 @@ PART_IDS = {
     "follower_frame":          "P5",
     "follower_flap":           "P6",
     "base_module":             "P7",
+    "base_electronics_cover":  "P7b",
     "fold_hinge":              "P8",
     "drive_coupler":           "P9",
     "end_pivot_pin":           "P10",
-    "interface_case":          "P11",
-    "interface_panel":         "P12",
 }
 SCALED_PARTS = {
     "motorized_frame",
@@ -133,6 +156,7 @@ SCALED_PARTS = {
     "follower_frame",
     "follower_flap",
     "base_module",
+    "base_electronics_cover",
 }
 
 def export_stem(part_name: str) -> str:

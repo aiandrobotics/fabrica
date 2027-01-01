@@ -95,14 +95,15 @@ def construct_motorized_servo_cover():
     notch = Part.makeCylinder(3.5, 3.0, App.Vector(-20.6, 219.8, z_top_min - 1.0))
     lid = lid.cut(notch).removeSplitter()
 
-    # Export STEP and STL
-    stem = export_stem("motorized_servo_cover")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    lid.exportStep(step_path)
-    lid.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+    # Export STEP and STL (skip when imported by interactive GUI macro)
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        stem = export_stem("motorized_servo_cover")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path  = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        lid.exportStep(step_path)
+        lid.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return lid
 
 def main():

@@ -1,14 +1,14 @@
 """
-fold_hinge.py — Universal Latch-On Column-Folding Hinge (fits ANY 8.0mm uniform frame wall)
+P8_fold_hinge.py — Broad, Smooth Twin-Pin Telescoping Print-in-Place Fold Hinge
 Parametric FreeCAD Python script for Fabrica Cloth Folding Robot.
 
-Clips onto the 8.0mm perimeter wall of P1 (Motorized), P5 (Follower), or P7 (Base)
-across the 10.0mm MODULE_GAP with zero frame modifications required.
-
-  - Flip UP (saddle on top edge):   folds adjacent column UP / top-to-top (e.g., C1 onto C2).
-  - Flip DOWN (saddle under bottom): folds adjacent column DOWN / bottom-to-bottom (e.g., C3 under C2).
-
-Uses a Ø4.0mm hinge pin (M4 bolt, steel rod, or printed pin).
+Slides smoothly into the closed rectangular stations (22.0 x 7.1mm tunnels inside Z=[0.5, 7.6mm])
+on all 4 perimeter walls of P1 and P5 — zero screws, zero side ribs/clips, zero extra hardware:
+  - Broad, easy-to-print profile: 21.6 x 6.7mm (Ø6.7mm flush knuckles, Ø3.2mm pins in Ø4.1mm bores).
+  - Generous print-in-place rotation padding: 0.45mm radial clearance, 0.50mm axial knuckle gap.
+  - Operational (pushed full IN): 0mm wall-to-wall gap, completely flush inside Z=[0.7, 7.4mm].
+  - Folding (pulled OUT to 40mm): pivot 90° on both captive pins for a true 180° fold
+    either UP (clears C1's 19.4mm pillar + C2's 27.2mm motor lid) or DOWN (bottom-to-bottom).
 """
 
 import os
@@ -21,173 +21,208 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 from params import (
-    MODULE_GAP,
+    FOLD_HINGE_WALL_H,
+    FOLD_HINGE_SLOT_W,
+    FOLD_HINGE_SLOT_H,
+    FOLD_HINGE_CLEAR,
+    FOLD_HINGE_ARM_LEN,
+    FOLD_HINGE_LINK_LEN,
     EXPORT_DIR,
     export_stem,
 )
 
-# Shared Hinge Dimensions (all fixed universal hardware — never scales)
-WALL_T        = 8.0    # Uniform perimeter wall thickness of P1 / P5 / P7
-WALL_CLEAR    = 0.20   # Sliding/press-fit clearance for 8.0mm wall
-SLOT_W        = WALL_T + WALL_CLEAR  # 8.20mm internal U-channel slot
-LEG_T         = 3.0    # Outer and inner clip leg thickness
-BRIDGE_T      = 3.0    # Saddle bridge thickness across top of wall
-LEG_DEPTH     = 7.5    # Matches uniform 8.1mm perimeter wall height (clears Z=0 table)
+WALL_H        = FOLD_HINGE_WALL_H                            # 8.10mm
+Z_PIN         = WALL_H / 2.0                                 # 4.05mm (dead center of wall)
 
-HINGE_LEN     = 28.0   # Total length along the frame edge (Y axis)
-KNUCKLE_OUTER_R = 4.5  # Ø9.0mm barrel
-PIN_BORE_R    = 2.1    # Ø4.2mm bore (fits M4 bolt / Ø4.0mm pin freely)
-AXIAL_GAP     = 0.25   # Clearance between alternating knuckles
+BAR_W         = FOLD_HINGE_SLOT_W - (2.0 * FOLD_HINGE_CLEAR) # 21.60mm
+BAR_H         = FOLD_HINGE_SLOT_H - (2.0 * FOLD_HINGE_CLEAR) # 6.70mm
+Z_BOT         = Z_PIN - (BAR_H / 2.0)                        # 0.70mm (0.70mm flush margin top & bottom)
+Y_HALF        = BAR_W / 2.0                                  # 10.80mm
 
-HALF_GAP      = MODULE_GAP / 2.0     # 5.0mm (outer wall sits at X = ±5.0mm)
-KNUCKLE_Z     = BRIDGE_T + KNUCKLE_OUTER_R * 0.6  # Pin sits cleanly above saddle edge for full 180° fold
+LINK_LEN      = FOLD_HINGE_LINK_LEN                          # 40.00mm default (UP-fold)
+LINK_LEN_UP   = FOLD_HINGE_LINK_LEN                          # 40.00mm (clears 19.4 + 27.2mm UP)
+LINK_LEN_DOWN = 8.10                                         # 8.10mm (0.0mm flush bottom-to-bottom DOWN close)
+HALF_SPAN     = LINK_LEN / 2.0                               # ±20.00mm
+ARM_LEN       = FOLD_HINGE_ARM_LEN                           # 24.50mm sliding arm length per side
+
+# Broad, strong print-in-place hinge barrels (2 joints, flush with 5.60mm BAR_H, Ø3.00mm pin)
+BARREL_R      = BAR_H / 2.0                                  # 2.80mm (Ø5.60mm flush with BAR_H)
+PIN_R         = 1.50                                         # Ø3.00mm heavy-duty solid captive pin
+PIN_RAD_CLEAR = 0.30                                         # 0.30mm radial clearance around pin
+PIN_BORE_R    = PIN_R + PIN_RAD_CLEAR                        # Ø3.60mm bore (1.00mm solid outer barrel wall)
+AXIAL_GAP     = 1.00                                         # 1.00mm axial padding between knuckles
+K_OUT_LEN     = 6.00                                         # Broad outer clevis arm width on each Y side
+Y_MID_LEN     = BAR_W - 2.0 * (K_OUT_LEN + AXIAL_GAP)        # 15.60mm wide center bar
+Y_MID_START   = -Y_MID_LEN / 2.0                             # -7.80mm
 
 
-def _make_u_clip_leaf(side_sign, knuckle_ranges):
-    """
-    Builds one hinged U-channel latch leaf.
-    side_sign: -1 for Left frame (wall inner edge at X <= -HALF_GAP),
-               +1 for Right frame (wall inner edge at X >= +HALF_GAP).
-    knuckle_ranges: list of (y0, y1) intervals along Y for this leaf's barrels.
-    """
-    # Coordinate frame:
-    #   X = 0.0 is the center of the 10.0mm MODULE_GAP (hinge pin centerline)
-    #   Z = 0.0 is the top face of the frame wall (saddle rests on Z = 0, legs reach Z = -LEG_DEPTH)
-    #   Frame outer face sits at X = side_sign * HALF_GAP (±5.0mm)
-    outer_face_x = side_sign * HALF_GAP
+def _make_sliding_arm(side_sign, half_span=HALF_SPAN):
+    """Builds a left (-1) or right (+1) C-clevis arm with U-shaped twin outward snap-hook prongs."""
+    x_pin = side_sign * half_span
+    # Base block spans from x_pin outward 6.2mm (gives 4.0mm knuckle relief + 2.2mm strong crossbar)
+    crossbar_end = x_pin + (side_sign * 6.2)
+    x_base_0 = min(x_pin, crossbar_end)
+    arm_base = Part.makeBox(6.2, BAR_W, BAR_H)
+    arm_base.translate(App.Vector(x_base_0, -Y_HALF, Z_BOT))
 
-    # Outer leg (inside the 10.0mm gap, width = LEG_T = 3.0mm)
-    if side_sign < 0:
-        x_outer_leg = outer_face_x
-        x_inner_leg = outer_face_x - SLOT_W - LEG_T
-        x_bridge    = x_inner_leg
-    else:
-        x_outer_leg = outer_face_x - LEG_T
-        x_inner_leg = outer_face_x + SLOT_W
-        x_bridge    = x_outer_leg
+    # Cut open C-clevis relief behind the center bar's rounded knuckle so it rotates freely UP & DOWN
+    rot_clear = 0.65
+    relief_depth = BARREL_R + rot_clear   # 4.00mm behind x_pin
+    relief_w = BAR_W - (2.0 * K_OUT_LEN)  # 17.60mm
+    relief_x = x_pin if side_sign > 0 else (x_pin - relief_depth)
+    relief_cut = Part.makeBox(relief_depth + 0.1, relief_w, BAR_H + 1.0)
+    relief_cut.translate(App.Vector(relief_x - (0.1 if side_sign > 0 else 0.0), -relief_w / 2.0, Z_BOT - 0.5))
+    arm_base = arm_base.cut(relief_cut).removeSplitter()
 
-    bridge_w = LEG_T + SLOT_W + LEG_T  # 14.2mm
+    # Twin flexible cantilever prongs (kept full 3.20mm thick!) with bigger 2.8mm snap hooks + 5mm pinch tabs
+    prong_t      = 3.20   # Full beam thickness (strong in PLA/PETG, not thinned)
+    hook_ledge_x = 18.90  # Flat 90° lock shoulder (positions full Ø5.6mm knuckle outside wall face)
+    hook_out_y   = 2.80   # Bigger outward catch overhang per side (Y = ±17.6mm)
+    tip_in_y     = 0.80   # Lead-in ramp tip setback
+    hook_tip_x   = ARM_LEN  # 24.50mm (front of tapered hook)
+    tab_end_x    = ARM_LEN + 5.00  # 29.50mm (+5.0mm finger pinch-tab tail for easy removal)
 
-    outer_leg = Part.makeBox(LEG_T, HINGE_LEN, LEG_DEPTH)
-    outer_leg.translate(App.Vector(x_outer_leg, 0.0, -LEG_DEPTH))
+    prongs = []
+    for y_sign in (+1.0, -1.0):
+        y_outer = y_sign * Y_HALF
+        y_inner = y_sign * (Y_HALF - prong_t)
+        y_hook  = y_sign * (Y_HALF + hook_out_y)
+        y_tip   = y_sign * (Y_HALF - tip_in_y)
 
-    inner_leg = Part.makeBox(LEG_T, HINGE_LEN, LEG_DEPTH)
-    inner_leg.translate(App.Vector(x_inner_leg, 0.0, -LEG_DEPTH))
+        x0  = x_pin + (side_sign * 5.2)          # 1.0mm root overlap into crossbar
+        xl  = x_pin + (side_sign * hook_ledge_x) # Flat lock face
+        xh  = x_pin + (side_sign * (hook_ledge_x + 0.5))
+        xt  = x_pin + (side_sign * hook_tip_x)
+        xte = x_pin + (side_sign * tab_end_x)
 
-    bridge = Part.makeBox(bridge_w, HINGE_LEN, BRIDGE_T)
-    bridge.translate(App.Vector(x_bridge, 0.0, 0.0))
+        pts = [
+            App.Vector(x0,  y_inner, Z_BOT),
+            App.Vector(xte, y_inner, Z_BOT),
+            App.Vector(xte, y_tip,   Z_BOT),
+            App.Vector(xt,  y_tip,   Z_BOT),
+            App.Vector(xh,  y_hook,  Z_BOT),
+            App.Vector(xl,  y_hook,  Z_BOT),
+            App.Vector(xl,  y_outer, Z_BOT),
+            App.Vector(x0,  y_outer, Z_BOT),
+            App.Vector(x0,  y_inner, Z_BOT),
+        ]
+        if y_sign < 0:
+            pts.reverse()
+        prong = Part.Face(Part.makePolygon(pts)).extrude(App.Vector(0, 0, BAR_H))
+        prongs.append(prong)
 
-    # Small snap-in chamfer on bottom inside edge of inner leg (easy clip onto frame wall)
-    chamf_h = 1.6
-    chamf_x = (x_inner_leg + LEG_T - 0.8) if side_sign < 0 else x_inner_leg
-    lead_in = Part.makeBox(0.8, HINGE_LEN + 0.2, chamf_h)
-    lead_in.translate(App.Vector(chamf_x, -0.1, -LEG_DEPTH - 0.05))
-    inner_leg = inner_leg.cut(lead_in).removeSplitter()
+    parts = [arm_base] + prongs
 
-    # Subtle internal friction rib on inner face (0.3mm bump for rattle-free latch)
-    rib_x = (x_inner_leg + LEG_T - 0.05) if side_sign < 0 else (x_inner_leg - 0.25)
-    rib = Part.makeBox(0.30, HINGE_LEN - 4.0, 1.4)
-    rib.translate(App.Vector(rib_x, 2.0, -LEG_DEPTH + 3.0))
-
-    parts = [outer_leg, inner_leg, bridge, rib]
-
-    # Alternating hinge knuckles connected cleanly to the outer leg/bridge
-    for y0, y1 in knuckle_ranges:
-        k_len = y1 - y0
+    # Dual broad outer clevis knuckles bracketing the center bar
+    for y0 in (-Y_HALF, Y_HALF - K_OUT_LEN):
         barrel = Part.makeCylinder(
-            KNUCKLE_OUTER_R, k_len, App.Vector(0.0, y0, KNUCKLE_Z), App.Vector(0, 1, 0)
+            BARREL_R, K_OUT_LEN, App.Vector(x_pin, y0, Z_PIN), App.Vector(0, 1, 0)
         )
-        # Arm connecting the barrel (X=0, Z=KNUCKLE_Z) smoothly into the saddle bridge
-        arm_x = -KNUCKLE_OUTER_R if side_sign > 0 else 0.0
-        arm_w = HALF_GAP + KNUCKLE_OUTER_R if side_sign > 0 else HALF_GAP
-        if side_sign < 0:
-            arm_x = outer_face_x - LEG_T
-            arm_w = LEG_T + HALF_GAP
-        else:
-            arm_x = 0.0
-            arm_w = HALF_GAP
-        arm = Part.makeBox(arm_w, k_len, KNUCKLE_Z)
-        arm.translate(App.Vector(arm_x, y0, 0.0))
-        parts.extend([barrel, arm])
+        parts.append(barrel)
+
+    # Integrated solid captive pin spanning full BAR_W
+    pin = Part.makeCylinder(
+        PIN_R, BAR_W, App.Vector(x_pin, -Y_HALF, Z_PIN), App.Vector(0, 1, 0)
+    )
+    parts.append(pin)
 
     leaf = parts[0]
     for p in parts[1:]:
         leaf = leaf.fuse(p)
     leaf = leaf.removeSplitter()
 
-    # Cut continuous Ø4.2mm pin bore along the hinge axis
-    bore = Part.makeCylinder(
-        PIN_BORE_R, HINGE_LEN + 2.0, App.Vector(0.0, -1.0, KNUCKLE_Z), App.Vector(0, 1, 0)
-    )
-    leaf = leaf.cut(bore).removeSplitter()
-
-    # Cut M3 locking hole through the top of the saddle bridge (optional bolt retention)
-    bolt_x = outer_face_x - (SLOT_W / 2.0) if side_sign < 0 else outer_face_x + (SLOT_W / 2.0)
-    for by in (6.0, HINGE_LEN - 6.0):
-        bolt_hole = Part.makeCylinder(1.6, BRIDGE_T + 1.0, App.Vector(bolt_x, by, -0.5))
-        leaf = leaf.cut(bolt_hole).removeSplitter()
+    # Smooth 1.0mm root fillets at the inner base corners of both prongs (prevents stress cracking)
+    root_x = x_pin + (side_sign * 6.2)
+    root_y = Y_HALF - prong_t
+    try:
+        r_edges = [
+            e for e in leaf.Edges
+            if abs(e.BoundBox.XMin - root_x) < 0.05 and abs(e.BoundBox.XMax - root_x) < 0.05
+            and abs(abs(e.BoundBox.YMin) - root_y) < 0.05 and abs(abs(e.BoundBox.YMax) - root_y) < 0.05
+            and e.Length > 4.0
+        ]
+        if r_edges:
+            leaf = leaf.makeFillet(1.0, r_edges).removeSplitter()
+    except Exception:
+        pass
 
     return leaf
 
 
-def construct_fold_hinge_leaf_a():
-    """Outer-knuckle leaf (Left wall, X <= -5.0mm)."""
-    k1_end = 7.0
-    k2_start = HINGE_LEN - 7.0
-    return _make_u_clip_leaf(-1, [(0.0, k1_end), (k2_start, HINGE_LEN)])
+def _make_center_bar(link_len=LINK_LEN):
+    """Broad twin-bore center bar (15.6 x 5.6mm) with Ø3.6mm bores and 0.35mm end-rim chamfers."""
+    half_span = link_len / 2.0
+    bar = Part.makeBox(link_len, Y_MID_LEN, BAR_H)
+    bar.translate(App.Vector(-half_span, Y_MID_START, Z_BOT))
+
+    left_barrel = Part.makeCylinder(
+        BARREL_R, Y_MID_LEN, App.Vector(-half_span, Y_MID_START, Z_PIN), App.Vector(0, 1, 0)
+    )
+    right_barrel = Part.makeCylinder(
+        BARREL_R, Y_MID_LEN, App.Vector(half_span, Y_MID_START, Z_PIN), App.Vector(0, 1, 0)
+    )
+    link = bar.fuse([left_barrel, right_barrel]).removeSplitter()
+
+    c = 0.35  # 0.35mm bore-entry & break-free chamfer on both knuckle end faces
+    cutters = []
+    for px in (-half_span, half_span):
+        cutters.append(Part.makeCylinder(
+            PIN_BORE_R, Y_MID_LEN + 2.0, App.Vector(px, Y_MID_START - 1.0, Z_PIN), App.Vector(0, 1, 0)
+        ))
+        cutters.append(Part.makeCone(
+            PIN_BORE_R + c, PIN_BORE_R, c + 0.05, App.Vector(px, Y_MID_START - 0.05, Z_PIN), App.Vector(0, 1, 0)
+        ))
+        cutters.append(Part.makeCone(
+            PIN_BORE_R + c, PIN_BORE_R, c + 0.05, App.Vector(px, Y_MID_START + Y_MID_LEN + 0.05, Z_PIN), App.Vector(0, -1, 0)
+        ))
+    return link.cut(Part.makeCompound(cutters)).removeSplitter()
 
 
-def construct_fold_hinge_leaf_b():
-    """Center-knuckle leaf (Right wall, X >= +5.0mm)."""
-    return _make_u_clip_leaf(+1, [(7.0 + AXIAL_GAP, HINGE_LEN - 7.0 - AXIAL_GAP)])
+def construct_fold_hinge(link_len=LINK_LEN):
+    """Builds the broad, smooth, easy-rotating twin-pin telescoping print-in-place fold hinge."""
+    half_span = link_len / 2.0
+    left_arm = _make_sliding_arm(-1, half_span=half_span)
+    center_bar = _make_center_bar(link_len=link_len)
+    right_arm = _make_sliding_arm(+1, half_span=half_span)
+    return Part.makeCompound([left_arm, center_bar, right_arm])
 
 
-def construct_fold_hinge():
-    """Builds and returns the assembled 2-leaf hinge compound (Leaf A + Leaf B)."""
-    leaf_a = construct_fold_hinge_leaf_a()
-    leaf_b = construct_fold_hinge_leaf_b()
-    return Part.makeCompound([leaf_a, leaf_b])
-
-
-def main():
-    doc = App.ActiveDocument or App.newDocument("FoldHinge")
-    leaf_a = construct_fold_hinge_leaf_a()
-    leaf_b = construct_fold_hinge_leaf_b()
-
-    obj_a = doc.addObject("Part::Feature", "FoldHinge_LeafA")
-    obj_a.Shape = leaf_a
-    if hasattr(obj_a, "ViewObject") and obj_a.ViewObject:
-        obj_a.ViewObject.ShapeColor = (0.20, 0.55, 0.90)
-
-    obj_b = doc.addObject("Part::Feature", "FoldHinge_LeafB")
-    obj_b.Shape = leaf_b
-    if hasattr(obj_b, "ViewObject") and obj_b.ViewObject:
-        obj_b.ViewObject.ShapeColor = (0.95, 0.55, 0.15)
-
-    doc.recompute()
-
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    comp = Part.makeCompound([leaf_a, leaf_b])
-    stem = export_stem("fold_hinge")
+def _export_variant(shape, stem):
     step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
     stl_path = os.path.join(EXPORT_DIR, f"{stem}.stl")
     for p in (step_path, stl_path):
         if os.path.exists(p):
             os.remove(p)
-    comp.exportStep(step_path)
-    comp.exportStl(stl_path)
-
-    # Also export individual printable leaves
-    for name, shape in ((f"{stem}_leaf_a", leaf_a), (f"{stem}_leaf_b", leaf_b)):
-        sp = os.path.join(EXPORT_DIR, f"{name}.step")
-        st = os.path.join(EXPORT_DIR, f"{name}.stl")
-        for p in (sp, st):
-            if os.path.exists(p):
-                os.remove(p)
-        shape.exportStep(sp)
-        shape.exportStl(st)
-
-    print(f"Exported {stem}, {stem}_leaf_a, and {stem}_leaf_b to {EXPORT_DIR}")
+    shape.exportStep(step_path)
+    shape.exportStl(stl_path)
 
 
-main()
+def main():
+    doc = App.ActiveDocument or App.newDocument("FoldHinge")
+    os.makedirs(EXPORT_DIR, exist_ok=True)
+    base_stem = export_stem("fold_hinge")
+
+    hinge_up = construct_fold_hinge(LINK_LEN_UP)
+    hinge_down = construct_fold_hinge(LINK_LEN_DOWN)
+
+    obj = doc.addObject("Part::Feature", "FoldHingeUp")
+    obj.Shape = hinge_up
+    if hasattr(obj, "ViewObject") and obj.ViewObject:
+        obj.ViewObject.ShapeColor = (0.20, 0.55, 0.90)
+
+    obj_dn = doc.addObject("Part::Feature", "FoldHingeDown")
+    obj_dn.Shape = hinge_down
+    obj_dn.Placement = App.Placement(App.Vector(0.0, 50.0, 0.0), App.Rotation())
+    if hasattr(obj_dn, "ViewObject") and obj_dn.ViewObject:
+        obj_dn.ViewObject.ShapeColor = (0.20, 0.78, 0.55)
+
+    doc.recompute()
+
+    _export_variant(hinge_up, base_stem)
+    _export_variant(hinge_up, f"{base_stem}_up")
+    _export_variant(hinge_down, f"{base_stem}_down")
+    print(f"Exported UP (L={LINK_LEN_UP:.1f}mm) and DOWN (L={LINK_LEN_DOWN:.1f}mm) fold hinges: {base_stem}_up / {base_stem}_down")
+
+
+if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+    main()

@@ -115,13 +115,14 @@ def construct_end_pivot_pin():
     slot.rotate(App.Vector(0, 0, pivot_z), App.Vector(0, 1, 0), 45)
     pin = pin.cut(slot).removeSplitter()
 
-    stem = export_stem("end_pivot_pin")
-    step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
-    stl_path = os.path.join(EXPORT_DIR, f"{stem}.stl")
-    os.makedirs(EXPORT_DIR, exist_ok=True)
-    pin.exportStep(step_path)
-    pin.exportStl(stl_path)
-    print(f"Exported to {step_path} and {stl_path}")
+    if os.environ.get("FABRICA_NO_AUTO_EXPORT") != "1":
+        stem = export_stem("end_pivot_pin")
+        step_path = os.path.join(EXPORT_DIR, f"{stem}.step")
+        stl_path = os.path.join(EXPORT_DIR, f"{stem}.stl")
+        os.makedirs(EXPORT_DIR, exist_ok=True)
+        pin.exportStep(step_path)
+        pin.exportStl(stl_path)
+        print(f"Exported to {step_path} and {stl_path}")
     return pin
 
 
