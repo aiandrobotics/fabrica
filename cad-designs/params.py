@@ -110,6 +110,10 @@ FOLD_HINGE_CLEAR    = 0.20  # Per-side sliding clearance (bar = 29.60 x 6.70mm)
 FOLD_HINGE_ARM_LEN  = 24.50 # Twin snap-prong arm length (clears 15.0mm sleeve + 3.5mm outside wall for knuckle swing)
 FOLD_HINGE_LINK_LEN = 42.00 # Center-to-center UP pin spacing (3.5mm margin over motor lid, clears full swing)
 FOLD_HINGE_PIN_CLEAR_OUT = 3.50 # Distance pin center sits outside frame wall when pulled out (BARREL_R=2.45 + 1.05mm)
+FOLD_HINGE_LATCH_GAP = 1.50 # Nominal wall-to-wall gap when FULL-IN detent is latched (0.75mm per side)
+FOLD_HINGE_DETENT_X  = 9.00 # Detent bump center distance from pin along P8 cantilever prong
+FOLD_HINGE_DETENT_D  = 1.00 # Outward detent bump protrusion / sleeve notch depth per side
+FOLD_HINGE_DETENT_W  = 3.40 # Detent bump/notch width along sliding axis
 
 # Integrated Base Module (P7) Electronics Enclosure & Snap-On Bottom Cover (P7b)
 BASE_ENC_WALL_T      = 3.00   # Enclosure inner wall thickness (Z = 0..17.4mm under hex deck)
@@ -123,6 +127,22 @@ BASE_COVER_TAB_H     = 1.60   # Rear slide-in tongue tab thickness (Z = 0.6..2.2
 BASE_COVER_SNAP_Y    = 24.00  # Side snap-latch center Y (from outer front wall)
 BASE_COVER_SNAP_W    = 12.00  # Side snap-latch detent pocket width along Y
 BASE_COVER_SNAP_PROTRUDE = 1.20 # Outward snap barb protrusion per side
+
+# Wall-Top Flush Push-Through Wire Tunnel (Z=8.1..19.4mm, flush with corner poles, above P8 hinges)
+WIRE_TUNNEL_WIDTH     = 8.00   # Exact flush match with perimeter wall (zero inward overhang)
+WIRE_TUNNEL_WALL      = 1.40   # Side wall thickness (5.20mm internal bore width)
+WIRE_TUNNEL_BORE_W    = 5.20   # Fits 4–5+ MG996R 3-wire servo runs (bare/extended wires)
+WIRE_TUNNEL_BORE_H    = 8.80   # Internal bore height (Z=8.1..16.9mm, 45° peaked roof -> zero supports)
+WIRE_TUNNEL_Z0        = 8.10   # Seated directly on top of FOLD_HINGE_WALL_H (above P8)
+WIRE_TUNNEL_TOP_Z     = 19.40  # Flush with corner poles & BASE_PANEL_THICKNESS (fuses into P7 deck)
+WIRE_TUNNEL_PORT_W    = 10.00  # Wall transfer/access window width (compact for minimal wire exposure)
+WIRE_TUNNEL_PORT_H    = 6.00   # Wall transfer/access window height (Z=8.6..14.6mm)
+
+# Axle-Side (X=0) Low Flush Wire Tunnel (Z=0..8.1mm, X=0..15.0mm aligned with P8 boss, clears 180° fold)
+AXLE_TUNNEL_DEPTH     = 15.00  # Flush inward with FOLD_HINGE_SLEEVE_D (15.0mm clean inner line)
+AXLE_TUNNEL_WALL      = 2.00   # Solid outer/inner side walls (11.0mm wide internal bore)
+AXLE_TUNNEL_Z0        = 1.40   # Floor thickness (1.40mm solid bed base)
+AXLE_TUNNEL_Z1        = 6.70   # Ceiling bottom (5.30mm tall bore, 1.40mm solid roof to Z=8.10mm)
 
 # Standard 4x3 Folding Grid Assembly Layout & Inter-Module Gap
 MODULE_GAP        = 10.0 * SCALE  # 10mm fabric relief and cable raceway bridge gap

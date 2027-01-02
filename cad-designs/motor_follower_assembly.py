@@ -19,20 +19,11 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 from params import (
-    MODULE_GAP,
+    FOLD_HINGE_LATCH_GAP,
     PIVOT_Z,
-    FOLD_HINGE_PIN_CLEAR_OUT,
     EXPORT_DIR,
 )
-from P1_motorized_frame import construct_motorized_frame
-from P2_motorized_flap import construct_motorized_flap
-from P3_motorized_servo_adapter import construct_motorized_servo_adapter
-from P4_motorized_servo_cover import construct_motorized_servo_cover
-from P5_follower_frame import construct_follower_frame
-from P6_follower_flap import construct_follower_flap
-from P9_drive_coupler import construct_drive_coupler
-from P10_end_pivot_pin import construct_end_pivot_pin
-from P8_fold_hinge import construct_fold_hinge, LINK_LEN_UP, LINK_LEN_DOWN
+from step_loader import load_part_step
 
 
 def construct_servo_cad_reference():
@@ -63,13 +54,7 @@ def build_motor_follower_assembly():
     w = params.CELL_SIZE
     h = params.CELL_SIZE
     x_hinge = params.HINGE_INSET_X
-    gap = MODULE_GAP
-    ext_gap_up = LINK_LEN_UP + (2.0 * FOLD_HINGE_PIN_CLEAR_OUT)      # 47.0mm (C1_C2 UP seam)
-    ext_gap_down = LINK_LEN_DOWN + (2.0 * FOLD_HINGE_PIN_CLEAR_OUT)  # 19.0mm (C2_C3 DOWN seam)
-    c1_x = 0.0
-    c2_x = w + ext_gap_up
-    c3_x = c2_x + w + ext_gap_down
-    col_xs = [c1_x, c2_x, c3_x]
+    gap = FOLD_HINGE_LATCH_GAP
     mot_y0 = h + gap
     dy_motor = h - 220.0
 
@@ -83,76 +68,48 @@ def build_motor_follower_assembly():
         shapes.append(shape)
         return obj
 
-    # Base prototypes built once
-    base_fol_frame = construct_follower_frame()
-    base_fol_flap  = construct_follower_flap()
-    base_pin       = construct_end_pivot_pin()
-    base_coupler   = construct_drive_coupler()
-    base_mot_frame = construct_motorized_frame()
-    base_mot_flap  = construct_motorized_flap()
-    base_adapter   = construct_motorized_servo_adapter()
-    base_cover     = construct_motorized_servo_cover()
+    # Load pre-exported STEP prototypes
+    base_fol_frame = load_part_step("follower_frame")
+    base_fol_flap  = load_part_step("follower_flap")
+    base_pin       = load_part_step("end_pivot_pin")
+    base_coupler   = load_part_step("drive_coupler")
+    base_mot_frame = load_part_step("motorized_frame")
+    base_mot_flap  = load_part_step("motorized_flap")
+    base_adapter   = load_part_step("motorized_servo_adapter")
+    base_cover     = load_part_step("motorized_servo_cover")
     base_servo     = construct_servo_cad_reference()
-    base_hinge_up   = construct_fold_hinge(LINK_LEN_UP)
-    base_hinge_down = construct_fold_hinge(LINK_LEN_DOWN)
 
-    def add_column(col_idx):
-        cx = col_xs[col_idx]
-        tag = f"C{col_idx + 1}"
+    # Follower Module (Y in [0, h])
+    add_part("FollowerFrame", base_fol_frame.copy(), (0.18, 0.80, 0.44))
+    add_part("FollowerFlap", base_fol_flap.copy(), (0.90, 0.49, 0.13))
 
-        # Follower Module (Y in [0, h])
-        ff = base_fol_frame.copy()
-        ff.translate(App.Vector(cx, 0.0, 0.0))
-        fl = base_fol_flap.copy()
-        fl.translate(App.Vector(cx, 0.0, 0.0))
-        add_part(f"{tag}_FollowerFrame", ff, (0.18, 0.80, 0.44))
-        add_part(f"{tag}_FollowerFlap", fl, (0.90, 0.49, 0.13))
+    # End Pivot Pin at bottom free port (Y = 0)
+    pin = base_pin.copy()
+    pin.translate(App.Vector(x_hinge, 0.0, 0.0))
+    add_part("EndPivotPin", pin, (0.10, 0.74, 0.61))
 
-        # End Pivot Pin at bottom free port (Y = 0)
-        pin = base_pin.copy()
-        pin.translate(App.Vector(cx + x_hinge, 0.0, 0.0))
-        add_part(f"{tag}_EndPivotPin", pin, (0.10, 0.74, 0.61))
+    # Drive Coupler centered in inter-module gap (Y = h + gap/2)
+    coupler = base_coupler.copy()
+    coupler.translate(App.Vector(x_hinge, h + (gap / 2.0), 0.0))
+    add_part("DriveCoupler", coupler, (0.60, 0.35, 0.71))
 
-        # Drive Coupler centered in inter-module gap (Y = h + gap/2)
-        coupler = base_coupler.copy()
-        coupler.translate(App.Vector(cx + x_hinge, h + (gap / 2.0), 0.0))
-        add_part(f"{tag}_DriveCoupler", coupler, (0.60, 0.35, 0.71))
+    # Motorized Module (Y in [h + gap, 2*h + gap])
+    mf = base_mot_frame.copy()
+    mf.translate(App.Vector(0.0, mot_y0, 0.0))
+    ml = base_mot_flap.copy()
+    ml.translate(App.Vector(0.0, mot_y0, 0.0))
+    ad = base_adapter.copy()
+    ad.translate(App.Vector(x_hinge, mot_y0 + dy_motor, 0.0))
+    cv = base_cover.copy()
+    cv.translate(App.Vector(x_hinge, mot_y0 + dy_motor, 0.0))
+    sv = base_servo.copy()
+    sv.translate(App.Vector(x_hinge, mot_y0 + dy_motor, 0.0))
 
-        # Motorized Module (Y in [h + gap, 2*h + gap])
-        mf = base_mot_frame.copy()
-        mf.translate(App.Vector(cx, mot_y0, 0.0))
-        ml = base_mot_flap.copy()
-        ml.translate(App.Vector(cx, mot_y0, 0.0))
-        ad = base_adapter.copy()
-        ad.translate(App.Vector(cx + x_hinge, mot_y0 + dy_motor, 0.0))
-        cv = base_cover.copy()
-        cv.translate(App.Vector(cx + x_hinge, mot_y0 + dy_motor, 0.0))
-        sv = base_servo.copy()
-        sv.translate(App.Vector(cx + x_hinge, mot_y0 + dy_motor, 0.0))
-
-        add_part(f"{tag}_MotorizedFrame", mf, (0.95, 0.78, 0.20))
-        add_part(f"{tag}_MotorizedFlap", ml, (0.85, 0.20, 0.20))
-        add_part(f"{tag}_ServoDriveAdapter", ad, (0.90, 0.50, 0.15))
-        add_part(f"{tag}_MotorizedServoCover", cv, (0.50, 0.25, 0.60))
-        add_part(f"{tag}_ServoMotor", sv, (0.20, 0.80, 0.90))
-
-    # Build 3 side-by-side columns (C1, C2, C3) for full Z-fold top/bottom hinge testing
-    add_column(0)
-    add_column(1)
-    add_column(2)
-
-    # Column-to-column twin-pin telescoping hinges: UP (L=40mm) on C1_C2, DOWN (L=12mm) on C2_C3
-    seams = [
-        ("C1_C2", c2_x - (ext_gap_up / 2.0), base_hinge_up),
-        ("C2_C3", c3_x - (ext_gap_down / 2.0), base_hinge_down),
-    ]
-    for seam_tag, seam_x, hg in seams:
-        for row_tag, hy in [("Follower", h * 0.5), ("Motorized", mot_y0 + h * 0.5)]:
-            subs = hg.SubShapes
-            for part_tag, sub in [("L", subs[0]), ("Mid", subs[1]), ("R", subs[2])]:
-                s = sub.copy()
-                s.translate(App.Vector(seam_x, hy, 0.0))
-                add_part(f"ColHinge_{seam_tag}_{row_tag}_{part_tag}", s, (0.20, 0.55, 0.90))
+    add_part("MotorizedFrame", mf, (0.95, 0.78, 0.20))
+    add_part("MotorizedFlap", ml, (0.85, 0.20, 0.20))
+    add_part("ServoDriveAdapter", ad, (0.90, 0.50, 0.15))
+    add_part("MotorizedServoCover", cv, (0.50, 0.25, 0.60))
+    add_part("ServoMotor", sv, (0.20, 0.80, 0.90))
 
     doc.recompute()
 

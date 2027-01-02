@@ -74,22 +74,31 @@ def _make_sliding_arm(side_sign, half_span=HALF_SPAN):
     relief_cut.translate(App.Vector(relief_x - (0.1 if side_sign > 0 else 0.0), -relief_w / 2.0, Z_BOT - 0.5))
     arm_base = arm_base.cut(relief_cut).removeSplitter()
 
-    # Twin flexible cantilever prongs (kept full 3.20mm thick!) with bigger 2.8mm snap hooks + 5mm pinch tabs
+    # Twin flexible cantilever prongs (kept full 3.20mm thick!) with outer snap hook + FULL-IN detent + pinch tab
+    import params as _pd
     prong_t      = 3.20   # Full beam thickness (strong in PLA/PETG, not thinned)
     hook_ledge_x = 18.90  # Flat 90° lock shoulder (positions full Ø5.6mm knuckle outside wall face)
     hook_out_y   = 2.80   # Bigger outward catch overhang per side (Y = ±17.6mm)
     tip_in_y     = 0.80   # Lead-in ramp tip setback
     hook_tip_x   = ARM_LEN  # 24.50mm (front of tapered hook)
     tab_end_x    = ARM_LEN + 5.00  # 29.50mm (+5.0mm finger pinch-tab tail for easy removal)
+    det_x        = _pd.FOLD_HINGE_DETENT_X  # 9.00mm from pin -> latches at 1.5mm gap inside sleeve
+    det_d        = _pd.FOLD_HINGE_DETENT_D  # 1.00mm outward 45° bidirectional bump
+    det_hw       = _pd.FOLD_HINGE_DETENT_W / 2.0  # 1.70mm half-width
 
     prongs = []
     for y_sign in (+1.0, -1.0):
         y_outer = y_sign * Y_HALF
         y_inner = y_sign * (Y_HALF - prong_t)
         y_hook  = y_sign * (Y_HALF + hook_out_y)
+        y_det   = y_sign * (Y_HALF + det_d)
         y_tip   = y_sign * (Y_HALF - tip_in_y)
 
         x0  = x_pin + (side_sign * 5.2)          # 1.0mm root overlap into crossbar
+        xd0 = x_pin + (side_sign * (det_x - det_hw))
+        xd1 = x_pin + (side_sign * (det_x - 0.35))
+        xd2 = x_pin + (side_sign * (det_x + 0.35))
+        xd3 = x_pin + (side_sign * (det_x + det_hw))
         xl  = x_pin + (side_sign * hook_ledge_x) # Flat lock face
         xh  = x_pin + (side_sign * (hook_ledge_x + 0.5))
         xt  = x_pin + (side_sign * hook_tip_x)
@@ -103,6 +112,10 @@ def _make_sliding_arm(side_sign, half_span=HALF_SPAN):
             App.Vector(xh,  y_hook,  Z_BOT),
             App.Vector(xl,  y_hook,  Z_BOT),
             App.Vector(xl,  y_outer, Z_BOT),
+            App.Vector(xd3, y_outer, Z_BOT),
+            App.Vector(xd2, y_det,   Z_BOT),
+            App.Vector(xd1, y_det,   Z_BOT),
+            App.Vector(xd0, y_outer, Z_BOT),
             App.Vector(x0,  y_outer, Z_BOT),
             App.Vector(x0,  y_inner, Z_BOT),
         ]
@@ -218,7 +231,6 @@ def main():
 
     doc.recompute()
 
-    _export_variant(hinge_up, base_stem)
     _export_variant(hinge_up, f"{base_stem}_up")
     _export_variant(hinge_down, f"{base_stem}_down")
     print(f"Exported UP (L={LINK_LEN_UP:.1f}mm) and DOWN (L={LINK_LEN_DOWN:.1f}mm) fold hinges: {base_stem}_up / {base_stem}_down")

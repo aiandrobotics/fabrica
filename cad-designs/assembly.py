@@ -38,17 +38,7 @@ from params import (
     EXPORT_DIR,
 )
 
-from P1_motorized_frame import construct_motorized_frame
-from P2_motorized_flap import construct_motorized_flap
-from P3_motorized_servo_adapter import construct_motorized_servo_adapter
-from P4_motorized_servo_cover import construct_motorized_servo_cover
-from P5_follower_frame import construct_follower_frame
-from P6_follower_flap import construct_follower_flap
-from P7_base_module import construct_base_module
-from P7b_base_electronics_cover import construct_base_electronics_cover
-from P9_drive_coupler import construct_drive_coupler
-from P10_end_pivot_pin import construct_end_pivot_pin
-from P8_fold_hinge import construct_fold_hinge, LINK_LEN_UP, LINK_LEN_DOWN
+from step_loader import load_part_step
 
 
 def construct_servo_cad_reference(h=220.0):
@@ -110,20 +100,20 @@ def build_universal_folding_robot_assembly():
         s.translate(App.Vector(col_xs[col], row_idx * pitch_y, 0.0))
         return s
 
-    # Pre-build base prototypes once for speed
-    proto_mot_frame   = construct_motorized_frame()
-    proto_mot_flap    = construct_motorized_flap()
-    proto_mot_adapter = construct_motorized_servo_adapter()
-    proto_mot_cover   = construct_motorized_servo_cover()
+    # Load pre-exported STEP prototypes once for speed
+    proto_mot_frame   = load_part_step("motorized_frame")
+    proto_mot_flap    = load_part_step("motorized_flap")
+    proto_mot_adapter = load_part_step("motorized_servo_adapter")
+    proto_mot_cover   = load_part_step("motorized_servo_cover")
     proto_servo       = construct_servo_cad_reference(h)
-    proto_fol_frame   = construct_follower_frame()
-    proto_fol_flap    = construct_follower_flap()
-    proto_base        = construct_base_module()
-    proto_base_cover  = construct_base_electronics_cover()
-    proto_coupler     = construct_drive_coupler()
-    proto_pin         = construct_end_pivot_pin()
-    proto_hinge_up    = construct_fold_hinge(link_len=LINK_LEN_UP)
-    proto_hinge_down  = construct_fold_hinge(link_len=LINK_LEN_DOWN)
+    proto_fol_frame   = load_part_step("follower_frame")
+    proto_fol_flap    = load_part_step("follower_flap")
+    proto_base        = load_part_step("base_module")
+    proto_base_cover  = load_part_step("base_electronics_cover")
+    proto_coupler     = load_part_step("drive_coupler")
+    proto_pin         = load_part_step("end_pivot_pin")
+    proto_hinge_up    = load_part_step("fold_hinge", suffix="up")
+    proto_hinge_down  = load_part_step("fold_hinge", suffix="down")
 
     def add_motorized_module(tag, col, row_idx, rot_deg, with_end_pin=False):
         ad_off = (x_hinge, h - 220.0, 0.0)
@@ -165,7 +155,7 @@ def build_universal_folding_robot_assembly():
     # ==========================================================
     add_motorized_module("R1C2", col=1, row_idx=3, rot_deg=90.0, with_end_pin=True)   # Ch 4 top/collar
     add_motorized_module("R2C2", col=1, row_idx=2, rot_deg=90.0, with_end_pin=True)   # Ch 5 mid-center
-    add_motorized_module("R3C2", col=1, row_idx=1, rot_deg=-90.0, with_end_pin=True)  # Ch 6 lower-center
+    add_motorized_module("R3C2", col=1, row_idx=1, rot_deg=90.0, with_end_pin=True)   # Ch 6 lower-center (same as R2C2)
     add_shape("R4C2_Base_Module", place_in_cell(proto_base, col=1, row_idx=0, rot_deg=0.0), (0.30, 0.45, 0.60))  # Stationary P7
     add_shape("R4C2_Base_Electronics_Cover", place_in_cell(proto_base_cover, col=1, row_idx=0, rot_deg=0.0), (0.18, 0.25, 0.35))  # Removable P7b cover
 

@@ -17,11 +17,7 @@ from params import (
     EXPORT_DIR,
 )
 
-from P1_motorized_frame import construct_motorized_frame
-from P2_motorized_flap import construct_motorized_flap
-from P3_motorized_servo_adapter import construct_motorized_servo_adapter
-from P4_motorized_servo_cover import construct_motorized_servo_cover
-from P10_end_pivot_pin import construct_end_pivot_pin
+from step_loader import load_part_step
 
 def construct_servo_cad_reference():
     """
@@ -68,21 +64,21 @@ def build_motorized_assembly():
     dy_motor = h - 220.0  # Offset canonical Y=220 motor hardware to cell back edge
 
     # 1. Base Motorized Chassis Frame
-    frame_shape = construct_motorized_frame()
+    frame_shape = load_part_step("motorized_frame")
     frame_obj = doc.addObject("Part::Feature", "MotorizedFrame")
     frame_obj.Shape = frame_shape
     if hasattr(frame_obj, "ViewObject") and frame_obj.ViewObject:
         frame_obj.ViewObject.ShapeColor = (0.95, 0.78, 0.20)
 
     # 2. Active Folding Flap (Red)
-    flap_shape = construct_motorized_flap()
+    flap_shape = load_part_step("motorized_flap")
     flap_obj = doc.addObject("Part::Feature", "MotorizedFlap")
     flap_obj.Shape = flap_shape
     if hasattr(flap_obj, "ViewObject") and flap_obj.ViewObject:
         flap_obj.ViewObject.ShapeColor = (0.85, 0.20, 0.20)
 
     # 3. Modular Circular Servo Horn Drive Adapter (Orange)
-    adapter_shape = construct_motorized_servo_adapter()
+    adapter_shape = load_part_step("motorized_servo_adapter")
     adapter_shape.translate(App.Vector(x_hinge, dy_motor, 0.0))
     adapter_obj = doc.addObject("Part::Feature", "ServoDriveAdapter")
     adapter_obj.Shape = adapter_shape
@@ -90,7 +86,7 @@ def build_motorized_assembly():
         adapter_obj.ViewObject.ShapeColor = (0.90, 0.50, 0.15)
 
     # 4. Flush Low-Profile Servo Cover (Purple/Slate)
-    cover_shape = construct_motorized_servo_cover()
+    cover_shape = load_part_step("motorized_servo_cover")
     cover_shape.translate(App.Vector(x_hinge, dy_motor, 0.0))
     cover_obj = doc.addObject("Part::Feature", "MotorizedServoCover")
     cover_obj.Shape = cover_shape
@@ -98,7 +94,7 @@ def build_motorized_assembly():
         cover_obj.ViewObject.ShapeColor = (0.50, 0.25, 0.60)
 
     # 5. Captive Inner-Flanged Shoulder Pivot Pin (Color: Cyan #1abc9c at bottom Y=0)
-    pin_shape = construct_end_pivot_pin()
+    pin_shape = load_part_step("end_pivot_pin")
     pin_shape.translate(App.Vector(x_hinge, 0.0, 0.0))
     pin_obj = doc.addObject("Part::Feature", "EndPivotPin")
     pin_obj.Shape = pin_shape

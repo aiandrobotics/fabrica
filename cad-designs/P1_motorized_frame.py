@@ -89,17 +89,13 @@ def construct_motorized_frame():
     # Semi-Circular Cradle Trough between knuckles (supports half-cylinder axle from below)
     cradle_trough = Part.makeCylinder(bore_r, k_top_start_y - knuckle_len + 0.1, App.Vector(x_hinge, knuckle_len - 0.1, pivot_z), App.Vector(0, 1, 0))
 
-    # Unified L-Shaped Main Cavity with Uniform 8.0mm Perimeter Walls & 15x15mm right corner pillars
+    # Unified L-Shaped Main Cavity with Uniform 8.0mm Perimeter Walls (no right corner bumps)
     cav_pts = [
         App.Vector(wall_t, rail_w, 0),
         App.Vector(x_hinge + knuckle_r, rail_w, 0),
         App.Vector(x_hinge + knuckle_r, wall_t, 0),
-        App.Vector(w - rail_w, wall_t, 0),
-        App.Vector(w - rail_w, rail_w, 0),
-        App.Vector(w - wall_t, rail_w, 0),
-        App.Vector(w - wall_t, h - rail_w, 0),
-        App.Vector(w - rail_w, h - rail_w, 0),
-        App.Vector(w - rail_w, h - wall_t, 0),
+        App.Vector(w - wall_t, wall_t, 0),
+        App.Vector(w - wall_t, h - wall_t, 0),
         App.Vector(x_hinge + 48.0, h - wall_t, 0),
         App.Vector(x_hinge + 48.0, k_top_start_y, 0),
         App.Vector(wall_t, k_top_start_y, 0),
@@ -165,18 +161,6 @@ def construct_motorized_frame():
         return big.cut(cyl)
 
     frame = frame.cut(_clear_barrel_box(k_top_start_y, k_top_start_y + k_top_len, bottom_thick)).removeSplitter()
-
-    # Smooth CONCAVE quarter-circle fillets (cast pillow-block style) flowing from the 360° rings into the walls/floor
-    def _concave_fillet_right(y0, glen, z_base, r_fil=7.0):
-        # Fills the corner between the barrel right side and horizontal surface z_base with a smooth concave arc
-        box = Part.makeBox(knuckle_r + r_fil + 0.5, glen, r_fil, App.Vector(x_hinge, y0, z_base))
-        cut_cyl = Part.makeCylinder(r_fil, glen + 0.4, App.Vector(x_hinge + knuckle_r + r_fil - 0.2, y0 - 0.2, z_base + r_fil), App.Vector(0, 1, 0))
-        return box.cut(cut_cyl)
-
-    def _concave_fillet_left(y0, glen, z_base, r_fil=7.0):
-        box = Part.makeBox(x_hinge, glen, r_fil, App.Vector(0.0, y0, z_base))
-        cut_cyl = Part.makeCylinder(r_fil, glen + 0.4, App.Vector(x_hinge - knuckle_r - r_fil + 0.2, y0 - 0.2, z_base + r_fil), App.Vector(0, 1, 0))
-        return box.cut(cut_cyl)
 
     # Symmetrical straight vertical pedestals under both 360° rings (zero overhang, dead-flat, strongest print)
     full_ped_bot = Part.makeBox(knuckle_r * 2.0, knuckle_len, pivot_z - low_wall_h, App.Vector(x_hinge - knuckle_r, 0.0, low_wall_h))
@@ -246,17 +230,18 @@ def construct_motorized_frame():
         Part.makeCylinder(screw_r, 8.0, App.Vector(x_hinge - 14.45, towers_start_y - 1.0, z_sc2), App.Vector(0, 1, 0)),
     ]
 
-    # External motor wire exit conduit through OUTER RIGHT WALL of motor bay
-    wire_port_w = 10.0
-    wire_port_h = 8.6
-    pocket_wire_right = Part.makeBox(14.0, wire_port_w, wire_port_h)
-    pocket_wire_right.translate(App.Vector(x_hinge + 35.0, (h - 14.5) - (wire_port_w / 2.0), pivot_z - (wire_port_h / 2.0)))
+    # Direct internal motor wire conduit straight into L-shaped motor-bypass tunnel (clears P4 rear_lip at Y=h-6.0)
+    import params as _pw_m
+    wire_port_w = 12.0                      # Y in [h-24.0, h-12.0] -> 6.0mm clear of P4 rear_lip
+    wire_port_h = 5.3                       # Z in [1.4, 6.7] -> full height of L-bypass 11.0x5.3mm bore
+    pocket_wire_right = Part.makeBox(18.0, wire_port_w, wire_port_h)
+    pocket_wire_right.translate(App.Vector(x_hinge + 35.0, (h - 18.0) - (wire_port_w / 2.0), _pw_m.AXLE_TUNNEL_Z0))
     wr_edges = [
         e for e in pocket_wire_right.Edges
-        if abs(e.Length - 14.0) < 1e-3 and abs(e.tangentAt(0).x) > 0.99
+        if abs(e.Length - 18.0) < 1e-3 and abs(e.tangentAt(0).x) > 0.99
     ]
     if len(wr_edges) == 4:
-        pocket_wire_right = pocket_wire_right.makeFillet(1.5, wr_edges)
+        pocket_wire_right = pocket_wire_right.makeFillet(1.0, wr_edges)
 
     # Side Snap Barb Catch Undercuts in Frame Sidewalls
     snap_y = h - 30.0
@@ -282,14 +267,14 @@ def construct_motorized_frame():
     # Re-apply bottom trim to guarantee 100% planar base at Z=0.0mm
     frame = frame.cut(trim_bot_flat).removeSplitter()
 
-    # 5. Silent-Flip TPU Landing Bumper Slots (1.5mm recessed into the two right corner pillars)
+    # 5. Silent-Flip TPU Landing Bumper Slots (1.5mm recessed cleanly inside uniform 8.0mm right wall)
     tpu_cutters = []
-    tpu_w = 5.0
+    tpu_w = 4.0
     tpu_l = 9.0
     tpu_h = TPU_BUMPER_DEPTH # 1.5mm
     for py in [rail_w / 2.0, h - (rail_w / 2.0)]:
         b = Part.makeBox(tpu_w, tpu_l, tpu_h + 0.1)
-        b.translate(App.Vector(w - (rail_w / 2.0) - (tpu_w / 2.0), py - (tpu_l / 2.0), t - tpu_h))
+        b.translate(App.Vector(w - (wall_t / 2.0) - (tpu_w / 2.0), py - (tpu_l / 2.0), t - tpu_h))
         tpu_cutters.append(b)
 
     frame = frame.cut(Part.makeCompound(tpu_cutters)).removeSplitter()
@@ -327,48 +312,33 @@ def construct_motorized_frame():
         return b
 
     _boss_list = [
-        _rounded_boss(0.0, _yc - _slw / 2.0, _sd, _slw, low_wall_h),
+        # Left wall boss stays unfilleted so it merges dead-flat with the X=0..15mm axle-side tunnel wall
+        Part.makeBox(_sd, _slw, low_wall_h).translate(App.Vector(0.0, _yc - _slw / 2.0, 0.0)),
         _rounded_boss(w - _sd, _yc - _slw / 2.0, _sd, _slw, low_wall_h),
         _rounded_boss(_xc - _slw / 2.0, 0.0, _slw, _sd, low_wall_h),
         _rounded_boss(_xc - _slw / 2.0, h - _sd, _slw, _sd, low_wall_h),
     ]
     frame = frame.fuse(_boss_list).removeSplitter()
     # Left wall: 15.0mm sleeve tunnel + wider under-axle pocket (X=15..36mm) so snap hooks catch behind X=15.0mm
+    # Plus symmetric FULL-IN detent notches (1.0mm deep inside ±Y sleeve walls at d=12.3mm -> 1.5mm latched gap)
+    _det_d = (8.10 / 2.0 - _p.FOLD_HINGE_LATCH_GAP / 2.0) + _p.FOLD_HINGE_DETENT_X  # 12.30mm from outer face
+    _det_w = _p.FOLD_HINGE_DETENT_W  # 3.40mm along sliding axis
+    _det_sw = _sw + (2.0 * _p.FOLD_HINGE_DETENT_D)  # 32.00mm across both sleeve walls
     _dovetail_cuts = [
         Part.makeBox(_sd + 0.2, _sw, _sh).translate(App.Vector(-0.1, _yc - _sw / 2.0, _z0)),
         Part.makeBox(21.0, _sw + 8.0, _sh).translate(App.Vector(_sd, _yc - (_sw + 8.0) / 2.0, _z0)),
         Part.makeBox(_sd + 2.0, _sw, _sh).translate(App.Vector(w - _sd - 1.9, _yc - _sw / 2.0, _z0)),
         Part.makeBox(_sw, _sd + 2.0, _sh).translate(App.Vector(_xc - _sw / 2.0, -0.1, _z0)),
         Part.makeBox(_sw, _sd + 2.0, _sh).translate(App.Vector(_xc - _sw / 2.0, h - _sd - 1.9, _z0)),
+        # FULL-IN detent notches (all 4 walls at d = 12.30mm from outer face)
+        Part.makeBox(_det_w, _det_sw, _sh).translate(App.Vector(_det_d - _det_w / 2.0, _yc - _det_sw / 2.0, _z0)),
+        Part.makeBox(_det_w, _det_sw, _sh).translate(App.Vector(w - _det_d - _det_w / 2.0, _yc - _det_sw / 2.0, _z0)),
+        Part.makeBox(_det_sw, _det_w, _sh).translate(App.Vector(_xc - _det_sw / 2.0, _det_d - _det_w / 2.0, _z0)),
+        Part.makeBox(_det_sw, _det_w, _sh).translate(App.Vector(_xc - _det_sw / 2.0, h - _det_d - _det_w / 2.0, _z0)),
     ]
 
     # 7. Bore Entry Chamfers (0.8mm x 45°) — keep symmetrical straight vertical pedestals untouched!
     chamfer_cutters = []
-
-    def _knuckle_rim_fillet(y_face, dir_y, r_fillet=2.0):
-        """Creates a smooth R=2.0mm quarter-round fillet cutter for a knuckle barrel face at y_face."""
-        outer_r = knuckle_r + 6.0  # Generous margin so zero leftover fins remain
-        cut_cyl = Part.makeCylinder(outer_r, r_fillet + 0.1, App.Vector(x_hinge, y_face - 0.05 * dir_y, pivot_z), App.Vector(0, dir_y, 0))
-        r_c = knuckle_r - r_fillet
-        y_c = y_face + r_fillet * dir_y
-        p1 = App.Vector(x_hinge + r_c, y_face, pivot_z)
-        p2 = App.Vector(x_hinge + knuckle_r, y_c, pivot_z)
-        ang_mid = 0.7853981633974483
-        import math as _m
-        pm = App.Vector(x_hinge + r_c + r_fillet * _m.cos(ang_mid), y_c - r_fillet * _m.sin(ang_mid) * dir_y, pivot_z)
-        prof_wire = Part.Wire([
-            Part.makeLine(App.Vector(x_hinge, y_face - 0.05 * dir_y, pivot_z), App.Vector(x_hinge + r_c, y_face - 0.05 * dir_y, pivot_z)),
-            Part.makeLine(App.Vector(x_hinge + r_c, y_face - 0.05 * dir_y, pivot_z), p1),
-            Part.Edge(Part.Arc(p1, pm, p2)),
-            Part.makeLine(p2, App.Vector(x_hinge + knuckle_r, y_c + 0.1 * dir_y, pivot_z)),
-            Part.makeLine(App.Vector(x_hinge + knuckle_r, y_c + 0.1 * dir_y, pivot_z), App.Vector(x_hinge, y_c + 0.1 * dir_y, pivot_z)),
-            Part.makeLine(App.Vector(x_hinge, y_c + 0.1 * dir_y, pivot_z), App.Vector(x_hinge, y_face - 0.05 * dir_y, pivot_z)),
-        ])
-        keep_rev = Part.Face(prof_wire).revolve(App.Vector(x_hinge, y_face, pivot_z), App.Vector(0, 1, 0), 360)
-        return cut_cyl.cut(keep_rev)
-
-    # Round only top crown? No — clean flat gusset-to-ring faces let the 360° knuckles flow smoothly into the walls.
-    # Keep bottom & top bore entry chamfers (0.8mm x 45°) crisp for easy axle insertion.
 
     # Bottom Knuckle Bore Entry Chamfer (0.8mm x 45°)
     cone_bot_bore = Part.makeCone(bore_r + 0.8, bore_r, 0.85, App.Vector(x_hinge, -0.05, pivot_z), App.Vector(0, 1, 0))
@@ -410,6 +380,183 @@ def construct_motorized_frame():
 
     # Re-apply bottom trim to ensure 100% planar base at Z=0.0mm
     frame = frame.cut(trim_bot_flat).removeSplitter()
+
+    # 8. Flush Wall-Top Push-Through Wire Tunnel (Z=8.1..16.0mm, above P8 hinges, skips axle wall X=0)
+    #    8.0mm flush width, 5.2x6.5mm self-supporting peaked-roof bore (fits 3+ MG996R extended wire sets),
+    #    continuous through right corners, with symmetric transfer/access openings on every tunneled wall.
+    import params as _pw
+    _tw_w   = _pw.WIRE_TUNNEL_WIDTH    # 8.0mm
+    _tw_t   = _pw.WIRE_TUNNEL_WALL     # 1.4mm
+    _tw_bw  = _pw.WIRE_TUNNEL_BORE_W   # 5.2mm
+    _tw_bh  = _pw.WIRE_TUNNEL_BORE_H   # 6.5mm
+    _tw_z0  = _pw.WIRE_TUNNEL_Z0       # 8.1mm
+    _tw_z1  = _pw.WIRE_TUNNEL_TOP_Z    # 16.0mm
+    _tp_w   = _pw.WIRE_TUNNEL_PORT_W   # 12.0mm
+    _tp_h   = _pw.WIRE_TUNNEL_PORT_H   # 5.0mm
+    _tw_h   = _tw_z1 - _tw_z0          # 7.9mm rail height
+
+    # Raise outer wall segments (Front, Right, Back — skipping X=0 axle wall) to Z=16.0mm
+    _x_front_start = x_hinge + knuckle_r  # Clears bottom knuckle & X=0 180° fold wall
+    _x_back_start  = x_hinge + 48.0       # Right next to motor bay / pocket_wire_right (72.0mm)
+    _rail_front = Part.makeBox((w - rail_w) - _x_front_start, _tw_w, _tw_h, App.Vector(_x_front_start, 0.0, _tw_z0))
+    _rail_right = Part.makeBox(_tw_w, h - 2.0 * rail_w, _tw_h, App.Vector(w - _tw_w, rail_w, _tw_z0))
+    _rail_back  = Part.makeBox((w - rail_w) - _x_back_start, _tw_w, _tw_h, App.Vector(_x_back_start, h - _tw_w, _tw_z0))
+    frame = frame.fuse([_rail_front, _rail_right, _rail_back]).removeSplitter()
+
+    def _peaked_bore_x(x0, x1, y_center):
+        """Self-supporting 45° peaked-roof tunnel bore running along X (zero internal supports)."""
+        hb = _tw_bw / 2.0
+        z_bot = _tw_z0
+        z_top = z_bot + _tw_bh           # 14.6mm
+        peak_h = hb - 0.8                # 1.8mm rise -> 1.6mm flat top bridge
+        z_sh = z_top - peak_h            # 12.8mm shoulder
+        pts = [
+            App.Vector(x0, y_center - hb, z_bot),
+            App.Vector(x0, y_center + hb, z_bot),
+            App.Vector(x0, y_center + hb, z_sh),
+            App.Vector(x0, y_center + 0.8, z_top),
+            App.Vector(x0, y_center - 0.8, z_top),
+            App.Vector(x0, y_center - hb, z_sh),
+            App.Vector(x0, y_center - hb, z_bot),
+        ]
+        return Part.Face(Part.makePolygon(pts)).extrude(App.Vector(x1 - x0, 0.0, 0.0))
+
+    def _peaked_bore_y(y0, y1, x_center):
+        """Self-supporting 45° peaked-roof tunnel bore running along Y (zero internal supports)."""
+        hb = _tw_bw / 2.0
+        z_bot = _tw_z0
+        z_top = z_bot + _tw_bh           # 14.6mm
+        peak_h = hb - 0.8
+        z_sh = z_top - peak_h
+        pts = [
+            App.Vector(x_center - hb, y0, z_bot),
+            App.Vector(x_center + hb, y0, z_bot),
+            App.Vector(x_center + hb, y0, z_sh),
+            App.Vector(x_center + 0.8, y0, z_top),
+            App.Vector(x_center - 0.8, y0, z_top),
+            App.Vector(x_center - hb, y0, z_sh),
+            App.Vector(x_center - hb, y0, z_bot),
+        ]
+        return Part.Face(Part.makePolygon(pts)).extrude(App.Vector(0.0, y1 - y0, 0.0))
+
+    _yr_f = _tw_w / 2.0         # 4.0mm
+    _yr_b = h - (_tw_w / 2.0)   # h - 4.0mm
+    _xr_r = w - (_tw_w / 2.0)   # w - 4.0mm
+    _tw_cuts = [
+        # Continuous bores turning 90° right through the two right corner pillars (below Z=17.9mm TPU slots)
+        _peaked_bore_x(_x_front_start - 0.5, _xr_r + _tw_bw / 2.0, _yr_f),
+        _peaked_bore_y(_yr_f - _tw_bw / 2.0, _yr_b + _tw_bw / 2.0, _xr_r),
+        _peaked_bore_x(_x_back_start - 0.5,  _xr_r + _tw_bw / 2.0, _yr_b),
+    ]
+
+    # Universal ±24.0mm low P8-flanking ports (8.0x5.3mm, Z=1.4..6.7mm, 42.4mm²) + internal drop chutes
+    # from the Z=8.1..16.9mm tunnel bore on all 3 non-axle walls (matches X=0 Port A/B & P7).
+    _lz0 = _pw.AXLE_TUNNEL_Z0  # 1.4mm (flush with X=0 & L-bypass tunnel floor)
+    _lh  = _pw.AXLE_TUNNEL_Z1 - _pw.AXLE_TUNNEL_Z0  # 5.3mm
+    for _sign in (-1.0, 1.0):
+        _py = (h / 2.0) + (_sign * 24.0)
+        _px = (w / 2.0) + (_sign * 24.0)
+        # Right wall (X = w)
+        _tw_cuts.append(Part.makeBox(_tw_w + 1.0, 8.0, _lh, App.Vector(w - _tw_w - 0.5, _py - 4.0, _lz0)))
+        _tw_cuts.append(Part.makeBox(_tw_bw, 8.0, 9.2, App.Vector(_xr_r - _tw_bw / 2.0, _py - 4.0, _lz0)))
+        # Front wall (Y = 0)
+        _tw_cuts.append(Part.makeBox(8.0, _tw_w + 1.0, _lh, App.Vector(_px - 4.0, -0.5, _lz0)))
+        _tw_cuts.append(Part.makeBox(8.0, _tw_bw, 9.2, App.Vector(_px - 4.0, _yr_f - _tw_bw / 2.0, _lz0)))
+        # Back wall (Y = h) — skips motor bay zone on 180mm bed if needed
+        if _px - 4.0 >= _x_back_start:
+            _tw_cuts.append(Part.makeBox(8.0, _tw_w + 1.0, _lh, App.Vector(_px - 4.0, h - _tw_w - 0.5, _lz0)))
+            _tw_cuts.append(Part.makeBox(8.0, _tw_bw, 9.2, App.Vector(_px - 4.0, _yr_b - _tw_bw / 2.0, _lz0)))
+
+    frame = frame.cut(Part.makeCompound(_tw_cuts)).removeSplitter()
+
+    # 8b. Axle-Side (X=0) Low Flush Wire Tunnel (Z=0..8.1mm, X=0..15.0mm aligned with P8 boss)
+    #     Broad 11.0x5.3mm bore with 45° upper chamfers (support-free), stopping cleanly at knuckles & P8 boss.
+    _ad   = _pw.AXLE_TUNNEL_DEPTH  # 15.0mm (flush with P8 boss)
+    _aw   = _pw.AXLE_TUNNEL_WALL   # 2.0mm
+    _az0  = _pw.AXLE_TUNNEL_Z0     # 1.4mm
+    _az1  = _pw.AXLE_TUNNEL_Z1     # 6.7mm
+    _ax0  = _aw                    # 2.0mm
+    _ax1  = _ad - _aw              # 13.0mm
+    _p8_y0 = _yc - (_slw / 2.0)
+    _p8_y1 = _yc + (_slw / 2.0)
+    _ax_segs = [(knuckle_len, _p8_y0)]
+    if k_top_start_y - _p8_y1 >= 16.0:
+        _ax_segs.append((_p8_y1, k_top_start_y))
+
+    _ax_blocks = [Part.makeBox(_ad, _y1 - _y0, low_wall_h, App.Vector(0.0, _y0, 0.0)) for _y0, _y1 in _ax_segs]
+    frame = frame.fuse(_ax_blocks).removeSplitter()
+
+    def _axle_bore_y(y0, y1):
+        ch = 1.6  # 45° upper corner relief -> compact flat bridge, zero supports
+        pts = [
+            App.Vector(_ax0, y0, _az0),
+            App.Vector(_ax1, y0, _az0),
+            App.Vector(_ax1, y0, _az1 - ch),
+            App.Vector(_ax1 - ch, y0, _az1),
+            App.Vector(_ax0 + ch, y0, _az1),
+            App.Vector(_ax0, y0, _az1 - ch),
+            App.Vector(_ax0, y0, _az0),
+        ]
+        return Part.Face(Part.makePolygon(pts)).extrude(App.Vector(0.0, y1 - y0, 0.0))
+
+    _ax_cuts = []
+    for _y0, _y1 in _ax_segs:
+        _ax_cuts.append(_axle_bore_y(_y0 - 0.5, _y1 + 0.5))  # Open ends at knuckle & P8 seam edge
+    # Continuous under-knuckle corner ducts (11.5x4.8mm, Z=1.4..6.2mm, ~55.2mm²; 1.95mm solid below bore Z>=8.15mm)
+    _uk_z0, _uk_z1 = 1.4, 6.2
+    _uk_h = _uk_z1 - _uk_z0
+    # Bottom-Left corner duct + vertical ramp into Front wall tunnel + inner-only transition window
+    _ax_cuts.append(Part.makeBox(_ax1 - _ax0, 15.5 - 1.5, _uk_h, App.Vector(_ax0, 1.5, _uk_z0)))
+    _ax_cuts.append(Part.makeBox((_x_front_start + 8.0) - _ax0, 11.5, _uk_h, App.Vector(_ax0, 1.5, _uk_z0)))
+    _ax_cuts.append(Part.makeBox(7.6, _tw_bw, 10.6, App.Vector(_x_front_start, _yr_f - _tw_bw / 2.0, _uk_z0)))
+    _ax_cuts.append(Part.makeBox(6.0, 4.0, 4.8, App.Vector(_x_front_start + 0.5, _tw_w - 2.5, 1.6)))
+    # Top-Left L-shaped motor-bypass tunnel (reuses empty apron in front of & right of module_base_floor)
+    # Matches X=0 axle-side low tunnel cross-section: 15.0mm wide (11.0x5.3mm bore, ~55mm²).
+    if k_top_start_y - _p8_y1 >= 16.0:
+        _mb_w = _ad                                 # 15.0mm (matches AXLE_TUNNEL_DEPTH)
+        _mb_t = _aw                                 # 2.0mm walls -> 11.0mm bore width
+        _mb_y0 = k_top_start_y - _mb_w              # 154.0mm @ 256mm bed
+        _mb_x1 = _x_back_start + _mb_w              # 87.0mm
+        _mb_leg_f = Part.makeBox(_mb_x1, _mb_w, low_wall_h, App.Vector(0.0, _mb_y0, 0.0))
+        _mb_leg_r = Part.makeBox(_mb_w, h - _mb_y0, low_wall_h, App.Vector(_x_back_start, _mb_y0, 0.0))
+        frame = frame.fuse([_mb_leg_f, _mb_leg_r]).removeSplitter()
+
+        # Connect Top-Left axle tunnel cleanly into horizontal bypass leg
+        _ax_cuts.append(_axle_bore_y(_p8_y1 - 0.5, _mb_y0 + _mb_t + 7.5))
+        # Horizontal bore in front of module_base_floor (X=2..81, Y=160..167, Z=1.4..6.7 w/ 45° top chamfers)
+        _ch = 1.4
+        _f_y0, _f_y1 = _mb_y0 + _mb_t, k_top_start_y - _mb_t
+        _f_pts = [
+            App.Vector(_ax0, _f_y0, _az0),
+            App.Vector(_ax0, _f_y1, _az0),
+            App.Vector(_ax0, _f_y1, _az1 - _ch),
+            App.Vector(_ax0, _f_y1 - _ch, _az1),
+            App.Vector(_ax0, _f_y0 + _ch, _az1),
+            App.Vector(_ax0, _f_y0, _az1 - _ch),
+            App.Vector(_ax0, _f_y0, _az0),
+        ]
+        _ax_cuts.append(Part.Face(Part.makePolygon(_f_pts)).extrude(App.Vector((_mb_x1 - _mb_t) - _ax0, 0.0, 0.0)))
+        # Vertical bore along right side of motor bay (X=74..81, Y=160..h-1.4, Z=1.4..6.7 w/ 45° top chamfers)
+        _r_x0, _r_x1 = _x_back_start + _mb_t, _mb_x1 - _mb_t
+        _r_pts = [
+            App.Vector(_r_x0, _f_y0, _az0),
+            App.Vector(_r_x1, _f_y0, _az0),
+            App.Vector(_r_x1, _f_y0, _az1 - _ch),
+            App.Vector(_r_x1 - _ch, _f_y0, _az1),
+            App.Vector(_r_x0 + _ch, _f_y0, _az1),
+            App.Vector(_r_x0, _f_y0, _az1 - _ch),
+            App.Vector(_r_x0, _f_y0, _az0),
+        ]
+        _ax_cuts.append(Part.Face(Part.makePolygon(_r_pts)).extrude(App.Vector(0.0, (h - _tw_t) - _f_y0, 0.0)))
+        # Vertical ramp shaft straight up into Back wall tunnel (Z=1.4..12.5mm)
+        _ax_cuts.append(Part.makeBox(_r_x1 - _r_x0, _tw_bw, 11.1, App.Vector(_r_x0, _yr_b - _tw_bw / 2.0, _az0)))
+        # Inner corner access window at the 90° bend (7.0x4.6mm) for effortless wire pulling
+        _ax_cuts.append(Part.makeBox(_mb_t + 1.5, _f_y1 - _f_y0, 4.6, App.Vector(_mb_x1 - _mb_t - 0.5, _f_y0, _az0 + 0.3)))
+    # Port A & Port B (8.0x5.3mm, Z=1.4..6.7mm, 42.4mm²) flanking P8 boss at Y = _yc ± 24.0mm
+    _ax_cuts.append(Part.makeBox(_ax0 + 2.0, 8.0, _lh, App.Vector(-0.5, _yc - 28.0, _az0)))
+    if k_top_start_y - _p8_y1 >= 16.0:
+        _ax_cuts.append(Part.makeBox(_ax0 + 2.0, 8.0, _lh, App.Vector(-0.5, _yc + 20.0, _az0)))
+    frame = frame.cut(Part.makeCompound(_ax_cuts)).removeSplitter()
 
     # 9. Smooth 0.5mm top reveal chamfers on perimeter wall & pillar top edges
     try:

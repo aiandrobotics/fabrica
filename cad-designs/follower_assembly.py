@@ -16,10 +16,7 @@ from params import (
     MODULE_GAP,
     EXPORT_DIR,
 )
-from P5_follower_frame import construct_follower_frame
-from P6_follower_flap import construct_follower_flap
-from P9_drive_coupler import construct_drive_coupler
-from P10_end_pivot_pin import construct_end_pivot_pin
+from step_loader import load_part_step
 
 def build_follower_assembly():
     """
@@ -37,14 +34,14 @@ def build_follower_assembly():
     x_hinge = params.HINGE_INSET_X
 
     # 1. Base Follower Chassis Frame (Color: Green #2ecc71)
-    frame_shape = construct_follower_frame()
+    frame_shape = load_part_step("follower_frame")
     frame_obj = doc.addObject("Part::Feature", "FollowerFrame")
     frame_obj.Shape = frame_shape
     if hasattr(frame_obj, "ViewObject") and frame_obj.ViewObject:
         frame_obj.ViewObject.ShapeColor = (0.18, 0.8, 0.44)
 
     # 2. Modular Drop-In Follower Flap (Color: Orange #e67e22)
-    flap_shape = construct_follower_flap()
+    flap_shape = load_part_step("follower_flap")
     flap_obj = doc.addObject("Part::Feature", "FollowerFlap")
     flap_obj.Shape = flap_shape
     flap_obj.Placement = App.Placement(
@@ -55,7 +52,7 @@ def build_follower_assembly():
         flap_obj.ViewObject.ShapeColor = (0.9, 0.49, 0.13)
 
     # 3. Outside-Headed Click-Lock End Pivot Pin (Color: Cyan #1abc9c at bottom Y=0)
-    pin_shape = construct_end_pivot_pin()
+    pin_shape = load_part_step("end_pivot_pin")
     pin_shape.translate(App.Vector(x_hinge, 0, 0))
     pin_obj = doc.addObject("Part::Feature", "EndPivotPin")
     pin_obj.Shape = pin_shape
@@ -63,7 +60,7 @@ def build_follower_assembly():
         pin_obj.ViewObject.ShapeColor = (0.1, 0.74, 0.61)
 
     # 4. Modular Double-Male Drive Coupler Pin (Color: Purple #9b59b6 at top seam)
-    coupler_shape = construct_drive_coupler()
+    coupler_shape = load_part_step("drive_coupler")
     coupler_shape.translate(App.Vector(x_hinge, h + (MODULE_GAP / 2.0), 0))
     coupler_obj = doc.addObject("Part::Feature", "DriveCoupler")
     coupler_obj.Shape = coupler_shape

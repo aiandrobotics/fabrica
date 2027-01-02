@@ -213,11 +213,17 @@ def construct_base_module():
     sleeve_d = FOLD_HINGE_SLEEVE_D  # 15.0mm == rail_w
     slot_z0 = (FOLD_HINGE_WALL_H - slot_h) / 2.0  # 1.05mm solid floor, 1.05mm solid ceiling
 
+    import params as _pd_h
+    _det_d = (8.10 / 2.0 - _pd_h.FOLD_HINGE_LATCH_GAP / 2.0) + _pd_h.FOLD_HINGE_DETENT_X  # 12.30mm
+    _det_w = _pd_h.FOLD_HINGE_DETENT_W
+    _det_sw = slot_w + (2.0 * _pd_h.FOLD_HINGE_DETENT_D)
     slot_tunnel = Part.makeBox(slot_w, sleeve_d + 0.2, slot_h)
     slot_tunnel.translate(App.Vector(-slot_w / 2.0, -0.1, slot_z0))
+    detent_notch = Part.makeBox(_det_sw, _det_w, slot_h)
+    detent_notch.translate(App.Vector(-_det_sw / 2.0, _det_d - _det_w / 2.0, slot_z0))
     hook_pocket = Part.makeBox(slot_w + 8.0, 21.0, slot_h)
     hook_pocket.translate(App.Vector(-(slot_w + 8.0) / 2.0, sleeve_d, slot_z0))
-    slot_cutter = slot_tunnel.fuse(hook_pocket).removeSplitter()
+    slot_cutter = slot_tunnel.fuse([detent_notch, hook_pocket]).removeSplitter()
 
     hinge_cuts = []
     # Back wall (Y=h) -> cuts in -Y direction
@@ -369,6 +375,79 @@ def construct_base_module():
     hmi_cuts.append(Part.makeBox(14.0, 3.0, 1.8, App.Vector((w / 2.0) - 7.0, enc_y0 - 1.5, -0.1)))
 
     main_shell = main_shell.cut(Part.makeCompound(hmi_cuts)).removeSplitter()
+
+    # 7b. Flush Wall-Top Push-Through Wire Tunnel (Z=8.1..16.0mm, above P8 hinges, rear cavity walls)
+    #     Runs along Left, Back, and Right walls behind the electronics bay, stopping clear of the
+    #     rear corner Ø3.5mm countersunk mounting holes so screw bosses stay 100% solid.
+    _tw_w   = _p.WIRE_TUNNEL_WIDTH    # 8.0mm
+    _tw_bw  = _p.WIRE_TUNNEL_BORE_W   # 5.2mm
+    _tw_bh  = _p.WIRE_TUNNEL_BORE_H   # 6.5mm
+    _tw_z0  = _p.WIRE_TUNNEL_Z0       # 8.1mm
+    _tw_z1  = _p.WIRE_TUNNEL_TOP_Z    # 16.0mm
+    _tp_w   = _p.WIRE_TUNNEL_PORT_W   # 12.0mm
+    _tp_h   = _p.WIRE_TUNNEL_PORT_H   # 5.0mm
+    _tw_h   = _tw_z1 - _tw_z0         # 7.9mm
+    _y_tun0 = side_raise_y1           # Starts cleanly where raised electronics wall ends
+
+    _p7_rails = [
+        Part.makeBox(_tw_w, (h - rail_w) - _y_tun0, _tw_h, App.Vector(0.0, _y_tun0, _tw_z0)),
+        Part.makeBox(_tw_w, (h - rail_w) - _y_tun0, _tw_h, App.Vector(w - _tw_w, _y_tun0, _tw_z0)),
+        Part.makeBox(w - 2.0 * rail_w, _tw_w, _tw_h, App.Vector(rail_w, h - _tw_w, _tw_z0)),
+    ]
+    main_shell = main_shell.fuse(_p7_rails).removeSplitter()
+
+    def _peaked_bore_x(x0, x1, y_center):
+        hb = _tw_bw / 2.0
+        z_bot = _tw_z0
+        z_top = z_bot + _tw_bh
+        z_sh = z_top - (hb - 0.8)
+        pts = [
+            App.Vector(x0, y_center - hb, z_bot),
+            App.Vector(x0, y_center + hb, z_bot),
+            App.Vector(x0, y_center + hb, z_sh),
+            App.Vector(x0, y_center + 0.8, z_top),
+            App.Vector(x0, y_center - 0.8, z_top),
+            App.Vector(x0, y_center - hb, z_sh),
+            App.Vector(x0, y_center - hb, z_bot),
+        ]
+        return Part.Face(Part.makePolygon(pts)).extrude(App.Vector(x1 - x0, 0.0, 0.0))
+
+    def _peaked_bore_y(y0, y1, x_center):
+        hb = _tw_bw / 2.0
+        z_bot = _tw_z0
+        z_top = z_bot + _tw_bh
+        z_sh = z_top - (hb - 0.8)
+        pts = [
+            App.Vector(x_center - hb, y0, z_bot),
+            App.Vector(x_center + hb, y0, z_bot),
+            App.Vector(x_center + hb, y0, z_sh),
+            App.Vector(x_center + 0.8, y0, z_top),
+            App.Vector(x_center - 0.8, y0, z_top),
+            App.Vector(x_center - hb, y0, z_sh),
+            App.Vector(x_center - hb, y0, z_bot),
+        ]
+        return Part.Face(Part.makePolygon(pts)).extrude(App.Vector(0.0, y1 - y0, 0.0))
+
+    _p7_tw_cuts = [
+        # Straight bores opening cleanly at the rear corner pillars (clears Ø3.5mm corner screw holes)
+        _peaked_bore_y(_y_tun0 - 0.5, h - rail_w + 0.5, _tw_w / 2.0),
+        _peaked_bore_y(_y_tun0 - 0.5, h - rail_w + 0.5, w - (_tw_w / 2.0)),
+        _peaked_bore_x(rail_w - 0.5, w - rail_w + 0.5, h - (_tw_w / 2.0)),
+    ]
+    # Universal low P8-flanking transfer ports (8.0x5.3mm, Z=1.4..6.7mm, 42.4mm²) + internal drop chutes
+    # (removed centered top 10x6mm ports so upper wall stays solid & clean)
+    _lz0 = _p.AXLE_TUNNEL_Z0
+    _lh  = _p.AXLE_TUNNEL_Z1 - _p.AXLE_TUNNEL_Z0  # 5.3mm
+    _p7_tw_cuts.append(Part.makeBox(thin_rail + 1.0, 8.0, _lh, App.Vector(-0.5, (h / 2.0) + 20.0, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(_tw_bw, 8.0, 9.2, App.Vector((_tw_w / 2.0) - _tw_bw / 2.0, (h / 2.0) + 20.0, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(thin_rail + 1.0, 8.0, _lh, App.Vector(w - thin_rail - 0.5, (h / 2.0) + 20.0, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(_tw_bw, 8.0, 9.2, App.Vector((w - _tw_w / 2.0) - _tw_bw / 2.0, (h / 2.0) + 20.0, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(8.0, thin_rail + 1.0, _lh, App.Vector((w / 2.0) - 28.0, h - thin_rail - 0.5, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(8.0, _tw_bw, 9.2, App.Vector((w / 2.0) - 28.0, (h - _tw_w / 2.0) - _tw_bw / 2.0, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(8.0, thin_rail + 1.0, _lh, App.Vector((w / 2.0) + 20.0, h - thin_rail - 0.5, _lz0)))
+    _p7_tw_cuts.append(Part.makeBox(8.0, _tw_bw, 9.2, App.Vector((w / 2.0) + 20.0, (h - _tw_w / 2.0) - _tw_bw / 2.0, _lz0)))
+
+    main_shell = main_shell.cut(Part.makeCompound(_p7_tw_cuts)).removeSplitter()
 
     # 8. Smooth rounded outer vertical corner fillets (R=3.0mm on all 4 outer corners)
     corner_trims = []
